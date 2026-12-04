@@ -4,11 +4,23 @@ A query parser for MySQL and PostgreSQL in Go, derived from and extending the Vi
 
 ## Overview
 
-SQLParser parses SQL **queries** and **function definitions** into an abstract syntax tree (AST). It is based on the SQL parsing components of the [Vitess](https://github.com/vitessio/vitess) project, modified to serve as a standalone library.
+SQLParser parses SQL **queries** and **function definitions** into an abstract syntax tree (AST). It is based on the SQL parsing components of the [Vitess](https://github.com/vitessio/vitess) project, modified to serve as a standalone library with no dependencies.
 
-- Two dialects, MySQL and PostgreSQL, each with its own grammar (`sql.y` and `postgres.y`), both producing the **same AST**.
+- Two dialects, MySQL and PostgreSQL, each with its own grammar, both producing the **same AST**.
 - Query only: `SELECT`, `UNION` / `INTERSECT` / `EXCEPT`, `VALUES` and `WITH`, plus `CREATE FUNCTION`. Every other statement (DML such as `INSERT`, `UPDATE`, `DELETE`; DDL such as `CREATE TABLE`, `ALTER`, `DROP`; and `SET`, `SHOW`, transactions and the like) is a syntax error.
 - The `HASH_JOIN`, `PARALLEL`, `STRAIGHT_JOIN` and `JOIN ... INTO` join extensions in both dialects.
+
+## Package layout
+
+| Package | Contents |
+| --- | --- |
+| `sqlparser` (root) | The entry point: `Parse`, `ParseMySQL`, `ParsePostgres`, `ParseDialect`, `New`, and an alias for every exported name of `common` (generated `aliases.go`), so `sqlparser.Select`, `sqlparser.String`, ... keep working. |
+| `common` | The shared AST (`ast.go`), the dialect-aware formatter (`String`, `StringWithDialect`), and the AST tooling (`Walk`, `Rewrite`, `CopyOnRewrite`, `Clone`, `Equals`). |
+| `mysql` | The MySQL grammar (`sql.y`), lexer, keywords and parser (`mysql.Parse`, `mysql.New`). |
+| `postgres` | The PostgreSQL grammar (`postgres.y`), lexer, keywords and parser (`postgres.Parse`, `postgres.New`). |
+| `internal` | The path builder used by the AST paths, and the `aliases.go` generator. |
+
+You can import `mysql`, `postgres` and `common` directly if you only need one dialect; the root package is a thin layer over them.
 
 ## Installation
 
@@ -116,16 +128,16 @@ Not supported:
 - `SEARCH` / `CYCLE` in recursive CTEs
 - bit-string (`B'...'`) and `U&'...'` literals
 
-## Generating the parsers
+## Generating code
 
-The grammars are compiled with [goyacc](https://pkg.go.dev/golang.org/x/tools/cmd/goyacc):
+The grammars are compiled with [goyacc](https://pkg.go.dev/golang.org/x/tools/cmd/goyacc), and `aliases.go` is generated from package `common`:
 
 ```bash
 go install golang.org/x/tools/cmd/goyacc@latest
-go generate .
+go generate ./...
 ```
 
-See `generate.go`. After changing AST types or their `Format` methods, regenerate the AST helpers (`ast_clone.go`, `ast_equals.go`, `ast_visit.go`, `ast_rewrite.go`, `ast_copy_on_rewrite.go`, `ast_path.go`, `ast_format_fast.go`) with Vitess's `asthelpergen` and `astfmtgen`.
+After changing AST types or their `Format` methods, regenerate the AST helpers in `common` (`ast_clone.go`, `ast_equals.go`, `ast_visit.go`, `ast_rewrite.go`, `ast_copy_on_rewrite.go`, `ast_path.go`, `ast_format_fast.go`) with Vitess's `asthelpergen` and `astfmtgen` (see `common/doc.go`), then run `go generate .` to refresh `aliases.go`.
 
 ## License
 
