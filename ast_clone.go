@@ -23,38 +23,10 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return nil
 	}
 	switch in := in.(type) {
-	case *AddColumns:
-		return CloneRefOfAddColumns(in)
-	case *AddConstraintDefinition:
-		return CloneRefOfAddConstraintDefinition(in)
-	case *AddIndexDefinition:
-		return CloneRefOfAddIndexDefinition(in)
-	case AlgorithmValue:
-		return in
 	case *AliasedExpr:
 		return CloneRefOfAliasedExpr(in)
 	case *AliasedTableExpr:
 		return CloneRefOfAliasedTableExpr(in)
-	case *AlterCharset:
-		return CloneRefOfAlterCharset(in)
-	case *AlterCheck:
-		return CloneRefOfAlterCheck(in)
-	case *AlterColumn:
-		return CloneRefOfAlterColumn(in)
-	case *AlterDatabase:
-		return CloneRefOfAlterDatabase(in)
-	case *AlterIndex:
-		return CloneRefOfAlterIndex(in)
-	case *AlterMigration:
-		return CloneRefOfAlterMigration(in)
-	case *AlterTable:
-		return CloneRefOfAlterTable(in)
-	case *AlterView:
-		return CloneRefOfAlterView(in)
-	case *AlterVschema:
-		return CloneRefOfAlterVschema(in)
-	case *Analyze:
-		return CloneRefOfAnalyze(in)
 	case *AndExpr:
 		return CloneRefOfAndExpr(in)
 	case *AnyValue:
@@ -65,12 +37,8 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfArgumentLessWindowExpr(in)
 	case *AssignmentExpr:
 		return CloneRefOfAssignmentExpr(in)
-	case *AutoIncSpec:
-		return CloneRefOfAutoIncSpec(in)
 	case *Avg:
 		return CloneRefOfAvg(in)
-	case *Begin:
-		return CloneRefOfBegin(in)
 	case *BeginEndStatement:
 		return CloneRefOfBeginEndStatement(in)
 	case *BetweenExpr:
@@ -85,40 +53,28 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfBitXor(in)
 	case BoolVal:
 		return in
-	case *CallProc:
-		return CloneRefOfCallProc(in)
 	case *CaseExpr:
 		return CloneRefOfCaseExpr(in)
 	case *CastExpr:
 		return CloneRefOfCastExpr(in)
-	case *ChangeColumn:
-		return CloneRefOfChangeColumn(in)
 	case *CharExpr:
 		return CloneRefOfCharExpr(in)
-	case *CheckConstraintDefinition:
-		return CloneRefOfCheckConstraintDefinition(in)
 	case *ColName:
 		return CloneRefOfColName(in)
 	case *CollateExpr:
 		return CloneRefOfCollateExpr(in)
-	case *ColumnDefinition:
-		return CloneRefOfColumnDefinition(in)
 	case *ColumnType:
 		return CloneRefOfColumnType(in)
 	case Columns:
 		return CloneColumns(in)
 	case *CommentOnly:
 		return CloneRefOfCommentOnly(in)
-	case *Commit:
-		return CloneRefOfCommit(in)
 	case *CommonTableExpr:
 		return CloneRefOfCommonTableExpr(in)
 	case *ComparisonExpr:
 		return CloneRefOfComparisonExpr(in)
 	case *CompoundStatements:
 		return CloneRefOfCompoundStatements(in)
-	case *ConstraintDefinition:
-		return CloneRefOfConstraintDefinition(in)
 	case *ConvertExpr:
 		return CloneRefOfConvertExpr(in)
 	case *ConvertType:
@@ -129,18 +85,10 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfCount(in)
 	case *CountStar:
 		return CloneRefOfCountStar(in)
-	case *CreateDatabase:
-		return CloneRefOfCreateDatabase(in)
-	case *CreateProcedure:
-		return CloneRefOfCreateProcedure(in)
-	case *CreateTable:
-		return CloneRefOfCreateTable(in)
-	case *CreateView:
-		return CloneRefOfCreateView(in)
+	case *CreateFunction:
+		return CloneRefOfCreateFunction(in)
 	case *CurTimeFuncExpr:
 		return CloneRefOfCurTimeFuncExpr(in)
-	case *DeallocateStmt:
-		return CloneRefOfDeallocateStmt(in)
 	case *DeclareCondition:
 		return CloneRefOfDeclareCondition(in)
 	case *DeclareHandler:
@@ -151,32 +99,12 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfDefault(in)
 	case *Definer:
 		return CloneRefOfDefiner(in)
-	case *Delete:
-		return CloneRefOfDelete(in)
 	case *DerivedTable:
 		return CloneRefOfDerivedTable(in)
-	case *DropColumn:
-		return CloneRefOfDropColumn(in)
-	case *DropDatabase:
-		return CloneRefOfDropDatabase(in)
-	case *DropKey:
-		return CloneRefOfDropKey(in)
-	case *DropProcedure:
-		return CloneRefOfDropProcedure(in)
-	case *DropTable:
-		return CloneRefOfDropTable(in)
-	case *DropView:
-		return CloneRefOfDropView(in)
 	case *ElseIfBlock:
 		return CloneRefOfElseIfBlock(in)
-	case *ExecuteStmt:
-		return CloneRefOfExecuteStmt(in)
 	case *ExistsExpr:
 		return CloneRefOfExistsExpr(in)
-	case *ExplainStmt:
-		return CloneRefOfExplainStmt(in)
-	case *ExplainTab:
-		return CloneRefOfExplainTab(in)
 	case *Exprs:
 		return CloneRefOfExprs(in)
 	case *ExtractFuncExpr:
@@ -185,12 +113,6 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfExtractValueExpr(in)
 	case *FirstOrLastValueExpr:
 		return CloneRefOfFirstOrLastValueExpr(in)
-	case *Flush:
-		return CloneRefOfFlush(in)
-	case *Force:
-		return CloneRefOfForce(in)
-	case *ForeignKeyDefinition:
-		return CloneRefOfForeignKeyDefinition(in)
 	case *FrameClause:
 		return CloneRefOfFrameClause(in)
 	case *FramePoint:
@@ -199,6 +121,12 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfFromFirstLastClause(in)
 	case *FuncExpr:
 		return CloneRefOfFuncExpr(in)
+	case *FuncOption:
+		return CloneRefOfFuncOption(in)
+	case *FuncParameter:
+		return CloneRefOfFuncParameter(in)
+	case *FuncReturns:
+		return CloneRefOfFuncReturns(in)
 	case *GTIDFuncExpr:
 		return CloneRefOfGTIDFuncExpr(in)
 	case *GeoHashFromLatLongExpr:
@@ -243,16 +171,10 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneIdentifierCS(in)
 	case *IfStatement:
 		return CloneRefOfIfStatement(in)
-	case *IndexDefinition:
-		return CloneRefOfIndexDefinition(in)
 	case *IndexHint:
 		return CloneRefOfIndexHint(in)
 	case IndexHints:
 		return CloneIndexHints(in)
-	case *IndexInfo:
-		return CloneRefOfIndexInfo(in)
-	case *Insert:
-		return CloneRefOfInsert(in)
 	case *InsertExpr:
 		return CloneRefOfInsertExpr(in)
 	case *IntervalDateExpr:
@@ -319,10 +241,6 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfJtColumnDefinition(in)
 	case *JtOnResponse:
 		return CloneRefOfJtOnResponse(in)
-	case *KeyState:
-		return CloneRefOfKeyState(in)
-	case *Kill:
-		return CloneRefOfKill(in)
 	case *LagLeadExpr:
 		return CloneRefOfLagLeadExpr(in)
 	case *Limit:
@@ -335,14 +253,8 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return in
 	case *Literal:
 		return CloneRefOfLiteral(in)
-	case *Load:
-		return CloneRefOfLoad(in)
 	case *LocateExpr:
 		return CloneRefOfLocateExpr(in)
-	case *LockOption:
-		return CloneRefOfLockOption(in)
-	case *LockTables:
-		return CloneRefOfLockTables(in)
 	case *LockingFunc:
 		return CloneRefOfLockingFunc(in)
 	case MatchAction:
@@ -355,8 +267,6 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfMemberOfExpr(in)
 	case *Min:
 		return CloneRefOfMin(in)
-	case *ModifyColumn:
-		return CloneRefOfModifyColumn(in)
 	case *MultiLinestringExpr:
 		return CloneRefOfMultiLinestringExpr(in)
 	case *MultiPointExpr:
@@ -369,8 +279,6 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfNamedWindow(in)
 	case NamedWindows:
 		return CloneNamedWindows(in)
-	case *Nextval:
-		return CloneRefOfNextval(in)
 	case *NotExpr:
 		return CloneRefOfNotExpr(in)
 	case *NtileExpr:
@@ -381,38 +289,18 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfNullVal(in)
 	case *Offset:
 		return CloneRefOfOffset(in)
-	case OnDup:
-		return CloneOnDup(in)
-	case *OptLike:
-		return CloneRefOfOptLike(in)
 	case *OrExpr:
 		return CloneRefOfOrExpr(in)
 	case *Order:
 		return CloneRefOfOrder(in)
 	case OrderBy:
 		return CloneOrderBy(in)
-	case *OrderByOption:
-		return CloneRefOfOrderByOption(in)
-	case *OtherAdmin:
-		return CloneRefOfOtherAdmin(in)
 	case *OverClause:
 		return CloneRefOfOverClause(in)
 	case *ParenTableExpr:
 		return CloneRefOfParenTableExpr(in)
 	case *ParsedComments:
 		return CloneRefOfParsedComments(in)
-	case *PartitionDefinition:
-		return CloneRefOfPartitionDefinition(in)
-	case *PartitionDefinitionOptions:
-		return CloneRefOfPartitionDefinitionOptions(in)
-	case *PartitionEngine:
-		return CloneRefOfPartitionEngine(in)
-	case *PartitionOption:
-		return CloneRefOfPartitionOption(in)
-	case *PartitionSpec:
-		return CloneRefOfPartitionSpec(in)
-	case *PartitionValueRange:
-		return CloneRefOfPartitionValueRange(in)
 	case Partitions:
 		return ClonePartitions(in)
 	case *PerformanceSchemaFuncExpr:
@@ -425,16 +313,8 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfPolygonExpr(in)
 	case *PolygonPropertyFuncExpr:
 		return CloneRefOfPolygonPropertyFuncExpr(in)
-	case *PrepareStmt:
-		return CloneRefOfPrepareStmt(in)
-	case *ProcParameter:
-		return CloneRefOfProcParameter(in)
-	case *PurgeBinaryLogs:
-		return CloneRefOfPurgeBinaryLogs(in)
 	case ReferenceAction:
 		return in
-	case *ReferenceDefinition:
-		return CloneRefOfReferenceDefinition(in)
 	case *RegexpInstrExpr:
 		return CloneRefOfRegexpInstrExpr(in)
 	case *RegexpLikeExpr:
@@ -443,58 +323,24 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfRegexpReplaceExpr(in)
 	case *RegexpSubstrExpr:
 		return CloneRefOfRegexpSubstrExpr(in)
-	case *Release:
-		return CloneRefOfRelease(in)
-	case *RenameColumn:
-		return CloneRefOfRenameColumn(in)
-	case *RenameIndex:
-		return CloneRefOfRenameIndex(in)
-	case *RenameTable:
-		return CloneRefOfRenameTable(in)
-	case *RenameTableName:
-		return CloneRefOfRenameTableName(in)
-	case *RevertMigration:
-		return CloneRefOfRevertMigration(in)
-	case *Rollback:
-		return CloneRefOfRollback(in)
+	case *RepeatStatement:
+		return CloneRefOfRepeatStatement(in)
+	case *ReturnStatement:
+		return CloneRefOfReturnStatement(in)
 	case RootNode:
 		return CloneRootNode(in)
-	case *RowAlias:
-		return CloneRefOfRowAlias(in)
-	case *SRollback:
-		return CloneRefOfSRollback(in)
-	case *Savepoint:
-		return CloneRefOfSavepoint(in)
 	case *Select:
 		return CloneRefOfSelect(in)
 	case *SelectExprs:
 		return CloneRefOfSelectExprs(in)
 	case *SelectInto:
 		return CloneRefOfSelectInto(in)
-	case *Set:
-		return CloneRefOfSet(in)
 	case *SetExpr:
 		return CloneRefOfSetExpr(in)
 	case SetExprs:
 		return CloneSetExprs(in)
-	case *Show:
-		return CloneRefOfShow(in)
-	case *ShowBasic:
-		return CloneRefOfShowBasic(in)
-	case *ShowCreate:
-		return CloneRefOfShowCreate(in)
-	case *ShowFilter:
-		return CloneRefOfShowFilter(in)
-	case *ShowMigrationLogs:
-		return CloneRefOfShowMigrationLogs(in)
-	case *ShowOther:
-		return CloneRefOfShowOther(in)
-	case *ShowThrottledApps:
-		return CloneRefOfShowThrottledApps(in)
-	case *ShowThrottlerStatus:
-		return CloneRefOfShowThrottlerStatus(in)
-	case *ShowTransactionStatus:
-		return CloneRefOfShowTransactionStatus(in)
+	case *SetVarStatement:
+		return CloneRefOfSetVarStatement(in)
 	case *Signal:
 		return CloneRefOfSignal(in)
 	case *SignalSet:
@@ -511,16 +357,6 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfStdPop(in)
 	case *StdSamp:
 		return CloneRefOfStdSamp(in)
-	case *Stream:
-		return CloneRefOfStream(in)
-	case *SubPartition:
-		return CloneRefOfSubPartition(in)
-	case *SubPartitionDefinition:
-		return CloneRefOfSubPartitionDefinition(in)
-	case *SubPartitionDefinitionOptions:
-		return CloneRefOfSubPartitionDefinitionOptions(in)
-	case SubPartitionDefinitions:
-		return CloneSubPartitionDefinitions(in)
 	case *Subquery:
 		return CloneRefOfSubquery(in)
 	case *SubstrExpr:
@@ -531,44 +367,18 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneTableExprs(in)
 	case TableName:
 		return CloneTableName(in)
-	case TableNames:
-		return CloneTableNames(in)
-	case TableOptions:
-		return CloneTableOptions(in)
-	case *TableSpec:
-		return CloneRefOfTableSpec(in)
-	case *TablespaceOperation:
-		return CloneRefOfTablespaceOperation(in)
 	case *TimestampDiffExpr:
 		return CloneRefOfTimestampDiffExpr(in)
 	case *TrimFuncExpr:
 		return CloneRefOfTrimFuncExpr(in)
-	case *TruncateTable:
-		return CloneRefOfTruncateTable(in)
 	case *UnaryExpr:
 		return CloneRefOfUnaryExpr(in)
 	case *Union:
 		return CloneRefOfUnion(in)
-	case *UnlockTables:
-		return CloneRefOfUnlockTables(in)
-	case *Update:
-		return CloneRefOfUpdate(in)
-	case *UpdateExpr:
-		return CloneRefOfUpdateExpr(in)
-	case UpdateExprs:
-		return CloneUpdateExprs(in)
 	case *UpdateXMLExpr:
 		return CloneRefOfUpdateXMLExpr(in)
-	case *Use:
-		return CloneRefOfUse(in)
-	case *VExplainStmt:
-		return CloneRefOfVExplainStmt(in)
-	case *VStream:
-		return CloneRefOfVStream(in)
 	case ValTuple:
 		return CloneValTuple(in)
-	case *Validation:
-		return CloneRefOfValidation(in)
 	case Values:
 		return CloneValues(in)
 	case *ValuesFuncExpr:
@@ -583,16 +393,14 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfVariable(in)
 	case *Variance:
 		return CloneRefOfVariance(in)
-	case VindexParam:
-		return CloneVindexParam(in)
-	case *VindexSpec:
-		return CloneRefOfVindexSpec(in)
 	case *WeightStringFuncExpr:
 		return CloneRefOfWeightStringFuncExpr(in)
 	case *When:
 		return CloneRefOfWhen(in)
 	case *Where:
 		return CloneRefOfWhere(in)
+	case *WhileStatement:
+		return CloneRefOfWhileStatement(in)
 	case *WindowDefinition:
 		return CloneRefOfWindowDefinition(in)
 	case WindowDefinitions:
@@ -607,37 +415,6 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		// this should never happen
 		return nil
 	}
-}
-
-// CloneRefOfAddColumns creates a deep clone of the input.
-func CloneRefOfAddColumns(n *AddColumns) *AddColumns {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Columns = CloneSliceOfRefOfColumnDefinition(n.Columns)
-	out.After = CloneRefOfColName(n.After)
-	return &out
-}
-
-// CloneRefOfAddConstraintDefinition creates a deep clone of the input.
-func CloneRefOfAddConstraintDefinition(n *AddConstraintDefinition) *AddConstraintDefinition {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.ConstraintDefinition = CloneRefOfConstraintDefinition(n.ConstraintDefinition)
-	return &out
-}
-
-// CloneRefOfAddIndexDefinition creates a deep clone of the input.
-func CloneRefOfAddIndexDefinition(n *AddIndexDefinition) *AddIndexDefinition {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.IndexDefinition = CloneRefOfIndexDefinition(n.IndexDefinition)
-	return &out
 }
 
 // CloneRefOfAliasedExpr creates a deep clone of the input.
@@ -662,120 +439,6 @@ func CloneRefOfAliasedTableExpr(n *AliasedTableExpr) *AliasedTableExpr {
 	out.As = CloneIdentifierCS(n.As)
 	out.Hints = CloneIndexHints(n.Hints)
 	out.Columns = CloneColumns(n.Columns)
-	return &out
-}
-
-// CloneRefOfAlterCharset creates a deep clone of the input.
-func CloneRefOfAlterCharset(n *AlterCharset) *AlterCharset {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	return &out
-}
-
-// CloneRefOfAlterCheck creates a deep clone of the input.
-func CloneRefOfAlterCheck(n *AlterCheck) *AlterCheck {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Name = CloneIdentifierCI(n.Name)
-	return &out
-}
-
-// CloneRefOfAlterColumn creates a deep clone of the input.
-func CloneRefOfAlterColumn(n *AlterColumn) *AlterColumn {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Column = CloneRefOfColName(n.Column)
-	out.DefaultVal = CloneExpr(n.DefaultVal)
-	out.Invisible = CloneRefOfBool(n.Invisible)
-	return &out
-}
-
-// CloneRefOfAlterDatabase creates a deep clone of the input.
-func CloneRefOfAlterDatabase(n *AlterDatabase) *AlterDatabase {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	out.DBName = CloneIdentifierCS(n.DBName)
-	out.AlterOptions = CloneSliceOfDatabaseOption(n.AlterOptions)
-	return &out
-}
-
-// CloneRefOfAlterIndex creates a deep clone of the input.
-func CloneRefOfAlterIndex(n *AlterIndex) *AlterIndex {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Name = CloneIdentifierCI(n.Name)
-	return &out
-}
-
-// CloneRefOfAlterMigration creates a deep clone of the input.
-func CloneRefOfAlterMigration(n *AlterMigration) *AlterMigration {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Ratio = CloneRefOfLiteral(n.Ratio)
-	return &out
-}
-
-// CloneRefOfAlterTable creates a deep clone of the input.
-func CloneRefOfAlterTable(n *AlterTable) *AlterTable {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Table = CloneTableName(n.Table)
-	out.AlterOptions = CloneSliceOfAlterOption(n.AlterOptions)
-	out.PartitionSpec = CloneRefOfPartitionSpec(n.PartitionSpec)
-	out.PartitionOption = CloneRefOfPartitionOption(n.PartitionOption)
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	return &out
-}
-
-// CloneRefOfAlterView creates a deep clone of the input.
-func CloneRefOfAlterView(n *AlterView) *AlterView {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.ViewName = CloneTableName(n.ViewName)
-	out.Definer = CloneRefOfDefiner(n.Definer)
-	out.Columns = CloneColumns(n.Columns)
-	out.Select = CloneTableStatement(n.Select)
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	return &out
-}
-
-// CloneRefOfAlterVschema creates a deep clone of the input.
-func CloneRefOfAlterVschema(n *AlterVschema) *AlterVschema {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Table = CloneTableName(n.Table)
-	out.VindexSpec = CloneRefOfVindexSpec(n.VindexSpec)
-	out.VindexCols = CloneSliceOfIdentifierCI(n.VindexCols)
-	out.AutoIncSpec = CloneRefOfAutoIncSpec(n.AutoIncSpec)
-	return &out
-}
-
-// CloneRefOfAnalyze creates a deep clone of the input.
-func CloneRefOfAnalyze(n *Analyze) *Analyze {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Table = CloneTableName(n.Table)
 	return &out
 }
 
@@ -830,17 +493,6 @@ func CloneRefOfAssignmentExpr(n *AssignmentExpr) *AssignmentExpr {
 	return &out
 }
 
-// CloneRefOfAutoIncSpec creates a deep clone of the input.
-func CloneRefOfAutoIncSpec(n *AutoIncSpec) *AutoIncSpec {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Column = CloneIdentifierCI(n.Column)
-	out.Sequence = CloneTableName(n.Sequence)
-	return &out
-}
-
 // CloneRefOfAvg creates a deep clone of the input.
 func CloneRefOfAvg(n *Avg) *Avg {
 	if n == nil {
@@ -849,16 +501,6 @@ func CloneRefOfAvg(n *Avg) *Avg {
 	out := *n
 	out.Arg = CloneExpr(n.Arg)
 	out.OverClause = CloneRefOfOverClause(n.OverClause)
-	return &out
-}
-
-// CloneRefOfBegin creates a deep clone of the input.
-func CloneRefOfBegin(n *Begin) *Begin {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.TxAccessModes = CloneSliceOfTxAccessMode(n.TxAccessModes)
 	return &out
 }
 
@@ -928,17 +570,6 @@ func CloneRefOfBitXor(n *BitXor) *BitXor {
 	return &out
 }
 
-// CloneRefOfCallProc creates a deep clone of the input.
-func CloneRefOfCallProc(n *CallProc) *CallProc {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Name = CloneTableName(n.Name)
-	out.Params = CloneSliceOfExpr(n.Params)
-	return &out
-}
-
 // CloneRefOfCaseExpr creates a deep clone of the input.
 func CloneRefOfCaseExpr(n *CaseExpr) *CaseExpr {
 	if n == nil {
@@ -962,18 +593,6 @@ func CloneRefOfCastExpr(n *CastExpr) *CastExpr {
 	return &out
 }
 
-// CloneRefOfChangeColumn creates a deep clone of the input.
-func CloneRefOfChangeColumn(n *ChangeColumn) *ChangeColumn {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.OldColumn = CloneRefOfColName(n.OldColumn)
-	out.NewColDefinition = CloneRefOfColumnDefinition(n.NewColDefinition)
-	out.After = CloneRefOfColName(n.After)
-	return &out
-}
-
 // CloneRefOfCharExpr creates a deep clone of the input.
 func CloneRefOfCharExpr(n *CharExpr) *CharExpr {
 	if n == nil {
@@ -981,16 +600,6 @@ func CloneRefOfCharExpr(n *CharExpr) *CharExpr {
 	}
 	out := *n
 	out.Exprs = CloneSliceOfExpr(n.Exprs)
-	return &out
-}
-
-// CloneRefOfCheckConstraintDefinition creates a deep clone of the input.
-func CloneRefOfCheckConstraintDefinition(n *CheckConstraintDefinition) *CheckConstraintDefinition {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Expr = CloneExpr(n.Expr)
 	return &out
 }
 
@@ -1006,17 +615,6 @@ func CloneRefOfCollateExpr(n *CollateExpr) *CollateExpr {
 	}
 	out := *n
 	out.Expr = CloneExpr(n.Expr)
-	return &out
-}
-
-// CloneRefOfColumnDefinition creates a deep clone of the input.
-func CloneRefOfColumnDefinition(n *ColumnDefinition) *ColumnDefinition {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Name = CloneIdentifierCI(n.Name)
-	out.Type = CloneRefOfColumnType(n.Type)
 	return &out
 }
 
@@ -1056,15 +654,6 @@ func CloneRefOfCommentOnly(n *CommentOnly) *CommentOnly {
 	return &out
 }
 
-// CloneRefOfCommit creates a deep clone of the input.
-func CloneRefOfCommit(n *Commit) *Commit {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	return &out
-}
-
 // CloneRefOfCommonTableExpr creates a deep clone of the input.
 func CloneRefOfCommonTableExpr(n *CommonTableExpr) *CommonTableExpr {
 	if n == nil {
@@ -1096,17 +685,6 @@ func CloneRefOfCompoundStatements(n *CompoundStatements) *CompoundStatements {
 	}
 	out := *n
 	out.Statements = CloneSliceOfCompoundStatement(n.Statements)
-	return &out
-}
-
-// CloneRefOfConstraintDefinition creates a deep clone of the input.
-func CloneRefOfConstraintDefinition(n *ConstraintDefinition) *ConstraintDefinition {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Name = CloneIdentifierCI(n.Name)
-	out.Details = CloneConstraintInfo(n.Details)
 	return &out
 }
 
@@ -1164,56 +742,20 @@ func CloneRefOfCountStar(n *CountStar) *CountStar {
 	return &out
 }
 
-// CloneRefOfCreateDatabase creates a deep clone of the input.
-func CloneRefOfCreateDatabase(n *CreateDatabase) *CreateDatabase {
+// CloneRefOfCreateFunction creates a deep clone of the input.
+func CloneRefOfCreateFunction(n *CreateFunction) *CreateFunction {
 	if n == nil {
 		return nil
 	}
 	out := *n
 	out.Comments = CloneRefOfParsedComments(n.Comments)
-	out.DBName = CloneIdentifierCS(n.DBName)
-	out.CreateOptions = CloneSliceOfDatabaseOption(n.CreateOptions)
-	return &out
-}
-
-// CloneRefOfCreateProcedure creates a deep clone of the input.
-func CloneRefOfCreateProcedure(n *CreateProcedure) *CreateProcedure {
-	if n == nil {
-		return nil
-	}
-	out := *n
+	out.Definer = CloneRefOfDefiner(n.Definer)
 	out.Name = CloneTableName(n.Name)
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	out.Definer = CloneRefOfDefiner(n.Definer)
-	out.Params = CloneSliceOfRefOfProcParameter(n.Params)
+	out.Params = CloneSliceOfRefOfFuncParameter(n.Params)
+	out.Returns = CloneRefOfFuncReturns(n.Returns)
+	out.Options = CloneSliceOfRefOfFuncOption(n.Options)
 	out.Body = CloneCompoundStatement(n.Body)
-	return &out
-}
-
-// CloneRefOfCreateTable creates a deep clone of the input.
-func CloneRefOfCreateTable(n *CreateTable) *CreateTable {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Table = CloneTableName(n.Table)
-	out.TableSpec = CloneRefOfTableSpec(n.TableSpec)
-	out.OptLike = CloneRefOfOptLike(n.OptLike)
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	return &out
-}
-
-// CloneRefOfCreateView creates a deep clone of the input.
-func CloneRefOfCreateView(n *CreateView) *CreateView {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.ViewName = CloneTableName(n.ViewName)
-	out.Definer = CloneRefOfDefiner(n.Definer)
-	out.Columns = CloneColumns(n.Columns)
-	out.Select = CloneTableStatement(n.Select)
-	out.Comments = CloneRefOfParsedComments(n.Comments)
+	out.Definition = CloneSliceOfString(n.Definition)
 	return &out
 }
 
@@ -1223,17 +765,6 @@ func CloneRefOfCurTimeFuncExpr(n *CurTimeFuncExpr) *CurTimeFuncExpr {
 		return nil
 	}
 	out := *n
-	out.Name = CloneIdentifierCI(n.Name)
-	return &out
-}
-
-// CloneRefOfDeallocateStmt creates a deep clone of the input.
-func CloneRefOfDeallocateStmt(n *DeallocateStmt) *DeallocateStmt {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Comments = CloneRefOfParsedComments(n.Comments)
 	out.Name = CloneIdentifierCI(n.Name)
 	return &out
 }
@@ -1289,23 +820,6 @@ func CloneRefOfDefiner(n *Definer) *Definer {
 	return &out
 }
 
-// CloneRefOfDelete creates a deep clone of the input.
-func CloneRefOfDelete(n *Delete) *Delete {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.With = CloneRefOfWith(n.With)
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	out.TableExprs = CloneSliceOfTableExpr(n.TableExprs)
-	out.Targets = CloneTableNames(n.Targets)
-	out.Partitions = ClonePartitions(n.Partitions)
-	out.Where = CloneRefOfWhere(n.Where)
-	out.OrderBy = CloneOrderBy(n.OrderBy)
-	out.Limit = CloneRefOfLimit(n.Limit)
-	return &out
-}
-
 // CloneRefOfDerivedTable creates a deep clone of the input.
 func CloneRefOfDerivedTable(n *DerivedTable) *DerivedTable {
 	if n == nil {
@@ -1313,70 +827,6 @@ func CloneRefOfDerivedTable(n *DerivedTable) *DerivedTable {
 	}
 	out := *n
 	out.Select = CloneTableStatement(n.Select)
-	return &out
-}
-
-// CloneRefOfDropColumn creates a deep clone of the input.
-func CloneRefOfDropColumn(n *DropColumn) *DropColumn {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Name = CloneRefOfColName(n.Name)
-	return &out
-}
-
-// CloneRefOfDropDatabase creates a deep clone of the input.
-func CloneRefOfDropDatabase(n *DropDatabase) *DropDatabase {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	out.DBName = CloneIdentifierCS(n.DBName)
-	return &out
-}
-
-// CloneRefOfDropKey creates a deep clone of the input.
-func CloneRefOfDropKey(n *DropKey) *DropKey {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Name = CloneIdentifierCI(n.Name)
-	return &out
-}
-
-// CloneRefOfDropProcedure creates a deep clone of the input.
-func CloneRefOfDropProcedure(n *DropProcedure) *DropProcedure {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	out.Name = CloneTableName(n.Name)
-	return &out
-}
-
-// CloneRefOfDropTable creates a deep clone of the input.
-func CloneRefOfDropTable(n *DropTable) *DropTable {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.FromTables = CloneTableNames(n.FromTables)
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	return &out
-}
-
-// CloneRefOfDropView creates a deep clone of the input.
-func CloneRefOfDropView(n *DropView) *DropView {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.FromTables = CloneTableNames(n.FromTables)
-	out.Comments = CloneRefOfParsedComments(n.Comments)
 	return &out
 }
 
@@ -1391,18 +841,6 @@ func CloneRefOfElseIfBlock(n *ElseIfBlock) *ElseIfBlock {
 	return &out
 }
 
-// CloneRefOfExecuteStmt creates a deep clone of the input.
-func CloneRefOfExecuteStmt(n *ExecuteStmt) *ExecuteStmt {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Name = CloneIdentifierCI(n.Name)
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	out.Arguments = CloneSliceOfRefOfVariable(n.Arguments)
-	return &out
-}
-
 // CloneRefOfExistsExpr creates a deep clone of the input.
 func CloneRefOfExistsExpr(n *ExistsExpr) *ExistsExpr {
 	if n == nil {
@@ -1410,27 +848,6 @@ func CloneRefOfExistsExpr(n *ExistsExpr) *ExistsExpr {
 	}
 	out := *n
 	out.Subquery = CloneRefOfSubquery(n.Subquery)
-	return &out
-}
-
-// CloneRefOfExplainStmt creates a deep clone of the input.
-func CloneRefOfExplainStmt(n *ExplainStmt) *ExplainStmt {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Statement = CloneStatement(n.Statement)
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	return &out
-}
-
-// CloneRefOfExplainTab creates a deep clone of the input.
-func CloneRefOfExplainTab(n *ExplainTab) *ExplainTab {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Table = CloneTableName(n.Table)
 	return &out
 }
 
@@ -1477,38 +894,6 @@ func CloneRefOfFirstOrLastValueExpr(n *FirstOrLastValueExpr) *FirstOrLastValueEx
 	return &out
 }
 
-// CloneRefOfFlush creates a deep clone of the input.
-func CloneRefOfFlush(n *Flush) *Flush {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.FlushOptions = CloneSliceOfString(n.FlushOptions)
-	out.TableNames = CloneTableNames(n.TableNames)
-	return &out
-}
-
-// CloneRefOfForce creates a deep clone of the input.
-func CloneRefOfForce(n *Force) *Force {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	return &out
-}
-
-// CloneRefOfForeignKeyDefinition creates a deep clone of the input.
-func CloneRefOfForeignKeyDefinition(n *ForeignKeyDefinition) *ForeignKeyDefinition {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Source = CloneColumns(n.Source)
-	out.IndexName = CloneIdentifierCI(n.IndexName)
-	out.ReferenceDefinition = CloneRefOfReferenceDefinition(n.ReferenceDefinition)
-	return &out
-}
-
 // CloneRefOfFrameClause creates a deep clone of the input.
 func CloneRefOfFrameClause(n *FrameClause) *FrameClause {
 	if n == nil {
@@ -1548,6 +933,38 @@ func CloneRefOfFuncExpr(n *FuncExpr) *FuncExpr {
 	out.Qualifier = CloneIdentifierCS(n.Qualifier)
 	out.Name = CloneIdentifierCI(n.Name)
 	out.Exprs = CloneSliceOfExpr(n.Exprs)
+	return &out
+}
+
+// CloneRefOfFuncOption creates a deep clone of the input.
+func CloneRefOfFuncOption(n *FuncOption) *FuncOption {
+	if n == nil {
+		return nil
+	}
+	out := *n
+	return &out
+}
+
+// CloneRefOfFuncParameter creates a deep clone of the input.
+func CloneRefOfFuncParameter(n *FuncParameter) *FuncParameter {
+	if n == nil {
+		return nil
+	}
+	out := *n
+	out.Name = CloneIdentifierCI(n.Name)
+	out.Type = CloneRefOfColumnType(n.Type)
+	out.Default = CloneExpr(n.Default)
+	return &out
+}
+
+// CloneRefOfFuncReturns creates a deep clone of the input.
+func CloneRefOfFuncReturns(n *FuncReturns) *FuncReturns {
+	if n == nil {
+		return nil
+	}
+	out := *n
+	out.Type = CloneRefOfColumnType(n.Type)
+	out.Table = CloneSliceOfRefOfFuncParameter(n.Table)
 	return &out
 }
 
@@ -1779,18 +1196,6 @@ func CloneRefOfIfStatement(n *IfStatement) *IfStatement {
 	return &out
 }
 
-// CloneRefOfIndexDefinition creates a deep clone of the input.
-func CloneRefOfIndexDefinition(n *IndexDefinition) *IndexDefinition {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Info = CloneRefOfIndexInfo(n.Info)
-	out.Columns = CloneSliceOfRefOfIndexColumn(n.Columns)
-	out.Options = CloneSliceOfRefOfIndexOption(n.Options)
-	return &out
-}
-
 // CloneRefOfIndexHint creates a deep clone of the input.
 func CloneRefOfIndexHint(n *IndexHint) *IndexHint {
 	if n == nil {
@@ -1811,33 +1216,6 @@ func CloneIndexHints(n IndexHints) IndexHints {
 		res[i] = CloneRefOfIndexHint(x)
 	}
 	return res
-}
-
-// CloneRefOfIndexInfo creates a deep clone of the input.
-func CloneRefOfIndexInfo(n *IndexInfo) *IndexInfo {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Name = CloneIdentifierCI(n.Name)
-	out.ConstraintName = CloneIdentifierCI(n.ConstraintName)
-	return &out
-}
-
-// CloneRefOfInsert creates a deep clone of the input.
-func CloneRefOfInsert(n *Insert) *Insert {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	out.Table = CloneRefOfAliasedTableExpr(n.Table)
-	out.Partitions = ClonePartitions(n.Partitions)
-	out.Columns = CloneColumns(n.Columns)
-	out.Rows = CloneInsertRows(n.Rows)
-	out.RowAlias = CloneRefOfRowAlias(n.RowAlias)
-	out.OnDup = CloneOnDup(n.OnDup)
-	return &out
 }
 
 // CloneRefOfInsertExpr creates a deep clone of the input.
@@ -2208,24 +1586,6 @@ func CloneRefOfJtOnResponse(n *JtOnResponse) *JtOnResponse {
 	return &out
 }
 
-// CloneRefOfKeyState creates a deep clone of the input.
-func CloneRefOfKeyState(n *KeyState) *KeyState {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	return &out
-}
-
-// CloneRefOfKill creates a deep clone of the input.
-func CloneRefOfKill(n *Kill) *Kill {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	return &out
-}
-
 // CloneRefOfLagLeadExpr creates a deep clone of the input.
 func CloneRefOfLagLeadExpr(n *LagLeadExpr) *LagLeadExpr {
 	if n == nil {
@@ -2281,15 +1641,6 @@ func CloneRefOfLiteral(n *Literal) *Literal {
 	return &out
 }
 
-// CloneRefOfLoad creates a deep clone of the input.
-func CloneRefOfLoad(n *Load) *Load {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	return &out
-}
-
 // CloneRefOfLocateExpr creates a deep clone of the input.
 func CloneRefOfLocateExpr(n *LocateExpr) *LocateExpr {
 	if n == nil {
@@ -2299,25 +1650,6 @@ func CloneRefOfLocateExpr(n *LocateExpr) *LocateExpr {
 	out.SubStr = CloneExpr(n.SubStr)
 	out.Str = CloneExpr(n.Str)
 	out.Pos = CloneExpr(n.Pos)
-	return &out
-}
-
-// CloneRefOfLockOption creates a deep clone of the input.
-func CloneRefOfLockOption(n *LockOption) *LockOption {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	return &out
-}
-
-// CloneRefOfLockTables creates a deep clone of the input.
-func CloneRefOfLockTables(n *LockTables) *LockTables {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Tables = CloneTableAndLockTypes(n.Tables)
 	return &out
 }
 
@@ -2373,17 +1705,6 @@ func CloneRefOfMin(n *Min) *Min {
 	out := *n
 	out.Arg = CloneExpr(n.Arg)
 	out.OverClause = CloneRefOfOverClause(n.OverClause)
-	return &out
-}
-
-// CloneRefOfModifyColumn creates a deep clone of the input.
-func CloneRefOfModifyColumn(n *ModifyColumn) *ModifyColumn {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.NewColDefinition = CloneRefOfColumnDefinition(n.NewColDefinition)
-	out.After = CloneRefOfColName(n.After)
 	return &out
 }
 
@@ -2453,16 +1774,6 @@ func CloneNamedWindows(n NamedWindows) NamedWindows {
 	return res
 }
 
-// CloneRefOfNextval creates a deep clone of the input.
-func CloneRefOfNextval(n *Nextval) *Nextval {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Expr = CloneExpr(n.Expr)
-	return &out
-}
-
 // CloneRefOfNotExpr creates a deep clone of the input.
 func CloneRefOfNotExpr(n *NotExpr) *NotExpr {
 	if n == nil {
@@ -2512,28 +1823,6 @@ func CloneRefOfOffset(n *Offset) *Offset {
 	return &out
 }
 
-// CloneOnDup creates a deep clone of the input.
-func CloneOnDup(n OnDup) OnDup {
-	if n == nil {
-		return nil
-	}
-	res := make(OnDup, len(n))
-	for i, x := range n {
-		res[i] = CloneRefOfUpdateExpr(x)
-	}
-	return res
-}
-
-// CloneRefOfOptLike creates a deep clone of the input.
-func CloneRefOfOptLike(n *OptLike) *OptLike {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.LikeTable = CloneTableName(n.LikeTable)
-	return &out
-}
-
 // CloneRefOfOrExpr creates a deep clone of the input.
 func CloneRefOfOrExpr(n *OrExpr) *OrExpr {
 	if n == nil {
@@ -2567,25 +1856,6 @@ func CloneOrderBy(n OrderBy) OrderBy {
 	return res
 }
 
-// CloneRefOfOrderByOption creates a deep clone of the input.
-func CloneRefOfOrderByOption(n *OrderByOption) *OrderByOption {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Cols = CloneColumns(n.Cols)
-	return &out
-}
-
-// CloneRefOfOtherAdmin creates a deep clone of the input.
-func CloneRefOfOtherAdmin(n *OtherAdmin) *OtherAdmin {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	return &out
-}
-
 // CloneRefOfOverClause creates a deep clone of the input.
 func CloneRefOfOverClause(n *OverClause) *OverClause {
 	if n == nil {
@@ -2614,79 +1884,6 @@ func CloneRefOfParsedComments(n *ParsedComments) *ParsedComments {
 	}
 	out := *n
 	out.comments = CloneComments(n.comments)
-	return &out
-}
-
-// CloneRefOfPartitionDefinition creates a deep clone of the input.
-func CloneRefOfPartitionDefinition(n *PartitionDefinition) *PartitionDefinition {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Name = CloneIdentifierCI(n.Name)
-	out.Options = CloneRefOfPartitionDefinitionOptions(n.Options)
-	return &out
-}
-
-// CloneRefOfPartitionDefinitionOptions creates a deep clone of the input.
-func CloneRefOfPartitionDefinitionOptions(n *PartitionDefinitionOptions) *PartitionDefinitionOptions {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.ValueRange = CloneRefOfPartitionValueRange(n.ValueRange)
-	out.Comment = CloneRefOfLiteral(n.Comment)
-	out.Engine = CloneRefOfPartitionEngine(n.Engine)
-	out.DataDirectory = CloneRefOfLiteral(n.DataDirectory)
-	out.IndexDirectory = CloneRefOfLiteral(n.IndexDirectory)
-	out.MaxRows = CloneRefOfInt(n.MaxRows)
-	out.MinRows = CloneRefOfInt(n.MinRows)
-	out.SubPartitionDefinitions = CloneSubPartitionDefinitions(n.SubPartitionDefinitions)
-	return &out
-}
-
-// CloneRefOfPartitionEngine creates a deep clone of the input.
-func CloneRefOfPartitionEngine(n *PartitionEngine) *PartitionEngine {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	return &out
-}
-
-// CloneRefOfPartitionOption creates a deep clone of the input.
-func CloneRefOfPartitionOption(n *PartitionOption) *PartitionOption {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.ColList = CloneColumns(n.ColList)
-	out.Expr = CloneExpr(n.Expr)
-	out.SubPartition = CloneRefOfSubPartition(n.SubPartition)
-	out.Definitions = CloneSliceOfRefOfPartitionDefinition(n.Definitions)
-	return &out
-}
-
-// CloneRefOfPartitionSpec creates a deep clone of the input.
-func CloneRefOfPartitionSpec(n *PartitionSpec) *PartitionSpec {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Names = ClonePartitions(n.Names)
-	out.Number = CloneRefOfLiteral(n.Number)
-	out.TableName = CloneTableName(n.TableName)
-	out.Definitions = CloneSliceOfRefOfPartitionDefinition(n.Definitions)
-	return &out
-}
-
-// CloneRefOfPartitionValueRange creates a deep clone of the input.
-func CloneRefOfPartitionValueRange(n *PartitionValueRange) *PartitionValueRange {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Range = CloneValTuple(n.Range)
 	return &out
 }
 
@@ -2755,49 +1952,6 @@ func CloneRefOfPolygonPropertyFuncExpr(n *PolygonPropertyFuncExpr) *PolygonPrope
 	return &out
 }
 
-// CloneRefOfPrepareStmt creates a deep clone of the input.
-func CloneRefOfPrepareStmt(n *PrepareStmt) *PrepareStmt {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Name = CloneIdentifierCI(n.Name)
-	out.Statement = CloneExpr(n.Statement)
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	return &out
-}
-
-// CloneRefOfProcParameter creates a deep clone of the input.
-func CloneRefOfProcParameter(n *ProcParameter) *ProcParameter {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Name = CloneIdentifierCI(n.Name)
-	out.Type = CloneRefOfColumnType(n.Type)
-	return &out
-}
-
-// CloneRefOfPurgeBinaryLogs creates a deep clone of the input.
-func CloneRefOfPurgeBinaryLogs(n *PurgeBinaryLogs) *PurgeBinaryLogs {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	return &out
-}
-
-// CloneRefOfReferenceDefinition creates a deep clone of the input.
-func CloneRefOfReferenceDefinition(n *ReferenceDefinition) *ReferenceDefinition {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.ReferencedTable = CloneTableName(n.ReferencedTable)
-	out.ReferencedColumns = CloneColumns(n.ReferencedColumns)
-	return &out
-}
-
 // CloneRefOfRegexpInstrExpr creates a deep clone of the input.
 func CloneRefOfRegexpInstrExpr(n *RegexpInstrExpr) *RegexpInstrExpr {
 	if n == nil {
@@ -2854,111 +2008,30 @@ func CloneRefOfRegexpSubstrExpr(n *RegexpSubstrExpr) *RegexpSubstrExpr {
 	return &out
 }
 
-// CloneRefOfRelease creates a deep clone of the input.
-func CloneRefOfRelease(n *Release) *Release {
+// CloneRefOfRepeatStatement creates a deep clone of the input.
+func CloneRefOfRepeatStatement(n *RepeatStatement) *RepeatStatement {
 	if n == nil {
 		return nil
 	}
 	out := *n
-	out.Name = CloneIdentifierCI(n.Name)
+	out.Statements = CloneRefOfCompoundStatements(n.Statements)
+	out.SearchCondition = CloneExpr(n.SearchCondition)
 	return &out
 }
 
-// CloneRefOfRenameColumn creates a deep clone of the input.
-func CloneRefOfRenameColumn(n *RenameColumn) *RenameColumn {
+// CloneRefOfReturnStatement creates a deep clone of the input.
+func CloneRefOfReturnStatement(n *ReturnStatement) *ReturnStatement {
 	if n == nil {
 		return nil
 	}
 	out := *n
-	out.OldName = CloneRefOfColName(n.OldName)
-	out.NewName = CloneRefOfColName(n.NewName)
-	return &out
-}
-
-// CloneRefOfRenameIndex creates a deep clone of the input.
-func CloneRefOfRenameIndex(n *RenameIndex) *RenameIndex {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.OldName = CloneIdentifierCI(n.OldName)
-	out.NewName = CloneIdentifierCI(n.NewName)
-	return &out
-}
-
-// CloneRefOfRenameTable creates a deep clone of the input.
-func CloneRefOfRenameTable(n *RenameTable) *RenameTable {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.TablePairs = CloneSliceOfRefOfRenameTablePair(n.TablePairs)
-	return &out
-}
-
-// CloneRefOfRenameTableName creates a deep clone of the input.
-func CloneRefOfRenameTableName(n *RenameTableName) *RenameTableName {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Table = CloneTableName(n.Table)
-	return &out
-}
-
-// CloneRefOfRevertMigration creates a deep clone of the input.
-func CloneRefOfRevertMigration(n *RevertMigration) *RevertMigration {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	return &out
-}
-
-// CloneRefOfRollback creates a deep clone of the input.
-func CloneRefOfRollback(n *Rollback) *Rollback {
-	if n == nil {
-		return nil
-	}
-	out := *n
+	out.Expr = CloneExpr(n.Expr)
 	return &out
 }
 
 // CloneRootNode creates a deep clone of the input.
 func CloneRootNode(n RootNode) RootNode {
 	return *CloneRefOfRootNode(&n)
-}
-
-// CloneRefOfRowAlias creates a deep clone of the input.
-func CloneRefOfRowAlias(n *RowAlias) *RowAlias {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.TableName = CloneIdentifierCS(n.TableName)
-	out.Columns = CloneColumns(n.Columns)
-	return &out
-}
-
-// CloneRefOfSRollback creates a deep clone of the input.
-func CloneRefOfSRollback(n *SRollback) *SRollback {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Name = CloneIdentifierCI(n.Name)
-	return &out
-}
-
-// CloneRefOfSavepoint creates a deep clone of the input.
-func CloneRefOfSavepoint(n *Savepoint) *Savepoint {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Name = CloneIdentifierCI(n.Name)
-	return &out
 }
 
 // CloneRefOfSelect creates a deep clone of the input.
@@ -3003,17 +2076,6 @@ func CloneRefOfSelectInto(n *SelectInto) *SelectInto {
 	return &out
 }
 
-// CloneRefOfSet creates a deep clone of the input.
-func CloneRefOfSet(n *Set) *Set {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	out.Exprs = CloneSetExprs(n.Exprs)
-	return &out
-}
-
 // CloneRefOfSetExpr creates a deep clone of the input.
 func CloneRefOfSetExpr(n *SetExpr) *SetExpr {
 	if n == nil {
@@ -3037,93 +2099,13 @@ func CloneSetExprs(n SetExprs) SetExprs {
 	return res
 }
 
-// CloneRefOfShow creates a deep clone of the input.
-func CloneRefOfShow(n *Show) *Show {
+// CloneRefOfSetVarStatement creates a deep clone of the input.
+func CloneRefOfSetVarStatement(n *SetVarStatement) *SetVarStatement {
 	if n == nil {
 		return nil
 	}
 	out := *n
-	out.Internal = CloneShowInternal(n.Internal)
-	return &out
-}
-
-// CloneRefOfShowBasic creates a deep clone of the input.
-func CloneRefOfShowBasic(n *ShowBasic) *ShowBasic {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Tbl = CloneTableName(n.Tbl)
-	out.DbName = CloneIdentifierCS(n.DbName)
-	out.Filter = CloneRefOfShowFilter(n.Filter)
-	return &out
-}
-
-// CloneRefOfShowCreate creates a deep clone of the input.
-func CloneRefOfShowCreate(n *ShowCreate) *ShowCreate {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Op = CloneTableName(n.Op)
-	return &out
-}
-
-// CloneRefOfShowFilter creates a deep clone of the input.
-func CloneRefOfShowFilter(n *ShowFilter) *ShowFilter {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Filter = CloneExpr(n.Filter)
-	return &out
-}
-
-// CloneRefOfShowMigrationLogs creates a deep clone of the input.
-func CloneRefOfShowMigrationLogs(n *ShowMigrationLogs) *ShowMigrationLogs {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	return &out
-}
-
-// CloneRefOfShowOther creates a deep clone of the input.
-func CloneRefOfShowOther(n *ShowOther) *ShowOther {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	return &out
-}
-
-// CloneRefOfShowThrottledApps creates a deep clone of the input.
-func CloneRefOfShowThrottledApps(n *ShowThrottledApps) *ShowThrottledApps {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Comments = CloneComments(n.Comments)
-	return &out
-}
-
-// CloneRefOfShowThrottlerStatus creates a deep clone of the input.
-func CloneRefOfShowThrottlerStatus(n *ShowThrottlerStatus) *ShowThrottlerStatus {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Comments = CloneComments(n.Comments)
-	return &out
-}
-
-// CloneRefOfShowTransactionStatus creates a deep clone of the input.
-func CloneRefOfShowTransactionStatus(n *ShowTransactionStatus) *ShowTransactionStatus {
-	if n == nil {
-		return nil
-	}
-	out := *n
+	out.Exprs = CloneSetExprs(n.Exprs)
 	return &out
 }
 
@@ -3212,67 +2194,6 @@ func CloneRefOfStdSamp(n *StdSamp) *StdSamp {
 	return &out
 }
 
-// CloneRefOfStream creates a deep clone of the input.
-func CloneRefOfStream(n *Stream) *Stream {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	out.SelectExpr = CloneSelectExpr(n.SelectExpr)
-	out.Table = CloneTableName(n.Table)
-	return &out
-}
-
-// CloneRefOfSubPartition creates a deep clone of the input.
-func CloneRefOfSubPartition(n *SubPartition) *SubPartition {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.ColList = CloneColumns(n.ColList)
-	out.Expr = CloneExpr(n.Expr)
-	return &out
-}
-
-// CloneRefOfSubPartitionDefinition creates a deep clone of the input.
-func CloneRefOfSubPartitionDefinition(n *SubPartitionDefinition) *SubPartitionDefinition {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Name = CloneIdentifierCI(n.Name)
-	out.Options = CloneRefOfSubPartitionDefinitionOptions(n.Options)
-	return &out
-}
-
-// CloneRefOfSubPartitionDefinitionOptions creates a deep clone of the input.
-func CloneRefOfSubPartitionDefinitionOptions(n *SubPartitionDefinitionOptions) *SubPartitionDefinitionOptions {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Comment = CloneRefOfLiteral(n.Comment)
-	out.Engine = CloneRefOfPartitionEngine(n.Engine)
-	out.DataDirectory = CloneRefOfLiteral(n.DataDirectory)
-	out.IndexDirectory = CloneRefOfLiteral(n.IndexDirectory)
-	out.MaxRows = CloneRefOfInt(n.MaxRows)
-	out.MinRows = CloneRefOfInt(n.MinRows)
-	return &out
-}
-
-// CloneSubPartitionDefinitions creates a deep clone of the input.
-func CloneSubPartitionDefinitions(n SubPartitionDefinitions) SubPartitionDefinitions {
-	if n == nil {
-		return nil
-	}
-	res := make(SubPartitionDefinitions, len(n))
-	for i, x := range n {
-		res[i] = CloneRefOfSubPartitionDefinition(x)
-	}
-	return res
-}
-
 // CloneRefOfSubquery creates a deep clone of the input.
 func CloneRefOfSubquery(n *Subquery) *Subquery {
 	if n == nil {
@@ -3323,53 +2244,6 @@ func CloneTableName(n TableName) TableName {
 	return *CloneRefOfTableName(&n)
 }
 
-// CloneTableNames creates a deep clone of the input.
-func CloneTableNames(n TableNames) TableNames {
-	if n == nil {
-		return nil
-	}
-	res := make(TableNames, len(n))
-	for i, x := range n {
-		res[i] = CloneTableName(x)
-	}
-	return res
-}
-
-// CloneTableOptions creates a deep clone of the input.
-func CloneTableOptions(n TableOptions) TableOptions {
-	if n == nil {
-		return nil
-	}
-	res := make(TableOptions, len(n))
-	for i, x := range n {
-		res[i] = CloneRefOfTableOption(x)
-	}
-	return res
-}
-
-// CloneRefOfTableSpec creates a deep clone of the input.
-func CloneRefOfTableSpec(n *TableSpec) *TableSpec {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Columns = CloneSliceOfRefOfColumnDefinition(n.Columns)
-	out.Indexes = CloneSliceOfRefOfIndexDefinition(n.Indexes)
-	out.Constraints = CloneSliceOfRefOfConstraintDefinition(n.Constraints)
-	out.Options = CloneTableOptions(n.Options)
-	out.PartitionOption = CloneRefOfPartitionOption(n.PartitionOption)
-	return &out
-}
-
-// CloneRefOfTablespaceOperation creates a deep clone of the input.
-func CloneRefOfTablespaceOperation(n *TablespaceOperation) *TablespaceOperation {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	return &out
-}
-
 // CloneRefOfTimestampDiffExpr creates a deep clone of the input.
 func CloneRefOfTimestampDiffExpr(n *TimestampDiffExpr) *TimestampDiffExpr {
 	if n == nil {
@@ -3389,16 +2263,6 @@ func CloneRefOfTrimFuncExpr(n *TrimFuncExpr) *TrimFuncExpr {
 	out := *n
 	out.TrimArg = CloneExpr(n.TrimArg)
 	out.StringArg = CloneExpr(n.StringArg)
-	return &out
-}
-
-// CloneRefOfTruncateTable creates a deep clone of the input.
-func CloneRefOfTruncateTable(n *TruncateTable) *TruncateTable {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Table = CloneTableName(n.Table)
 	return &out
 }
 
@@ -3427,54 +2291,6 @@ func CloneRefOfUnion(n *Union) *Union {
 	return &out
 }
 
-// CloneRefOfUnlockTables creates a deep clone of the input.
-func CloneRefOfUnlockTables(n *UnlockTables) *UnlockTables {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	return &out
-}
-
-// CloneRefOfUpdate creates a deep clone of the input.
-func CloneRefOfUpdate(n *Update) *Update {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.With = CloneRefOfWith(n.With)
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	out.TableExprs = CloneSliceOfTableExpr(n.TableExprs)
-	out.Exprs = CloneUpdateExprs(n.Exprs)
-	out.Where = CloneRefOfWhere(n.Where)
-	out.OrderBy = CloneOrderBy(n.OrderBy)
-	out.Limit = CloneRefOfLimit(n.Limit)
-	return &out
-}
-
-// CloneRefOfUpdateExpr creates a deep clone of the input.
-func CloneRefOfUpdateExpr(n *UpdateExpr) *UpdateExpr {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Name = CloneRefOfColName(n.Name)
-	out.Expr = CloneExpr(n.Expr)
-	return &out
-}
-
-// CloneUpdateExprs creates a deep clone of the input.
-func CloneUpdateExprs(n UpdateExprs) UpdateExprs {
-	if n == nil {
-		return nil
-	}
-	res := make(UpdateExprs, len(n))
-	for i, x := range n {
-		res[i] = CloneRefOfUpdateExpr(x)
-	}
-	return res
-}
-
 // CloneRefOfUpdateXMLExpr creates a deep clone of the input.
 func CloneRefOfUpdateXMLExpr(n *UpdateXMLExpr) *UpdateXMLExpr {
 	if n == nil {
@@ -3484,41 +2300,6 @@ func CloneRefOfUpdateXMLExpr(n *UpdateXMLExpr) *UpdateXMLExpr {
 	out.Target = CloneExpr(n.Target)
 	out.XPathExpr = CloneExpr(n.XPathExpr)
 	out.NewXML = CloneExpr(n.NewXML)
-	return &out
-}
-
-// CloneRefOfUse creates a deep clone of the input.
-func CloneRefOfUse(n *Use) *Use {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.DBName = CloneIdentifierCS(n.DBName)
-	return &out
-}
-
-// CloneRefOfVExplainStmt creates a deep clone of the input.
-func CloneRefOfVExplainStmt(n *VExplainStmt) *VExplainStmt {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Statement = CloneStatement(n.Statement)
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	return &out
-}
-
-// CloneRefOfVStream creates a deep clone of the input.
-func CloneRefOfVStream(n *VStream) *VStream {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Comments = CloneRefOfParsedComments(n.Comments)
-	out.SelectExpr = CloneSelectExpr(n.SelectExpr)
-	out.Table = CloneTableName(n.Table)
-	out.Where = CloneRefOfWhere(n.Where)
-	out.Limit = CloneRefOfLimit(n.Limit)
 	return &out
 }
 
@@ -3532,15 +2313,6 @@ func CloneValTuple(n ValTuple) ValTuple {
 		res[i] = CloneExpr(x)
 	}
 	return res
-}
-
-// CloneRefOfValidation creates a deep clone of the input.
-func CloneRefOfValidation(n *Validation) *Validation {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	return &out
 }
 
 // CloneValues creates a deep clone of the input.
@@ -3622,23 +2394,6 @@ func CloneRefOfVariance(n *Variance) *Variance {
 	return &out
 }
 
-// CloneVindexParam creates a deep clone of the input.
-func CloneVindexParam(n VindexParam) VindexParam {
-	return *CloneRefOfVindexParam(&n)
-}
-
-// CloneRefOfVindexSpec creates a deep clone of the input.
-func CloneRefOfVindexSpec(n *VindexSpec) *VindexSpec {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Name = CloneIdentifierCI(n.Name)
-	out.Type = CloneIdentifierCI(n.Type)
-	out.Params = CloneSliceOfVindexParam(n.Params)
-	return &out
-}
-
 // CloneRefOfWeightStringFuncExpr creates a deep clone of the input.
 func CloneRefOfWeightStringFuncExpr(n *WeightStringFuncExpr) *WeightStringFuncExpr {
 	if n == nil {
@@ -3668,6 +2423,17 @@ func CloneRefOfWhere(n *Where) *Where {
 	}
 	out := *n
 	out.Expr = CloneExpr(n.Expr)
+	return &out
+}
+
+// CloneRefOfWhileStatement creates a deep clone of the input.
+func CloneRefOfWhileStatement(n *WhileStatement) *WhileStatement {
+	if n == nil {
+		return nil
+	}
+	out := *n
+	out.SearchCondition = CloneExpr(n.SearchCondition)
+	out.Statements = CloneRefOfCompoundStatements(n.Statements)
 	return &out
 }
 
@@ -3774,62 +2540,6 @@ func CloneAggrFunc(in AggrFunc) AggrFunc {
 		return CloneRefOfVarSamp(in)
 	case *Variance:
 		return CloneRefOfVariance(in)
-	default:
-		// this should never happen
-		return nil
-	}
-}
-
-// CloneAlterOption creates a deep clone of the input.
-func CloneAlterOption(in AlterOption) AlterOption {
-	if in == nil {
-		return nil
-	}
-	switch in := in.(type) {
-	case *AddColumns:
-		return CloneRefOfAddColumns(in)
-	case *AddConstraintDefinition:
-		return CloneRefOfAddConstraintDefinition(in)
-	case *AddIndexDefinition:
-		return CloneRefOfAddIndexDefinition(in)
-	case AlgorithmValue:
-		return in
-	case *AlterCharset:
-		return CloneRefOfAlterCharset(in)
-	case *AlterCheck:
-		return CloneRefOfAlterCheck(in)
-	case *AlterColumn:
-		return CloneRefOfAlterColumn(in)
-	case *AlterIndex:
-		return CloneRefOfAlterIndex(in)
-	case *ChangeColumn:
-		return CloneRefOfChangeColumn(in)
-	case *DropColumn:
-		return CloneRefOfDropColumn(in)
-	case *DropKey:
-		return CloneRefOfDropKey(in)
-	case *Force:
-		return CloneRefOfForce(in)
-	case *KeyState:
-		return CloneRefOfKeyState(in)
-	case *LockOption:
-		return CloneRefOfLockOption(in)
-	case *ModifyColumn:
-		return CloneRefOfModifyColumn(in)
-	case *OrderByOption:
-		return CloneRefOfOrderByOption(in)
-	case *RenameColumn:
-		return CloneRefOfRenameColumn(in)
-	case *RenameIndex:
-		return CloneRefOfRenameIndex(in)
-	case *RenameTableName:
-		return CloneRefOfRenameTableName(in)
-	case TableOptions:
-		return CloneTableOptions(in)
-	case *TablespaceOperation:
-		return CloneRefOfTablespaceOperation(in)
-	case *Validation:
-		return CloneRefOfValidation(in)
 	default:
 		// this should never happen
 		return nil
@@ -4038,92 +2748,18 @@ func CloneCompoundStatement(in CompoundStatement) CompoundStatement {
 		return CloneRefOfDeclareVar(in)
 	case *IfStatement:
 		return CloneRefOfIfStatement(in)
+	case *RepeatStatement:
+		return CloneRefOfRepeatStatement(in)
+	case *ReturnStatement:
+		return CloneRefOfReturnStatement(in)
+	case *SetVarStatement:
+		return CloneRefOfSetVarStatement(in)
 	case *Signal:
 		return CloneRefOfSignal(in)
 	case *SingleStatement:
 		return CloneRefOfSingleStatement(in)
-	default:
-		// this should never happen
-		return nil
-	}
-}
-
-// CloneConstraintInfo creates a deep clone of the input.
-func CloneConstraintInfo(in ConstraintInfo) ConstraintInfo {
-	if in == nil {
-		return nil
-	}
-	switch in := in.(type) {
-	case *CheckConstraintDefinition:
-		return CloneRefOfCheckConstraintDefinition(in)
-	case *ForeignKeyDefinition:
-		return CloneRefOfForeignKeyDefinition(in)
-	default:
-		// this should never happen
-		return nil
-	}
-}
-
-// CloneDBDDLStatement creates a deep clone of the input.
-func CloneDBDDLStatement(in DBDDLStatement) DBDDLStatement {
-	if in == nil {
-		return nil
-	}
-	switch in := in.(type) {
-	case *AlterDatabase:
-		return CloneRefOfAlterDatabase(in)
-	case *CreateDatabase:
-		return CloneRefOfCreateDatabase(in)
-	case *DropDatabase:
-		return CloneRefOfDropDatabase(in)
-	default:
-		// this should never happen
-		return nil
-	}
-}
-
-// CloneDDLStatement creates a deep clone of the input.
-func CloneDDLStatement(in DDLStatement) DDLStatement {
-	if in == nil {
-		return nil
-	}
-	switch in := in.(type) {
-	case *AlterTable:
-		return CloneRefOfAlterTable(in)
-	case *AlterView:
-		return CloneRefOfAlterView(in)
-	case *CreateProcedure:
-		return CloneRefOfCreateProcedure(in)
-	case *CreateTable:
-		return CloneRefOfCreateTable(in)
-	case *CreateView:
-		return CloneRefOfCreateView(in)
-	case *DropProcedure:
-		return CloneRefOfDropProcedure(in)
-	case *DropTable:
-		return CloneRefOfDropTable(in)
-	case *DropView:
-		return CloneRefOfDropView(in)
-	case *RenameTable:
-		return CloneRefOfRenameTable(in)
-	case *TruncateTable:
-		return CloneRefOfTruncateTable(in)
-	default:
-		// this should never happen
-		return nil
-	}
-}
-
-// CloneExplain creates a deep clone of the input.
-func CloneExplain(in Explain) Explain {
-	if in == nil {
-		return nil
-	}
-	switch in := in.(type) {
-	case *ExplainStmt:
-		return CloneRefOfExplainStmt(in)
-	case *ExplainTab:
-		return CloneRefOfExplainTab(in)
+	case *WhileStatement:
+		return CloneRefOfWhileStatement(in)
 	default:
 		// this should never happen
 		return nil
@@ -4400,26 +3036,6 @@ func CloneHandlerCondition(in HandlerCondition) HandlerCondition {
 	}
 }
 
-// CloneInsertRows creates a deep clone of the input.
-func CloneInsertRows(in InsertRows) InsertRows {
-	if in == nil {
-		return nil
-	}
-	switch in := in.(type) {
-	case *Select:
-		return CloneRefOfSelect(in)
-	case *Union:
-		return CloneRefOfUnion(in)
-	case Values:
-		return CloneValues(in)
-	case *ValuesStatement:
-		return CloneRefOfValuesStatement(in)
-	default:
-		// this should never happen
-		return nil
-	}
-}
-
 // CloneSelectExpr creates a deep clone of the input.
 func CloneSelectExpr(in SelectExpr) SelectExpr {
 	if in == nil {
@@ -4428,8 +3044,6 @@ func CloneSelectExpr(in SelectExpr) SelectExpr {
 	switch in := in.(type) {
 	case *AliasedExpr:
 		return CloneRefOfAliasedExpr(in)
-	case *Nextval:
-		return CloneRefOfNextval(in)
 	case *StarExpr:
 		return CloneRefOfStarExpr(in)
 	default:
@@ -4448,26 +3062,6 @@ func CloneSelectStatement(in SelectStatement) SelectStatement {
 		return CloneRefOfSelect(in)
 	case *Union:
 		return CloneRefOfUnion(in)
-	default:
-		// this should never happen
-		return nil
-	}
-}
-
-// CloneShowInternal creates a deep clone of the input.
-func CloneShowInternal(in ShowInternal) ShowInternal {
-	if in == nil {
-		return nil
-	}
-	switch in := in.(type) {
-	case *ShowBasic:
-		return CloneRefOfShowBasic(in)
-	case *ShowCreate:
-		return CloneRefOfShowCreate(in)
-	case *ShowOther:
-		return CloneRefOfShowOther(in)
-	case *ShowTransactionStatus:
-		return CloneRefOfShowTransactionStatus(in)
 	default:
 		// this should never happen
 		return nil
@@ -4496,108 +3090,14 @@ func CloneStatement(in Statement) Statement {
 		return nil
 	}
 	switch in := in.(type) {
-	case *AlterDatabase:
-		return CloneRefOfAlterDatabase(in)
-	case *AlterMigration:
-		return CloneRefOfAlterMigration(in)
-	case *AlterTable:
-		return CloneRefOfAlterTable(in)
-	case *AlterView:
-		return CloneRefOfAlterView(in)
-	case *AlterVschema:
-		return CloneRefOfAlterVschema(in)
-	case *Analyze:
-		return CloneRefOfAnalyze(in)
-	case *Begin:
-		return CloneRefOfBegin(in)
-	case *CallProc:
-		return CloneRefOfCallProc(in)
 	case *CommentOnly:
 		return CloneRefOfCommentOnly(in)
-	case *Commit:
-		return CloneRefOfCommit(in)
-	case *CreateDatabase:
-		return CloneRefOfCreateDatabase(in)
-	case *CreateProcedure:
-		return CloneRefOfCreateProcedure(in)
-	case *CreateTable:
-		return CloneRefOfCreateTable(in)
-	case *CreateView:
-		return CloneRefOfCreateView(in)
-	case *DeallocateStmt:
-		return CloneRefOfDeallocateStmt(in)
-	case *Delete:
-		return CloneRefOfDelete(in)
-	case *DropDatabase:
-		return CloneRefOfDropDatabase(in)
-	case *DropProcedure:
-		return CloneRefOfDropProcedure(in)
-	case *DropTable:
-		return CloneRefOfDropTable(in)
-	case *DropView:
-		return CloneRefOfDropView(in)
-	case *ExecuteStmt:
-		return CloneRefOfExecuteStmt(in)
-	case *ExplainStmt:
-		return CloneRefOfExplainStmt(in)
-	case *ExplainTab:
-		return CloneRefOfExplainTab(in)
-	case *Flush:
-		return CloneRefOfFlush(in)
-	case *Insert:
-		return CloneRefOfInsert(in)
-	case *Kill:
-		return CloneRefOfKill(in)
-	case *Load:
-		return CloneRefOfLoad(in)
-	case *LockTables:
-		return CloneRefOfLockTables(in)
-	case *OtherAdmin:
-		return CloneRefOfOtherAdmin(in)
-	case *PrepareStmt:
-		return CloneRefOfPrepareStmt(in)
-	case *PurgeBinaryLogs:
-		return CloneRefOfPurgeBinaryLogs(in)
-	case *Release:
-		return CloneRefOfRelease(in)
-	case *RenameTable:
-		return CloneRefOfRenameTable(in)
-	case *RevertMigration:
-		return CloneRefOfRevertMigration(in)
-	case *Rollback:
-		return CloneRefOfRollback(in)
-	case *SRollback:
-		return CloneRefOfSRollback(in)
-	case *Savepoint:
-		return CloneRefOfSavepoint(in)
+	case *CreateFunction:
+		return CloneRefOfCreateFunction(in)
 	case *Select:
 		return CloneRefOfSelect(in)
-	case *Set:
-		return CloneRefOfSet(in)
-	case *Show:
-		return CloneRefOfShow(in)
-	case *ShowMigrationLogs:
-		return CloneRefOfShowMigrationLogs(in)
-	case *ShowThrottledApps:
-		return CloneRefOfShowThrottledApps(in)
-	case *ShowThrottlerStatus:
-		return CloneRefOfShowThrottlerStatus(in)
-	case *Stream:
-		return CloneRefOfStream(in)
-	case *TruncateTable:
-		return CloneRefOfTruncateTable(in)
 	case *Union:
 		return CloneRefOfUnion(in)
-	case *UnlockTables:
-		return CloneRefOfUnlockTables(in)
-	case *Update:
-		return CloneRefOfUpdate(in)
-	case *Use:
-		return CloneRefOfUse(in)
-	case *VExplainStmt:
-		return CloneRefOfVExplainStmt(in)
-	case *VStream:
-		return CloneRefOfVStream(in)
 	case *ValuesStatement:
 		return CloneRefOfValuesStatement(in)
 	default:
@@ -4644,70 +3144,15 @@ func CloneTableStatement(in TableStatement) TableStatement {
 	}
 }
 
-// CloneSliceOfRefOfColumnDefinition creates a deep clone of the input.
-func CloneSliceOfRefOfColumnDefinition(n []*ColumnDefinition) []*ColumnDefinition {
+// CloneSliceOfRefOfWhen creates a deep clone of the input.
+func CloneSliceOfRefOfWhen(n []*When) []*When {
 	if n == nil {
 		return nil
 	}
-	res := make([]*ColumnDefinition, len(n))
+	res := make([]*When, len(n))
 	for i, x := range n {
-		res[i] = CloneRefOfColumnDefinition(x)
+		res[i] = CloneRefOfWhen(x)
 	}
-	return res
-}
-
-// CloneRefOfBool creates a deep clone of the input.
-func CloneRefOfBool(n *bool) *bool {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	return &out
-}
-
-// CloneSliceOfDatabaseOption creates a deep clone of the input.
-func CloneSliceOfDatabaseOption(n []DatabaseOption) []DatabaseOption {
-	if n == nil {
-		return nil
-	}
-	res := make([]DatabaseOption, len(n))
-	for i, x := range n {
-		res[i] = CloneDatabaseOption(x)
-	}
-	return res
-}
-
-// CloneSliceOfAlterOption creates a deep clone of the input.
-func CloneSliceOfAlterOption(n []AlterOption) []AlterOption {
-	if n == nil {
-		return nil
-	}
-	res := make([]AlterOption, len(n))
-	for i, x := range n {
-		res[i] = CloneAlterOption(x)
-	}
-	return res
-}
-
-// CloneSliceOfIdentifierCI creates a deep clone of the input.
-func CloneSliceOfIdentifierCI(n []IdentifierCI) []IdentifierCI {
-	if n == nil {
-		return nil
-	}
-	res := make([]IdentifierCI, len(n))
-	for i, x := range n {
-		res[i] = CloneIdentifierCI(x)
-	}
-	return res
-}
-
-// CloneSliceOfTxAccessMode creates a deep clone of the input.
-func CloneSliceOfTxAccessMode(n []TxAccessMode) []TxAccessMode {
-	if n == nil {
-		return nil
-	}
-	res := make([]TxAccessMode, len(n))
-	copy(res, n)
 	return res
 }
 
@@ -4723,34 +3168,13 @@ func CloneSliceOfExpr(n []Expr) []Expr {
 	return res
 }
 
-// CloneSliceOfRefOfWhen creates a deep clone of the input.
-func CloneSliceOfRefOfWhen(n []*When) []*When {
-	if n == nil {
-		return nil
-	}
-	res := make([]*When, len(n))
-	for i, x := range n {
-		res[i] = CloneRefOfWhen(x)
-	}
-	return res
-}
-
 // CloneRefOfColumnTypeOptions creates a deep clone of the input.
 func CloneRefOfColumnTypeOptions(n *ColumnTypeOptions) *ColumnTypeOptions {
 	if n == nil {
 		return nil
 	}
 	out := *n
-	out.Null = CloneRefOfBool(n.Null)
 	out.Default = CloneExpr(n.Default)
-	out.OnUpdate = CloneExpr(n.OnUpdate)
-	out.As = CloneExpr(n.As)
-	out.Comment = CloneRefOfLiteral(n.Comment)
-	out.Reference = CloneRefOfReferenceDefinition(n.Reference)
-	out.Invisible = CloneRefOfBool(n.Invisible)
-	out.EngineAttribute = CloneRefOfLiteral(n.EngineAttribute)
-	out.SecondaryEngineAttribute = CloneRefOfLiteral(n.SecondaryEngineAttribute)
-	out.SRID = CloneRefOfLiteral(n.SRID)
 	return &out
 }
 
@@ -4790,14 +3214,26 @@ func CloneSliceOfCompoundStatement(n []CompoundStatement) []CompoundStatement {
 	return res
 }
 
-// CloneSliceOfRefOfProcParameter creates a deep clone of the input.
-func CloneSliceOfRefOfProcParameter(n []*ProcParameter) []*ProcParameter {
+// CloneSliceOfRefOfFuncParameter creates a deep clone of the input.
+func CloneSliceOfRefOfFuncParameter(n []*FuncParameter) []*FuncParameter {
 	if n == nil {
 		return nil
 	}
-	res := make([]*ProcParameter, len(n))
+	res := make([]*FuncParameter, len(n))
 	for i, x := range n {
-		res[i] = CloneRefOfProcParameter(x)
+		res[i] = CloneRefOfFuncParameter(x)
+	}
+	return res
+}
+
+// CloneSliceOfRefOfFuncOption creates a deep clone of the input.
+func CloneSliceOfRefOfFuncOption(n []*FuncOption) []*FuncOption {
+	if n == nil {
+		return nil
+	}
+	res := make([]*FuncOption, len(n))
+	for i, x := range n {
+		res[i] = CloneRefOfFuncOption(x)
 	}
 	return res
 }
@@ -4814,26 +3250,14 @@ func CloneSliceOfHandlerCondition(n []HandlerCondition) []HandlerCondition {
 	return res
 }
 
-// CloneSliceOfTableExpr creates a deep clone of the input.
-func CloneSliceOfTableExpr(n []TableExpr) []TableExpr {
+// CloneSliceOfIdentifierCI creates a deep clone of the input.
+func CloneSliceOfIdentifierCI(n []IdentifierCI) []IdentifierCI {
 	if n == nil {
 		return nil
 	}
-	res := make([]TableExpr, len(n))
+	res := make([]IdentifierCI, len(n))
 	for i, x := range n {
-		res[i] = CloneTableExpr(x)
-	}
-	return res
-}
-
-// CloneSliceOfRefOfVariable creates a deep clone of the input.
-func CloneSliceOfRefOfVariable(n []*Variable) []*Variable {
-	if n == nil {
-		return nil
-	}
-	res := make([]*Variable, len(n))
-	for i, x := range n {
-		res[i] = CloneRefOfVariable(x)
+		res[i] = CloneIdentifierCI(x)
 	}
 	return res
 }
@@ -4864,30 +3288,6 @@ func CloneSliceOfRefOfElseIfBlock(n []*ElseIfBlock) []*ElseIfBlock {
 	res := make([]*ElseIfBlock, len(n))
 	for i, x := range n {
 		res[i] = CloneRefOfElseIfBlock(x)
-	}
-	return res
-}
-
-// CloneSliceOfRefOfIndexColumn creates a deep clone of the input.
-func CloneSliceOfRefOfIndexColumn(n []*IndexColumn) []*IndexColumn {
-	if n == nil {
-		return nil
-	}
-	res := make([]*IndexColumn, len(n))
-	for i, x := range n {
-		res[i] = CloneRefOfIndexColumn(x)
-	}
-	return res
-}
-
-// CloneSliceOfRefOfIndexOption creates a deep clone of the input.
-func CloneSliceOfRefOfIndexOption(n []*IndexOption) []*IndexOption {
-	if n == nil {
-		return nil
-	}
-	res := make([]*IndexOption, len(n))
-	for i, x := range n {
-		res[i] = CloneRefOfIndexOption(x)
 	}
 	return res
 }
@@ -4951,18 +3351,6 @@ func CloneRefOfJtNestedPathColDef(n *JtNestedPathColDef) *JtNestedPathColDef {
 	return &out
 }
 
-// CloneTableAndLockTypes creates a deep clone of the input.
-func CloneTableAndLockTypes(n TableAndLockTypes) TableAndLockTypes {
-	if n == nil {
-		return nil
-	}
-	res := make(TableAndLockTypes, len(n))
-	for i, x := range n {
-		res[i] = CloneRefOfTableAndLockType(x)
-	}
-	return res
-}
-
 // CloneSliceOfRefOfColName creates a deep clone of the input.
 func CloneSliceOfRefOfColName(n []*ColName) []*ColName {
 	if n == nil {
@@ -4987,30 +3375,6 @@ func CloneComments(n Comments) Comments {
 	return res
 }
 
-// CloneSliceOfRefOfPartitionDefinition creates a deep clone of the input.
-func CloneSliceOfRefOfPartitionDefinition(n []*PartitionDefinition) []*PartitionDefinition {
-	if n == nil {
-		return nil
-	}
-	res := make([]*PartitionDefinition, len(n))
-	for i, x := range n {
-		res[i] = CloneRefOfPartitionDefinition(x)
-	}
-	return res
-}
-
-// CloneSliceOfRefOfRenameTablePair creates a deep clone of the input.
-func CloneSliceOfRefOfRenameTablePair(n []*RenameTablePair) []*RenameTablePair {
-	if n == nil {
-		return nil
-	}
-	res := make([]*RenameTablePair, len(n))
-	for i, x := range n {
-		res[i] = CloneRefOfRenameTablePair(x)
-	}
-	return res
-}
-
 // CloneRefOfRootNode creates a deep clone of the input.
 func CloneRefOfRootNode(n *RootNode) *RootNode {
 	if n == nil {
@@ -5021,6 +3385,27 @@ func CloneRefOfRootNode(n *RootNode) *RootNode {
 	return &out
 }
 
+// CloneRefOfBool creates a deep clone of the input.
+func CloneRefOfBool(n *bool) *bool {
+	if n == nil {
+		return nil
+	}
+	out := *n
+	return &out
+}
+
+// CloneSliceOfTableExpr creates a deep clone of the input.
+func CloneSliceOfTableExpr(n []TableExpr) []TableExpr {
+	if n == nil {
+		return nil
+	}
+	res := make([]TableExpr, len(n))
+	for i, x := range n {
+		res[i] = CloneTableExpr(x)
+	}
+	return res
+}
+
 // CloneSliceOfSelectExpr creates a deep clone of the input.
 func CloneSliceOfSelectExpr(n []SelectExpr) []SelectExpr {
 	if n == nil {
@@ -5029,6 +3414,18 @@ func CloneSliceOfSelectExpr(n []SelectExpr) []SelectExpr {
 	res := make([]SelectExpr, len(n))
 	for i, x := range n {
 		res[i] = CloneSelectExpr(x)
+	}
+	return res
+}
+
+// CloneSliceOfRefOfVariable creates a deep clone of the input.
+func CloneSliceOfRefOfVariable(n []*Variable) []*Variable {
+	if n == nil {
+		return nil
+	}
+	res := make([]*Variable, len(n))
+	for i, x := range n {
+		res[i] = CloneRefOfVariable(x)
 	}
 	return res
 }
@@ -5056,63 +3453,6 @@ func CloneRefOfTableName(n *TableName) *TableName {
 	return &out
 }
 
-// CloneRefOfTableOption creates a deep clone of the input.
-func CloneRefOfTableOption(n *TableOption) *TableOption {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Value = CloneRefOfLiteral(n.Value)
-	out.Tables = CloneTableNames(n.Tables)
-	return &out
-}
-
-// CloneSliceOfRefOfIndexDefinition creates a deep clone of the input.
-func CloneSliceOfRefOfIndexDefinition(n []*IndexDefinition) []*IndexDefinition {
-	if n == nil {
-		return nil
-	}
-	res := make([]*IndexDefinition, len(n))
-	for i, x := range n {
-		res[i] = CloneRefOfIndexDefinition(x)
-	}
-	return res
-}
-
-// CloneSliceOfRefOfConstraintDefinition creates a deep clone of the input.
-func CloneSliceOfRefOfConstraintDefinition(n []*ConstraintDefinition) []*ConstraintDefinition {
-	if n == nil {
-		return nil
-	}
-	res := make([]*ConstraintDefinition, len(n))
-	for i, x := range n {
-		res[i] = CloneRefOfConstraintDefinition(x)
-	}
-	return res
-}
-
-// CloneRefOfVindexParam creates a deep clone of the input.
-func CloneRefOfVindexParam(n *VindexParam) *VindexParam {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Key = CloneIdentifierCI(n.Key)
-	return &out
-}
-
-// CloneSliceOfVindexParam creates a deep clone of the input.
-func CloneSliceOfVindexParam(n []VindexParam) []VindexParam {
-	if n == nil {
-		return nil
-	}
-	res := make([]VindexParam, len(n))
-	for i, x := range n {
-		res[i] = CloneVindexParam(x)
-	}
-	return res
-}
-
 // CloneSliceOfRefOfCommonTableExpr creates a deep clone of the input.
 func CloneSliceOfRefOfCommonTableExpr(n []*CommonTableExpr) []*CommonTableExpr {
 	if n == nil {
@@ -5125,65 +3465,8 @@ func CloneSliceOfRefOfCommonTableExpr(n []*CommonTableExpr) []*CommonTableExpr {
 	return res
 }
 
-// CloneDatabaseOption creates a deep clone of the input.
-func CloneDatabaseOption(n DatabaseOption) DatabaseOption {
-	return *CloneRefOfDatabaseOption(&n)
-}
-
 // CloneRefOfColumnCharset creates a deep clone of the input.
 func CloneRefOfColumnCharset(n *ColumnCharset) *ColumnCharset {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	return &out
-}
-
-// CloneRefOfIndexColumn creates a deep clone of the input.
-func CloneRefOfIndexColumn(n *IndexColumn) *IndexColumn {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Column = CloneIdentifierCI(n.Column)
-	out.Length = CloneRefOfInt(n.Length)
-	out.Expression = CloneExpr(n.Expression)
-	return &out
-}
-
-// CloneRefOfIndexOption creates a deep clone of the input.
-func CloneRefOfIndexOption(n *IndexOption) *IndexOption {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Value = CloneRefOfLiteral(n.Value)
-	return &out
-}
-
-// CloneRefOfTableAndLockType creates a deep clone of the input.
-func CloneRefOfTableAndLockType(n *TableAndLockType) *TableAndLockType {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.Table = CloneTableExpr(n.Table)
-	return &out
-}
-
-// CloneRefOfRenameTablePair creates a deep clone of the input.
-func CloneRefOfRenameTablePair(n *RenameTablePair) *RenameTablePair {
-	if n == nil {
-		return nil
-	}
-	out := *n
-	out.FromTable = CloneTableName(n.FromTable)
-	out.ToTable = CloneTableName(n.ToTable)
-	return &out
-}
-
-// CloneRefOfDatabaseOption creates a deep clone of the input.
-func CloneRefOfDatabaseOption(n *DatabaseOption) *DatabaseOption {
 	if n == nil {
 		return nil
 	}

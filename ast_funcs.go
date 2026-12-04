@@ -66,52 +66,12 @@ func Append(buf *strings.Builder, node SQLNode) {
 	node.FormatFast(tbuf)
 }
 
-// IndexColumn describes a column or expression in an index definition with optional length (for column)
-type IndexColumn struct {
-	// Only one of Column or Expression can be specified
-	// Length is an optional field which is only applicable when Column is used
-	Column     IdentifierCI
-	Length     *int
-	Expression Expr
-	Direction  OrderDirection
-}
-
 // LengthScaleOption is used for types that have an optional length
 // and scale
 type LengthScaleOption struct {
 	Length *int
 	Scale  *int
 }
-
-// IndexOption is used for trailing options for indexes: COMMENT, KEY_BLOCK_SIZE, USING, WITH PARSER
-type IndexOption struct {
-	Name   string
-	Value  *Literal
-	String string
-}
-
-// TableOption is used for create table options like AUTO_INCREMENT, INSERT_METHOD, etc
-type TableOption struct {
-	Name          string
-	Value         *Literal
-	String        string
-	Tables        TableNames
-	CaseSensitive bool
-}
-
-// ColumnKeyOption indicates whether or not the given column is defined as an
-// index element and contains the type of the option
-type ColumnKeyOption int
-
-const (
-	ColKeyNone ColumnKeyOption = iota
-	ColKeyPrimary
-	ColKeySpatialKey
-	ColKeyFulltextKey
-	ColKeyUnique
-	ColKeyUniqueKey
-	ColKey
-)
 
 // ReferenceAction indicates the action takes by a referential constraint e.g.
 // the `CASCADE` in a `FOREIGN KEY .. ON DELETE CASCADE` table definition.
@@ -141,13 +101,6 @@ const (
 	Simple
 )
 
-// ShowTablesOpt is show tables option
-type ShowTablesOpt struct {
-	Full   string
-	DbName string
-	Filter *ShowFilter
-}
-
 // ValType specifies the type for Literal.
 type ValType int
 
@@ -171,21 +124,6 @@ const (
 
 // queryOptimizerPrefix is the prefix of an optimizer hint comment.
 const queryOptimizerPrefix = "/*+"
-
-// AddColumn appends the given column to the list in the spec
-func (ts *TableSpec) AddColumn(cd *ColumnDefinition) {
-	ts.Columns = append(ts.Columns, cd)
-}
-
-// AddIndex appends the given index to the list in the spec
-func (ts *TableSpec) AddIndex(id *IndexDefinition) {
-	ts.Indexes = append(ts.Indexes, id)
-}
-
-// AddConstraint appends the given index to the list in the spec
-func (ts *TableSpec) AddConstraint(cd *ConstraintDefinition) {
-	ts.Constraints = append(ts.Constraints, cd)
-}
 
 // DescribeType returns the abbreviated type information as required for
 // describe table
@@ -372,29 +310,6 @@ func FkChecksStateString(state *bool) string {
 	}
 	return ""
 }
-
-// ParseParams parses the vindex parameter list, pulling out the special-case
-// "owner" parameter
-func (node *VindexSpec) ParseParams() (string, map[string]string) {
-	var owner string
-	params := map[string]string{}
-	for _, p := range node.Params {
-		if p.Key.Lowered() == VindexOwnerStr {
-			owner = p.Val
-		} else {
-			params[p.Key.String()] = p.Val
-		}
-	}
-	return owner, params
-}
-
-var _ ConstraintInfo = &ForeignKeyDefinition{}
-
-func (f *ForeignKeyDefinition) iConstraintInfo() {}
-
-var _ ConstraintInfo = &CheckConstraintDefinition{}
-
-func (c *CheckConstraintDefinition) iConstraintInfo() {}
 
 // FindColumn finds a column in the column list, returning
 // the index if it exists or -1 otherwise
@@ -958,11 +873,6 @@ func NewSetVariable(str string, scope Scope) *Variable {
 	return &Variable{Name: createIdentifierCI(str), Scope: scope}
 }
 
-// NewSetStatement returns a Set struct
-func NewSetStatement(comments *ParsedComments, exprs SetExprs) *Set {
-	return &Set{Exprs: exprs, Comments: comments}
-}
-
 // NewVariableExpression returns an expression the evaluates to a variable at runtime.
 // The AtCount and the prefix of the name of the variable will decide how it's evaluated
 func NewVariableExpression(str string, at AtCount) *Variable {
@@ -1333,12 +1243,6 @@ func (node *Select) GroupByExprs() []Expr {
 	return node.GroupBy.Exprs
 }
 
-// AddWhere adds the boolean expression to the
-// WHERE clause as an AND condition.
-func (node *Update) AddWhere(expr Expr) {
-	node.Where = addPredicate(node.Where, expr)
-}
-
 func addPredicate(where *Where, pred Expr) *Where {
 	if where == nil {
 		return &Where{
@@ -1351,12 +1255,6 @@ func addPredicate(where *Where, pred Expr) *Where {
 		Right: pred,
 	}
 	return where
-}
-
-// AddWhere adds the boolean expression to the
-// WHERE clause as an AND condition.
-func (node *Delete) AddWhere(expr Expr) {
-	node.Where = addPredicate(node.Where, expr)
 }
 
 // AddOrder adds an order by element
@@ -1445,57 +1343,21 @@ func requiresParen(stmt TableStatement) bool {
 	return false
 }
 
-// ToString returns the string associated with the DDLAction Enum
-func (action DDLAction) ToString() string {
-	switch action {
-	case CreateDDLAction:
-		return CreateStr
-	case AlterDDLAction:
-		return AlterStr
-	case DropDDLAction:
-		return DropStr
-	case RenameDDLAction:
-		return RenameStr
-	case TruncateDDLAction:
-		return TruncateStr
-	case CreateProcedureAction:
-		return CreateProcStr
-	case CreateVindexDDLAction:
-		return CreateVindexStr
-	case DropVindexDDLAction:
-		return DropVindexStr
-	case AddVschemaTableDDLAction:
-		return AddVschemaTableStr
-	case DropVschemaTableDDLAction:
-		return DropVschemaTableStr
-	case AddColVindexDDLAction:
-		return AddColVindexStr
-	case DropColVindexDDLAction:
-		return DropColVindexStr
-	case AddSequenceDDLAction:
-		return AddSequenceStr
-	case DropSequenceDDLAction:
-		return DropSequenceStr
-	case AddAutoIncDDLAction:
-		return AddAutoIncStr
-	case DropAutoIncDDLAction:
-		return DropAutoIncStr
-	default:
-		return "Unknown DDL Action"
-	}
-}
-
-// ToString returns the string associated with the ProcParameterMode Enum
-func (action ProcParameterMode) ToString() string {
-	switch action {
-	case InMode:
+// ToString returns the string associated with the FuncParamMode Enum
+func (mode FuncParamMode) ToString() string {
+	switch mode {
+	case DefaultParamMode:
+		return ""
+	case InParamMode:
 		return InStr
-	case OutMode:
+	case OutParamMode:
 		return OutStr
-	case InoutMode:
+	case InoutParamMode:
 		return InoutStr
+	case VariadicParamMode:
+		return VariadicStr
 	default:
-		return "Unknown Proc Parameter Mode"
+		return "Unknown Func Parameter Mode"
 	}
 }
 
@@ -1563,14 +1425,6 @@ func (scope Scope) ToString() string {
 	}
 }
 
-// ToString returns the IgnoreStr if ignore is true.
-func (ignore Ignore) ToString() string {
-	if ignore {
-		return IgnoreStr
-	}
-	return ""
-}
-
 // ToString returns the string associated with the type of lock
 func (lock Lock) ToString() string {
 	switch lock {
@@ -1624,6 +1478,26 @@ func (joinType JoinType) ToString() string {
 		return NaturalLeftJoinStr
 	case NaturalRightJoinType:
 		return NaturalRightJoinStr
+	case HashJoinType:
+		return HashJoinStr
+	case LeftHashJoinType:
+		return LeftHashJoinStr
+	case RightHashJoinType:
+		return RightHashJoinStr
+	case ParallelNormalJoinType:
+		return ParallelJoinStr
+	case ParallelStraightJoinType:
+		return ParallelStraightJoinStr
+	case ParallelLeftJoinType:
+		return ParallelLeftJoinStr
+	case ParallelRightJoinType:
+		return ParallelRightJoinStr
+	case ParallelHashJoinType:
+		return ParallelHashJoinStr
+	case ParallelLeftHashJoinType:
+		return ParallelLeftHashJoinStr
+	case ParallelRightHashJoinType:
+		return ParallelRightHashJoinStr
 	default:
 		return "Unknown join type"
 	}
@@ -1769,34 +1643,6 @@ func (op BinaryExprOperator) ToString() string {
 		return ShiftRightStr
 	default:
 		return "Unknown BinaryExprOperator"
-	}
-}
-
-// ToString returns the partition type as a string
-func (partitionType PartitionByType) ToString() string {
-	switch partitionType {
-	case HashType:
-		return HashTypeStr
-	case KeyType:
-		return KeyTypeStr
-	case ListType:
-		return ListTypeStr
-	case RangeType:
-		return RangeTypeStr
-	default:
-		return "Unknown PartitionByType"
-	}
-}
-
-// ToString returns the partition value range type as a string
-func (t PartitionValueRangeType) ToString() string {
-	switch t {
-	case LessThanType:
-		return LessThanTypeStr
-	case InType:
-		return InTypeStr
-	default:
-		return "Unknown PartitionValueRangeType"
 	}
 }
 
@@ -2117,42 +1963,6 @@ func (ty GTIDType) ToString() string {
 }
 
 // ToString returns the type as a string
-func (ty ExplainType) ToString() string {
-	switch ty {
-	case EmptyType:
-		return EmptyStr
-	case TreeType:
-		return TreeStr
-	case JSONType:
-		return JSONStr
-	case TraditionalType:
-		return TraditionalStr
-	case AnalyzeType:
-		return AnalyzeStr
-	default:
-		return "Unknown ExplainType"
-	}
-}
-
-// ToString returns the type as a string
-func (ty VExplainType) ToString() string {
-	switch ty {
-	case PlanVExplainType:
-		return PlanStr
-	case QueriesVExplainType:
-		return QueriesStr
-	case AllVExplainType:
-		return AllVExplainStr
-	case TraceVExplainType:
-		return TraceStr
-	case KeysVExplainType:
-		return KeysStr
-	default:
-		return "Unknown VExplainType"
-	}
-}
-
-// ToString returns the type as a string
 func (sel SelectIntoType) ToString() string {
 	switch sel {
 	case IntoOutfile:
@@ -2163,20 +1973,6 @@ func (sel SelectIntoType) ToString() string {
 		return IntoDumpfileStr
 	default:
 		return "Unknown Select Into Type"
-	}
-}
-
-// ToString returns the type as a string
-func (node DatabaseOptionType) ToString() string {
-	switch node {
-	case CharacterSetType:
-		return CharacterSetStr
-	case CollateType:
-		return CollateStr
-	case EncryptionType:
-		return EncryptionStr
-	default:
-		return "Unknown DatabaseOptionType Type"
 	}
 }
 
@@ -2233,173 +2029,6 @@ func (joinType JoinType) IsParallel() bool {
 		return true
 	default:
 		return false
-	}
-}
-
-// ToString returns the type as a string
-func (ty LockType) ToString() string {
-	switch ty {
-	case Read:
-		return ReadStr
-	case ReadLocal:
-		return ReadLocalStr
-	case Write:
-		return WriteStr
-	case LowPriorityWrite:
-		return LowPriorityWriteStr
-	default:
-		return "Unknown LockType"
-	}
-}
-
-// ToString returns ShowCommandType as a string
-func (ty ShowCommandType) ToString() string {
-	switch ty {
-	case Charset:
-		return CharsetStr
-	case Collation:
-		return CollationStr
-	case Column:
-		return ColumnStr
-	case CreateDb:
-		return CreateDbStr
-	case CreateE:
-		return CreateEStr
-	case CreateF:
-		return CreateFStr
-	case CreateProc:
-		return CreateProcStr
-	case CreateTbl:
-		return CreateTblStr
-	case CreateTr:
-		return CreateTrStr
-	case CreateV:
-		return CreateVStr
-	case Database:
-		return DatabaseStr
-	case Engines:
-		return EnginesStr
-	case FunctionC:
-		return FunctionCStr
-	case Function:
-		return FunctionStr
-	case GtidExecGlobal:
-		return GtidExecGlobalStr
-	case Index:
-		return IndexStr
-	case OpenTable:
-		return OpenTableStr
-	case Plugins:
-		return PluginsStr
-	case Privilege:
-		return PrivilegeStr
-	case ProcedureC:
-		return ProcedureCStr
-	case Procedure:
-		return ProcedureStr
-	case StatusGlobal:
-		return StatusGlobalStr
-	case StatusSession:
-		return StatusSessionStr
-	case Table:
-		return TablesStr
-	case TableStatus:
-		return TableStatusStr
-	case Trigger:
-		return TriggerStr
-	case VariableGlobal:
-		return VariableGlobalStr
-	case VariableSession:
-		return VariableSessionStr
-	case VGtidExecGlobal:
-		return VGtidExecGlobalStr
-	case VitessMigrations:
-		return VitessMigrationsStr
-	case VitessReplicationStatus:
-		return VitessReplicationStatusStr
-	case VitessShards:
-		return VitessShardsStr
-	case VitessTablets:
-		return VitessTabletsStr
-	case VitessTarget:
-		return VitessTargetStr
-	case VitessVariables:
-		return VitessVariablesStr
-	case VschemaTables:
-		return VschemaTablesStr
-	case VschemaKeyspaces:
-		return VschemaKeyspacesStr
-	case VschemaVindexes:
-		return VschemaVindexesStr
-	case Warnings:
-		return WarningsStr
-	case Keyspace:
-		return KeyspaceStr
-	default:
-		return "" +
-			"Unknown ShowCommandType"
-	}
-}
-
-// ToString returns the DropKeyType as a string
-func (key DropKeyType) ToString() string {
-	switch key {
-	case PrimaryKeyType:
-		return PrimaryKeyTypeStr
-	case ForeignKeyType:
-		return ForeignKeyTypeStr
-	case NormalKeyType:
-		return NormalKeyTypeStr
-	case CheckKeyType:
-		return CheckKeyTypeStr
-	default:
-		return "Unknown DropKeyType"
-	}
-}
-
-// ToString returns the LockOptionType as a string
-func (lock LockOptionType) ToString() string {
-	switch lock {
-	case NoneType:
-		return NoneTypeStr
-	case DefaultType:
-		return DefaultTypeStr
-	case SharedType:
-		return SharedTypeStr
-	case ExclusiveType:
-		return ExclusiveTypeStr
-	default:
-		return "Unknown type LockOptionType"
-	}
-}
-
-// ToString returns the string associated with JoinType
-func (columnFormat ColumnFormat) ToString() string {
-	switch columnFormat {
-	case FixedFormat:
-		return keywordStrings[FIXED]
-	case DynamicFormat:
-		return keywordStrings[DYNAMIC]
-	case DefaultFormat:
-		return keywordStrings[DEFAULT]
-	case CompressedFormat:
-		return keywordStrings[COMPRESSED]
-	default:
-		return "Unknown column format type"
-	}
-}
-
-// ToString returns the TxAccessMode type as a string
-func (ty TxAccessMode) ToString() string {
-	switch ty {
-	case WithConsistentSnapshot:
-		return WithConsistentSnapshotStr
-	case ReadWrite:
-		return ReadWriteStr
-	case ReadOnly:
-		return ReadOnlyStr
-	default:
-		return "Unknown Transaction Access Mode"
 	}
 }
 
@@ -2882,16 +2511,6 @@ func IsDistinct(f AggrFunc) bool {
 	return da.IsDistinct()
 }
 
-// ToString returns the type as a string
-func (ty KillType) ToString() string {
-	switch ty {
-	case QueryType:
-		return QueryStr
-	default:
-		return ConnectionStr
-	}
-}
-
 // Indexes returns true, if the list of columns contains all the elements in the other list.
 // It also returns the indexes of the columns in the list.
 func (cols Columns) Indexes(subSetCols Columns) (bool, []int) {
@@ -2994,67 +2613,12 @@ func AppendString(expr Expr, in string) Expr {
 	return nil
 }
 
-func (ct *ColumnType) Invisible() bool {
-	return ct.Options.Invisible != nil && *ct.Options.Invisible
-}
-
-func (node *Delete) IsSingleAliasExpr() bool {
-	if len(node.Targets) > 1 {
-		return false
-	}
-	if len(node.TableExprs) != 1 {
-		return false
-	}
-	_, isAliasExpr := node.TableExprs[0].(*AliasedTableExpr)
-	return isAliasExpr
-}
-
 func MultiTable(node []TableExpr) bool {
 	if len(node) > 1 {
 		return true
 	}
 	_, singleTbl := node[0].(*AliasedTableExpr)
 	return !singleTbl
-}
-
-func (node *Update) AddOrder(order *Order) {
-	node.OrderBy = append(node.OrderBy, order)
-}
-
-func (node *Update) SetLimit(limit *Limit) {
-	node.Limit = limit
-}
-
-func (node *Update) GetOrderBy() OrderBy {
-	return node.OrderBy
-}
-
-func (node *Update) SetOrderBy(by OrderBy) {
-	node.OrderBy = by
-}
-
-func (node *Update) GetLimit() *Limit {
-	return node.Limit
-}
-
-func (node *Delete) GetOrderBy() OrderBy {
-	return node.OrderBy
-}
-
-func (node *Delete) SetOrderBy(by OrderBy) {
-	node.OrderBy = by
-}
-
-func (node *Delete) GetLimit() *Limit {
-	return node.Limit
-}
-
-func (node *Delete) AddOrder(order *Order) {
-	node.OrderBy = append(node.OrderBy, order)
-}
-
-func (node *Delete) SetLimit(limit *Limit) {
-	node.Limit = limit
 }
 
 func (node *Select) GetFrom() []TableExpr {
@@ -3073,49 +2637,6 @@ func (node *Select) GetWherePredicate() Expr {
 }
 
 func (node *Select) SetWherePredicate(expr Expr) {
-	node.Where = &Where{
-		Type: WhereClause,
-		Expr: expr,
-	}
-}
-func (node *Delete) GetFrom() []TableExpr {
-	return node.TableExprs
-}
-
-func (node *Delete) SetFrom(exprs []TableExpr) {
-	node.TableExprs = exprs
-}
-
-func (node *Delete) GetWherePredicate() Expr {
-	if node.Where == nil {
-		return nil
-	}
-	return node.Where.Expr
-}
-
-func (node *Delete) SetWherePredicate(expr Expr) {
-	node.Where = &Where{
-		Type: WhereClause,
-		Expr: expr,
-	}
-}
-
-func (node *Update) GetFrom() []TableExpr {
-	return node.TableExprs
-}
-
-func (node *Update) SetFrom(exprs []TableExpr) {
-	node.TableExprs = exprs
-}
-
-func (node *Update) GetWherePredicate() Expr {
-	if node.Where == nil {
-		return nil
-	}
-	return node.Where.Expr
-}
-
-func (node *Update) SetWherePredicate(expr Expr) {
 	node.Where = &Where{
 		Type: WhereClause,
 		Expr: expr,
@@ -3214,4 +2735,17 @@ func NewFuncExpr(name string, exprs ...Expr) *FuncExpr {
 
 func NewExprs(exprs ...Expr) *Exprs {
 	return &Exprs{Exprs: exprs}
+}
+
+// DollarQuote quotes s as a PostgreSQL dollar-quoted string, choosing a tag
+// that does not occur in s.
+func DollarQuote(s string) string {
+	tag := "$$"
+	for i := 0; strings.Contains(s, tag); i++ {
+		tag = fmt.Sprintf("$body%d$", i)
+		if i == 0 {
+			tag = "$body$"
+		}
+	}
+	return tag + s + tag
 }

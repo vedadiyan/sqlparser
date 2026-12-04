@@ -20,47 +20,19 @@ package sqlparser
 type ASTStep uint16
 
 const (
-	RefOfAddColumnsColumnsOffset ASTStep = iota
-	RefOfAddColumnsAfter
-	RefOfAddConstraintDefinitionConstraintDefinition
-	RefOfAddIndexDefinitionIndexDefinition
-	RefOfAliasedExprExpr
+	RefOfAliasedExprExpr ASTStep = iota
 	RefOfAliasedExprAs
 	RefOfAliasedTableExprExpr
 	RefOfAliasedTableExprPartitions
 	RefOfAliasedTableExprAs
 	RefOfAliasedTableExprHints
 	RefOfAliasedTableExprColumns
-	RefOfAlterCheckName
-	RefOfAlterColumnColumn
-	RefOfAlterColumnDefaultVal
-	RefOfAlterDatabaseComments
-	RefOfAlterDatabaseDBName
-	RefOfAlterIndexName
-	RefOfAlterMigrationRatio
-	RefOfAlterTableTable
-	RefOfAlterTableAlterOptionsOffset
-	RefOfAlterTablePartitionSpec
-	RefOfAlterTablePartitionOption
-	RefOfAlterTableComments
-	RefOfAlterViewViewName
-	RefOfAlterViewDefiner
-	RefOfAlterViewColumns
-	RefOfAlterViewSelect
-	RefOfAlterViewComments
-	RefOfAlterVschemaTable
-	RefOfAlterVschemaVindexSpec
-	RefOfAlterVschemaVindexColsOffset
-	RefOfAlterVschemaAutoIncSpec
-	RefOfAnalyzeTable
 	RefOfAndExprLeft
 	RefOfAndExprRight
 	RefOfAnyValueArg
 	RefOfArgumentLessWindowExprOverClause
 	RefOfAssignmentExprLeft
 	RefOfAssignmentExprRight
-	RefOfAutoIncSpecColumn
-	RefOfAutoIncSpecSequence
 	RefOfAvgArg
 	RefOfAvgOverClause
 	RefOfBeginEndStatementStatements
@@ -75,23 +47,15 @@ const (
 	RefOfBitOrOverClause
 	RefOfBitXorArg
 	RefOfBitXorOverClause
-	RefOfCallProcName
-	RefOfCallProcParamsOffset
 	RefOfCaseExprExpr
 	RefOfCaseExprWhensOffset
 	RefOfCaseExprElse
 	RefOfCastExprExpr
 	RefOfCastExprType
-	RefOfChangeColumnOldColumn
-	RefOfChangeColumnNewColDefinition
-	RefOfChangeColumnAfter
 	RefOfCharExprExprsOffset
-	RefOfCheckConstraintDefinitionExpr
 	RefOfColNameName
 	RefOfColNameQualifier
 	RefOfCollateExprExpr
-	RefOfColumnDefinitionName
-	RefOfColumnDefinitionType
 	ColumnsOffset
 	RefOfCommonTableExprID
 	RefOfCommonTableExprColumns
@@ -100,67 +64,30 @@ const (
 	RefOfComparisonExprRight
 	RefOfComparisonExprEscape
 	RefOfCompoundStatementsStatementsOffset
-	RefOfConstraintDefinitionName
-	RefOfConstraintDefinitionDetails
 	RefOfConvertExprExpr
 	RefOfConvertExprType
 	RefOfConvertUsingExprExpr
 	RefOfCountArgsOffset
 	RefOfCountOverClause
 	RefOfCountStarOverClause
-	RefOfCreateDatabaseComments
-	RefOfCreateDatabaseDBName
-	RefOfCreateProcedureName
-	RefOfCreateProcedureComments
-	RefOfCreateProcedureDefiner
-	RefOfCreateProcedureParamsOffset
-	RefOfCreateProcedureBody
-	RefOfCreateTableTable
-	RefOfCreateTableTableSpec
-	RefOfCreateTableOptLike
-	RefOfCreateTableComments
-	RefOfCreateViewViewName
-	RefOfCreateViewDefiner
-	RefOfCreateViewColumns
-	RefOfCreateViewSelect
-	RefOfCreateViewComments
+	RefOfCreateFunctionComments
+	RefOfCreateFunctionDefiner
+	RefOfCreateFunctionName
+	RefOfCreateFunctionParamsOffset
+	RefOfCreateFunctionReturns
+	RefOfCreateFunctionOptionsOffset
+	RefOfCreateFunctionBody
 	RefOfCurTimeFuncExprName
-	RefOfDeallocateStmtComments
-	RefOfDeallocateStmtName
 	RefOfDeclareConditionName
 	RefOfDeclareConditionCondition
 	RefOfDeclareHandlerConditionsOffset
 	RefOfDeclareHandlerStatement
 	RefOfDeclareVarVarNamesOffset
 	RefOfDeclareVarType
-	RefOfDeleteWith
-	RefOfDeleteComments
-	RefOfDeleteTableExprsOffset
-	RefOfDeleteTargets
-	RefOfDeletePartitions
-	RefOfDeleteWhere
-	RefOfDeleteOrderBy
-	RefOfDeleteLimit
 	RefOfDerivedTableSelect
-	RefOfDropColumnName
-	RefOfDropDatabaseComments
-	RefOfDropDatabaseDBName
-	RefOfDropKeyName
-	RefOfDropProcedureComments
-	RefOfDropProcedureName
-	RefOfDropTableFromTables
-	RefOfDropTableComments
-	RefOfDropViewFromTables
-	RefOfDropViewComments
 	RefOfElseIfBlockSearchCondition
 	RefOfElseIfBlockThenStatements
-	RefOfExecuteStmtName
-	RefOfExecuteStmtComments
-	RefOfExecuteStmtArgumentsOffset
 	RefOfExistsExprSubquery
-	RefOfExplainStmtStatement
-	RefOfExplainStmtComments
-	RefOfExplainTabTable
 	RefOfExprsExprsOffset
 	RefOfExtractFuncExprExpr
 	RefOfExtractValueExprFragment
@@ -168,16 +95,17 @@ const (
 	RefOfFirstOrLastValueExprExpr
 	RefOfFirstOrLastValueExprNullTreatmentClause
 	RefOfFirstOrLastValueExprOverClause
-	RefOfFlushTableNames
-	RefOfForeignKeyDefinitionSource
-	RefOfForeignKeyDefinitionIndexName
-	RefOfForeignKeyDefinitionReferenceDefinition
 	RefOfFrameClauseStart
 	RefOfFrameClauseEnd
 	RefOfFramePointExpr
 	RefOfFuncExprQualifier
 	RefOfFuncExprName
 	RefOfFuncExprExprsOffset
+	RefOfFuncParameterName
+	RefOfFuncParameterType
+	RefOfFuncParameterDefault
+	RefOfFuncReturnsType
+	RefOfFuncReturnsTableOffset
 	RefOfGTIDFuncExprSet1
 	RefOfGTIDFuncExprSet2
 	RefOfGTIDFuncExprTimeout
@@ -216,18 +144,8 @@ const (
 	RefOfIfStatementThenStatements
 	RefOfIfStatementElseIfBlocksOffset
 	RefOfIfStatementElseStatements
-	RefOfIndexDefinitionInfo
 	RefOfIndexHintIndexesOffset
 	IndexHintsOffset
-	RefOfIndexInfoName
-	RefOfIndexInfoConstraintName
-	RefOfInsertComments
-	RefOfInsertTable
-	RefOfInsertPartitions
-	RefOfInsertColumns
-	RefOfInsertRows
-	RefOfInsertRowAlias
-	RefOfInsertOnDup
 	RefOfInsertExprStr
 	RefOfInsertExprPos
 	RefOfInsertExprLen
@@ -319,8 +237,6 @@ const (
 	RefOfMemberOfExprJSONArr
 	RefOfMinArg
 	RefOfMinOverClause
-	RefOfModifyColumnNewColDefinition
-	RefOfModifyColumnAfter
 	RefOfMultiLinestringExprLinestringParamsOffset
 	RefOfMultiPointExprPointParamsOffset
 	RefOfMultiPolygonExprPolygonParamsOffset
@@ -331,38 +247,17 @@ const (
 	RefOfNTHValueExprNullTreatmentClause
 	RefOfNamedWindowWindows
 	NamedWindowsOffset
-	RefOfNextvalExpr
 	RefOfNotExprExpr
 	RefOfNtileExprN
 	RefOfNtileExprOverClause
 	RefOfOffsetOriginal
-	OnDupOffset
-	RefOfOptLikeLikeTable
 	RefOfOrExprLeft
 	RefOfOrExprRight
 	RefOfOrderExpr
 	OrderByOffset
-	RefOfOrderByOptionCols
 	RefOfOverClauseWindowName
 	RefOfOverClauseWindowSpec
 	RefOfParenTableExprExprs
-	RefOfPartitionDefinitionName
-	RefOfPartitionDefinitionOptions
-	RefOfPartitionDefinitionOptionsValueRange
-	RefOfPartitionDefinitionOptionsComment
-	RefOfPartitionDefinitionOptionsEngine
-	RefOfPartitionDefinitionOptionsDataDirectory
-	RefOfPartitionDefinitionOptionsIndexDirectory
-	RefOfPartitionDefinitionOptionsSubPartitionDefinitions
-	RefOfPartitionOptionColList
-	RefOfPartitionOptionExpr
-	RefOfPartitionOptionSubPartition
-	RefOfPartitionOptionDefinitionsOffset
-	RefOfPartitionSpecNames
-	RefOfPartitionSpecNumber
-	RefOfPartitionSpecTableName
-	RefOfPartitionSpecDefinitionsOffset
-	RefOfPartitionValueRangeRange
 	PartitionsOffset
 	RefOfPerformanceSchemaFuncExprArgument
 	RefOfPointExprXCordinate
@@ -372,16 +267,6 @@ const (
 	RefOfPolygonExprLinestringParamsOffset
 	RefOfPolygonPropertyFuncExprPolygon
 	RefOfPolygonPropertyFuncExprPropertyDefArg
-	RefOfPrepareStmtName
-	RefOfPrepareStmtStatement
-	RefOfPrepareStmtComments
-	RefOfProcParameterName
-	RefOfProcParameterType
-	RefOfReferenceDefinitionReferencedTable
-	RefOfReferenceDefinitionReferencedColumns
-	RefOfReferenceDefinitionMatch
-	RefOfReferenceDefinitionOnDelete
-	RefOfReferenceDefinitionOnUpdate
 	RefOfRegexpInstrExprExpr
 	RefOfRegexpInstrExprPattern
 	RefOfRegexpInstrExprPosition
@@ -402,18 +287,10 @@ const (
 	RefOfRegexpSubstrExprOccurrence
 	RefOfRegexpSubstrExprPosition
 	RefOfRegexpSubstrExprMatchType
-	RefOfReleaseName
-	RefOfRenameColumnOldName
-	RefOfRenameColumnNewName
-	RefOfRenameIndexOldName
-	RefOfRenameIndexNewName
-	RefOfRenameTableNameTable
-	RefOfRevertMigrationComments
+	RefOfRepeatStatementStatements
+	RefOfRepeatStatementSearchCondition
+	RefOfReturnStatementExpr
 	RootNodeSQLNode
-	RefOfRowAliasTableName
-	RefOfRowAliasColumns
-	RefOfSRollbackName
-	RefOfSavepointName
 	RefOfSelectWith
 	RefOfSelectFromOffset
 	RefOfSelectComments
@@ -427,18 +304,10 @@ const (
 	RefOfSelectInto
 	RefOfSelectExprsExprsOffset
 	RefOfSelectIntoVarListOffset
-	RefOfSetComments
-	RefOfSetExprs
 	RefOfSetExprVar
 	RefOfSetExprExpr
 	SetExprsOffset
-	RefOfShowInternal
-	RefOfShowBasicTbl
-	RefOfShowBasicDbName
-	RefOfShowBasicFilter
-	RefOfShowCreateOp
-	RefOfShowFilterFilter
-	RefOfShowMigrationLogsComments
+	RefOfSetVarStatementExprs
 	RefOfSignalCondition
 	RefOfSignalSetValuesOffset
 	RefOfSignalSetValue
@@ -452,18 +321,6 @@ const (
 	RefOfStdPopOverClause
 	RefOfStdSampArg
 	RefOfStdSampOverClause
-	RefOfStreamComments
-	RefOfStreamSelectExpr
-	RefOfStreamTable
-	RefOfSubPartitionColList
-	RefOfSubPartitionExpr
-	RefOfSubPartitionDefinitionName
-	RefOfSubPartitionDefinitionOptions
-	RefOfSubPartitionDefinitionOptionsComment
-	RefOfSubPartitionDefinitionOptionsEngine
-	RefOfSubPartitionDefinitionOptionsDataDirectory
-	RefOfSubPartitionDefinitionOptionsIndexDirectory
-	SubPartitionDefinitionsOffset
 	RefOfSubquerySelect
 	RefOfSubstrExprName
 	RefOfSubstrExprFrom
@@ -473,17 +330,10 @@ const (
 	TableExprsOffset
 	TableNameName
 	TableNameQualifier
-	TableNamesOffset
-	RefOfTableSpecColumnsOffset
-	RefOfTableSpecIndexesOffset
-	RefOfTableSpecConstraintsOffset
-	RefOfTableSpecOptions
-	RefOfTableSpecPartitionOption
 	RefOfTimestampDiffExprExpr1
 	RefOfTimestampDiffExprExpr2
 	RefOfTrimFuncExprTrimArg
 	RefOfTrimFuncExprStringArg
-	RefOfTruncateTableTable
 	RefOfUnaryExprExpr
 	RefOfUnionWith
 	RefOfUnionLeft
@@ -491,27 +341,9 @@ const (
 	RefOfUnionOrderBy
 	RefOfUnionLimit
 	RefOfUnionInto
-	RefOfUpdateWith
-	RefOfUpdateComments
-	RefOfUpdateTableExprsOffset
-	RefOfUpdateExprs
-	RefOfUpdateWhere
-	RefOfUpdateOrderBy
-	RefOfUpdateLimit
-	RefOfUpdateExprName
-	RefOfUpdateExprExpr
-	UpdateExprsOffset
 	RefOfUpdateXMLExprTarget
 	RefOfUpdateXMLExprXPathExpr
 	RefOfUpdateXMLExprNewXML
-	RefOfUseDBName
-	RefOfVExplainStmtStatement
-	RefOfVExplainStmtComments
-	RefOfVStreamComments
-	RefOfVStreamSelectExpr
-	RefOfVStreamTable
-	RefOfVStreamWhere
-	RefOfVStreamLimit
 	ValTupleOffset
 	ValuesOffset
 	RefOfValuesFuncExprName
@@ -528,15 +360,13 @@ const (
 	RefOfVariableName
 	RefOfVarianceArg
 	RefOfVarianceOverClause
-	VindexParamKey
-	RefOfVindexSpecName
-	RefOfVindexSpecType
-	RefOfVindexSpecParamsOffset
 	RefOfWeightStringFuncExprExpr
 	RefOfWeightStringFuncExprAs
 	RefOfWhenCond
 	RefOfWhenVal
 	RefOfWhereExpr
+	RefOfWhileStatementSearchCondition
+	RefOfWhileStatementStatements
 	RefOfWindowDefinitionName
 	RefOfWindowDefinitionWindowSpec
 	WindowDefinitionsOffset
@@ -547,24 +377,14 @@ const (
 	RefOfWithCTEsOffset
 	RefOfXorExprLeft
 	RefOfXorExprRight
-	SliceOfRefOfColumnDefinitionOffset
-	SliceOfAlterOptionOffset
-	SliceOfIdentifierCIOffset
-	SliceOfExprOffset
 	SliceOfRefOfWhenOffset
+	SliceOfExprOffset
 	RefOfColumnTypeOptionsDefault
-	RefOfColumnTypeOptionsOnUpdate
-	RefOfColumnTypeOptionsAs
-	RefOfColumnTypeOptionsComment
-	RefOfColumnTypeOptionsReference
-	RefOfColumnTypeOptionsEngineAttribute
-	RefOfColumnTypeOptionsSecondaryEngineAttribute
-	RefOfColumnTypeOptionsSRID
 	SliceOfCompoundStatementOffset
-	SliceOfRefOfProcParameterOffset
+	SliceOfRefOfFuncParameterOffset
+	SliceOfRefOfFuncOptionOffset
 	SliceOfHandlerConditionOffset
-	SliceOfTableExprOffset
-	SliceOfRefOfVariableOffset
+	SliceOfIdentifierCIOffset
 	SliceOfRefOfElseIfBlockOffset
 	SliceOfRefOfJSONObjectParamOffset
 	SliceOfRefOfJtColumnDefinitionOffset
@@ -577,38 +397,19 @@ const (
 	RefOfJtNestedPathColDefPath
 	RefOfJtNestedPathColDefColumnsOffset
 	SliceOfRefOfColNameOffset
-	SliceOfRefOfPartitionDefinitionOffset
 	RefOfRootNodeSQLNode
+	SliceOfTableExprOffset
 	SliceOfSelectExprOffset
+	SliceOfRefOfVariableOffset
 	SliceOfRefOfSignalSetOffset
 	RefOfTableNameName
 	RefOfTableNameQualifier
-	RefOfTableOptionValue
-	RefOfTableOptionTables
-	SliceOfRefOfIndexDefinitionOffset
-	SliceOfRefOfConstraintDefinitionOffset
-	RefOfVindexParamKey
-	SliceOfVindexParamOffset
 	SliceOfRefOfCommonTableExprOffset
-	RefOfIndexColumnColumn
-	RefOfIndexColumnExpression
-	RefOfIndexOptionValue
-	RefOfTableAndLockTypeTable
-	RefOfRenameTablePairFromTable
-	RefOfRenameTablePairToTable
 	VisitableInner
 )
 
 func (s ASTStep) DebugString() string {
 	switch s {
-	case RefOfAddColumnsColumnsOffset:
-		return "(*AddColumns).ColumnsOffset"
-	case RefOfAddColumnsAfter:
-		return "(*AddColumns).After"
-	case RefOfAddConstraintDefinitionConstraintDefinition:
-		return "(*AddConstraintDefinition).ConstraintDefinition"
-	case RefOfAddIndexDefinitionIndexDefinition:
-		return "(*AddIndexDefinition).IndexDefinition"
 	case RefOfAliasedExprExpr:
 		return "(*AliasedExpr).Expr"
 	case RefOfAliasedExprAs:
@@ -623,50 +424,6 @@ func (s ASTStep) DebugString() string {
 		return "(*AliasedTableExpr).Hints"
 	case RefOfAliasedTableExprColumns:
 		return "(*AliasedTableExpr).Columns"
-	case RefOfAlterCheckName:
-		return "(*AlterCheck).Name"
-	case RefOfAlterColumnColumn:
-		return "(*AlterColumn).Column"
-	case RefOfAlterColumnDefaultVal:
-		return "(*AlterColumn).DefaultVal"
-	case RefOfAlterDatabaseComments:
-		return "(*AlterDatabase).Comments"
-	case RefOfAlterDatabaseDBName:
-		return "(*AlterDatabase).DBName"
-	case RefOfAlterIndexName:
-		return "(*AlterIndex).Name"
-	case RefOfAlterMigrationRatio:
-		return "(*AlterMigration).Ratio"
-	case RefOfAlterTableTable:
-		return "(*AlterTable).Table"
-	case RefOfAlterTableAlterOptionsOffset:
-		return "(*AlterTable).AlterOptionsOffset"
-	case RefOfAlterTablePartitionSpec:
-		return "(*AlterTable).PartitionSpec"
-	case RefOfAlterTablePartitionOption:
-		return "(*AlterTable).PartitionOption"
-	case RefOfAlterTableComments:
-		return "(*AlterTable).Comments"
-	case RefOfAlterViewViewName:
-		return "(*AlterView).ViewName"
-	case RefOfAlterViewDefiner:
-		return "(*AlterView).Definer"
-	case RefOfAlterViewColumns:
-		return "(*AlterView).Columns"
-	case RefOfAlterViewSelect:
-		return "(*AlterView).Select"
-	case RefOfAlterViewComments:
-		return "(*AlterView).Comments"
-	case RefOfAlterVschemaTable:
-		return "(*AlterVschema).Table"
-	case RefOfAlterVschemaVindexSpec:
-		return "(*AlterVschema).VindexSpec"
-	case RefOfAlterVschemaVindexColsOffset:
-		return "(*AlterVschema).VindexColsOffset"
-	case RefOfAlterVschemaAutoIncSpec:
-		return "(*AlterVschema).AutoIncSpec"
-	case RefOfAnalyzeTable:
-		return "(*Analyze).Table"
 	case RefOfAndExprLeft:
 		return "(*AndExpr).Left"
 	case RefOfAndExprRight:
@@ -679,10 +436,6 @@ func (s ASTStep) DebugString() string {
 		return "(*AssignmentExpr).Left"
 	case RefOfAssignmentExprRight:
 		return "(*AssignmentExpr).Right"
-	case RefOfAutoIncSpecColumn:
-		return "(*AutoIncSpec).Column"
-	case RefOfAutoIncSpecSequence:
-		return "(*AutoIncSpec).Sequence"
 	case RefOfAvgArg:
 		return "(*Avg).Arg"
 	case RefOfAvgOverClause:
@@ -711,10 +464,6 @@ func (s ASTStep) DebugString() string {
 		return "(*BitXor).Arg"
 	case RefOfBitXorOverClause:
 		return "(*BitXor).OverClause"
-	case RefOfCallProcName:
-		return "(*CallProc).Name"
-	case RefOfCallProcParamsOffset:
-		return "(*CallProc).ParamsOffset"
 	case RefOfCaseExprExpr:
 		return "(*CaseExpr).Expr"
 	case RefOfCaseExprWhensOffset:
@@ -725,26 +474,14 @@ func (s ASTStep) DebugString() string {
 		return "(*CastExpr).Expr"
 	case RefOfCastExprType:
 		return "(*CastExpr).Type"
-	case RefOfChangeColumnOldColumn:
-		return "(*ChangeColumn).OldColumn"
-	case RefOfChangeColumnNewColDefinition:
-		return "(*ChangeColumn).NewColDefinition"
-	case RefOfChangeColumnAfter:
-		return "(*ChangeColumn).After"
 	case RefOfCharExprExprsOffset:
 		return "(*CharExpr).ExprsOffset"
-	case RefOfCheckConstraintDefinitionExpr:
-		return "(*CheckConstraintDefinition).Expr"
 	case RefOfColNameName:
 		return "(*ColName).Name"
 	case RefOfColNameQualifier:
 		return "(*ColName).Qualifier"
 	case RefOfCollateExprExpr:
 		return "(*CollateExpr).Expr"
-	case RefOfColumnDefinitionName:
-		return "(*ColumnDefinition).Name"
-	case RefOfColumnDefinitionType:
-		return "(*ColumnDefinition).Type"
 	case ColumnsOffset:
 		return "(Columns)[]Offset"
 	case RefOfCommonTableExprID:
@@ -761,10 +498,6 @@ func (s ASTStep) DebugString() string {
 		return "(*ComparisonExpr).Escape"
 	case RefOfCompoundStatementsStatementsOffset:
 		return "(*CompoundStatements).StatementsOffset"
-	case RefOfConstraintDefinitionName:
-		return "(*ConstraintDefinition).Name"
-	case RefOfConstraintDefinitionDetails:
-		return "(*ConstraintDefinition).Details"
 	case RefOfConvertExprExpr:
 		return "(*ConvertExpr).Expr"
 	case RefOfConvertExprType:
@@ -777,44 +510,22 @@ func (s ASTStep) DebugString() string {
 		return "(*Count).OverClause"
 	case RefOfCountStarOverClause:
 		return "(*CountStar).OverClause"
-	case RefOfCreateDatabaseComments:
-		return "(*CreateDatabase).Comments"
-	case RefOfCreateDatabaseDBName:
-		return "(*CreateDatabase).DBName"
-	case RefOfCreateProcedureName:
-		return "(*CreateProcedure).Name"
-	case RefOfCreateProcedureComments:
-		return "(*CreateProcedure).Comments"
-	case RefOfCreateProcedureDefiner:
-		return "(*CreateProcedure).Definer"
-	case RefOfCreateProcedureParamsOffset:
-		return "(*CreateProcedure).ParamsOffset"
-	case RefOfCreateProcedureBody:
-		return "(*CreateProcedure).Body"
-	case RefOfCreateTableTable:
-		return "(*CreateTable).Table"
-	case RefOfCreateTableTableSpec:
-		return "(*CreateTable).TableSpec"
-	case RefOfCreateTableOptLike:
-		return "(*CreateTable).OptLike"
-	case RefOfCreateTableComments:
-		return "(*CreateTable).Comments"
-	case RefOfCreateViewViewName:
-		return "(*CreateView).ViewName"
-	case RefOfCreateViewDefiner:
-		return "(*CreateView).Definer"
-	case RefOfCreateViewColumns:
-		return "(*CreateView).Columns"
-	case RefOfCreateViewSelect:
-		return "(*CreateView).Select"
-	case RefOfCreateViewComments:
-		return "(*CreateView).Comments"
+	case RefOfCreateFunctionComments:
+		return "(*CreateFunction).Comments"
+	case RefOfCreateFunctionDefiner:
+		return "(*CreateFunction).Definer"
+	case RefOfCreateFunctionName:
+		return "(*CreateFunction).Name"
+	case RefOfCreateFunctionParamsOffset:
+		return "(*CreateFunction).ParamsOffset"
+	case RefOfCreateFunctionReturns:
+		return "(*CreateFunction).Returns"
+	case RefOfCreateFunctionOptionsOffset:
+		return "(*CreateFunction).OptionsOffset"
+	case RefOfCreateFunctionBody:
+		return "(*CreateFunction).Body"
 	case RefOfCurTimeFuncExprName:
 		return "(*CurTimeFuncExpr).Name"
-	case RefOfDeallocateStmtComments:
-		return "(*DeallocateStmt).Comments"
-	case RefOfDeallocateStmtName:
-		return "(*DeallocateStmt).Name"
 	case RefOfDeclareConditionName:
 		return "(*DeclareCondition).Name"
 	case RefOfDeclareConditionCondition:
@@ -827,62 +538,14 @@ func (s ASTStep) DebugString() string {
 		return "(*DeclareVar).VarNamesOffset"
 	case RefOfDeclareVarType:
 		return "(*DeclareVar).Type"
-	case RefOfDeleteWith:
-		return "(*Delete).With"
-	case RefOfDeleteComments:
-		return "(*Delete).Comments"
-	case RefOfDeleteTableExprsOffset:
-		return "(*Delete).TableExprsOffset"
-	case RefOfDeleteTargets:
-		return "(*Delete).Targets"
-	case RefOfDeletePartitions:
-		return "(*Delete).Partitions"
-	case RefOfDeleteWhere:
-		return "(*Delete).Where"
-	case RefOfDeleteOrderBy:
-		return "(*Delete).OrderBy"
-	case RefOfDeleteLimit:
-		return "(*Delete).Limit"
 	case RefOfDerivedTableSelect:
 		return "(*DerivedTable).Select"
-	case RefOfDropColumnName:
-		return "(*DropColumn).Name"
-	case RefOfDropDatabaseComments:
-		return "(*DropDatabase).Comments"
-	case RefOfDropDatabaseDBName:
-		return "(*DropDatabase).DBName"
-	case RefOfDropKeyName:
-		return "(*DropKey).Name"
-	case RefOfDropProcedureComments:
-		return "(*DropProcedure).Comments"
-	case RefOfDropProcedureName:
-		return "(*DropProcedure).Name"
-	case RefOfDropTableFromTables:
-		return "(*DropTable).FromTables"
-	case RefOfDropTableComments:
-		return "(*DropTable).Comments"
-	case RefOfDropViewFromTables:
-		return "(*DropView).FromTables"
-	case RefOfDropViewComments:
-		return "(*DropView).Comments"
 	case RefOfElseIfBlockSearchCondition:
 		return "(*ElseIfBlock).SearchCondition"
 	case RefOfElseIfBlockThenStatements:
 		return "(*ElseIfBlock).ThenStatements"
-	case RefOfExecuteStmtName:
-		return "(*ExecuteStmt).Name"
-	case RefOfExecuteStmtComments:
-		return "(*ExecuteStmt).Comments"
-	case RefOfExecuteStmtArgumentsOffset:
-		return "(*ExecuteStmt).ArgumentsOffset"
 	case RefOfExistsExprSubquery:
 		return "(*ExistsExpr).Subquery"
-	case RefOfExplainStmtStatement:
-		return "(*ExplainStmt).Statement"
-	case RefOfExplainStmtComments:
-		return "(*ExplainStmt).Comments"
-	case RefOfExplainTabTable:
-		return "(*ExplainTab).Table"
 	case RefOfExprsExprsOffset:
 		return "(*Exprs).ExprsOffset"
 	case RefOfExtractFuncExprExpr:
@@ -897,14 +560,6 @@ func (s ASTStep) DebugString() string {
 		return "(*FirstOrLastValueExpr).NullTreatmentClause"
 	case RefOfFirstOrLastValueExprOverClause:
 		return "(*FirstOrLastValueExpr).OverClause"
-	case RefOfFlushTableNames:
-		return "(*Flush).TableNames"
-	case RefOfForeignKeyDefinitionSource:
-		return "(*ForeignKeyDefinition).Source"
-	case RefOfForeignKeyDefinitionIndexName:
-		return "(*ForeignKeyDefinition).IndexName"
-	case RefOfForeignKeyDefinitionReferenceDefinition:
-		return "(*ForeignKeyDefinition).ReferenceDefinition"
 	case RefOfFrameClauseStart:
 		return "(*FrameClause).Start"
 	case RefOfFrameClauseEnd:
@@ -917,6 +572,16 @@ func (s ASTStep) DebugString() string {
 		return "(*FuncExpr).Name"
 	case RefOfFuncExprExprsOffset:
 		return "(*FuncExpr).ExprsOffset"
+	case RefOfFuncParameterName:
+		return "(*FuncParameter).Name"
+	case RefOfFuncParameterType:
+		return "(*FuncParameter).Type"
+	case RefOfFuncParameterDefault:
+		return "(*FuncParameter).Default"
+	case RefOfFuncReturnsType:
+		return "(*FuncReturns).Type"
+	case RefOfFuncReturnsTableOffset:
+		return "(*FuncReturns).TableOffset"
 	case RefOfGTIDFuncExprSet1:
 		return "(*GTIDFuncExpr).Set1"
 	case RefOfGTIDFuncExprSet2:
@@ -993,30 +658,10 @@ func (s ASTStep) DebugString() string {
 		return "(*IfStatement).ElseIfBlocksOffset"
 	case RefOfIfStatementElseStatements:
 		return "(*IfStatement).ElseStatements"
-	case RefOfIndexDefinitionInfo:
-		return "(*IndexDefinition).Info"
 	case RefOfIndexHintIndexesOffset:
 		return "(*IndexHint).IndexesOffset"
 	case IndexHintsOffset:
 		return "(IndexHints)[]Offset"
-	case RefOfIndexInfoName:
-		return "(*IndexInfo).Name"
-	case RefOfIndexInfoConstraintName:
-		return "(*IndexInfo).ConstraintName"
-	case RefOfInsertComments:
-		return "(*Insert).Comments"
-	case RefOfInsertTable:
-		return "(*Insert).Table"
-	case RefOfInsertPartitions:
-		return "(*Insert).Partitions"
-	case RefOfInsertColumns:
-		return "(*Insert).Columns"
-	case RefOfInsertRows:
-		return "(*Insert).Rows"
-	case RefOfInsertRowAlias:
-		return "(*Insert).RowAlias"
-	case RefOfInsertOnDup:
-		return "(*Insert).OnDup"
 	case RefOfInsertExprStr:
 		return "(*InsertExpr).Str"
 	case RefOfInsertExprPos:
@@ -1199,10 +844,6 @@ func (s ASTStep) DebugString() string {
 		return "(*Min).Arg"
 	case RefOfMinOverClause:
 		return "(*Min).OverClause"
-	case RefOfModifyColumnNewColDefinition:
-		return "(*ModifyColumn).NewColDefinition"
-	case RefOfModifyColumnAfter:
-		return "(*ModifyColumn).After"
 	case RefOfMultiLinestringExprLinestringParamsOffset:
 		return "(*MultiLinestringExpr).LinestringParamsOffset"
 	case RefOfMultiPointExprPointParamsOffset:
@@ -1223,8 +864,6 @@ func (s ASTStep) DebugString() string {
 		return "(*NamedWindow).Windows"
 	case NamedWindowsOffset:
 		return "(NamedWindows)[]Offset"
-	case RefOfNextvalExpr:
-		return "(*Nextval).Expr"
 	case RefOfNotExprExpr:
 		return "(*NotExpr).Expr"
 	case RefOfNtileExprN:
@@ -1233,10 +872,6 @@ func (s ASTStep) DebugString() string {
 		return "(*NtileExpr).OverClause"
 	case RefOfOffsetOriginal:
 		return "(*Offset).Original"
-	case OnDupOffset:
-		return "(OnDup)[]Offset"
-	case RefOfOptLikeLikeTable:
-		return "(*OptLike).LikeTable"
 	case RefOfOrExprLeft:
 		return "(*OrExpr).Left"
 	case RefOfOrExprRight:
@@ -1245,48 +880,12 @@ func (s ASTStep) DebugString() string {
 		return "(*Order).Expr"
 	case OrderByOffset:
 		return "(OrderBy)[]Offset"
-	case RefOfOrderByOptionCols:
-		return "(*OrderByOption).Cols"
 	case RefOfOverClauseWindowName:
 		return "(*OverClause).WindowName"
 	case RefOfOverClauseWindowSpec:
 		return "(*OverClause).WindowSpec"
 	case RefOfParenTableExprExprs:
 		return "(*ParenTableExpr).Exprs"
-	case RefOfPartitionDefinitionName:
-		return "(*PartitionDefinition).Name"
-	case RefOfPartitionDefinitionOptions:
-		return "(*PartitionDefinition).Options"
-	case RefOfPartitionDefinitionOptionsValueRange:
-		return "(*PartitionDefinitionOptions).ValueRange"
-	case RefOfPartitionDefinitionOptionsComment:
-		return "(*PartitionDefinitionOptions).Comment"
-	case RefOfPartitionDefinitionOptionsEngine:
-		return "(*PartitionDefinitionOptions).Engine"
-	case RefOfPartitionDefinitionOptionsDataDirectory:
-		return "(*PartitionDefinitionOptions).DataDirectory"
-	case RefOfPartitionDefinitionOptionsIndexDirectory:
-		return "(*PartitionDefinitionOptions).IndexDirectory"
-	case RefOfPartitionDefinitionOptionsSubPartitionDefinitions:
-		return "(*PartitionDefinitionOptions).SubPartitionDefinitions"
-	case RefOfPartitionOptionColList:
-		return "(*PartitionOption).ColList"
-	case RefOfPartitionOptionExpr:
-		return "(*PartitionOption).Expr"
-	case RefOfPartitionOptionSubPartition:
-		return "(*PartitionOption).SubPartition"
-	case RefOfPartitionOptionDefinitionsOffset:
-		return "(*PartitionOption).DefinitionsOffset"
-	case RefOfPartitionSpecNames:
-		return "(*PartitionSpec).Names"
-	case RefOfPartitionSpecNumber:
-		return "(*PartitionSpec).Number"
-	case RefOfPartitionSpecTableName:
-		return "(*PartitionSpec).TableName"
-	case RefOfPartitionSpecDefinitionsOffset:
-		return "(*PartitionSpec).DefinitionsOffset"
-	case RefOfPartitionValueRangeRange:
-		return "(*PartitionValueRange).Range"
 	case PartitionsOffset:
 		return "(Partitions)[]Offset"
 	case RefOfPerformanceSchemaFuncExprArgument:
@@ -1305,26 +904,6 @@ func (s ASTStep) DebugString() string {
 		return "(*PolygonPropertyFuncExpr).Polygon"
 	case RefOfPolygonPropertyFuncExprPropertyDefArg:
 		return "(*PolygonPropertyFuncExpr).PropertyDefArg"
-	case RefOfPrepareStmtName:
-		return "(*PrepareStmt).Name"
-	case RefOfPrepareStmtStatement:
-		return "(*PrepareStmt).Statement"
-	case RefOfPrepareStmtComments:
-		return "(*PrepareStmt).Comments"
-	case RefOfProcParameterName:
-		return "(*ProcParameter).Name"
-	case RefOfProcParameterType:
-		return "(*ProcParameter).Type"
-	case RefOfReferenceDefinitionReferencedTable:
-		return "(*ReferenceDefinition).ReferencedTable"
-	case RefOfReferenceDefinitionReferencedColumns:
-		return "(*ReferenceDefinition).ReferencedColumns"
-	case RefOfReferenceDefinitionMatch:
-		return "(*ReferenceDefinition).Match"
-	case RefOfReferenceDefinitionOnDelete:
-		return "(*ReferenceDefinition).OnDelete"
-	case RefOfReferenceDefinitionOnUpdate:
-		return "(*ReferenceDefinition).OnUpdate"
 	case RefOfRegexpInstrExprExpr:
 		return "(*RegexpInstrExpr).Expr"
 	case RefOfRegexpInstrExprPattern:
@@ -1365,30 +944,14 @@ func (s ASTStep) DebugString() string {
 		return "(*RegexpSubstrExpr).Position"
 	case RefOfRegexpSubstrExprMatchType:
 		return "(*RegexpSubstrExpr).MatchType"
-	case RefOfReleaseName:
-		return "(*Release).Name"
-	case RefOfRenameColumnOldName:
-		return "(*RenameColumn).OldName"
-	case RefOfRenameColumnNewName:
-		return "(*RenameColumn).NewName"
-	case RefOfRenameIndexOldName:
-		return "(*RenameIndex).OldName"
-	case RefOfRenameIndexNewName:
-		return "(*RenameIndex).NewName"
-	case RefOfRenameTableNameTable:
-		return "(*RenameTableName).Table"
-	case RefOfRevertMigrationComments:
-		return "(*RevertMigration).Comments"
+	case RefOfRepeatStatementStatements:
+		return "(*RepeatStatement).Statements"
+	case RefOfRepeatStatementSearchCondition:
+		return "(*RepeatStatement).SearchCondition"
+	case RefOfReturnStatementExpr:
+		return "(*ReturnStatement).Expr"
 	case RootNodeSQLNode:
 		return "(RootNode).SQLNode"
-	case RefOfRowAliasTableName:
-		return "(*RowAlias).TableName"
-	case RefOfRowAliasColumns:
-		return "(*RowAlias).Columns"
-	case RefOfSRollbackName:
-		return "(*SRollback).Name"
-	case RefOfSavepointName:
-		return "(*Savepoint).Name"
 	case RefOfSelectWith:
 		return "(*Select).With"
 	case RefOfSelectFromOffset:
@@ -1415,30 +978,14 @@ func (s ASTStep) DebugString() string {
 		return "(*SelectExprs).ExprsOffset"
 	case RefOfSelectIntoVarListOffset:
 		return "(*SelectInto).VarListOffset"
-	case RefOfSetComments:
-		return "(*Set).Comments"
-	case RefOfSetExprs:
-		return "(*Set).Exprs"
 	case RefOfSetExprVar:
 		return "(*SetExpr).Var"
 	case RefOfSetExprExpr:
 		return "(*SetExpr).Expr"
 	case SetExprsOffset:
 		return "(SetExprs)[]Offset"
-	case RefOfShowInternal:
-		return "(*Show).Internal"
-	case RefOfShowBasicTbl:
-		return "(*ShowBasic).Tbl"
-	case RefOfShowBasicDbName:
-		return "(*ShowBasic).DbName"
-	case RefOfShowBasicFilter:
-		return "(*ShowBasic).Filter"
-	case RefOfShowCreateOp:
-		return "(*ShowCreate).Op"
-	case RefOfShowFilterFilter:
-		return "(*ShowFilter).Filter"
-	case RefOfShowMigrationLogsComments:
-		return "(*ShowMigrationLogs).Comments"
+	case RefOfSetVarStatementExprs:
+		return "(*SetVarStatement).Exprs"
 	case RefOfSignalCondition:
 		return "(*Signal).Condition"
 	case RefOfSignalSetValuesOffset:
@@ -1465,30 +1012,6 @@ func (s ASTStep) DebugString() string {
 		return "(*StdSamp).Arg"
 	case RefOfStdSampOverClause:
 		return "(*StdSamp).OverClause"
-	case RefOfStreamComments:
-		return "(*Stream).Comments"
-	case RefOfStreamSelectExpr:
-		return "(*Stream).SelectExpr"
-	case RefOfStreamTable:
-		return "(*Stream).Table"
-	case RefOfSubPartitionColList:
-		return "(*SubPartition).ColList"
-	case RefOfSubPartitionExpr:
-		return "(*SubPartition).Expr"
-	case RefOfSubPartitionDefinitionName:
-		return "(*SubPartitionDefinition).Name"
-	case RefOfSubPartitionDefinitionOptions:
-		return "(*SubPartitionDefinition).Options"
-	case RefOfSubPartitionDefinitionOptionsComment:
-		return "(*SubPartitionDefinitionOptions).Comment"
-	case RefOfSubPartitionDefinitionOptionsEngine:
-		return "(*SubPartitionDefinitionOptions).Engine"
-	case RefOfSubPartitionDefinitionOptionsDataDirectory:
-		return "(*SubPartitionDefinitionOptions).DataDirectory"
-	case RefOfSubPartitionDefinitionOptionsIndexDirectory:
-		return "(*SubPartitionDefinitionOptions).IndexDirectory"
-	case SubPartitionDefinitionsOffset:
-		return "(SubPartitionDefinitions)[]Offset"
 	case RefOfSubquerySelect:
 		return "(*Subquery).Select"
 	case RefOfSubstrExprName:
@@ -1507,18 +1030,6 @@ func (s ASTStep) DebugString() string {
 		return "(TableName).Name"
 	case TableNameQualifier:
 		return "(TableName).Qualifier"
-	case TableNamesOffset:
-		return "(TableNames)[]Offset"
-	case RefOfTableSpecColumnsOffset:
-		return "(*TableSpec).ColumnsOffset"
-	case RefOfTableSpecIndexesOffset:
-		return "(*TableSpec).IndexesOffset"
-	case RefOfTableSpecConstraintsOffset:
-		return "(*TableSpec).ConstraintsOffset"
-	case RefOfTableSpecOptions:
-		return "(*TableSpec).Options"
-	case RefOfTableSpecPartitionOption:
-		return "(*TableSpec).PartitionOption"
 	case RefOfTimestampDiffExprExpr1:
 		return "(*TimestampDiffExpr).Expr1"
 	case RefOfTimestampDiffExprExpr2:
@@ -1527,8 +1038,6 @@ func (s ASTStep) DebugString() string {
 		return "(*TrimFuncExpr).TrimArg"
 	case RefOfTrimFuncExprStringArg:
 		return "(*TrimFuncExpr).StringArg"
-	case RefOfTruncateTableTable:
-		return "(*TruncateTable).Table"
 	case RefOfUnaryExprExpr:
 		return "(*UnaryExpr).Expr"
 	case RefOfUnionWith:
@@ -1543,48 +1052,12 @@ func (s ASTStep) DebugString() string {
 		return "(*Union).Limit"
 	case RefOfUnionInto:
 		return "(*Union).Into"
-	case RefOfUpdateWith:
-		return "(*Update).With"
-	case RefOfUpdateComments:
-		return "(*Update).Comments"
-	case RefOfUpdateTableExprsOffset:
-		return "(*Update).TableExprsOffset"
-	case RefOfUpdateExprs:
-		return "(*Update).Exprs"
-	case RefOfUpdateWhere:
-		return "(*Update).Where"
-	case RefOfUpdateOrderBy:
-		return "(*Update).OrderBy"
-	case RefOfUpdateLimit:
-		return "(*Update).Limit"
-	case RefOfUpdateExprName:
-		return "(*UpdateExpr).Name"
-	case RefOfUpdateExprExpr:
-		return "(*UpdateExpr).Expr"
-	case UpdateExprsOffset:
-		return "(UpdateExprs)[]Offset"
 	case RefOfUpdateXMLExprTarget:
 		return "(*UpdateXMLExpr).Target"
 	case RefOfUpdateXMLExprXPathExpr:
 		return "(*UpdateXMLExpr).XPathExpr"
 	case RefOfUpdateXMLExprNewXML:
 		return "(*UpdateXMLExpr).NewXML"
-	case RefOfUseDBName:
-		return "(*Use).DBName"
-	case RefOfVExplainStmtStatement:
-		return "(*VExplainStmt).Statement"
-	case RefOfVExplainStmtComments:
-		return "(*VExplainStmt).Comments"
-	case RefOfVStreamComments:
-		return "(*VStream).Comments"
-	case RefOfVStreamSelectExpr:
-		return "(*VStream).SelectExpr"
-	case RefOfVStreamTable:
-		return "(*VStream).Table"
-	case RefOfVStreamWhere:
-		return "(*VStream).Where"
-	case RefOfVStreamLimit:
-		return "(*VStream).Limit"
 	case ValTupleOffset:
 		return "(ValTuple)[]Offset"
 	case ValuesOffset:
@@ -1617,14 +1090,6 @@ func (s ASTStep) DebugString() string {
 		return "(*Variance).Arg"
 	case RefOfVarianceOverClause:
 		return "(*Variance).OverClause"
-	case VindexParamKey:
-		return "(VindexParam).Key"
-	case RefOfVindexSpecName:
-		return "(*VindexSpec).Name"
-	case RefOfVindexSpecType:
-		return "(*VindexSpec).Type"
-	case RefOfVindexSpecParamsOffset:
-		return "(*VindexSpec).ParamsOffset"
 	case RefOfWeightStringFuncExprExpr:
 		return "(*WeightStringFuncExpr).Expr"
 	case RefOfWeightStringFuncExprAs:
@@ -1635,6 +1100,10 @@ func (s ASTStep) DebugString() string {
 		return "(*When).Val"
 	case RefOfWhereExpr:
 		return "(*Where).Expr"
+	case RefOfWhileStatementSearchCondition:
+		return "(*WhileStatement).SearchCondition"
+	case RefOfWhileStatementStatements:
+		return "(*WhileStatement).Statements"
 	case RefOfWindowDefinitionName:
 		return "(*WindowDefinition).Name"
 	case RefOfWindowDefinitionWindowSpec:
@@ -1655,42 +1124,22 @@ func (s ASTStep) DebugString() string {
 		return "(*XorExpr).Left"
 	case RefOfXorExprRight:
 		return "(*XorExpr).Right"
-	case SliceOfRefOfColumnDefinitionOffset:
-		return "([]*ColumnDefinition)[]Offset"
-	case SliceOfAlterOptionOffset:
-		return "([]AlterOption)[]Offset"
-	case SliceOfIdentifierCIOffset:
-		return "([]IdentifierCI)[]Offset"
-	case SliceOfExprOffset:
-		return "([]Expr)[]Offset"
 	case SliceOfRefOfWhenOffset:
 		return "([]*When)[]Offset"
+	case SliceOfExprOffset:
+		return "([]Expr)[]Offset"
 	case RefOfColumnTypeOptionsDefault:
 		return "(*ColumnTypeOptions).Default"
-	case RefOfColumnTypeOptionsOnUpdate:
-		return "(*ColumnTypeOptions).OnUpdate"
-	case RefOfColumnTypeOptionsAs:
-		return "(*ColumnTypeOptions).As"
-	case RefOfColumnTypeOptionsComment:
-		return "(*ColumnTypeOptions).Comment"
-	case RefOfColumnTypeOptionsReference:
-		return "(*ColumnTypeOptions).Reference"
-	case RefOfColumnTypeOptionsEngineAttribute:
-		return "(*ColumnTypeOptions).EngineAttribute"
-	case RefOfColumnTypeOptionsSecondaryEngineAttribute:
-		return "(*ColumnTypeOptions).SecondaryEngineAttribute"
-	case RefOfColumnTypeOptionsSRID:
-		return "(*ColumnTypeOptions).SRID"
 	case SliceOfCompoundStatementOffset:
 		return "([]CompoundStatement)[]Offset"
-	case SliceOfRefOfProcParameterOffset:
-		return "([]*ProcParameter)[]Offset"
+	case SliceOfRefOfFuncParameterOffset:
+		return "([]*FuncParameter)[]Offset"
+	case SliceOfRefOfFuncOptionOffset:
+		return "([]*FuncOption)[]Offset"
 	case SliceOfHandlerConditionOffset:
 		return "([]HandlerCondition)[]Offset"
-	case SliceOfTableExprOffset:
-		return "([]TableExpr)[]Offset"
-	case SliceOfRefOfVariableOffset:
-		return "([]*Variable)[]Offset"
+	case SliceOfIdentifierCIOffset:
+		return "([]IdentifierCI)[]Offset"
 	case SliceOfRefOfElseIfBlockOffset:
 		return "([]*ElseIfBlock)[]Offset"
 	case SliceOfRefOfJSONObjectParamOffset:
@@ -1715,44 +1164,22 @@ func (s ASTStep) DebugString() string {
 		return "(*JtNestedPathColDef).ColumnsOffset"
 	case SliceOfRefOfColNameOffset:
 		return "([]*ColName)[]Offset"
-	case SliceOfRefOfPartitionDefinitionOffset:
-		return "([]*PartitionDefinition)[]Offset"
 	case RefOfRootNodeSQLNode:
 		return "(*RootNode).SQLNode"
+	case SliceOfTableExprOffset:
+		return "([]TableExpr)[]Offset"
 	case SliceOfSelectExprOffset:
 		return "([]SelectExpr)[]Offset"
+	case SliceOfRefOfVariableOffset:
+		return "([]*Variable)[]Offset"
 	case SliceOfRefOfSignalSetOffset:
 		return "([]*SignalSet)[]Offset"
 	case RefOfTableNameName:
 		return "(*TableName).Name"
 	case RefOfTableNameQualifier:
 		return "(*TableName).Qualifier"
-	case RefOfTableOptionValue:
-		return "(*TableOption).Value"
-	case RefOfTableOptionTables:
-		return "(*TableOption).Tables"
-	case SliceOfRefOfIndexDefinitionOffset:
-		return "([]*IndexDefinition)[]Offset"
-	case SliceOfRefOfConstraintDefinitionOffset:
-		return "([]*ConstraintDefinition)[]Offset"
-	case RefOfVindexParamKey:
-		return "(*VindexParam).Key"
-	case SliceOfVindexParamOffset:
-		return "([]VindexParam)[]Offset"
 	case SliceOfRefOfCommonTableExprOffset:
 		return "([]*CommonTableExpr)[]Offset"
-	case RefOfIndexColumnColumn:
-		return "(*IndexColumn).Column"
-	case RefOfIndexColumnExpression:
-		return "(*IndexColumn).Expression"
-	case RefOfIndexOptionValue:
-		return "(*IndexOption).Value"
-	case RefOfTableAndLockTypeTable:
-		return "(*TableAndLockType).Table"
-	case RefOfRenameTablePairFromTable:
-		return "(*RenameTablePair).FromTable"
-	case RefOfRenameTablePairToTable:
-		return "(*RenameTablePair).ToTable"
 	case VisitableInner:
 		return "VisitableInner"
 	}
@@ -1763,16 +1190,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 		step := path.nextPathStep()
 		path = path[2:]
 		switch step {
-		case RefOfAddColumnsColumnsOffset:
-			idx, bytesRead := path.nextPathOffset()
-			path = path[bytesRead:]
-			node = node.(*AddColumns).Columns[idx]
-		case RefOfAddColumnsAfter:
-			node = node.(*AddColumns).After
-		case RefOfAddConstraintDefinitionConstraintDefinition:
-			node = node.(*AddConstraintDefinition).ConstraintDefinition
-		case RefOfAddIndexDefinitionIndexDefinition:
-			node = node.(*AddIndexDefinition).IndexDefinition
 		case RefOfAliasedExprExpr:
 			node = node.(*AliasedExpr).Expr
 		case RefOfAliasedExprAs:
@@ -1787,54 +1204,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*AliasedTableExpr).Hints
 		case RefOfAliasedTableExprColumns:
 			node = node.(*AliasedTableExpr).Columns
-		case RefOfAlterCheckName:
-			node = node.(*AlterCheck).Name
-		case RefOfAlterColumnColumn:
-			node = node.(*AlterColumn).Column
-		case RefOfAlterColumnDefaultVal:
-			node = node.(*AlterColumn).DefaultVal
-		case RefOfAlterDatabaseComments:
-			node = node.(*AlterDatabase).Comments
-		case RefOfAlterDatabaseDBName:
-			node = node.(*AlterDatabase).DBName
-		case RefOfAlterIndexName:
-			node = node.(*AlterIndex).Name
-		case RefOfAlterMigrationRatio:
-			node = node.(*AlterMigration).Ratio
-		case RefOfAlterTableTable:
-			node = node.(*AlterTable).Table
-		case RefOfAlterTableAlterOptionsOffset:
-			idx, bytesRead := path.nextPathOffset()
-			path = path[bytesRead:]
-			node = node.(*AlterTable).AlterOptions[idx]
-		case RefOfAlterTablePartitionSpec:
-			node = node.(*AlterTable).PartitionSpec
-		case RefOfAlterTablePartitionOption:
-			node = node.(*AlterTable).PartitionOption
-		case RefOfAlterTableComments:
-			node = node.(*AlterTable).Comments
-		case RefOfAlterViewViewName:
-			node = node.(*AlterView).ViewName
-		case RefOfAlterViewDefiner:
-			node = node.(*AlterView).Definer
-		case RefOfAlterViewColumns:
-			node = node.(*AlterView).Columns
-		case RefOfAlterViewSelect:
-			node = node.(*AlterView).Select
-		case RefOfAlterViewComments:
-			node = node.(*AlterView).Comments
-		case RefOfAlterVschemaTable:
-			node = node.(*AlterVschema).Table
-		case RefOfAlterVschemaVindexSpec:
-			node = node.(*AlterVschema).VindexSpec
-		case RefOfAlterVschemaVindexColsOffset:
-			idx, bytesRead := path.nextPathOffset()
-			path = path[bytesRead:]
-			node = node.(*AlterVschema).VindexCols[idx]
-		case RefOfAlterVschemaAutoIncSpec:
-			node = node.(*AlterVschema).AutoIncSpec
-		case RefOfAnalyzeTable:
-			node = node.(*Analyze).Table
 		case RefOfAndExprLeft:
 			node = node.(*AndExpr).Left
 		case RefOfAndExprRight:
@@ -1847,10 +1216,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*AssignmentExpr).Left
 		case RefOfAssignmentExprRight:
 			node = node.(*AssignmentExpr).Right
-		case RefOfAutoIncSpecColumn:
-			node = node.(*AutoIncSpec).Column
-		case RefOfAutoIncSpecSequence:
-			node = node.(*AutoIncSpec).Sequence
 		case RefOfAvgArg:
 			node = node.(*Avg).Arg
 		case RefOfAvgOverClause:
@@ -1879,12 +1244,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*BitXor).Arg
 		case RefOfBitXorOverClause:
 			node = node.(*BitXor).OverClause
-		case RefOfCallProcName:
-			node = node.(*CallProc).Name
-		case RefOfCallProcParamsOffset:
-			idx, bytesRead := path.nextPathOffset()
-			path = path[bytesRead:]
-			node = node.(*CallProc).Params[idx]
 		case RefOfCaseExprExpr:
 			node = node.(*CaseExpr).Expr
 		case RefOfCaseExprWhensOffset:
@@ -1897,28 +1256,16 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*CastExpr).Expr
 		case RefOfCastExprType:
 			node = node.(*CastExpr).Type
-		case RefOfChangeColumnOldColumn:
-			node = node.(*ChangeColumn).OldColumn
-		case RefOfChangeColumnNewColDefinition:
-			node = node.(*ChangeColumn).NewColDefinition
-		case RefOfChangeColumnAfter:
-			node = node.(*ChangeColumn).After
 		case RefOfCharExprExprsOffset:
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
 			node = node.(*CharExpr).Exprs[idx]
-		case RefOfCheckConstraintDefinitionExpr:
-			node = node.(*CheckConstraintDefinition).Expr
 		case RefOfColNameName:
 			node = node.(*ColName).Name
 		case RefOfColNameQualifier:
 			node = node.(*ColName).Qualifier
 		case RefOfCollateExprExpr:
 			node = node.(*CollateExpr).Expr
-		case RefOfColumnDefinitionName:
-			node = node.(*ColumnDefinition).Name
-		case RefOfColumnDefinitionType:
-			node = node.(*ColumnDefinition).Type
 		case ColumnsOffset:
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
@@ -1939,10 +1286,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
 			node = node.(*CompoundStatements).Statements[idx]
-		case RefOfConstraintDefinitionName:
-			node = node.(*ConstraintDefinition).Name
-		case RefOfConstraintDefinitionDetails:
-			node = node.(*ConstraintDefinition).Details
 		case RefOfConvertExprExpr:
 			node = node.(*ConvertExpr).Expr
 		case RefOfConvertExprType:
@@ -1957,46 +1300,26 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*Count).OverClause
 		case RefOfCountStarOverClause:
 			node = node.(*CountStar).OverClause
-		case RefOfCreateDatabaseComments:
-			node = node.(*CreateDatabase).Comments
-		case RefOfCreateDatabaseDBName:
-			node = node.(*CreateDatabase).DBName
-		case RefOfCreateProcedureName:
-			node = node.(*CreateProcedure).Name
-		case RefOfCreateProcedureComments:
-			node = node.(*CreateProcedure).Comments
-		case RefOfCreateProcedureDefiner:
-			node = node.(*CreateProcedure).Definer
-		case RefOfCreateProcedureParamsOffset:
+		case RefOfCreateFunctionComments:
+			node = node.(*CreateFunction).Comments
+		case RefOfCreateFunctionDefiner:
+			node = node.(*CreateFunction).Definer
+		case RefOfCreateFunctionName:
+			node = node.(*CreateFunction).Name
+		case RefOfCreateFunctionParamsOffset:
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
-			node = node.(*CreateProcedure).Params[idx]
-		case RefOfCreateProcedureBody:
-			node = node.(*CreateProcedure).Body
-		case RefOfCreateTableTable:
-			node = node.(*CreateTable).Table
-		case RefOfCreateTableTableSpec:
-			node = node.(*CreateTable).TableSpec
-		case RefOfCreateTableOptLike:
-			node = node.(*CreateTable).OptLike
-		case RefOfCreateTableComments:
-			node = node.(*CreateTable).Comments
-		case RefOfCreateViewViewName:
-			node = node.(*CreateView).ViewName
-		case RefOfCreateViewDefiner:
-			node = node.(*CreateView).Definer
-		case RefOfCreateViewColumns:
-			node = node.(*CreateView).Columns
-		case RefOfCreateViewSelect:
-			node = node.(*CreateView).Select
-		case RefOfCreateViewComments:
-			node = node.(*CreateView).Comments
+			node = node.(*CreateFunction).Params[idx]
+		case RefOfCreateFunctionReturns:
+			node = node.(*CreateFunction).Returns
+		case RefOfCreateFunctionOptionsOffset:
+			idx, bytesRead := path.nextPathOffset()
+			path = path[bytesRead:]
+			node = node.(*CreateFunction).Options[idx]
+		case RefOfCreateFunctionBody:
+			node = node.(*CreateFunction).Body
 		case RefOfCurTimeFuncExprName:
 			node = node.(*CurTimeFuncExpr).Name
-		case RefOfDeallocateStmtComments:
-			node = node.(*DeallocateStmt).Comments
-		case RefOfDeallocateStmtName:
-			node = node.(*DeallocateStmt).Name
 		case RefOfDeclareConditionName:
 			node = node.(*DeclareCondition).Name
 		case RefOfDeclareConditionCondition:
@@ -2013,66 +1336,14 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*DeclareVar).VarNames[idx]
 		case RefOfDeclareVarType:
 			node = node.(*DeclareVar).Type
-		case RefOfDeleteWith:
-			node = node.(*Delete).With
-		case RefOfDeleteComments:
-			node = node.(*Delete).Comments
-		case RefOfDeleteTableExprsOffset:
-			idx, bytesRead := path.nextPathOffset()
-			path = path[bytesRead:]
-			node = node.(*Delete).TableExprs[idx]
-		case RefOfDeleteTargets:
-			node = node.(*Delete).Targets
-		case RefOfDeletePartitions:
-			node = node.(*Delete).Partitions
-		case RefOfDeleteWhere:
-			node = node.(*Delete).Where
-		case RefOfDeleteOrderBy:
-			node = node.(*Delete).OrderBy
-		case RefOfDeleteLimit:
-			node = node.(*Delete).Limit
 		case RefOfDerivedTableSelect:
 			node = node.(*DerivedTable).Select
-		case RefOfDropColumnName:
-			node = node.(*DropColumn).Name
-		case RefOfDropDatabaseComments:
-			node = node.(*DropDatabase).Comments
-		case RefOfDropDatabaseDBName:
-			node = node.(*DropDatabase).DBName
-		case RefOfDropKeyName:
-			node = node.(*DropKey).Name
-		case RefOfDropProcedureComments:
-			node = node.(*DropProcedure).Comments
-		case RefOfDropProcedureName:
-			node = node.(*DropProcedure).Name
-		case RefOfDropTableFromTables:
-			node = node.(*DropTable).FromTables
-		case RefOfDropTableComments:
-			node = node.(*DropTable).Comments
-		case RefOfDropViewFromTables:
-			node = node.(*DropView).FromTables
-		case RefOfDropViewComments:
-			node = node.(*DropView).Comments
 		case RefOfElseIfBlockSearchCondition:
 			node = node.(*ElseIfBlock).SearchCondition
 		case RefOfElseIfBlockThenStatements:
 			node = node.(*ElseIfBlock).ThenStatements
-		case RefOfExecuteStmtName:
-			node = node.(*ExecuteStmt).Name
-		case RefOfExecuteStmtComments:
-			node = node.(*ExecuteStmt).Comments
-		case RefOfExecuteStmtArgumentsOffset:
-			idx, bytesRead := path.nextPathOffset()
-			path = path[bytesRead:]
-			node = node.(*ExecuteStmt).Arguments[idx]
 		case RefOfExistsExprSubquery:
 			node = node.(*ExistsExpr).Subquery
-		case RefOfExplainStmtStatement:
-			node = node.(*ExplainStmt).Statement
-		case RefOfExplainStmtComments:
-			node = node.(*ExplainStmt).Comments
-		case RefOfExplainTabTable:
-			node = node.(*ExplainTab).Table
 		case RefOfExprsExprsOffset:
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
@@ -2089,14 +1360,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*FirstOrLastValueExpr).NullTreatmentClause
 		case RefOfFirstOrLastValueExprOverClause:
 			node = node.(*FirstOrLastValueExpr).OverClause
-		case RefOfFlushTableNames:
-			node = node.(*Flush).TableNames
-		case RefOfForeignKeyDefinitionSource:
-			node = node.(*ForeignKeyDefinition).Source
-		case RefOfForeignKeyDefinitionIndexName:
-			node = node.(*ForeignKeyDefinition).IndexName
-		case RefOfForeignKeyDefinitionReferenceDefinition:
-			node = node.(*ForeignKeyDefinition).ReferenceDefinition
 		case RefOfFrameClauseStart:
 			node = node.(*FrameClause).Start
 		case RefOfFrameClauseEnd:
@@ -2111,6 +1374,18 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
 			node = node.(*FuncExpr).Exprs[idx]
+		case RefOfFuncParameterName:
+			node = node.(*FuncParameter).Name
+		case RefOfFuncParameterType:
+			node = node.(*FuncParameter).Type
+		case RefOfFuncParameterDefault:
+			node = node.(*FuncParameter).Default
+		case RefOfFuncReturnsType:
+			node = node.(*FuncReturns).Type
+		case RefOfFuncReturnsTableOffset:
+			idx, bytesRead := path.nextPathOffset()
+			path = path[bytesRead:]
+			node = node.(*FuncReturns).Table[idx]
 		case RefOfGTIDFuncExprSet1:
 			node = node.(*GTIDFuncExpr).Set1
 		case RefOfGTIDFuncExprSet2:
@@ -2193,8 +1468,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*IfStatement).ElseIfBlocks[idx]
 		case RefOfIfStatementElseStatements:
 			node = node.(*IfStatement).ElseStatements
-		case RefOfIndexDefinitionInfo:
-			node = node.(*IndexDefinition).Info
 		case RefOfIndexHintIndexesOffset:
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
@@ -2203,24 +1476,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
 			node = node.(IndexHints)[idx]
-		case RefOfIndexInfoName:
-			node = node.(*IndexInfo).Name
-		case RefOfIndexInfoConstraintName:
-			node = node.(*IndexInfo).ConstraintName
-		case RefOfInsertComments:
-			node = node.(*Insert).Comments
-		case RefOfInsertTable:
-			node = node.(*Insert).Table
-		case RefOfInsertPartitions:
-			node = node.(*Insert).Partitions
-		case RefOfInsertColumns:
-			node = node.(*Insert).Columns
-		case RefOfInsertRows:
-			node = node.(*Insert).Rows
-		case RefOfInsertRowAlias:
-			node = node.(*Insert).RowAlias
-		case RefOfInsertOnDup:
-			node = node.(*Insert).OnDup
 		case RefOfInsertExprStr:
 			node = node.(*InsertExpr).Str
 		case RefOfInsertExprPos:
@@ -2429,10 +1684,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*Min).Arg
 		case RefOfMinOverClause:
 			node = node.(*Min).OverClause
-		case RefOfModifyColumnNewColDefinition:
-			node = node.(*ModifyColumn).NewColDefinition
-		case RefOfModifyColumnAfter:
-			node = node.(*ModifyColumn).After
 		case RefOfMultiLinestringExprLinestringParamsOffset:
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
@@ -2461,8 +1712,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
 			node = node.(NamedWindows)[idx]
-		case RefOfNextvalExpr:
-			node = node.(*Nextval).Expr
 		case RefOfNotExprExpr:
 			node = node.(*NotExpr).Expr
 		case RefOfNtileExprN:
@@ -2471,12 +1720,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*NtileExpr).OverClause
 		case RefOfOffsetOriginal:
 			node = node.(*Offset).Original
-		case OnDupOffset:
-			idx, bytesRead := path.nextPathOffset()
-			path = path[bytesRead:]
-			node = node.(OnDup)[idx]
-		case RefOfOptLikeLikeTable:
-			node = node.(*OptLike).LikeTable
 		case RefOfOrExprLeft:
 			node = node.(*OrExpr).Left
 		case RefOfOrExprRight:
@@ -2487,52 +1730,12 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
 			node = node.(OrderBy)[idx]
-		case RefOfOrderByOptionCols:
-			node = node.(*OrderByOption).Cols
 		case RefOfOverClauseWindowName:
 			node = node.(*OverClause).WindowName
 		case RefOfOverClauseWindowSpec:
 			node = node.(*OverClause).WindowSpec
 		case RefOfParenTableExprExprs:
 			node = node.(*ParenTableExpr).Exprs
-		case RefOfPartitionDefinitionName:
-			node = node.(*PartitionDefinition).Name
-		case RefOfPartitionDefinitionOptions:
-			node = node.(*PartitionDefinition).Options
-		case RefOfPartitionDefinitionOptionsValueRange:
-			node = node.(*PartitionDefinitionOptions).ValueRange
-		case RefOfPartitionDefinitionOptionsComment:
-			node = node.(*PartitionDefinitionOptions).Comment
-		case RefOfPartitionDefinitionOptionsEngine:
-			node = node.(*PartitionDefinitionOptions).Engine
-		case RefOfPartitionDefinitionOptionsDataDirectory:
-			node = node.(*PartitionDefinitionOptions).DataDirectory
-		case RefOfPartitionDefinitionOptionsIndexDirectory:
-			node = node.(*PartitionDefinitionOptions).IndexDirectory
-		case RefOfPartitionDefinitionOptionsSubPartitionDefinitions:
-			node = node.(*PartitionDefinitionOptions).SubPartitionDefinitions
-		case RefOfPartitionOptionColList:
-			node = node.(*PartitionOption).ColList
-		case RefOfPartitionOptionExpr:
-			node = node.(*PartitionOption).Expr
-		case RefOfPartitionOptionSubPartition:
-			node = node.(*PartitionOption).SubPartition
-		case RefOfPartitionOptionDefinitionsOffset:
-			idx, bytesRead := path.nextPathOffset()
-			path = path[bytesRead:]
-			node = node.(*PartitionOption).Definitions[idx]
-		case RefOfPartitionSpecNames:
-			node = node.(*PartitionSpec).Names
-		case RefOfPartitionSpecNumber:
-			node = node.(*PartitionSpec).Number
-		case RefOfPartitionSpecTableName:
-			node = node.(*PartitionSpec).TableName
-		case RefOfPartitionSpecDefinitionsOffset:
-			idx, bytesRead := path.nextPathOffset()
-			path = path[bytesRead:]
-			node = node.(*PartitionSpec).Definitions[idx]
-		case RefOfPartitionValueRangeRange:
-			node = node.(*PartitionValueRange).Range
 		case PartitionsOffset:
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
@@ -2555,26 +1758,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*PolygonPropertyFuncExpr).Polygon
 		case RefOfPolygonPropertyFuncExprPropertyDefArg:
 			node = node.(*PolygonPropertyFuncExpr).PropertyDefArg
-		case RefOfPrepareStmtName:
-			node = node.(*PrepareStmt).Name
-		case RefOfPrepareStmtStatement:
-			node = node.(*PrepareStmt).Statement
-		case RefOfPrepareStmtComments:
-			node = node.(*PrepareStmt).Comments
-		case RefOfProcParameterName:
-			node = node.(*ProcParameter).Name
-		case RefOfProcParameterType:
-			node = node.(*ProcParameter).Type
-		case RefOfReferenceDefinitionReferencedTable:
-			node = node.(*ReferenceDefinition).ReferencedTable
-		case RefOfReferenceDefinitionReferencedColumns:
-			node = node.(*ReferenceDefinition).ReferencedColumns
-		case RefOfReferenceDefinitionMatch:
-			node = node.(*ReferenceDefinition).Match
-		case RefOfReferenceDefinitionOnDelete:
-			node = node.(*ReferenceDefinition).OnDelete
-		case RefOfReferenceDefinitionOnUpdate:
-			node = node.(*ReferenceDefinition).OnUpdate
 		case RefOfRegexpInstrExprExpr:
 			node = node.(*RegexpInstrExpr).Expr
 		case RefOfRegexpInstrExprPattern:
@@ -2615,30 +1798,14 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*RegexpSubstrExpr).Position
 		case RefOfRegexpSubstrExprMatchType:
 			node = node.(*RegexpSubstrExpr).MatchType
-		case RefOfReleaseName:
-			node = node.(*Release).Name
-		case RefOfRenameColumnOldName:
-			node = node.(*RenameColumn).OldName
-		case RefOfRenameColumnNewName:
-			node = node.(*RenameColumn).NewName
-		case RefOfRenameIndexOldName:
-			node = node.(*RenameIndex).OldName
-		case RefOfRenameIndexNewName:
-			node = node.(*RenameIndex).NewName
-		case RefOfRenameTableNameTable:
-			node = node.(*RenameTableName).Table
-		case RefOfRevertMigrationComments:
-			node = node.(*RevertMigration).Comments
+		case RefOfRepeatStatementStatements:
+			node = node.(*RepeatStatement).Statements
+		case RefOfRepeatStatementSearchCondition:
+			node = node.(*RepeatStatement).SearchCondition
+		case RefOfReturnStatementExpr:
+			node = node.(*ReturnStatement).Expr
 		case RootNodeSQLNode:
 			node = node.(RootNode).SQLNode
-		case RefOfRowAliasTableName:
-			node = node.(*RowAlias).TableName
-		case RefOfRowAliasColumns:
-			node = node.(*RowAlias).Columns
-		case RefOfSRollbackName:
-			node = node.(*SRollback).Name
-		case RefOfSavepointName:
-			node = node.(*Savepoint).Name
 		case RefOfSelectWith:
 			node = node.(*Select).With
 		case RefOfSelectFromOffset:
@@ -2671,10 +1838,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
 			node = node.(*SelectInto).VarList[idx]
-		case RefOfSetComments:
-			node = node.(*Set).Comments
-		case RefOfSetExprs:
-			node = node.(*Set).Exprs
 		case RefOfSetExprVar:
 			node = node.(*SetExpr).Var
 		case RefOfSetExprExpr:
@@ -2683,20 +1846,8 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
 			node = node.(SetExprs)[idx]
-		case RefOfShowInternal:
-			node = node.(*Show).Internal
-		case RefOfShowBasicTbl:
-			node = node.(*ShowBasic).Tbl
-		case RefOfShowBasicDbName:
-			node = node.(*ShowBasic).DbName
-		case RefOfShowBasicFilter:
-			node = node.(*ShowBasic).Filter
-		case RefOfShowCreateOp:
-			node = node.(*ShowCreate).Op
-		case RefOfShowFilterFilter:
-			node = node.(*ShowFilter).Filter
-		case RefOfShowMigrationLogsComments:
-			node = node.(*ShowMigrationLogs).Comments
+		case RefOfSetVarStatementExprs:
+			node = node.(*SetVarStatement).Exprs
 		case RefOfSignalCondition:
 			node = node.(*Signal).Condition
 		case RefOfSignalSetValuesOffset:
@@ -2725,32 +1876,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*StdSamp).Arg
 		case RefOfStdSampOverClause:
 			node = node.(*StdSamp).OverClause
-		case RefOfStreamComments:
-			node = node.(*Stream).Comments
-		case RefOfStreamSelectExpr:
-			node = node.(*Stream).SelectExpr
-		case RefOfStreamTable:
-			node = node.(*Stream).Table
-		case RefOfSubPartitionColList:
-			node = node.(*SubPartition).ColList
-		case RefOfSubPartitionExpr:
-			node = node.(*SubPartition).Expr
-		case RefOfSubPartitionDefinitionName:
-			node = node.(*SubPartitionDefinition).Name
-		case RefOfSubPartitionDefinitionOptions:
-			node = node.(*SubPartitionDefinition).Options
-		case RefOfSubPartitionDefinitionOptionsComment:
-			node = node.(*SubPartitionDefinitionOptions).Comment
-		case RefOfSubPartitionDefinitionOptionsEngine:
-			node = node.(*SubPartitionDefinitionOptions).Engine
-		case RefOfSubPartitionDefinitionOptionsDataDirectory:
-			node = node.(*SubPartitionDefinitionOptions).DataDirectory
-		case RefOfSubPartitionDefinitionOptionsIndexDirectory:
-			node = node.(*SubPartitionDefinitionOptions).IndexDirectory
-		case SubPartitionDefinitionsOffset:
-			idx, bytesRead := path.nextPathOffset()
-			path = path[bytesRead:]
-			node = node.(SubPartitionDefinitions)[idx]
 		case RefOfSubquerySelect:
 			node = node.(*Subquery).Select
 		case RefOfSubstrExprName:
@@ -2771,26 +1896,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(TableName).Name
 		case TableNameQualifier:
 			node = node.(TableName).Qualifier
-		case TableNamesOffset:
-			idx, bytesRead := path.nextPathOffset()
-			path = path[bytesRead:]
-			node = node.(TableNames)[idx]
-		case RefOfTableSpecColumnsOffset:
-			idx, bytesRead := path.nextPathOffset()
-			path = path[bytesRead:]
-			node = node.(*TableSpec).Columns[idx]
-		case RefOfTableSpecIndexesOffset:
-			idx, bytesRead := path.nextPathOffset()
-			path = path[bytesRead:]
-			node = node.(*TableSpec).Indexes[idx]
-		case RefOfTableSpecConstraintsOffset:
-			idx, bytesRead := path.nextPathOffset()
-			path = path[bytesRead:]
-			node = node.(*TableSpec).Constraints[idx]
-		case RefOfTableSpecOptions:
-			node = node.(*TableSpec).Options
-		case RefOfTableSpecPartitionOption:
-			node = node.(*TableSpec).PartitionOption
 		case RefOfTimestampDiffExprExpr1:
 			node = node.(*TimestampDiffExpr).Expr1
 		case RefOfTimestampDiffExprExpr2:
@@ -2799,8 +1904,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*TrimFuncExpr).TrimArg
 		case RefOfTrimFuncExprStringArg:
 			node = node.(*TrimFuncExpr).StringArg
-		case RefOfTruncateTableTable:
-			node = node.(*TruncateTable).Table
 		case RefOfUnaryExprExpr:
 			node = node.(*UnaryExpr).Expr
 		case RefOfUnionWith:
@@ -2815,52 +1918,12 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*Union).Limit
 		case RefOfUnionInto:
 			node = node.(*Union).Into
-		case RefOfUpdateWith:
-			node = node.(*Update).With
-		case RefOfUpdateComments:
-			node = node.(*Update).Comments
-		case RefOfUpdateTableExprsOffset:
-			idx, bytesRead := path.nextPathOffset()
-			path = path[bytesRead:]
-			node = node.(*Update).TableExprs[idx]
-		case RefOfUpdateExprs:
-			node = node.(*Update).Exprs
-		case RefOfUpdateWhere:
-			node = node.(*Update).Where
-		case RefOfUpdateOrderBy:
-			node = node.(*Update).OrderBy
-		case RefOfUpdateLimit:
-			node = node.(*Update).Limit
-		case RefOfUpdateExprName:
-			node = node.(*UpdateExpr).Name
-		case RefOfUpdateExprExpr:
-			node = node.(*UpdateExpr).Expr
-		case UpdateExprsOffset:
-			idx, bytesRead := path.nextPathOffset()
-			path = path[bytesRead:]
-			node = node.(UpdateExprs)[idx]
 		case RefOfUpdateXMLExprTarget:
 			node = node.(*UpdateXMLExpr).Target
 		case RefOfUpdateXMLExprXPathExpr:
 			node = node.(*UpdateXMLExpr).XPathExpr
 		case RefOfUpdateXMLExprNewXML:
 			node = node.(*UpdateXMLExpr).NewXML
-		case RefOfUseDBName:
-			node = node.(*Use).DBName
-		case RefOfVExplainStmtStatement:
-			node = node.(*VExplainStmt).Statement
-		case RefOfVExplainStmtComments:
-			node = node.(*VExplainStmt).Comments
-		case RefOfVStreamComments:
-			node = node.(*VStream).Comments
-		case RefOfVStreamSelectExpr:
-			node = node.(*VStream).SelectExpr
-		case RefOfVStreamTable:
-			node = node.(*VStream).Table
-		case RefOfVStreamWhere:
-			node = node.(*VStream).Where
-		case RefOfVStreamLimit:
-			node = node.(*VStream).Limit
 		case ValTupleOffset:
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
@@ -2897,16 +1960,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*Variance).Arg
 		case RefOfVarianceOverClause:
 			node = node.(*Variance).OverClause
-		case VindexParamKey:
-			node = node.(VindexParam).Key
-		case RefOfVindexSpecName:
-			node = node.(*VindexSpec).Name
-		case RefOfVindexSpecType:
-			node = node.(*VindexSpec).Type
-		case RefOfVindexSpecParamsOffset:
-			idx, bytesRead := path.nextPathOffset()
-			path = path[bytesRead:]
-			node = node.(*VindexSpec).Params[idx]
 		case RefOfWeightStringFuncExprExpr:
 			node = node.(*WeightStringFuncExpr).Expr
 		case RefOfWeightStringFuncExprAs:
@@ -2917,6 +1970,10 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*When).Val
 		case RefOfWhereExpr:
 			node = node.(*Where).Expr
+		case RefOfWhileStatementSearchCondition:
+			node = node.(*WhileStatement).SearchCondition
+		case RefOfWhileStatementStatements:
+			node = node.(*WhileStatement).Statements
 		case RefOfWindowDefinitionName:
 			node = node.(*WindowDefinition).Name
 		case RefOfWindowDefinitionWindowSpec:
@@ -2949,8 +2006,6 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*TableName).Name
 		case RefOfTableNameQualifier:
 			node = node.(*TableName).Qualifier
-		case RefOfVindexParamKey:
-			node = node.(*VindexParam).Key
 		case VisitableInner:
 			node = node.(Visitable).VisitThis()
 		default:

@@ -30,27 +30,6 @@ type Encodable interface {
 	EncodeSQL(buf *strings.Builder)
 }
 
-// InsertValues is a custom SQL encoder for the values of
-// an insert statement.
-type InsertValues [][]sqltypes.Value
-
-// EncodeSQL performs the SQL encoding for InsertValues.
-func (iv InsertValues) EncodeSQL(buf *strings.Builder) {
-	for i, rows := range iv {
-		if i != 0 {
-			buf.WriteString(", ")
-		}
-		buf.WriteByte('(')
-		for j, bv := range rows {
-			if j != 0 {
-				buf.WriteString(", ")
-			}
-			bv.EncodeSQL(buf)
-		}
-		buf.WriteByte(')')
-	}
-}
-
 // TupleEqualityList is for generating equality constraints
 // for tables that have composite primary keys.
 type TupleEqualityList struct {

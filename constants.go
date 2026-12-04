@@ -50,73 +50,14 @@ const (
 	UnionAllStr      = "union all"
 	UnionDistinctStr = "union distinct"
 
-	// DDL strings.
-	InsertStr  = "insert"
-	ReplaceStr = "replace"
-
 	// Set.Scope or Show.Scope
 	SessionStr        = "session"
 	GlobalStr         = "global"
 	VitessMetadataStr = "vitess_metadata"
 	VariableStr       = "variable"
 
-	// DDL strings.
-	CreateStr           = "create"
-	AlterStr            = "alter"
-	DeallocateStr       = "deallocate"
-	DropStr             = "drop"
-	RenameStr           = "rename"
-	TruncateStr         = "truncate"
-	FlushStr            = "flush"
-	CreateVindexStr     = "create vindex"
-	DropVindexStr       = "drop vindex"
-	AddVschemaTableStr  = "add vschema table"
-	DropVschemaTableStr = "drop vschema table"
-	AddColVindexStr     = "on table add vindex"
-	DropColVindexStr    = "on table drop vindex"
-	AddSequenceStr      = "add sequence"
-	DropSequenceStr     = "drop sequence"
-	AddAutoIncStr       = "add auto_increment"
-	DropAutoIncStr      = "drop auto_increment"
-
-	// ALTER TABLE ALGORITHM string.
+	// DefaultStr string.
 	DefaultStr = "default"
-	CopyStr    = "copy"
-	InplaceStr = "inplace"
-	InstantStr = "instant"
-
-	// Partition and subpartition type strings
-	HashTypeStr  = "hash"
-	KeyTypeStr   = "key"
-	RangeTypeStr = "range"
-	ListTypeStr  = "list"
-
-	// Partition value range type strings
-	LessThanTypeStr = "less than"
-	InTypeStr       = "in"
-
-	// Online DDL hint
-	OnlineStr = "online"
-
-	// Vindex DDL param to specify the owner of a vindex
-	VindexOwnerStr = "owner"
-
-	// Partition strings
-	ReorganizeStr        = "reorganize partition"
-	AddStr               = "add partition"
-	DiscardStr           = "discard partition"
-	DropPartitionStr     = "drop partition"
-	ImportStr            = "import partition"
-	TruncatePartitionStr = "truncate partition"
-	CoalesceStr          = "coalesce partition"
-	ExchangeStr          = "exchange partition"
-	AnalyzePartitionStr  = "analyze partition"
-	CheckStr             = "check partition"
-	OptimizeStr          = "optimize partition"
-	RebuildStr           = "rebuild partition"
-	RepairStr            = "repair partition"
-	RemoveStr            = "remove partitioning"
-	UpgradeStr           = "upgrade partitioning"
 
 	// JoinTableExpr.Join
 	JoinStr             = "join"
@@ -126,6 +67,17 @@ const (
 	NaturalJoinStr      = "natural join"
 	NaturalLeftJoinStr  = "natural left join"
 	NaturalRightJoinStr = "natural right join"
+
+	HashJoinStr              = "hash_join"
+	LeftHashJoinStr          = "left hash_join"
+	RightHashJoinStr         = "right hash_join"
+	ParallelJoinStr          = "parallel join"
+	ParallelStraightJoinStr  = "parallel straight_join"
+	ParallelLeftJoinStr      = "parallel left join"
+	ParallelRightJoinStr     = "parallel right join"
+	ParallelHashJoinStr      = "parallel hash_join"
+	ParallelLeftHashJoinStr  = "parallel left hash_join"
+	ParallelRightHashJoinStr = "parallel right hash_join"
 
 	// IgnoreStr string.
 	IgnoreStr = "ignore "
@@ -161,9 +113,10 @@ const (
 	RegexpStr        = "regexp"
 	NotRegexpStr     = "not regexp"
 
-	// ProcParameterMode
-	OutStr   = "out"
-	InoutStr = "inout"
+	// FuncParamMode
+	OutStr      = "out"
+	InoutStr    = "inout"
+	VariadicStr = "variadic"
 
 	// SignalConditionName
 	ClassOriginTypeStr       = "class_origin"
@@ -256,7 +209,6 @@ const (
 	// DatabaseOption.Type
 	CharacterSetStr = " character set"
 	CollateStr      = " collate"
-	EncryptionStr   = " encryption"
 
 	// MatchExpr.Option
 	NoOptionStr                              = ""
@@ -278,82 +230,9 @@ const (
 	TransactionIsolationStr = "transaction_isolation"
 	TransactionReadOnlyStr  = "transaction_read_only"
 
-	// Transaction isolation levels
-	ReadUncommittedStr = "read-uncommitted"
-	ReadCommittedStr   = "read-committed"
-	RepeatableReadStr  = "repeatable-read"
-	SerializableStr    = "serializable"
-
-	// Transaction access mode
-	WithConsistentSnapshotStr = "with consistent snapshot"
-	ReadWriteStr              = "read write"
-	ReadOnlyStr               = "read only"
-
-	// Explain formats
-	EmptyStr       = ""
-	TreeStr        = "tree"
-	JSONStr        = "json"
-	TraditionalStr = "traditional"
-	AnalyzeStr     = "analyze"
-	QueriesStr     = "queries"
-	AllVExplainStr = "all"
-	PlanStr        = "plan"
-	TraceStr       = "trace"
-	KeysStr        = "keys"
-
-	// Lock Types
-	ReadStr             = "read"
-	ReadLocalStr        = "read local"
-	WriteStr            = "write"
-	LowPriorityWriteStr = "low_priority write"
-
 	// ShowCommand Types
-	CharsetStr                 = " charset"
-	CollationStr               = " collation"
-	ColumnStr                  = " columns"
-	CreateDbStr                = " create database"
-	CreateEStr                 = " create event"
-	CreateFStr                 = " create function"
-	CreateProcStr              = " create procedure"
-	CreateTblStr               = " create table"
-	CreateTrStr                = " create trigger"
-	CreateVStr                 = " create view"
-	DatabaseStr                = " databases"
-	EnginesStr                 = " engines"
-	FunctionCStr               = " function code"
-	FunctionStr                = " function status"
-	GtidExecGlobalStr          = " global gtid_executed"
-	IndexStr                   = " indexes"
-	OpenTableStr               = " open tables"
-	PluginsStr                 = " plugins"
-	PrivilegeStr               = " privileges"
-	ProcedureCStr              = " procedure code"
-	ProcedureStr               = " procedure status"
-	StatusGlobalStr            = " global status"
-	StatusSessionStr           = " status"
-	TablesStr                  = " tables"
-	TableStatusStr             = " table status"
-	TriggerStr                 = " triggers"
-	VariableGlobalStr          = " global variables"
-	VariableSessionStr         = " variables"
-	VGtidExecGlobalStr         = " global vgtid_executed"
-	KeyspaceStr                = " keyspaces"
-	VitessMigrationsStr        = " vitess_migrations"
-	VitessReplicationStatusStr = " vitess_replication_status"
-	VitessShardsStr            = " vitess_shards"
-	VitessTabletsStr           = " vitess_tablets"
-	VitessTargetStr            = " vitess_target"
-	VitessVariablesStr         = " vitess_metadata variables"
-	VschemaTablesStr           = " vschema tables"
-	VschemaKeyspacesStr        = " vschema keyspaces"
-	VschemaVindexesStr         = " vschema vindexes"
-	WarningsStr                = " warnings"
-
-	// DropKeyType strings
-	PrimaryKeyTypeStr = "primary key"
-	ForeignKeyTypeStr = "foreign key"
-	NormalKeyTypeStr  = "key"
-	CheckKeyTypeStr   = "check"
+	CharsetStr   = " charset"
+	CollationStr = " collation"
 
 	// TrimType strings
 	BothTrimStr     = "both"
@@ -436,12 +315,6 @@ const (
 	WaitForExecutedGTIDSetStr       = "wait_for_executed_gtid_set"
 	WaitUntilSQLThreadAfterGTIDSStr = "wait_until_sql_thread_after_gtids"
 
-	// LockOptionType strings
-	NoneTypeStr      = "none"
-	SharedTypeStr    = "shared"
-	DefaultTypeStr   = "default"
-	ExclusiveTypeStr = "exclusive"
-
 	// GeomeFromWktType strings
 	GeometryFromTextStr           = "st_geometryfromtext"
 	GeometryCollectionFromTextStr = "st_geometrycollectionfromtext"
@@ -503,39 +376,8 @@ const (
 	LongitudeFromHashStr = "st_longfromgeohash"
 	PointFromHashStr     = "st_pointfromgeohash"
 
-	// KillType strings
-	ConnectionStr = "connection"
-	QueryStr      = "query"
-
 	// GroupConcatDefaultSeparator is the default separator for GroupConcatExpr.
 	GroupConcatDefaultSeparator = ","
-)
-
-// Constants for Enum Type - Insert.Action
-const (
-	InsertAct InsertAction = iota
-	ReplaceAct
-)
-
-// Constants for Enum Type - DDL.Action
-const (
-	CreateDDLAction DDLAction = iota
-	AlterDDLAction
-	DropDDLAction
-	RenameDDLAction
-	TruncateDDLAction
-	CreateVindexDDLAction
-	DropVindexDDLAction
-	AddVschemaTableDDLAction
-	DropVschemaTableDDLAction
-	AddColVindexDDLAction
-	DropColVindexDDLAction
-	AddSequenceDDLAction
-	DropSequenceDDLAction
-	AddAutoIncDDLAction
-	DropAutoIncDDLAction
-	RevertDDLAction
-	CreateProcedureAction
 )
 
 // Constants for scope of variables
@@ -798,30 +640,14 @@ const (
 	OrderByForType
 )
 
-// Constant for Enum Type - PartitionSpecAction
+// Constant for Enum Type - FuncParamMode
 const (
-	ReorganizeAction PartitionSpecAction = iota
-	AddAction
-	DiscardAction
-	DropAction
-	ImportAction
-	TruncateAction
-	CoalesceAction
-	ExchangeAction
-	AnalyzeAction
-	CheckAction
-	OptimizeAction
-	RebuildAction
-	RepairAction
-	RemoveAction
-	UpgradeAction
-)
-
-// Constant for Enum Type - ProcParameterMode
-const (
-	InMode ProcParameterMode = iota
-	OutMode
-	InoutMode
+	// DefaultParamMode is a parameter written without a mode keyword.
+	DefaultParamMode FuncParamMode = iota
+	InParamMode
+	OutParamMode
+	InoutParamMode
+	VariadicParamMode
 )
 
 // Constant for Enum Type - SignalConditionName
@@ -840,38 +666,6 @@ const (
 	CursorNameType
 )
 
-// Constant for Enum Type - PartitionByType
-const (
-	HashType PartitionByType = iota
-	KeyType
-	RangeType
-	ListType
-)
-
-// Constant for Enum Type - PartitionValueRangeType
-const (
-	LessThanType PartitionValueRangeType = iota
-	InType
-)
-
-// Constant for Enum Type - ExplainType
-const (
-	EmptyType ExplainType = iota
-	TreeType
-	JSONType
-	TraditionalType
-	AnalyzeType
-)
-
-// Constant for Enum Type - VExplainType
-const (
-	QueriesVExplainType VExplainType = iota
-	PlanVExplainType
-	AllVExplainType
-	TraceVExplainType
-	KeysVExplainType
-)
-
 // Constant for Enum Type - SelectIntoType
 const (
 	IntoOutfile SelectIntoType = iota
@@ -885,127 +679,6 @@ const (
 	ErrorJSONType JtOnResponseType = iota
 	NullJSONType
 	DefaultJSONType
-)
-
-// Constant for Enum Type - DatabaseOptionType
-const (
-	CollateType DatabaseOptionType = iota
-	CharacterSetType
-	EncryptionType
-)
-
-// LockType constants
-const (
-	UnknownLockType LockType = iota
-	Read
-	ReadLocal
-	Write
-	LowPriorityWrite
-)
-
-// ShowCommandType constants
-const (
-	UnknownCommandType ShowCommandType = iota
-	Charset
-	Collation
-	Column
-	CreateDb
-	CreateE
-	CreateF
-	CreateProc
-	CreateTbl
-	CreateTr
-	CreateV
-	Database
-	Engines
-	FunctionC
-	Function
-	GtidExecGlobal
-	Index
-	OpenTable
-	Plugins
-	Privilege
-	ProcedureC
-	Procedure
-	StatusGlobal
-	StatusSession
-	Table
-	TableStatus
-	Trigger
-	VariableGlobal
-	VariableSession
-	VGtidExecGlobal
-	VitessMigrations
-	VitessReplicationStatus
-	VitessShards
-	VitessTablets
-	VitessTarget
-	VitessVariables
-	VschemaTables
-	VschemaKeyspaces
-	VschemaVindexes
-	Warnings
-	Keyspace
-)
-
-// DropKeyType constants
-const (
-	PrimaryKeyType DropKeyType = iota
-	ForeignKeyType
-	NormalKeyType
-	CheckKeyType
-)
-
-// LockOptionType constants
-const (
-	DefaultType LockOptionType = iota
-	NoneType
-	SharedType
-	ExclusiveType
-)
-
-// AlterMigrationType constants
-const (
-	RetryMigrationType AlterMigrationType = iota
-	LaunchMigrationType
-	LaunchAllMigrationType
-	CompleteMigrationType
-	CompleteAllMigrationType
-	PostponeCompleteMigrationType
-	PostponeCompleteAllMigrationType
-	CancelMigrationType
-	CancelAllMigrationType
-	CleanupMigrationType
-	CleanupAllMigrationType
-	ThrottleMigrationType
-	ThrottleAllMigrationType
-	UnthrottleMigrationType
-	UnthrottleAllMigrationType
-	ForceCutOverMigrationType
-	ForceCutOverAllMigrationType
-	SetCutOverThresholdMigrationType
-)
-
-// ColumnStorage constants
-const (
-	VirtualStorage ColumnStorage = iota
-	StoredStorage
-)
-
-// ColumnFormat constants
-const (
-	UnspecifiedFormat ColumnFormat = iota
-	FixedFormat
-	DynamicFormat
-	DefaultFormat
-	CompressedFormat
-)
-
-// Transaction access mode
-const (
-	WithConsistentSnapshot TxAccessMode = iota
-	ReadWrite
-	ReadOnly
 )
 
 // Enum Types of WKT functions
@@ -1124,18 +797,4 @@ const (
 	IntervalDateExprBinaryAddLeft
 	IntervalDateExprBinarySub
 	IntervalDateExprTimestampadd
-)
-
-// Constant for Enum Type - KillType
-const (
-	ConnectionType KillType = iota
-	QueryType
-)
-
-const (
-	IndexTypeDefault IndexType = iota
-	IndexTypePrimary
-	IndexTypeUnique
-	IndexTypeSpatial
-	IndexTypeFullText
 )

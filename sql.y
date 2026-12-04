@@ -34,17 +34,6 @@ func setAllowComments(yylex yyLexer, allow bool) {
   yylex.(*Tokenizer).AllowComments = allow
 }
 
-func setDDL(yylex yyLexer, node Statement) {
-  yylex.(*Tokenizer).partialDDL = node
-}
-
-// skipToEnd forces the lexer to end prematurely. Not all SQL statements
-// are supported by the Parser, thus calling skipToEnd will make the lexer
-// return EOF early.
-func skipToEnd(yylex yyLexer) {
-  yylex.(*Tokenizer).SkipToEnd = true
-}
-
 func markBindVariable(yylex yyLexer, bvar string) {
   yylex.(*Tokenizer).BindVars[bvar] = struct{}{}
 }
@@ -54,37 +43,29 @@ func markBindVariable(yylex yyLexer, bvar string) {
 %union {
   statement       Statement
   statements      []Statement
-  selStmt         SelectStatement
   compoundStatement CompoundStatement
   compoundStatements *CompoundStatements
   tableStmt    TableStatement
   tableExpr       TableExpr
   expr            Expr
   colTuple        ColTuple
-  optVal          Expr
-  constraintInfo  ConstraintInfo
-  alterOption     AlterOption
   empty         struct{}
   LengthScaleOption LengthScaleOption
   tableName     TableName
   identifierCS    IdentifierCS
   str           string
   strs          []string
-  vindexParam   VindexParam
   jsonObjectParam *JSONObjectParam
   identifierCI      IdentifierCI
   joinCondition *JoinCondition
-  databaseOption DatabaseOption
   columnType    *ColumnType
   columnCharset ColumnCharset
 
-  ins           *Insert
   colName       *ColName
   colNames      []*ColName
   indexHint    *IndexHint
   indexHints    IndexHints
   indexHintForType IndexHintForType
-  literal        *Literal
   subquery      *Subquery
   derivedTable  *DerivedTable
   when          *When
@@ -93,46 +74,23 @@ func markBindVariable(yylex yyLexer, bvar string) {
   ctes          []*CommonTableExpr
   order         *Order
   limit         *Limit
-  rowAlias      *RowAlias
 
-  updateExpr    *UpdateExpr
   setExpr       *SetExpr
   convertType   *ConvertType
   aliasedTableName *AliasedTableExpr
-  tableSpec  *TableSpec
-  columnDefinition *ColumnDefinition
-  indexDefinition *IndexDefinition
-  indexInfo     *IndexInfo
-  indexOption   *IndexOption
-  indexColumn   *IndexColumn
-  partDef       *PartitionDefinition
-  partSpec      *PartitionSpec
-  showFilter    *ShowFilter
-  optLike       *OptLike
   selectInto	  *SelectInto
-  createDatabase  *CreateDatabase
-  alterDatabase  *AlterDatabase
-  createTable      *CreateTable
-  createView      *CreateView
-  createProcedure  *CreateProcedure
-  tableAndLockType *TableAndLockType
-  alterTable       *AlterTable
-  tableOption      *TableOption
+  createFunction   *CreateFunction
+  funcParam        *FuncParameter
+  funcParams       []*FuncParameter
+  funcOption       *FuncOption
+  funcOptions      []*FuncOption
   columnTypeOptions *ColumnTypeOptions
-  partitionDefinitionOptions *PartitionDefinitionOptions
-  subPartitionDefinition *SubPartitionDefinition
-  subPartitionDefinitions SubPartitionDefinitions
-  subPartitionDefinitionOptions *SubPartitionDefinitionOptions
-  constraintDefinition *ConstraintDefinition
-  revertMigration *RevertMigration
-  alterMigration  *AlterMigration
   elseIf          *ElseIfBlock
   elseIfs	  []*ElseIfBlock
   trimType        TrimType
   frameClause     *FrameClause
   framePoint 	  *FramePoint
   frameUnitType   FrameUnitType
-  framePointType  FramePointType
   argumentLessWindowExprType ArgumentLessWindowExprType
   windowSpecification *WindowSpecification
   overClause *OverClause
@@ -148,48 +106,25 @@ func markBindVariable(yylex yyLexer, bvar string) {
   namedWindows NamedWindows
 
   whens         []*When
-  columnDefinitions []*ColumnDefinition
-  indexOptions  []*IndexOption
-  indexColumns  []*IndexColumn
-  databaseOptions []DatabaseOption
-  tableAndLockTypes TableAndLockTypes
-  renameTablePairs []*RenameTablePair
-  alterOptions	   []AlterOption
-  vindexParams  []VindexParam
   jsonObjectParams []*JSONObjectParam
-  procParam  *ProcParameter
-  procParams []*ProcParameter
   handlerAction HandlerAction
   handlerCondition HandlerCondition
   handlerConditions []HandlerCondition
   signalSet *SignalSet
   signalSets []*SignalSet
   signalConditionName SignalConditionName
-  partDefs      []*PartitionDefinition
-  partitionValueRange	*PartitionValueRange
-  partitionEngine *PartitionEngine
-  partSpecs     []*PartitionSpec
   selectExpr    SelectExpr
   columns       Columns
   partitions    Partitions
   tableExprs    TableExprs
-  tableNames    TableNames
   exprs         []Expr
   values        Values
   valTuple      ValTuple
   orderBy       OrderBy
-  updateExprs   UpdateExprs
   setExprs      SetExprs
   selectExprs   *SelectExprs
-  tableOptions  TableOptions
-  starExpr      StarExpr
   groupBy	*GroupBy
 
-  colKeyOpt     ColumnKeyOption
-  referenceAction ReferenceAction
-  procParamMode ProcParameterMode
-  matchAction MatchAction
-  insertAction InsertAction
   scope 	Scope
   lock 		Lock
   joinType  	JoinType
@@ -197,29 +132,15 @@ func markBindVariable(yylex yyLexer, bvar string) {
   isExprOperator IsExprOperator
   matchExprOption MatchExprOption
   orderDirection  OrderDirection
-  explainType 	  ExplainType
-  vexplainType 	  VExplainType
   intervalType	  IntervalType
-  lockType LockType
-  referenceDefinition *ReferenceDefinition
-  txAccessModes []TxAccessMode
-  txAccessMode TxAccessMode
-  killType KillType
 
-  columnStorage ColumnStorage
-  columnFormat ColumnFormat
 
   boolean bool
   boolVal BoolVal
-  ignore Ignore
-  partitionOption *PartitionOption
-  subPartition  *SubPartition
-  partitionByType PartitionByType
   definer 	*Definer
   integer 	int
   intPtr *int
 
-  JSONTableExpr	*JSONTableExpr
   jtColumnDefinition *JtColumnDefinition
   jtColumnList	[]*JtColumnDefinition
   jtOnResponse	*JtOnResponse
@@ -425,6 +346,9 @@ func markBindVariable(yylex yyLexer, bvar string) {
 %token <str> RANDOM REFERENCE REQUIRE_ROW_FORMAT RESOURCE RESPECT RESTART RETAIN REUSE ROLE SECONDARY SECONDARY_ENGINE SECONDARY_ENGINE_ATTRIBUTE SECONDARY_LOAD SECONDARY_UNLOAD SIMPLE SKIP
 %token <str> SOURCE_COMPRESSION_ALGORITHMS SOURCE_PUBLIC_KEY_PATH SOURCE_TLS_CIPHERSUITES SOURCE_ZSTD_COMPRESSION_LEVEL SRID
 %token <str> THREAD_PRIORITY TIES UNBOUNDED VCPU VISIBLE RETURNING
+
+// Routine (CREATE FUNCTION) tokens
+%token <str> RETURN RETURNS DETERMINISTIC CONTAINS READS MODIFIES WHILE REPEAT UNTIL
 %token <str> MANUAL PARALLEL QUALIFY TABLESAMPLE
 %token <str> OUT INOUT
 
@@ -453,49 +377,36 @@ func markBindVariable(yylex yyLexer, bvar string) {
 // Partitions tokens
 %token <str> PARTITIONS LINEAR RANGE LIST SUBPARTITION SUBPARTITIONS HASH
 
-%type <partitionByType> range_or_list
-%type <integer> partitions_opt algorithm_opt subpartitions_opt partition_max_rows partition_min_rows
 %type <statements> multiple_commands
-%type <statement> command command_opt kill_statement comment_command_opt
-%type <statement> explain_statement explainable_statement vexplain_statement
-%type <statement> prepare_statement execute_statement deallocate_statement
-%type <statement> stream_statement vstream_statement insert_statement update_statement delete_statement set_statement set_transaction_statement
-%type <statement> create_statement alter_statement rename_statement drop_statement truncate_statement flush_statement do_statement
+%type <statement> command command_opt comment_command_opt
+
 %type <tableStmt> select_statement select_stmt_with_into query_expression_parens query_expression query_expression_body query_primary values_statement
-%type <with> with_clause_opt with_clause
+%type <with> with_clause
 %type <cte> common_table_expr
 %type <ctes> with_list
-%type <renameTablePairs> rename_list
-%type <createTable> create_table_prefix
-%type <createProcedure> create_procedure
-%type <createView> create_view_prefix
-%type <alterTable> alter_table_prefix
-%type <alterOption> alter_option alter_commands_modifier lock_index algorithm_index
-%type <alterOptions> alter_options alter_commands_list alter_commands_modifier_list algorithm_lock_opt
-%type <alterTable> create_index_prefix
-%type <createDatabase> create_database_prefix
-%type <alterDatabase> alter_database_prefix
+
+%type <createFunction> create_function_statement
+%type <compoundStatement> routine_body
+%type <funcParam> func_param
+%type <funcParams> func_params_list_opt func_params_list
+%type <funcOption> func_characteristic
+%type <funcOptions> func_characteristics_opt func_characteristics
+
 %type <handlerAction> handler_action
 %type <handlerConditions> condition_value_list
 %type <handlerCondition> condition_value error_condition_value sqlstate_condition_value condition_name signal_condition_value
 %type <signalSets> signal_set_list_opt signal_set_list
 %type <signalSet> signal_set
 %type <signalConditionName> condition_information_item_name
-%type <databaseOption> collate character_set encryption
-%type <databaseOptions> create_options create_options_opt
-%type <boolean> default_optional first_opt linear_opt jt_exists_opt jt_path_opt partition_storage_opt
-%type <compoundStatement> compound_statement compound_statement_without_semicolon compound_statement_with_semicolon
+
+%type <boolean> jt_exists_opt jt_path_opt
+%type <compoundStatement> compound_statement_without_semicolon compound_statement_with_semicolon
 %type <compoundStatements> compound_statement_list_opt compound_statement_list else_opt
 %type <elseIf> elseif_expression
 %type <elseIfs> elseif_list elseif_list_opt
-%type <statement> analyze_statement show_statement use_statement purge_statement other_statement
-%type <statement> begin_statement commit_statement rollback_statement savepoint_statement release_statement load_statement
-%type <statement> lock_statement unlock_statement call_statement
-%type <statement> revert_statement
+
 %type <strs> comment_opt comment_list
-%type <str> wild_opt check_option_opt cascade_or_local_opt restrict_or_cascade_opt
-%type <explainType> explain_format_opt
-%type <vexplainType> vexplain_type_opt
+
 %type <trimType> trim_type
 %type <frameUnitType> frame_units
 %type <argumentLessWindowExprType> argument_less_window_expr_type
@@ -514,23 +425,16 @@ func markBindVariable(yylex yyLexer, bvar string) {
 %type <windowDefinitions> window_definition_list
 %type <namedWindow> named_window
 %type <namedWindows> named_windows_list named_windows_list_opt
-%type <insertAction> insert_or_replace
-%type <str> explain_synonyms
-%type <partitionOption> partitions_options_opt partitions_options_beginning
-%type <partitionDefinitionOptions> partition_definition_attribute_list_opt
-%type <subPartition> subpartition_opt
-%type <subPartitionDefinition> subpartition_definition
-%type <subPartitionDefinitions> subpartition_definition_list subpartition_definition_list_with_brackets
-%type <subPartitionDefinitionOptions> subpartition_definition_attribute_list_opt
+
 %type <intervalType> interval timestampadd_interval
-%type <str> cache_opt separator_opt flush_option for_channel_opt maxvalue
+%type <str> separator_opt
 %type <matchExprOption> match_option
-%type <boolean> distinct_opt union_op replace local_opt
+%type <boolean> distinct_opt union_op
 %type <selectExprs> select_expression_list
 %type <selectExpr> select_expression
-%type <strs> select_options select_options_opt flush_option_list
-%type <str> select_option algorithm_view_opt algorithm_view security_view security_view_opt
-%type <str> generated_always_opt user_username address_opt value_opt
+%type <strs> select_options select_options_opt
+%type <str> select_option
+%type <str> user_username address_opt value_opt
 %type <definer> definer_opt definer user
 %type <expr> expression signed_literal signed_literal_or_null null_as_literal now_or_signed_literal signed_literal bit_expr regular_expressions xml_expressions
 %type <expr> simple_expr literal NUM_literal text_start text_literal text_literal_or_arg bool_pri literal_or_null now predicate tuple_expression null_int_variable_arg performance_schema_function_expressions gtid_function_expressions
@@ -540,10 +444,10 @@ func markBindVariable(yylex yyLexer, bvar string) {
 %type <jtColumnList> jt_columns_clause columns_list
 %type <jtOnResponse> on_error on_empty json_on_response
 %type <joinCondition> join_condition join_condition_opt on_expression_opt
-%type <tableNames> table_name_list delete_table_list view_name_list
+
 %type <joinType> inner_join outer_join straight_join natural_join
 %type <str> into_clause_opt
-%type <tableName> table_name into_table_name delete_table_name
+%type <tableName> table_name
 %type <aliasedTableName> aliased_table_name
 %type <indexHint> index_hint
 %type <indexHintForType> index_hint_for_opt
@@ -551,17 +455,16 @@ func markBindVariable(yylex yyLexer, bvar string) {
 %type <expr> where_expression_opt
 %type <boolVal> boolean_value
 %type <comparisonExprOperator> compare any_all_compare
-%type <ins> insert_data
-%type <expr> num_val
+
 %type <expr> function_call_keyword function_call_nonkeyword function_call_generic function_call_conflict
 %type <isExprOperator> is_suffix
 %type <colTuple> col_tuple
 %type <exprs> expression_list expression_list_opt window_partition_clause_opt
-%type <values> row_tuple_list val_tuple_list
-%type <valTuple> val_tuple row_tuple val_tuple_or_empty row_tuple_or_empty val_or_row_tuple
+%type <values> row_tuple_list
+%type <valTuple> val_tuple row_tuple row_tuple_or_empty val_or_row_tuple
 %type <subquery> subquery
 %type <derivedTable> derived_table
-%type <colName> column_name after_opt
+%type <colName> column_name
 %type <expr> column_name_or_offset
 %type <colNames> column_names column_names_opt_paren
 %type <whens> when_expression_list
@@ -574,97 +477,57 @@ func markBindVariable(yylex yyLexer, bvar string) {
 %type <orderDirection> asc_desc_opt
 %type <limit> limit_opt limit_clause
 %type <selectInto> into_clause
-%type <columnTypeOptions> column_attribute_list_opt generated_column_attribute_list_opt column_type_default_opt
+%type <columnTypeOptions> column_type_default_opt
 %type <str> header_opt export_options manifest_opt overwrite_opt format_opt optionally_opt regexp_symbol
 %type <str> fields_opts fields_opt_list fields_opt lines_opts lines_opt lines_opt_list
 %type <lock> locking_clause
-%type <columns> ins_column_list column_list column_list_opt column_list_empty index_list
+%type <columns> column_list column_list_opt index_list
 %type <variable> variable_expr set_variable user_defined_variable into_var
-%type <variables> at_id_list execute_statement_list_opt into_var_list
-%type <partitions> opt_partition_clause partition_list
-%type <updateExprs> on_dup_opt
-%type <updateExprs> update_list
-%type <setExprs> set_list transaction_chars
-%type <setExpr> set_expression transaction_char
-%type <str> charset_or_character_set charset_or_character_set_or_names isolation_level
-%type <updateExpr> update_expression
-%type <str> for_from from_or_on
-%type <str> default_opt value_or_values
-%type <ignore> ignore_opt
-%type <str> columns_or_fields extended_opt storage_opt
-%type <showFilter> like_or_where_opt like_opt
-%type <boolean> exists_opt not_exists_opt enforced enforced_opt temp_opt full_opt
-%type <empty> to_opt for_opt
+%type <variables> into_var_list
+%type <partitions> partition_list
+
+%type <setExprs> set_list
+%type <setExpr> set_expression
+%type <str> charset_or_character_set charset_or_character_set_or_names
+
+%type <str> default_opt
+
+%type <str> columns_or_fields
+
+%type <boolean> not_exists_opt
+
 %type <str> reserved_keyword non_reserved_keyword
 %type <identifierCI> sql_id sql_id_opt reserved_sql_id col_alias as_ci_opt
 %type <expr> charset_value
-%type <identifierCS> table_id reserved_table_id table_alias as_opt_id table_id_opt from_database_opt use_table_name
-%type <rowAlias> row_alias_opt
-%type <empty> as_opt work_opt savepoint_opt
-%type <empty> skip_to_end ddl_skip_to_end
+%type <identifierCS> table_id reserved_table_id table_alias as_opt_id
+
+%type <empty> as_opt
+
 %type <str> charset
 %type <scope> set_session_or_global
 %type <convertType> convert_type returning_type_opt convert_type_weight_string
 %type <boolean> array_opt rollup_opt
 %type <columnType> column_type
 %type <columnType> int_type decimal_type numeric_type time_type char_type spatial_type
-%type <literal> partition_comment partition_data_directory partition_index_directory
+
 %type <intPtr> length_opt
 %type <integer> func_datetime_precision
 %type <columnCharset> charset_opt
 %type <str> collate_opt
 %type <boolean> binary_opt
 %type <LengthScaleOption> double_length_opt float_length_opt decimal_length_opt
-%type <boolean> unsigned_opt zero_fill_opt without_valid_opt
+%type <boolean> unsigned_opt zero_fill_opt
 %type <strs> enum_values
-%type <columnDefinition> column_definition
-%type <columnDefinitions> column_definition_list
-%type <indexDefinition> index_definition
-%type <constraintDefinition> constraint_definition check_constraint_definition
-%type <str> index_or_key index_symbols from_or_in index_or_key_opt
-%type <str> name_opt constraint_name_opt
-%type <str> equal_opt partition_tablespace_name
-%type <tableSpec> table_spec table_column_list
-%type <optLike> create_like
-%type <str> table_opt_value
-%type <tableOption> table_option
-%type <tableOptions> table_option_list table_option_list_opt space_separated_table_option_list
-%type <indexInfo> index_info
-%type <indexColumn> index_column
-%type <indexColumns> index_column_list
-%type <indexOption> index_option using_index_type
-%type <indexOptions> index_option_list index_option_list_opt using_opt
-%type <constraintInfo> constraint_info check_constraint_info
-%type <partDefs> partition_definitions partition_definitions_opt
-%type <partDef> partition_definition partition_name
-%type <partitionValueRange> partition_value_range
-%type <partitionEngine> partition_engine
-%type <partSpec> partition_operation
-%type <procParam> proc_param
-%type <procParamMode> proc_param_mode
-%type <procParams> proc_params_list proc_params_list_opt
-%type <vindexParam> vindex_param
-%type <vindexParams> vindex_param_list vindex_params_opt
+
+%type <str> index_or_key
+
 %type <jsonObjectParam> json_object_param
 %type <jsonObjectParams> json_object_param_list json_object_param_opt
-%type <identifierCI> ci_identifier vindex_type vindex_type_opt
-%type <str> database_or_schema column_opt insert_method_options row_format_options
-%type <referenceAction> fk_reference_action fk_on_delete fk_on_update
-%type <matchAction> fk_match fk_match_opt fk_match_action
-%type <tableAndLockTypes> lock_table_list
-%type <tableAndLockType> lock_table
-%type <lockType> lock_type
-%type <empty> session_or_local_opt
-%type <columnStorage> column_storage
-%type <columnFormat> column_format
-%type <colKeyOpt> keys
-%type <referenceDefinition> reference_definition reference_definition_opt
+%type <identifierCI> ci_identifier
+
 %type <str> underscore_charsets
-%type <str> expire_opt null_or_unknown
-%type <literal> ratio_opt
-%type <txAccessModes> tx_chacteristics_opt tx_chars
-%type <txAccessMode> tx_char
-%type <killType> kill_type_opt
+%type <str> null_or_unknown
+
 %start parse
 
 %%
@@ -715,46 +578,35 @@ command:
   {
     $$ = $1
   }
-| stream_statement
-| vstream_statement
-| insert_statement
-| update_statement
-| delete_statement
-| set_statement
-| set_transaction_statement
-| create_statement
-| alter_statement
-| rename_statement
-| drop_statement
-| truncate_statement
-| analyze_statement
-| purge_statement
-| show_statement
-| use_statement
-| begin_statement
-| commit_statement
-| rollback_statement
-| savepoint_statement
-| release_statement
-| explain_statement
-| vexplain_statement
-| other_statement
-| flush_statement
-| do_statement
-| load_statement
-| lock_statement
-| unlock_statement
-| call_statement
-| revert_statement
-| prepare_statement
-| execute_statement
-| deallocate_statement
-| kill_statement
+| create_function_statement
+  {
+    $$ = $1
+  }
 
 compound_statement_without_semicolon:
-  command
+  select_statement
   {
     $$ = &SingleStatement{Statement: $1}
+  }
+| select_stmt_with_into
+  {
+    $$ = &SingleStatement{Statement: $1}
+  }
+| RETURN expression
+  {
+    $$ = &ReturnStatement{Expr: $2}
+  }
+| SET set_list
+  {
+    $$ = &SetVarStatement{Exprs: $2}
+  }
+| WHILE expression DO compound_statement_list END WHILE
+  {
+    $$ = &WhileStatement{SearchCondition: $2, Statements: $4}
+  }
+| REPEAT compound_statement_list UNTIL expression END REPEAT
+  {
+    $$ = &RepeatStatement{Statements: $2, SearchCondition: $4}
   }
 | BEGIN compound_statement_list_opt END
   {
@@ -949,10 +801,6 @@ compound_statement_with_semicolon:
     $$ = $1
   }
 
-compound_statement:
-  compound_statement_without_semicolon
-| compound_statement_with_semicolon
-
 compound_statement_list_opt:
   {
     $$ = nil
@@ -1029,18 +877,6 @@ variable_expr:
     $$ = NewVariableExpression(string($1), DoubleAt)
   }
 
-do_statement:
-  DO expression_list
-  {
-    $$ = &OtherAdmin{}
-  }
-
-load_statement:
-  LOAD DATA skip_to_end
-  {
-    $$ = &Load{}
-  }
-
 with_clause:
   WITH with_list
   {
@@ -1050,15 +886,6 @@ with_clause:
   {
     $$ = &With{CTEs: $3, Recursive: true}
   }
-
-with_clause_opt:
-  {
-    $$ = nil
-  }
- | with_clause
- {
-    $$ = $1
- }
 
 with_list:
   with_list ',' common_table_expr
@@ -1083,11 +910,6 @@ query_expression_parens:
   }
 | openb query_expression closeb
   {
-    $$ = $2
-  }
-| openb query_expression locking_clause closeb
-  {
-    setLockIfPossible(yylex, $2, $3)
     $$ = $2
   }
 
@@ -1149,10 +971,6 @@ query_expression:
   {
     $2.SetWith($1)
   }
-| SELECT comment_opt cache_opt NEXT num_val for_from table_name
-  {
-    $$ = NewSelect(Comments($2), &SelectExprs{Exprs: []SelectExpr{&Nextval{Expr: $5}}}, []string{$3}/*options*/, nil, TableExprs{&AliasedTableExpr{Expr: $7}}, nil/*where*/, nil/*groupBy*/, nil/*having*/, nil)
-  }
 
 query_expression_body:
  query_primary
@@ -1177,20 +995,11 @@ query_expression_body:
   }
 
 select_statement:
-query_expression
+  query_expression
   {
-    $$ = $1
-  }
-| query_expression locking_clause
-  {
-    setLockIfPossible(yylex, $1, $2)
     $$ = $1
   }
 | query_expression_parens
-  {
-    $$ = $1
-  }
-| select_stmt_with_into
   {
     $$ = $1
   }
@@ -1233,23 +1042,12 @@ values_statement:
     $$ = &ValuesStatement{Comments: Comments($2).Parsed(), Rows: $3}
   }
 
-stream_statement:
-  STREAM comment_opt select_expression FROM table_name
-  {
-    $$ = &Stream{Comments: Comments($2).Parsed(), SelectExpr: $3, Table: $5}
-  }
-
-vstream_statement:
-  VSTREAM comment_opt select_expression FROM table_name where_expression_opt limit_opt
-  {
-    $$ = &VStream{Comments: Comments($2).Parsed(), SelectExpr: $3, Table: $5, Where: NewWhere(WhereClause, $6), Limit: $7}
-  }
-
 // query_primary is an unparenthesized SELECT with no order by clause or beyond.
 query_primary:
 //  1         2            3              4                    5             6                7           8            9           10
   SELECT comment_opt select_options_opt select_expression_list into_clause from_opt where_expression_opt group_by_opt having_opt named_windows_list_opt
   {
+    // SELECT ... INTO is only accepted inside a CREATE FUNCTION body; see validateStatement.
     $$ = NewSelect(Comments($2), $4/*SelectExprs*/, $3/*options*/, $5/*into*/, $6/*from*/, NewWhere(WhereClause, $7), $8, NewWhere(HavingClause, $9), $10)
   }
 | SELECT comment_opt select_options_opt select_expression_list from_opt where_expression_opt group_by_opt having_opt named_windows_list_opt
@@ -1259,113 +1057,6 @@ query_primary:
 | values_statement
   {
     $$ = $1
-  }
-
-insert_statement:
-  insert_or_replace comment_opt ignore_opt into_table_name opt_partition_clause insert_data on_dup_opt
-  {
-    // insert_data returns a *Insert pre-filled with Columns & Values
-    ins := $6
-    ins.Action = $1
-    ins.Comments = Comments($2).Parsed()
-    ins.Ignore = $3
-    ins.Table = getAliasedTableExprFromTableName($4)
-    ins.Partitions = $5
-    ins.OnDup = OnDup($7)
-    $$ = ins
-  }
-| insert_or_replace comment_opt ignore_opt into_table_name opt_partition_clause SET update_list on_dup_opt
-  {
-    cols := make(Columns, 0, len($7))
-    vals := make(ValTuple, 0, len($8))
-    for _, updateList := range $7 {
-      cols = append(cols, updateList.Name.Name)
-      vals = append(vals, updateList.Expr)
-    }
-    $$ = &Insert{Action: $1, Comments: Comments($2).Parsed(), Ignore: $3, Table: getAliasedTableExprFromTableName($4), Partitions: $5, Columns: cols, Rows: Values{vals}, OnDup: OnDup($8)}
-  }
-
-insert_or_replace:
-  INSERT
-  {
-    $$ = InsertAct
-  }
-| REPLACE
-  {
-    $$ = ReplaceAct
-  }
-
-update_statement:
-  with_clause_opt UPDATE comment_opt ignore_opt table_references SET update_list where_expression_opt order_by_opt limit_opt
-  {
-    $$ = &Update{With: $1, Comments: Comments($3).Parsed(), Ignore: $4, TableExprs: $5, Exprs: $7, Where: NewWhere(WhereClause, $8), OrderBy: $9, Limit: $10}
-  }
-
-delete_statement:
-  with_clause_opt DELETE comment_opt ignore_opt FROM table_name as_opt_id opt_partition_clause where_expression_opt order_by_opt limit_opt
-  {
-    $$ = &Delete{With: $1, Comments: Comments($3).Parsed(), Ignore: $4, TableExprs: TableExprs{&AliasedTableExpr{Expr:$6, As: $7}}, Partitions: $8, Where: NewWhere(WhereClause, $9), OrderBy: $10, Limit: $11}
-  }
-| with_clause_opt DELETE comment_opt ignore_opt FROM table_name_list USING table_references where_expression_opt
-  {
-    $$ = &Delete{With: $1, Comments: Comments($3).Parsed(), Ignore: $4, Targets: $6, TableExprs: $8, Where: NewWhere(WhereClause, $9)}
-  }
-| with_clause_opt DELETE comment_opt ignore_opt table_name_list from_or_using table_references where_expression_opt
-  {
-    $$ = &Delete{With: $1, Comments: Comments($3).Parsed(), Ignore: $4, Targets: $5, TableExprs: $7, Where: NewWhere(WhereClause, $8)}
-  }
-| with_clause_opt DELETE comment_opt ignore_opt delete_table_list from_or_using table_references where_expression_opt
-  {
-    $$ = &Delete{With: $1, Comments: Comments($3).Parsed(), Ignore: $4, Targets: $5, TableExprs: $7, Where: NewWhere(WhereClause, $8)}
-  }
-
-from_or_using:
-  FROM {}
-| USING {}
-
-view_name_list:
-  table_name
-  {
-    $$ = TableNames{$1}
-  }
-| view_name_list ',' table_name
-  {
-    $$ = append($$, $3)
-  }
-
-table_name_list:
-  table_name
-  {
-    $$ = TableNames{$1}
-  }
-| table_name_list ',' table_name
-  {
-    $$ = append($$, $3)
-  }
-
-delete_table_list:
-  delete_table_name
-  {
-    $$ = TableNames{$1}
-  }
-| delete_table_list ',' delete_table_name
-  {
-    $$ = append($$, $3)
-  }
-
-opt_partition_clause:
-  {
-    $$ = nil
-  }
-| PARTITION openb partition_list closeb
-  {
-    $$ = $3
-  }
-
-set_statement:
-  SET comment_opt set_list
-  {
-    $$ = NewSetStatement(Comments($2).Parsed(), $3)
   }
 
 set_list:
@@ -1410,58 +1101,6 @@ set_variable:
     $$ = NewSetVariable(string($2), $1)
   }
 
-set_transaction_statement:
-  SET comment_opt set_session_or_global TRANSACTION transaction_chars
-  {
-    $$ = NewSetStatement(Comments($2).Parsed(), UpdateSetExprsScope($5, $3))
-  }
-| SET comment_opt TRANSACTION transaction_chars
-  {
-    $$ = NewSetStatement(Comments($2).Parsed(), $4)
-  }
-
-transaction_chars:
-  transaction_char
-  {
-    $$ = SetExprs{$1}
-  }
-| transaction_chars ',' transaction_char
-  {
-    $$ = append($1, $3)
-  }
-
-transaction_char:
-  ISOLATION LEVEL isolation_level
-  {
-    $$ = &SetExpr{Var: NewSetVariable(TransactionIsolationStr, NextTxScope), Expr: NewStrLiteral($3)}
-  }
-| READ WRITE
-  {
-    $$ = &SetExpr{Var: NewSetVariable(TransactionReadOnlyStr, NextTxScope), Expr: NewStrLiteral("off")}
-  }
-| READ ONLY
-  {
-    $$ = &SetExpr{Var: NewSetVariable(TransactionReadOnlyStr, NextTxScope), Expr: NewStrLiteral("on")}
-  }
-
-isolation_level:
-  REPEATABLE READ
-  {
-    $$ = RepeatableReadStr
-  }
-| READ COMMITTED
-  {
-    $$ = ReadCommittedStr
-  }
-| READ UNCOMMITTED
-  {
-    $$ = ReadUncommittedStr
-  }
-| SERIALIZABLE
-  {
-    $$ = SerializableStr
-  }
-
 set_session_or_global:
   SESSION
   {
@@ -1474,95 +1113,6 @@ set_session_or_global:
 | GLOBAL
   {
     $$ = GlobalScope
-  }
-
-create_statement:
-  create_table_prefix table_spec
-  {
-    $1.TableSpec = $2
-    $1.FullyParsed = true
-    $$ = $1
-  }
-| create_table_prefix create_like
-  {
-    // Create table [name] like [name]
-    $1.OptLike = $2
-    $1.FullyParsed = true
-    $$ = $1
-  }
-| create_procedure
-  {
-    $$ = $1
-  }
-| create_index_prefix '(' index_column_list ')' index_option_list_opt algorithm_lock_opt
-  {
-    indexDef := $1.AlterOptions[0].(*AddIndexDefinition).IndexDefinition
-    indexDef.Columns = $3
-    indexDef.Options = append(indexDef.Options,$5...)
-    $1.AlterOptions = append($1.AlterOptions,$6...)
-    $1.FullyParsed = true
-    $$ = $1
-  }
-| create_view_prefix column_list_opt AS select_statement check_option_opt
-  {
-    $1.Columns = $2
-    $1.Select = $4
-    $1.CheckOption = $5
-    $$ = $1
-  }
-| create_database_prefix create_options_opt
-  {
-    $1.FullyParsed = true
-    $1.CreateOptions = $2
-    $$ = $1
-  }
-
-replace:
-  OR REPLACE
-  {
-    $$ = true
-  }
-
-vindex_type_opt:
-  {
-    $$ = NewIdentifierCI("")
-  }
-| USING vindex_type
-  {
-    $$ = $2
-  }
-
-vindex_type:
-  sql_id
-  {
-    $$ = $1
-  }
-
-vindex_params_opt:
-  {
-    var v []VindexParam
-    $$ = v
-  }
-| WITH vindex_param_list
-  {
-    $$ = $2
-  }
-
-vindex_param_list:
-  vindex_param
-  {
-    $$ = make([]VindexParam, 0, 4)
-    $$ = append($$, $1)
-  }
-| vindex_param_list ',' vindex_param
-  {
-    $$ = append($$, $3)
-  }
-
-vindex_param:
-  reserved_sql_id '=' table_opt_value
-  {
-    $$ = VindexParam{Key: $1, Val: $3}
   }
 
 json_object_param_opt:
@@ -1590,416 +1140,120 @@ json_object_param:
     $$ = &JSONObjectParam{Key:$1, Value:$3}
   }
 
-create_procedure:
-  CREATE comment_opt definer_opt PROCEDURE not_exists_opt table_name openb proc_params_list_opt closeb compound_statement
+create_function_statement:
+  CREATE comment_opt definer_opt FUNCTION not_exists_opt table_name openb func_params_list_opt closeb RETURNS column_type func_characteristics_opt routine_body
   {
-    $$ = &CreateProcedure{Comments: Comments($2).Parsed(), Name: $6, IfNotExists: $5, Definer: $3, Params: $8, Body: $10}
+    $$ = &CreateFunction{Comments: Comments($2).Parsed(), Definer: $3, IfNotExists: $5, Name: $6, Params: $8, Returns: &FuncReturns{Type: $11}, Options: $12, Body: $13}
   }
 
-create_table_prefix:
-  CREATE comment_opt temp_opt TABLE not_exists_opt table_name
+// A function body is a single routine statement. MySQL only allows a
+// result-set free body, so the top level must start with a keyword.
+routine_body:
+  RETURN expression
   {
-    $$ = &CreateTable{Comments: Comments($2).Parsed(), Table: $6, IfNotExists: $5, Temp: $3}
-    setDDL(yylex, $$)
+    $$ = &ReturnStatement{Expr: $2}
+  }
+| BEGIN compound_statement_list_opt END
+  {
+    $$ = &BeginEndStatement{Statements: $2}
+  }
+| IF expression THEN compound_statement_list elseif_list_opt else_opt END IF
+  {
+    $$ = &IfStatement{SearchCondition: $2, ThenStatements: $4, ElseIfBlocks: $5, ElseStatements: $6}
+  }
+| WHILE expression DO compound_statement_list END WHILE
+  {
+    $$ = &WhileStatement{SearchCondition: $2, Statements: $4}
+  }
+| REPEAT compound_statement_list UNTIL expression END REPEAT
+  {
+    $$ = &RepeatStatement{Statements: $2, SearchCondition: $4}
   }
 
-// We have to split the create_view_prefix into multiple elements
-// instead of using a signle replace_opt algorith_view_opt definer_opt
-// because that causes a shift reduce conflict on seeing a definer after having
-// seen CREATE with CREATE PROCEDURE. To conflict arises because the parser
-// doesn't know if it should reduce both replace_opt and algorithm_view_opt or not
-// and since it only has 1 token lookahead, it can't make that decision.
-// We have to therefore split the cases into multiple elements to resolve the conflict.
-// We now explicitly have cases where replace is defined, and a case where explicitly
-// algorithm for the view is defined.
-create_view_prefix:
-  CREATE comment_opt definer_opt security_view_opt VIEW table_name
-  {
-    $$ = &CreateView{ViewName: $6, Comments: Comments($2).Parsed(), Definer: $3 ,Security:$4}
-  }
-| CREATE comment_opt replace algorithm_view_opt definer_opt security_view_opt VIEW table_name
-  {
-    $$ = &CreateView{ViewName: $8, Comments: Comments($2).Parsed(), IsReplace:$3, Algorithm:$4, Definer: $5 ,Security:$6}
-  }
-| CREATE comment_opt algorithm_view definer_opt security_view_opt VIEW table_name
-  {
-    $$ = &CreateView{ViewName: $7, Comments: Comments($2).Parsed(), Algorithm:$3, Definer: $4 ,Security:$5}
-  }
-
-
-alter_table_prefix:
-  ALTER comment_opt TABLE table_name
-  {
-    $$ = &AlterTable{Comments: Comments($2).Parsed(), Table: $4}
-    setDDL(yylex, $$)
-  }
-
-create_index_prefix:
-  CREATE comment_opt INDEX sql_id using_opt ON table_name
-  {
-    $$ = &AlterTable{Comments: Comments($2).Parsed(), Table: $7, AlterOptions: []AlterOption{&AddIndexDefinition{IndexDefinition:&IndexDefinition{Info: &IndexInfo{Name:$4}, Options:$5}}}}
-    setDDL(yylex, $$)
-  }
-| CREATE comment_opt FULLTEXT INDEX sql_id using_opt ON table_name
-  {
-    $$ = &AlterTable{Comments: Comments($2).Parsed(), Table: $8, AlterOptions: []AlterOption{&AddIndexDefinition{IndexDefinition:&IndexDefinition{Info: &IndexInfo{Name:$5, Type: IndexTypeFullText}, Options:$6}}}}
-    setDDL(yylex, $$)
-  }
-| CREATE comment_opt SPATIAL INDEX sql_id using_opt ON table_name
-  {
-    $$ = &AlterTable{Comments: Comments($2).Parsed(), Table: $8, AlterOptions: []AlterOption{&AddIndexDefinition{IndexDefinition:&IndexDefinition{Info: &IndexInfo{Name:$5, Type: IndexTypeSpatial}, Options:$6}}}}
-    setDDL(yylex, $$)
-  }
-| CREATE comment_opt UNIQUE INDEX sql_id using_opt ON table_name
-  {
-    $$ = &AlterTable{Comments: Comments($2).Parsed(), Table: $8, AlterOptions: []AlterOption{&AddIndexDefinition{IndexDefinition:&IndexDefinition{Info: &IndexInfo{Name:$5, Type: IndexTypeUnique}, Options:$6}}}}
-    setDDL(yylex, $$)
-  }
-
-create_database_prefix:
-  CREATE comment_opt database_or_schema not_exists_opt table_id
-  {
-    $$ = &CreateDatabase{Comments: Comments($2).Parsed(), DBName: $5, IfNotExists: $4}
-    setDDL(yylex,$$)
-  }
-
-alter_database_prefix:
-  ALTER comment_opt database_or_schema
-  {
-    $$ = &AlterDatabase{Comments: Comments($2).Parsed()}
-    setDDL(yylex,$$)
-  }
-
-database_or_schema:
-  DATABASE
-| SCHEMA
-
-table_spec:
-  '(' table_column_list ')' table_option_list_opt partitions_options_opt
-  {
-    $$ = $2
-    $$.Options = $4
-    $$.PartitionOption = $5
-  }
-
-create_options_opt:
+func_params_list_opt:
   {
     $$ = nil
   }
-| create_options
+| func_params_list
   {
     $$ = $1
   }
 
-create_options:
-  character_set
+func_params_list:
+  func_param
   {
-    $$ = []DatabaseOption{$1}
+    $$ = []*FuncParameter{$1}
   }
-| collate
+| func_params_list ',' func_param
   {
-    $$ = []DatabaseOption{$1}
-  }
-| encryption
-  {
-    $$ = []DatabaseOption{$1}
-  }
-| create_options collate
-  {
-    $$ = append($1,$2)
-  }
-| create_options character_set
-  {
-    $$ = append($1,$2)
-  }
-| create_options encryption
-  {
-    $$ = append($1,$2)
+    $$ = append($1, $3)
   }
 
-default_optional:
-  /* empty */ %prec LOWER_THAN_CHARSET
+func_param:
+  sql_id column_type
   {
-    $$ = false
-  }
-| DEFAULT
-  {
-    $$ = true
+    $$ = &FuncParameter{Name: $1, Type: $2}
   }
 
-character_set:
-  default_optional charset_or_character_set equal_opt ID
+func_characteristics_opt:
   {
-    $$ = DatabaseOption{Type:CharacterSetType, Value:string($4), IsDefault:$1}
+    $$ = nil
   }
-| default_optional charset_or_character_set equal_opt STRING
+| func_characteristics
   {
-    $$ = DatabaseOption{Type:CharacterSetType, Value:encodeSQLString($4), IsDefault:$1}
+    $$ = $1
   }
 
-collate:
-  default_optional COLLATE equal_opt ID
+func_characteristics:
+  func_characteristic
   {
-    $$ = DatabaseOption{Type:CollateType, Value:string($4), IsDefault:$1}
+    $$ = []*FuncOption{$1}
   }
-| default_optional COLLATE equal_opt STRING
+| func_characteristics func_characteristic
   {
-    $$ = DatabaseOption{Type:CollateType, Value:encodeSQLString($4), IsDefault:$1}
-  }
-
-encryption:
-  default_optional ENCRYPTION equal_opt ID
-  {
-    $$ = DatabaseOption{Type:EncryptionType, Value:string($4), IsDefault:$1}
-  }
-| default_optional ENCRYPTION equal_opt STRING
-  {
-    $$ = DatabaseOption{Type:EncryptionType, Value:encodeSQLString($4), IsDefault:$1}
+    $$ = append($1, $2)
   }
 
-create_like:
-  LIKE table_name
+func_characteristic:
+  COMMENT_KEYWORD STRING
   {
-    $$ = &OptLike{LikeTable: $2}
+    $$ = &FuncOption{Name: "comment", Value: $2}
   }
-| '(' LIKE table_name ')'
+| LANGUAGE SQL
   {
-    $$ = &OptLike{LikeTable: $3}
+    $$ = &FuncOption{Name: "language", Value: "sql"}
   }
-
-column_definition_list:
-  column_definition
+| DETERMINISTIC
   {
-    $$ = []*ColumnDefinition{$1}
+    $$ = &FuncOption{Name: "deterministic"}
   }
-| column_definition_list ',' column_definition
+| NOT DETERMINISTIC
   {
-    $$ = append($1,$3)
+    $$ = &FuncOption{Name: "not deterministic"}
   }
-
-table_column_list:
-  column_definition
+| CONTAINS SQL
   {
-    $$ = &TableSpec{}
-    $$.AddColumn($1)
+    $$ = &FuncOption{Name: "contains sql"}
   }
-| check_constraint_definition
+| NO SQL
   {
-    $$ = &TableSpec{}
-    $$.AddConstraint($1)
+    $$ = &FuncOption{Name: "no sql"}
   }
-| table_column_list ',' column_definition
+| READS SQL DATA
   {
-    $$.AddColumn($3)
+    $$ = &FuncOption{Name: "reads sql data"}
   }
-| table_column_list ',' column_definition check_constraint_definition
+| MODIFIES SQL DATA
   {
-    $$.AddColumn($3)
-    $$.AddConstraint($4)
+    $$ = &FuncOption{Name: "modifies sql data"}
   }
-| table_column_list ',' index_definition
+| SQL SECURITY DEFINER
   {
-    $$.AddIndex($3)
+    $$ = &FuncOption{Name: "sql security", Value: "definer"}
   }
-| table_column_list ',' constraint_definition
+| SQL SECURITY INVOKER
   {
-    $$.AddConstraint($3)
-  }
-| table_column_list ',' check_constraint_definition
-  {
-    $$.AddConstraint($3)
-  }
-
-// collate_opt has to be in the first rule so that we don't have a shift reduce conflict when seeing a COLLATE
-// with column_attribute_list_opt. Always shifting there would have meant that we would have always ended up using the
-// second rule in the grammar whenever COLLATE was specified.
-// We now have a shift reduce conflict between COLLATE and collate_opt. Shifting there is fine. Essentially, we have
-// postponed the decision of which rule to use until we have consumed the COLLATE id/string tokens.
-column_definition:
-  sql_id column_type collate_opt column_attribute_list_opt reference_definition_opt
-  {
-    $2.Options = $4
-    if $2.Options.Collate == "" {
-        $2.Options.Collate = $3
-    }
-    $2.Options.Reference = $5
-    $$ = &ColumnDefinition{Name: $1, Type: $2}
-  }
-| sql_id column_type collate_opt generated_always_opt AS '(' expression ')' generated_column_attribute_list_opt reference_definition_opt
-  {
-    $2.Options = $9
-    $2.Options.As = $7
-    $2.Options.Reference = $10
-    $2.Options.Collate = $3
-    $$ = &ColumnDefinition{Name: $1, Type: $2}
-  }
-
-generated_always_opt:
-  {
-    $$ = ""
-  }
-|  GENERATED ALWAYS
-  {
-    $$ = ""
-  }
-
-// There is a shift reduce conflict that arises here because UNIQUE and KEY are column_type_option and so is UNIQUE KEY.
-// So in the state "column_type_options UNIQUE. KEY" there is a shift-reduce conflict(resovled by "%rigth <str> UNIQUE KEY").
-// This has been added to emulate what MySQL does. The previous architecture was such that the order of the column options
-// was specific (as stated in the MySQL guide) and did not accept arbitrary order options. For example NOT NULL DEFAULT 1 and not DEFAULT 1 NOT NULL
-column_attribute_list_opt:
-  {
-    $$ = &ColumnTypeOptions{Null: nil, Default: nil, OnUpdate: nil, Autoincrement: false, KeyOpt: ColKeyNone, Comment: nil, As: nil, Invisible: nil, Format: UnspecifiedFormat, EngineAttribute: nil, SecondaryEngineAttribute: nil }
-  }
-| column_attribute_list_opt NULL
-  {
-    $1.Null = ptr.Of(true)
-    $$ = $1
-  }
-| column_attribute_list_opt NOT NULL
-  {
-    $1.Null = ptr.Of(false)
-    $$ = $1
-  }
-| column_attribute_list_opt DEFAULT openb expression closeb
-  {
-    $1.Default = $4
-    $$ = $1
-  }
-| column_attribute_list_opt DEFAULT now_or_signed_literal
-  {
-    $1.Default = $3
-    $1.DefaultLiteral = true
-    $$ = $1
-  }
-| column_attribute_list_opt ON UPDATE function_call_nonkeyword
-  {
-    $1.OnUpdate = $4
-    $$ = $1
-  }
-| column_attribute_list_opt AUTO_INCREMENT
-  {
-    $1.Autoincrement = true
-    $$ = $1
-  }
-| column_attribute_list_opt COMMENT_KEYWORD STRING
-  {
-    $1.Comment = NewStrLiteral($3)
-    $$ = $1
-  }
-| column_attribute_list_opt keys
-  {
-    $1.KeyOpt = $2
-    $$ = $1
-  }
-| column_attribute_list_opt COLLATE STRING
-  {
-    $1.Collate = encodeSQLString($3)
-  }
-| column_attribute_list_opt COLLATE ci_identifier
-  {
-    $1.Collate = string($3.String())
-    $$ = $1
-  }
-| column_attribute_list_opt COLUMN_FORMAT column_format
-  {
-    $1.Format = $3
-  }
-| column_attribute_list_opt SRID INTEGRAL
-  {
-    $1.SRID = NewIntLiteral($3)
-    $$ = $1
-  }
-| column_attribute_list_opt VISIBLE
-  {
-    $1.Invisible = ptr.Of(false)
-    $$ = $1
-  }
-| column_attribute_list_opt INVISIBLE
-  {
-    $1.Invisible = ptr.Of(true)
-    $$ = $1
-  }
-| column_attribute_list_opt ENGINE_ATTRIBUTE equal_opt STRING
-  {
-    $1.EngineAttribute = NewStrLiteral($4)
-  }
-| column_attribute_list_opt SECONDARY_ENGINE_ATTRIBUTE equal_opt STRING
-  {
-    $1.SecondaryEngineAttribute = NewStrLiteral($4)
-  }
-
-column_format:
-  FIXED
-{
-    $$ = FixedFormat
-}
-| DYNAMIC
-{
-    $$ = DynamicFormat
-}
-| DEFAULT
-{
-    $$ = DefaultFormat
-}
-| COMPRESSED
-{
-    $$ = CompressedFormat
-}
-
-column_storage:
-  VIRTUAL
-{
-    $$ = VirtualStorage
-}
-| STORED
-{
-    $$ = StoredStorage
-}
-
-generated_column_attribute_list_opt:
-  {
-    $$ = &ColumnTypeOptions{}
-  }
-| generated_column_attribute_list_opt column_storage
-  {
-    $1.Storage = $2
-    $$ = $1
-  }
-| generated_column_attribute_list_opt NULL
-  {
-    $1.Null = ptr.Of(true)
-    $$ = $1
-  }
-| generated_column_attribute_list_opt NOT NULL
-  {
-    $1.Null = ptr.Of(false)
-    $$ = $1
-  }
-| generated_column_attribute_list_opt COMMENT_KEYWORD STRING
-  {
-    $1.Comment = NewStrLiteral($3)
-    $$ = $1
-  }
-| generated_column_attribute_list_opt keys
-  {
-    $1.KeyOpt = $2
-    $$ = $1
-  }
-| generated_column_attribute_list_opt SRID INTEGRAL
-  {
-    $1.SRID = NewIntLiteral($3)
-    $$ = $1
-  }
-| generated_column_attribute_list_opt VISIBLE
-  {
-    $1.Invisible = ptr.Of(false)
-    $$ = $1
-  }
-| generated_column_attribute_list_opt INVISIBLE
-  {
-    $1.Invisible = ptr.Of(true)
-    $$ = $1
+    $$ = &FuncOption{Name: "sql security", Value: "invoker"}
   }
 
 now_or_signed_literal:
@@ -2039,13 +1293,13 @@ signed_literal_or_null:
 signed_literal
 | null_as_literal
 
- null_as_literal:
+null_as_literal:
 NULL
  {
     $$ = &NullVal{}
  }
 
- signed_literal:
+signed_literal:
  literal
 | '+' NUM_literal
    {
@@ -2343,24 +1597,6 @@ text_literal_or_arg:
 | VALUE_ARG
   {
     $$ = parseBindVariable(yylex, $1[1:])
-  }
-
-keys:
-  PRIMARY KEY
-  {
-    $$ = ColKeyPrimary
-  }
-| UNIQUE
-  {
-    $$ = ColKeyUnique
-  }
-| UNIQUE KEY
-  {
-    $$ = ColKeyUniqueKey
-  }
-| KEY
-  {
-    $$ = ColKey
   }
 
 column_type:
@@ -2744,140 +1980,6 @@ collate_opt:
     $$ = encodeSQLString($2)
   }
 
-index_definition:
-  index_info '(' index_column_list ')' index_option_list_opt
-  {
-    $$ = &IndexDefinition{Info: $1, Columns: $3, Options: $5}
-  }
-
-index_option_list_opt:
-  {
-    $$ = nil
-  }
-| index_option_list
-  {
-    $$ = $1
-  }
-
-index_option_list:
-  index_option
-  {
-    $$ = []*IndexOption{$1}
-  }
-| index_option_list index_option
-  {
-    $$ = append($$, $2)
-  }
-
-index_option:
-  using_index_type
-  {
-    $$ = $1
-  }
-| KEY_BLOCK_SIZE equal_opt INTEGRAL
-  {
-    // should not be string
-    $$ = &IndexOption{Name: string($1), Value: NewIntLiteral($3)}
-  }
-| COMMENT_KEYWORD STRING
-  {
-    $$ = &IndexOption{Name: string($1), Value: NewStrLiteral($2)}
-  }
-| VISIBLE
-  {
-    $$ = &IndexOption{Name: string($1) }
-  }
-| INVISIBLE
-  {
-    $$ = &IndexOption{Name: string($1) }
-  }
-| WITH PARSER ci_identifier
-  {
-    $$ = &IndexOption{Name: string($1) + " " + string($2), String: $3.String()}
-  }
-| ENGINE_ATTRIBUTE equal_opt STRING
-  {
-    $$ = &IndexOption{Name: string($1), Value: NewStrLiteral($3)}
-  }
-| SECONDARY_ENGINE_ATTRIBUTE equal_opt STRING
-  {
-    $$ = &IndexOption{Name: string($1), Value: NewStrLiteral($3)}
-  }
-
-equal_opt:
-  /* empty */
-  {
-    $$ = ""
-  }
-| '='
-  {
-    $$ = string($1)
-  }
-
-index_info:
-  constraint_name_opt PRIMARY KEY name_opt
-  {
-    $$ = &IndexInfo{Type: IndexTypePrimary, ConstraintName: NewIdentifierCI($1), Name: NewIdentifierCI("PRIMARY")}
-  }
-| SPATIAL index_or_key_opt name_opt
-  {
-    $$ = &IndexInfo{Type: IndexTypeSpatial, Name: NewIdentifierCI($3)}
-  }
-| FULLTEXT index_or_key_opt name_opt
-  {
-    $$ = &IndexInfo{Type: IndexTypeFullText, Name: NewIdentifierCI($3)}
-  }
-| constraint_name_opt UNIQUE index_or_key_opt name_opt
-  {
-    $$ = &IndexInfo{Type: IndexTypeUnique, ConstraintName: NewIdentifierCI($1), Name: NewIdentifierCI($4)}
-  }
-| index_or_key name_opt
-  {
-    $$ = &IndexInfo{Type: IndexTypeDefault, Name: NewIdentifierCI($2)}
-  }
-
-constraint_name_opt:
-  {
-    $$ = ""
-  }
-| CONSTRAINT name_opt
-  {
-    $$ = $2
-  }
-
-index_symbols:
-  INDEX
-  {
-    $$ = string($1)
-  }
-| KEYS
-  {
-    $$ = string($1)
-  }
-| INDEXES
-  {
-    $$ = string($1)
-  }
-
-from_or_in:
-  FROM
-  {
-    $$ = string($1)
-  }
-| IN
-  {
-    $$ = string($1)
-  }
-
-index_or_key_opt:
-  {
-    $$ = ""
-  }
-| index_or_key
-  {
-    $$ = $1
-  }
-
 index_or_key:
   INDEX
   {
@@ -2886,1018 +1988,6 @@ index_or_key:
   | KEY
   {
     $$ = string($1)
-  }
-
-name_opt:
-  {
-    $$ = ""
-  }
-| sql_id
-  {
-    $$ = string($1.String())
-  }
-
-index_column_list:
-  index_column
-  {
-    $$ = []*IndexColumn{$1}
-  }
-| index_column_list ',' index_column
-  {
-    $$ = append($$, $3)
-  }
-
-index_column:
-  sql_id length_opt asc_desc_opt
-  {
-    $$ = &IndexColumn{Column: $1, Length: $2, Direction: $3}
-  }
-| openb expression closeb asc_desc_opt
-  {
-    $$ = &IndexColumn{Expression: $2, Direction: $4}
-  }
-
-constraint_definition:
-  CONSTRAINT sql_id_opt constraint_info
-  {
-    $$ = &ConstraintDefinition{Name: $2, Details: $3}
-  }
-|  constraint_info
-  {
-    $$ = &ConstraintDefinition{Details: $1}
-  }
-
-check_constraint_definition:
-  CONSTRAINT sql_id_opt check_constraint_info
-  {
-    $$ = &ConstraintDefinition{Name: $2, Details: $3}
-  }
-|  check_constraint_info
-  {
-    $$ = &ConstraintDefinition{Details: $1}
-  }
-
-constraint_info:
-  FOREIGN KEY name_opt '(' column_list ')' reference_definition
-  {
-    $$ = &ForeignKeyDefinition{IndexName: NewIdentifierCI($3), Source: $5, ReferenceDefinition: $7}
-  }
-
-reference_definition:
-  REFERENCES table_name '(' column_list ')' fk_match_opt
-  {
-    $$ = &ReferenceDefinition{ReferencedTable: $2, ReferencedColumns: $4, Match: $6}
-  }
-| REFERENCES table_name '(' column_list ')' fk_match_opt fk_on_delete
-  {
-    $$ = &ReferenceDefinition{ReferencedTable: $2, ReferencedColumns: $4, Match: $6, OnDelete: $7}
-  }
-| REFERENCES table_name '(' column_list ')' fk_match_opt fk_on_update
-  {
-    $$ = &ReferenceDefinition{ReferencedTable: $2, ReferencedColumns: $4, Match: $6, OnUpdate: $7}
-  }
-| REFERENCES table_name '(' column_list ')' fk_match_opt fk_on_delete fk_on_update
-  {
-    $$ = &ReferenceDefinition{ReferencedTable: $2, ReferencedColumns: $4, Match: $6, OnDelete: $7, OnUpdate: $8}
-  }
-| REFERENCES table_name '(' column_list ')' fk_match_opt fk_on_update fk_on_delete
-  {
-    $$ = &ReferenceDefinition{ReferencedTable: $2, ReferencedColumns: $4, Match: $6, OnUpdate: $7, OnDelete: $8}
-  }
-
-reference_definition_opt:
-  {
-    $$ = nil
-  }
-| reference_definition
-  {
-    $$ = $1
-  }
-
-check_constraint_info:
-  CHECK '(' expression ')' enforced_opt
-  {
-    $$ = &CheckConstraintDefinition{Expr: $3, Enforced: $5}
-  }
-
-fk_match:
-  MATCH fk_match_action
-  {
-    $$ = $2
-  }
-
-fk_match_action:
-  FULL
-  {
-    $$ = Full
-  }
-| PARTIAL
-  {
-    $$ = Partial
-  }
-| SIMPLE
-  {
-    $$ = Simple
-  }
-
-fk_match_opt:
-  {
-    $$ = DefaultMatch
-  }
-| fk_match
-  {
-    $$ = $1
-  }
-
-fk_on_delete:
-  ON DELETE fk_reference_action
-  {
-    $$ = $3
-  }
-
-fk_on_update:
-  ON UPDATE fk_reference_action
-  {
-    $$ = $3
-  }
-
-fk_reference_action:
-  RESTRICT
-  {
-    $$ = Restrict
-  }
-| CASCADE
-  {
-    $$ = Cascade
-  }
-| NO ACTION
-  {
-    $$ = NoAction
-  }
-| SET DEFAULT
-  {
-    $$ = SetDefault
-  }
-| SET NULL
-  {
-    $$ = SetNull
-  }
-
-restrict_or_cascade_opt:
-  {
-    $$ = ""
-  }
-| RESTRICT
-  {
-    $$ = string($1)
-  }
-| CASCADE
-  {
-    $$ = string($1)
-  }
-
-enforced:
-  ENFORCED
-  {
-    $$ = true
-  }
-| NOT ENFORCED
-  {
-    $$ = false
-  }
-
-enforced_opt:
-  {
-    $$ = true
-  }
-| enforced
-  {
-    $$ = $1
-  }
-
-table_option_list_opt:
-  {
-    $$ = nil
-  }
-| table_option_list
-  {
-    $$ = $1
-  }
-
-table_option_list:
-  table_option
-  {
-    $$ = TableOptions{$1}
-  }
-| table_option_list ',' table_option
-  {
-    $$ = append($1,$3)
-  }
-| table_option_list table_option
-  {
-    $$ = append($1,$2)
-  }
-
-space_separated_table_option_list:
-  table_option
-  {
-    $$ = TableOptions{$1}
-  }
-| space_separated_table_option_list table_option
-  {
-    $$ = append($1,$2)
-  }
-
-table_option:
-  AUTO_INCREMENT equal_opt INTEGRAL
-  {
-    $$ = &TableOption{Name:string($1), Value:NewIntLiteral($3)}
-  }
-| AUTOEXTEND_SIZE equal_opt INTEGRAL
-  {
-    $$ = &TableOption{Name: string($1), Value: NewIntLiteral($3)}
-  }
-| AVG_ROW_LENGTH equal_opt INTEGRAL
-  {
-    $$ = &TableOption{Name:string($1), Value:NewIntLiteral($3)}
-  }
-| default_optional charset_or_character_set equal_opt charset
-  {
-    $$ = &TableOption{Name:(string($2)), String:$4, CaseSensitive: true}
-  }
-| default_optional COLLATE equal_opt charset
-  {
-    $$ = &TableOption{Name:string($2), String:$4, CaseSensitive: true}
-  }
-| CHECKSUM equal_opt INTEGRAL
-  {
-    $$ = &TableOption{Name:string($1), Value:NewIntLiteral($3)}
-  }
-| COMMENT_KEYWORD equal_opt STRING
-  {
-    $$ = &TableOption{Name:string($1), Value:NewStrLiteral($3)}
-  }
-| COMPRESSION equal_opt STRING
-  {
-    $$ = &TableOption{Name:string($1), Value:NewStrLiteral($3)}
-  }
-| CONNECTION equal_opt STRING
-  {
-    $$ = &TableOption{Name:string($1), Value:NewStrLiteral($3)}
-  }
-| DATA DIRECTORY equal_opt STRING
-  {
-    $$ = &TableOption{Name:(string($1)+" "+string($2)), Value:NewStrLiteral($4)}
-  }
-| INDEX DIRECTORY equal_opt STRING
-  {
-    $$ = &TableOption{Name:(string($1)+" "+string($2)), Value:NewStrLiteral($4)}
-  }
-| DELAY_KEY_WRITE equal_opt INTEGRAL
-  {
-    $$ = &TableOption{Name:string($1), Value:NewIntLiteral($3)}
-  }
-| ENCRYPTION equal_opt STRING
-  {
-    $$ = &TableOption{Name:string($1), Value:NewStrLiteral($3)}
-  }
-| ENGINE equal_opt table_alias
-  {
-    $$ = &TableOption{Name:string($1), String:$3.String(), CaseSensitive: true}
-  }
-| ENGINE_ATTRIBUTE equal_opt STRING
-  {
-    $$ = &TableOption{Name: string($1), Value: NewStrLiteral($3)}
-  }
-| INSERT_METHOD equal_opt insert_method_options
-  {
-    $$ = &TableOption{Name:string($1), String:string($3)}
-  }
-| KEY_BLOCK_SIZE equal_opt INTEGRAL
-  {
-    $$ = &TableOption{Name:string($1), Value:NewIntLiteral($3)}
-  }
-| MAX_ROWS equal_opt INTEGRAL
-  {
-    $$ = &TableOption{Name:string($1), Value:NewIntLiteral($3)}
-  }
-| MIN_ROWS equal_opt INTEGRAL
-  {
-    $$ = &TableOption{Name:string($1), Value:NewIntLiteral($3)}
-  }
-| PACK_KEYS equal_opt INTEGRAL
-  {
-    $$ = &TableOption{Name:string($1), Value:NewIntLiteral($3)}
-  }
-| PACK_KEYS equal_opt DEFAULT
-  {
-    $$ = &TableOption{Name:string($1), String:string($3)}
-  }
-| PASSWORD equal_opt STRING
-  {
-    $$ = &TableOption{Name:string($1), Value:NewStrLiteral($3)}
-  }
-| ROW_FORMAT equal_opt row_format_options
-  {
-    $$ = &TableOption{Name:string($1), String:string($3)}
-  }
-| SECONDARY_ENGINE_ATTRIBUTE equal_opt STRING
-  {
-    $$ = &TableOption{Name: string($1), Value: NewStrLiteral($3)}
-  }
-| STATS_AUTO_RECALC equal_opt INTEGRAL
-  {
-    $$ = &TableOption{Name:string($1), Value:NewIntLiteral($3)}
-  }
-| STATS_AUTO_RECALC equal_opt DEFAULT
-  {
-    $$ = &TableOption{Name:string($1), String:string($3)}
-  }
-| STATS_PERSISTENT equal_opt INTEGRAL
-  {
-    $$ = &TableOption{Name:string($1), Value:NewIntLiteral($3)}
-  }
-| STATS_PERSISTENT equal_opt DEFAULT
-  {
-    $$ = &TableOption{Name:string($1), String:string($3)}
-  }
-| STATS_SAMPLE_PAGES equal_opt INTEGRAL
-  {
-    $$ = &TableOption{Name:string($1), Value:NewIntLiteral($3)}
-  }
-| TABLESPACE equal_opt sql_id storage_opt
-  {
-    $$ = &TableOption{Name:string($1), String: ($3.String() + $4), CaseSensitive: true}
-  }
-| UNION equal_opt '(' table_name_list ')'
-  {
-    $$ = &TableOption{Name:string($1), Tables: $4}
-  }
-
-storage_opt:
-  {
-    $$ = ""
-  }
-| STORAGE DISK
-  {
-    $$ = " " + string($1) + " " + string($2)
-  }
-| STORAGE MEMORY
-  {
-    $$ = " " + string($1) + " " + string($2)
-  }
-
-row_format_options:
-  DEFAULT
-| DYNAMIC
-| FIXED
-| COMPRESSED
-| REDUNDANT
-| COMPACT
-
-insert_method_options:
-  NO
-| FIRST
-| LAST
-
-table_opt_value:
-  table_id '.' reserved_table_id
-  {
-    $$ = String(TableName{Qualifier: $1, Name: $3})
-  }
-| reserved_sql_id
-  {
-    $$ = $1.String()
-  }
-| STRING
-  {
-    $$ = encodeSQLString($1)
-  }
-| INTEGRAL
-  {
-    $$ = string($1)
-  }
-
-column_opt:
-  {
-    $$ = ""
-  }
-| COLUMN
-
-first_opt:
-  {
-    $$ = false
-  }
-| FIRST
-  {
-    $$ = true
-  }
-
-after_opt:
-  {
-    $$ = nil
-  }
-| AFTER column_name
-  {
-    $$ = $2
-  }
-
-expire_opt:
-  {
-    $$ = ""
-  }
-| EXPIRE STRING
-  {
-    $$ = string($2)
-  }
-
-ratio_opt:
-  {
-    $$ = nil
-  }
-| RATIO INTEGRAL
-  {
-    $$ = NewIntLiteral($2)
-  }
-| RATIO DECIMAL
-  {
-    $$ = NewDecimalLiteral($2)
-  }
-
-alter_commands_list:
-  {
-    $$ = nil
-  }
-| alter_options
-  {
-    $$ = $1
-  }
-| alter_options ',' ORDER BY column_list
-  {
-    $$ = append($1,&OrderByOption{Cols:$5})
-  }
-| alter_commands_modifier_list
-  {
-    $$ = $1
-  }
-| alter_commands_modifier_list ',' alter_options
-  {
-    $$ = append($1,$3...)
-  }
-| alter_commands_modifier_list ',' alter_options ',' ORDER BY column_list
-  {
-    $$ = append(append($1,$3...),&OrderByOption{Cols:$7})
-  }
-
-alter_options:
-  alter_option
-  {
-    $$ = []AlterOption{$1}
-  }
-| alter_options ',' alter_option
-  {
-    $$ = append($1,$3)
-  }
-| alter_options ',' alter_commands_modifier
-  {
-    $$ = append($1,$3)
-  }
-
-alter_option:
-  space_separated_table_option_list
-  {
-    $$ = $1
-  }
-| ADD check_constraint_definition
-  {
-    $$ = &AddConstraintDefinition{ConstraintDefinition: $2}
-  }
-| ADD constraint_definition
-  {
-    $$ = &AddConstraintDefinition{ConstraintDefinition: $2}
-  }
-| ADD index_definition
-  {
-    $$ = &AddIndexDefinition{IndexDefinition: $2}
-  }
-| ADD column_opt '(' column_definition_list ')'
-  {
-    $$ = &AddColumns{Columns: $4}
-  }
-| ADD column_opt column_definition first_opt after_opt
-  {
-    $$ = &AddColumns{Columns: []*ColumnDefinition{$3}, First:$4, After:$5}
-  }
-| ALTER column_opt column_name DROP DEFAULT
-  {
-    $$ = &AlterColumn{Column: $3, DropDefault:true}
-  }
-| ALTER column_opt column_name SET DEFAULT now_or_signed_literal
-  {
-    $$ = &AlterColumn{Column: $3, DropDefault:false, DefaultVal:$6, DefaultLiteral: true}
-  }
-| ALTER column_opt column_name SET DEFAULT openb expression closeb
-  {
-    $$ = &AlterColumn{Column: $3, DropDefault:false, DefaultVal:$7}
-  }
-| ALTER column_opt column_name SET VISIBLE
-  {
-    $$ = &AlterColumn{Column: $3, Invisible: ptr.Of(false)}
-  }
-| ALTER column_opt column_name SET INVISIBLE
-  {
-    $$ = &AlterColumn{Column: $3, Invisible: ptr.Of(true)}
-  }
-| ALTER CHECK sql_id enforced
-  {
-    $$ = &AlterCheck{Name: $3, Enforced: $4}
-  }
-| ALTER INDEX sql_id VISIBLE
-  {
-    $$ = &AlterIndex{Name: $3, Invisible: false}
-  }
-| ALTER INDEX sql_id INVISIBLE
-  {
-    $$ = &AlterIndex{Name: $3, Invisible: true}
-  }
-| CHANGE column_opt column_name column_definition first_opt after_opt
-  {
-    $$ = &ChangeColumn{OldColumn:$3, NewColDefinition:$4, First:$5, After:$6}
-  }
-| MODIFY column_opt column_definition first_opt after_opt
-  {
-    $$ = &ModifyColumn{NewColDefinition:$3, First:$4, After:$5}
-  }
-| RENAME COLUMN column_name TO column_name
-  {
-    $$ = &RenameColumn{OldName: $3, NewName: $5}
-  }
-| CONVERT TO charset_or_character_set charset collate_opt
-  {
-    $$ = &AlterCharset{CharacterSet:$4, Collate:$5}
-  }
-| DISABLE KEYS
-  {
-    $$ = &KeyState{Enable:false}
-  }
-| ENABLE KEYS
-  {
-    $$ = &KeyState{Enable:true}
-  }
-| DISCARD TABLESPACE
-  {
-    $$ = &TablespaceOperation{Import:false}
-  }
-| IMPORT TABLESPACE
-  {
-    $$ = &TablespaceOperation{Import:true}
-  }
-| DROP column_opt column_name
-  {
-    $$ = &DropColumn{Name:$3}
-  }
-| DROP index_or_key sql_id
-  {
-    $$ = &DropKey{Type:NormalKeyType, Name:$3}
-  }
-| DROP PRIMARY KEY
-  {
-    $$ = &DropKey{Type:PrimaryKeyType}
-  }
-| DROP FOREIGN KEY sql_id
-  {
-    $$ = &DropKey{Type:ForeignKeyType, Name:$4}
-  }
-| DROP CHECK sql_id
-  {
-    $$ = &DropKey{Type:CheckKeyType, Name:$3}
-  }
-| DROP CONSTRAINT sql_id
-  {
-    $$ = &DropKey{Type:CheckKeyType, Name:$3}
-  }
-| FORCE
-  {
-    $$ = &Force{}
-  }
-| RENAME to_opt table_name
-  {
-    $$ = &RenameTableName{Table:$3}
-  }
-| RENAME index_or_key sql_id TO sql_id
-  {
-    $$ = &RenameIndex{OldName:$3, NewName:$5}
-  }
-
-alter_commands_modifier_list:
-  alter_commands_modifier
-  {
-    $$ = []AlterOption{$1}
-  }
-| alter_commands_modifier_list ',' alter_commands_modifier
-  {
-    $$ = append($1,$3)
-  }
-
-alter_commands_modifier:
-  ALGORITHM equal_opt DEFAULT
-    {
-    $$ = AlgorithmValue(string($3))
-    }
-  | ALGORITHM equal_opt INPLACE
-    {
-    $$ = AlgorithmValue(string($3))
-    }
-  | ALGORITHM equal_opt COPY
-    {
-    $$ = AlgorithmValue(string($3))
-    }
-  | ALGORITHM equal_opt INSTANT
-    {
-    $$ = AlgorithmValue(string($3))
-    }
-  | LOCK equal_opt DEFAULT
-    {
-    $$ = &LockOption{Type:DefaultType}
-    }
-  | LOCK equal_opt NONE
-    {
-    $$ = &LockOption{Type:NoneType}
-    }
-  | LOCK equal_opt SHARED
-    {
-    $$ = &LockOption{Type:SharedType}
-    }
-  | LOCK equal_opt EXCLUSIVE
-    {
-    $$ = &LockOption{Type:ExclusiveType}
-    }
-  | WITH VALIDATION
-    {
-    $$ = &Validation{With:true}
-    }
-  | WITHOUT VALIDATION
-    {
-    $$ = &Validation{With:false}
-    }
-
-alter_statement:
-  alter_table_prefix alter_commands_list partitions_options_opt
-  {
-    $1.FullyParsed = true
-    $1.AlterOptions = $2
-    $1.PartitionOption = $3
-    $$ = $1
-  }
-| alter_table_prefix alter_commands_list REMOVE PARTITIONING
-  {
-    $1.FullyParsed = true
-    $1.AlterOptions = $2
-    $1.PartitionSpec = &PartitionSpec{Action:RemoveAction}
-    $$ = $1
-  }
-| alter_table_prefix alter_commands_modifier_list ',' partition_operation
-  {
-    $1.FullyParsed = true
-    $1.AlterOptions = $2
-    $1.PartitionSpec = $4
-    $$ = $1
-  }
-| alter_table_prefix partition_operation
-  {
-    $1.FullyParsed = true
-    $1.PartitionSpec = $2
-    $$ = $1
-  }
-| ALTER comment_opt algorithm_view_opt definer_opt security_view_opt VIEW table_name column_list_opt AS select_statement check_option_opt
-  {
-    $$ = &AlterView{ViewName: $7, Comments: Comments($2).Parsed(), Algorithm:$3, Definer: $4 ,Security:$5, Columns:$8, Select: $10, CheckOption: $11 }
-  }
-// The syntax here causes a shift / reduce issue, because ENCRYPTION is a non reserved keyword
-// and the database identifier is optional. When no identifier is given, the current database
-// is used. This means though that `alter database encryption` is ambiguous whether it means
-// the encryption keyword, or the encryption database name, resulting in the conflict.
-// The preference here is to shift, so it is treated as a database name. This matches the MySQL
-// behavior as well.
-| alter_database_prefix table_id_opt create_options
-  {
-    $1.FullyParsed = true
-    $1.DBName = $2
-    $1.AlterOptions = $3
-    $$ = $1
-  }
-| alter_database_prefix table_id UPGRADE DATA DIRECTORY NAME
-  {
-    $1.FullyParsed = true
-    $1.DBName = $2
-    $1.UpdateDataDirectory = true
-    $$ = $1
-  }
-| ALTER comment_opt VSCHEMA CREATE VINDEX table_name vindex_type_opt vindex_params_opt
-  {
-    $$ = &AlterVschema{
-        Action: CreateVindexDDLAction,
-        Table: $6,
-        VindexSpec: &VindexSpec{
-          Name: NewIdentifierCI($6.Name.String()),
-          Type: $7,
-          Params: $8,
-        },
-      }
-  }
-| ALTER comment_opt VSCHEMA DROP VINDEX table_name
-  {
-    $$ = &AlterVschema{
-        Action: DropVindexDDLAction,
-        Table: $6,
-        VindexSpec: &VindexSpec{
-          Name: NewIdentifierCI($6.Name.String()),
-        },
-      }
-  }
-| ALTER comment_opt VSCHEMA ADD TABLE table_name
-  {
-    $$ = &AlterVschema{Action: AddVschemaTableDDLAction, Table: $6}
-  }
-| ALTER comment_opt VSCHEMA DROP TABLE table_name
-  {
-    $$ = &AlterVschema{Action: DropVschemaTableDDLAction, Table: $6}
-  }
-| ALTER comment_opt VSCHEMA ON table_name ADD VINDEX sql_id '(' column_list ')' vindex_type_opt vindex_params_opt
-  {
-    $$ = &AlterVschema{
-        Action: AddColVindexDDLAction,
-        Table: $5,
-        VindexSpec: &VindexSpec{
-            Name: $8,
-            Type: $12,
-            Params: $13,
-        },
-        VindexCols: $10,
-      }
-  }
-| ALTER comment_opt VSCHEMA ON table_name DROP VINDEX sql_id
-  {
-    $$ = &AlterVschema{
-        Action: DropColVindexDDLAction,
-        Table: $5,
-        VindexSpec: &VindexSpec{
-            Name: $8,
-        },
-      }
-  }
-| ALTER comment_opt VSCHEMA ADD SEQUENCE table_name
-  {
-    $$ = &AlterVschema{Action: AddSequenceDDLAction, Table: $6}
-  }
-| ALTER comment_opt VSCHEMA DROP SEQUENCE table_name
-  {
-    $$ = &AlterVschema{Action: DropSequenceDDLAction, Table: $6}
-  }
-| ALTER comment_opt VSCHEMA ON table_name ADD AUTO_INCREMENT sql_id USING table_name
-  {
-    $$ = &AlterVschema{
-        Action: AddAutoIncDDLAction,
-        Table: $5,
-        AutoIncSpec: &AutoIncSpec{
-            Column: $8,
-            Sequence: $10,
-        },
-    }
-  }
-| ALTER comment_opt VSCHEMA ON table_name DROP AUTO_INCREMENT
-  {
-    $$ = &AlterVschema{
-        Action: DropAutoIncDDLAction,
-        Table: $5,
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION STRING RETRY
-  {
-    $$ = &AlterMigration{
-      Type: RetryMigrationType,
-      UUID: string($4),
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION STRING CLEANUP
-  {
-    $$ = &AlterMigration{
-      Type: CleanupMigrationType,
-      UUID: string($4),
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION CLEANUP ALL
-  {
-    $$ = &AlterMigration{
-      Type: CleanupAllMigrationType,
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION STRING LAUNCH
-  {
-    $$ = &AlterMigration{
-      Type: LaunchMigrationType,
-      UUID: string($4),
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION STRING LAUNCH VITESS_SHARDS STRING
-  {
-    $$ = &AlterMigration{
-      Type: LaunchMigrationType,
-      UUID: string($4),
-      Shards: string($7),
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION LAUNCH ALL
-  {
-    $$ = &AlterMigration{
-      Type: LaunchAllMigrationType,
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION STRING COMPLETE
-  {
-    $$ = &AlterMigration{
-      Type: CompleteMigrationType,
-      UUID: string($4),
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION COMPLETE ALL
-  {
-    $$ = &AlterMigration{
-      Type: CompleteAllMigrationType,
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION STRING POSTPONE COMPLETE
-  {
-    $$ = &AlterMigration{
-      Type: PostponeCompleteMigrationType,
-      UUID: string($4),
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION POSTPONE COMPLETE ALL
-  {
-    $$ = &AlterMigration{
-      Type: PostponeCompleteAllMigrationType,
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION STRING CANCEL
-  {
-    $$ = &AlterMigration{
-      Type: CancelMigrationType,
-      UUID: string($4),
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION CANCEL ALL
-  {
-    $$ = &AlterMigration{
-      Type: CancelAllMigrationType,
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION STRING THROTTLE expire_opt ratio_opt
-  {
-    $$ = &AlterMigration{
-      Type: ThrottleMigrationType,
-      UUID: string($4),
-      Expire: $6,
-      Ratio: $7,
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION THROTTLE ALL expire_opt ratio_opt
-  {
-    $$ = &AlterMigration{
-      Type: ThrottleAllMigrationType,
-      Expire: $6,
-      Ratio: $7,
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION STRING UNTHROTTLE
-  {
-    $$ = &AlterMigration{
-      Type: UnthrottleMigrationType,
-      UUID: string($4),
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION UNTHROTTLE ALL
-  {
-    $$ = &AlterMigration{
-      Type: UnthrottleAllMigrationType,
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION STRING FORCE_CUTOVER
-  {
-    $$ = &AlterMigration{
-      Type: ForceCutOverMigrationType,
-      UUID: string($4),
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION FORCE_CUTOVER ALL
-  {
-    $$ = &AlterMigration{
-      Type: ForceCutOverAllMigrationType,
-    }
-  }
-| ALTER comment_opt VITESS_MIGRATION STRING CUTOVER_THRESHOLD STRING
-  {
-    $$ = &AlterMigration{
-      Type: SetCutOverThresholdMigrationType,
-      UUID: string($4),
-      Threshold: $6,
-    }
-  }
-
-partitions_options_opt:
-  {
-    $$ = nil
-  }
-| PARTITION BY partitions_options_beginning partitions_opt subpartition_opt partition_definitions_opt
-    {
-    $3.Partitions = $4
-    $3.SubPartition = $5
-    $3.Definitions = $6
-    $$ = $3
-    }
-
-partitions_options_beginning:
-  linear_opt HASH '(' expression ')'
-    {
-    $$ = &PartitionOption {
-        IsLinear: $1,
-        Type: HashType,
-        Expr: $4,
-      }
-    }
-| linear_opt KEY algorithm_opt '(' column_list_empty ')'
-    {
-    $$ = &PartitionOption {
-        IsLinear: $1,
-        Type: KeyType,
-        KeyAlgorithm: $3,
-        ColList: $5,
-      }
-    }
-| range_or_list '(' expression ')'
-    {
-    $$ = &PartitionOption {
-        Type: $1,
-        Expr: $3,
-      }
-    }
-| range_or_list COLUMNS '(' column_list ')'
-  {
-    $$ = &PartitionOption {
-        Type: $1,
-        ColList: $4,
-    }
-  }
-
-subpartition_opt:
-  {
-    $$ = nil
-  }
-| SUBPARTITION BY linear_opt HASH '(' expression ')' subpartitions_opt
-  {
-    $$ = &SubPartition {
-      IsLinear: $3,
-      Type: HashType,
-      Expr: $6,
-      SubPartitions: $8,
-    }
-  }
-| SUBPARTITION BY linear_opt KEY algorithm_opt '(' column_list ')' subpartitions_opt
-  {
-    $$ = &SubPartition {
-      IsLinear: $3,
-      Type: KeyType,
-      KeyAlgorithm: $5,
-      ColList: $7,
-      SubPartitions: $9,
-    }
-  }
-
-partition_definitions_opt:
-  {
-    $$ = nil
-  }
-| '(' partition_definitions ')'
-  {
-    $$ = $2
-  }
-
-linear_opt:
-  {
-    $$ = false
-  }
-| LINEAR
-  {
-    $$ = true
-  }
-
-algorithm_opt:
-  {
-    $$ = 0
-  }
-| ALGORITHM '=' INTEGRAL
-  {
-    $$ = convertStringToInt($3)
   }
 
 json_table_function:
@@ -4000,677 +2090,6 @@ json_on_response:
     $$ = &JtOnResponse{ResponseType: DefaultJSONType, Expr: $2}
   }
 
-range_or_list:
-  RANGE
-  {
-    $$ = RangeType
-  }
-| LIST
-  {
-    $$ = ListType
-  }
-
-partitions_opt:
-  {
-    $$ = -1
-  }
-| PARTITIONS INTEGRAL
-  {
-    $$ = convertStringToInt($2)
-  }
-
-subpartitions_opt:
-  {
-    $$ = -1
-  }
-| SUBPARTITIONS INTEGRAL
-  {
-    $$ = convertStringToInt($2)
-  }
-
-partition_operation:
-  ADD PARTITION '(' partition_definition ')'
-  {
-    $$ = &PartitionSpec{Action: AddAction, Definitions: []*PartitionDefinition{$4}}
-  }
-| DROP PARTITION partition_list
-  {
-    $$ = &PartitionSpec{Action:DropAction, Names:$3}
-  }
-| REORGANIZE PARTITION partition_list INTO openb partition_definitions closeb
-  {
-    $$ = &PartitionSpec{Action: ReorganizeAction, Names: $3, Definitions: $6}
-  }
-| DISCARD PARTITION partition_list TABLESPACE
-  {
-    $$ = &PartitionSpec{Action:DiscardAction, Names:$3}
-  }
-| DISCARD PARTITION ALL TABLESPACE
-  {
-    $$ = &PartitionSpec{Action:DiscardAction, IsAll:true}
-  }
-| IMPORT PARTITION partition_list TABLESPACE
-  {
-    $$ = &PartitionSpec{Action:ImportAction, Names:$3}
-  }
-| IMPORT PARTITION ALL TABLESPACE
-  {
-    $$ = &PartitionSpec{Action:ImportAction, IsAll:true}
-  }
-| TRUNCATE PARTITION partition_list
-  {
-    $$ = &PartitionSpec{Action:TruncateAction, Names:$3}
-  }
-| TRUNCATE PARTITION ALL
-  {
-    $$ = &PartitionSpec{Action:TruncateAction, IsAll:true}
-  }
-| COALESCE PARTITION INTEGRAL
-  {
-    $$ = &PartitionSpec{Action:CoalesceAction, Number:NewIntLiteral($3) }
-  }
-| EXCHANGE PARTITION sql_id WITH TABLE table_name without_valid_opt
-  {
-    $$ = &PartitionSpec{Action:ExchangeAction, Names: Partitions{$3}, TableName: $6, WithoutValidation: $7}
-  }
-| ANALYZE PARTITION partition_list
-  {
-    $$ = &PartitionSpec{Action:AnalyzeAction, Names:$3}
-  }
-| ANALYZE PARTITION ALL
-  {
-    $$ = &PartitionSpec{Action:AnalyzeAction, IsAll:true}
-  }
-| CHECK PARTITION partition_list
-  {
-    $$ = &PartitionSpec{Action:CheckAction, Names:$3}
-  }
-| CHECK PARTITION ALL
-  {
-    $$ = &PartitionSpec{Action:CheckAction, IsAll:true}
-  }
-| OPTIMIZE PARTITION partition_list
-  {
-    $$ = &PartitionSpec{Action:OptimizeAction, Names:$3}
-  }
-| OPTIMIZE PARTITION ALL
-  {
-    $$ = &PartitionSpec{Action:OptimizeAction, IsAll:true}
-  }
-| REBUILD PARTITION partition_list
-  {
-    $$ = &PartitionSpec{Action:RebuildAction, Names:$3}
-  }
-| REBUILD PARTITION ALL
-  {
-    $$ = &PartitionSpec{Action:RebuildAction, IsAll:true}
-  }
-| REPAIR PARTITION partition_list
-  {
-    $$ = &PartitionSpec{Action:RepairAction, Names:$3}
-  }
-| REPAIR PARTITION ALL
-  {
-    $$ = &PartitionSpec{Action:RepairAction, IsAll:true}
-  }
-| UPGRADE PARTITIONING
-  {
-    $$ = &PartitionSpec{Action:UpgradeAction}
-  }
-
-without_valid_opt:
-  {
-    $$ = false
-  }
-| WITH VALIDATION
-  {
-    $$ = false
-  }
-| WITHOUT VALIDATION
-  {
-    $$ = true
-  }
-
-partition_definitions:
-  partition_definition
-  {
-    $$ = []*PartitionDefinition{$1}
-  }
-| partition_definitions ',' partition_definition
-  {
-    $$ = append($1, $3)
-  }
-
-partition_definition:
-  partition_name partition_definition_attribute_list_opt
-  {
-    $$.Options = $2
-  }
-
-partition_definition_attribute_list_opt:
-  {
-    $$ = &PartitionDefinitionOptions{}
-  }
-| partition_definition_attribute_list_opt partition_value_range
-  {
-    $1.ValueRange = $2
-    $$ = $1
-  }
-| partition_definition_attribute_list_opt partition_comment
-  {
-    $1.Comment = $2
-    $$ = $1
-  }
-| partition_definition_attribute_list_opt partition_engine
-  {
-    $1.Engine = $2
-    $$ = $1
-  }
-| partition_definition_attribute_list_opt partition_data_directory
-  {
-    $1.DataDirectory = $2
-    $$ = $1
-  }
-| partition_definition_attribute_list_opt partition_index_directory
-  {
-    $1.IndexDirectory = $2
-    $$ = $1
-  }
-| partition_definition_attribute_list_opt partition_max_rows
-  {
-    $1.MaxRows = ptr.Of($2)
-    $$ = $1
-  }
-| partition_definition_attribute_list_opt partition_min_rows
-  {
-    $1.MinRows = ptr.Of($2)
-    $$ = $1
-  }
-| partition_definition_attribute_list_opt partition_tablespace_name
-  {
-    $1.TableSpace = $2
-    $$ = $1
-  }
-| partition_definition_attribute_list_opt subpartition_definition_list_with_brackets
-  {
-    $1.SubPartitionDefinitions = $2
-    $$ = $1
-  }
-
-subpartition_definition_list_with_brackets:
-  openb subpartition_definition_list closeb{
-    $$ = $2
-  }
-
-subpartition_definition_list:
-  subpartition_definition
-  {
-    $$ = SubPartitionDefinitions{$1}
-  }
-| subpartition_definition_list ',' subpartition_definition
-  {
-    $$ = append($1, $3)
-  }
-
-subpartition_definition:
-  SUBPARTITION sql_id subpartition_definition_attribute_list_opt
-  {
-    $$ = &SubPartitionDefinition{Name:$2, Options: $3}
-  }
-
-subpartition_definition_attribute_list_opt:
-  {
-    $$ = &SubPartitionDefinitionOptions{}
-  }
-| subpartition_definition_attribute_list_opt partition_comment
-  {
-    $1.Comment = $2
-    $$ = $1
-  }
-| subpartition_definition_attribute_list_opt partition_engine
-  {
-    $1.Engine = $2
-    $$ = $1
-  }
-| subpartition_definition_attribute_list_opt partition_data_directory
-  {
-    $1.DataDirectory = $2
-    $$ = $1
-  }
-| subpartition_definition_attribute_list_opt partition_index_directory
-  {
-    $1.IndexDirectory = $2
-    $$ = $1
-  }
-| subpartition_definition_attribute_list_opt partition_max_rows
-  {
-    $1.MaxRows = ptr.Of($2)
-    $$ = $1
-  }
-| subpartition_definition_attribute_list_opt partition_min_rows
-  {
-    $1.MinRows = ptr.Of($2)
-    $$ = $1
-  }
-| subpartition_definition_attribute_list_opt partition_tablespace_name
-  {
-    $1.TableSpace = $2
-    $$ = $1
-  }
-
-partition_value_range:
-  VALUES LESS THAN val_tuple
-  {
-    $$ = &PartitionValueRange{
-    	Type: LessThanType,
-    	Range: $4,
-    }
-  }
-| VALUES LESS THAN maxvalue
-  {
-    $$ = &PartitionValueRange{
-    	Type: LessThanType,
-    	Maxvalue: true,
-    }
-  }
-| VALUES IN val_tuple
-  {
-    $$ = &PartitionValueRange{
-    	Type: InType,
-    	Range: $3,
-    }
-  }
-
-partition_storage_opt:
-  {
-    $$ = false
-  }
-| STORAGE
-  {
-    $$ = true
-  }
-
-partition_engine:
-  partition_storage_opt ENGINE equal_opt table_alias
-  {
-    $$ = &PartitionEngine{Storage:$1, Name: $4.String()}
-  }
-
-partition_comment:
-  COMMENT_KEYWORD equal_opt STRING
-  {
-    $$ = NewStrLiteral($3)
-  }
-
-partition_data_directory:
-  DATA DIRECTORY equal_opt STRING
-  {
-    $$ = NewStrLiteral($4)
-  }
-
-partition_index_directory:
-  INDEX DIRECTORY equal_opt STRING
-  {
-    $$ = NewStrLiteral($4)
-  }
-
-partition_max_rows:
-  MAX_ROWS equal_opt INTEGRAL
-  {
-    $$ = convertStringToInt($3)
-  }
-
-partition_min_rows:
-  MIN_ROWS equal_opt INTEGRAL
-  {
-    $$ = convertStringToInt($3)
-  }
-
-partition_tablespace_name:
-  TABLESPACE equal_opt table_alias
-  {
-    $$ = $3.String()
-  }
-
-partition_name:
-  PARTITION sql_id
-  {
-    $$ = &PartitionDefinition{Name: $2}
-  }
-
-maxvalue:
-  MAXVALUE
-  {
-    $$ = ""
-  }
-| openb MAXVALUE closeb
-  {
-    $$ = ""
-  }
-
-rename_statement:
-  RENAME TABLE rename_list
-  {
-    $$ = &RenameTable{TablePairs: $3}
-  }
-
-rename_list:
-  table_name TO table_name
-  {
-    $$ = []*RenameTablePair{{FromTable: $1, ToTable: $3}}
-  }
-| rename_list ',' table_name TO table_name
-  {
-    $$ = append($1, &RenameTablePair{FromTable: $3, ToTable: $5})
-  }
-
-drop_statement:
-  DROP comment_opt temp_opt TABLE exists_opt table_name_list restrict_or_cascade_opt
-  {
-    $$ = &DropTable{FromTables: $6, IfExists: $5, Comments: Comments($2).Parsed(), Temp: $3}
-  }
-| DROP comment_opt INDEX sql_id ON table_name algorithm_lock_opt
-  {
-    // Change this to an alter statement
-    if $4.Lowered() == "primary" {
-    $$ = &AlterTable{Comments: Comments($2).Parsed(), FullyParsed:true, Table: $6,AlterOptions: append([]AlterOption{&DropKey{Type:PrimaryKeyType}},$7...)}
-    } else {
-    $$ = &AlterTable{Comments: Comments($2).Parsed(), FullyParsed: true, Table: $6,AlterOptions: append([]AlterOption{&DropKey{Type:NormalKeyType, Name:$4}},$7...)}
-    }
-  }
-| DROP comment_opt VIEW exists_opt view_name_list restrict_or_cascade_opt
-  {
-    $$ = &DropView{FromTables: $5, Comments: Comments($2).Parsed(), IfExists: $4}
-  }
-| DROP comment_opt database_or_schema exists_opt table_id
-  {
-    $$ = &DropDatabase{Comments: Comments($2).Parsed(), DBName: $5, IfExists: $4}
-  }
-| DROP comment_opt PROCEDURE exists_opt table_name
-  {
-    $$ = &DropProcedure{Comments: Comments($2).Parsed(), Name: $5, IfExists: $4}
-  }
-
-truncate_statement:
-  TRUNCATE TABLE table_name
-  {
-    $$ = &TruncateTable{Table: $3}
-  }
-| TRUNCATE table_name
-  {
-    $$ = &TruncateTable{Table: $2}
-  }
-
-analyze_statement:
-  ANALYZE local_opt TABLE table_name
-  {
-    $$ = &Analyze{IsLocal: $2, Table: $4}
-  }
-
-purge_statement:
-  PURGE BINARY LOGS TO STRING
-  {
-    $$ = &PurgeBinaryLogs{To: string($5)}
-  }
-| PURGE BINARY LOGS BEFORE STRING
-  {
-    $$ = &PurgeBinaryLogs{Before: string($5)}
-  }
-
-show_statement:
-  SHOW charset_or_character_set like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: Charset, Filter: $3}}
-  }
-| SHOW COLLATION like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: Collation, Filter: $3}}
-  }
-| SHOW full_opt columns_or_fields from_or_in table_name from_database_opt like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Full: $2, Command: Column, Tbl: $5, DbName: $6, Filter: $7}}
-  }
-| SHOW DATABASES like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: Database, Filter: $3}}
-  }
-| SHOW SCHEMAS like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: Database, Filter: $3}}
-  }
-| SHOW KEYSPACES like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: Keyspace, Filter: $3}}
-  }
-| SHOW VITESS_KEYSPACES like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: Keyspace, Filter: $3}}
-  }
-| SHOW FUNCTION STATUS like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: Function, Filter: $4}}
-  }
-| SHOW extended_opt index_symbols from_or_in table_name from_database_opt like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: Index, Tbl: $5, DbName: $6, Filter: $7}}
-  }
-| SHOW OPEN TABLES from_database_opt like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: OpenTable, DbName:$4, Filter: $5}}
-  }
-| SHOW PRIVILEGES
-  {
-    $$ = &Show{&ShowBasic{Command: Privilege}}
-  }
-| SHOW PROCEDURE STATUS like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: Procedure, Filter: $4}}
-  }
-| SHOW session_or_local_opt STATUS like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: StatusSession, Filter: $4}}
-  }
-| SHOW GLOBAL STATUS like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: StatusGlobal, Filter: $4}}
-  }
-| SHOW session_or_local_opt VARIABLES like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: VariableSession, Filter: $4}}
-  }
-| SHOW GLOBAL VARIABLES like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: VariableGlobal, Filter: $4}}
-  }
-| SHOW TABLE STATUS from_database_opt like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: TableStatus, DbName:$4, Filter: $5}}
-  }
-| SHOW full_opt TABLES from_database_opt like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: Table, Full: $2, DbName:$4, Filter: $5}}
-  }
-| SHOW TRIGGERS from_database_opt like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: Trigger, DbName:$3, Filter: $4}}
-  }
-| SHOW CREATE DATABASE table_name
-  {
-    $$ = &Show{&ShowCreate{Command: CreateDb, Op: $4}}
-  }
-| SHOW CREATE EVENT table_name
-  {
-    $$ = &Show{&ShowCreate{Command: CreateE, Op: $4}}
-  }
-| SHOW CREATE FUNCTION table_name
-  {
-    $$ = &Show{&ShowCreate{Command: CreateF, Op: $4}}
-  }
-| SHOW CREATE PROCEDURE table_name
-  {
-    $$ = &Show{&ShowCreate{Command: CreateProc, Op: $4}}
-  }
-| SHOW CREATE TABLE table_name
-  {
-    $$ = &Show{&ShowCreate{Command: CreateTbl, Op: $4}}
-  }
-| SHOW CREATE TRIGGER table_name
-  {
-    $$ = &Show{&ShowCreate{Command: CreateTr, Op: $4}}
-  }
-| SHOW CREATE VIEW table_name
-  {
-    $$ = &Show{&ShowCreate{Command: CreateV, Op: $4}}
-  }
-| SHOW ENGINES
-  {
-    $$ = &Show{&ShowBasic{Command: Engines}}
-  }
-| SHOW PLUGINS
-  {
-    $$ = &Show{&ShowBasic{Command: Plugins}}
-  }
-| SHOW GLOBAL GTID_EXECUTED from_database_opt
-  {
-    $$ = &Show{&ShowBasic{Command: GtidExecGlobal, DbName: $4}}
-  }
-| SHOW GLOBAL VGTID_EXECUTED from_database_opt
-  {
-    $$ = &Show{&ShowBasic{Command: VGtidExecGlobal, DbName: $4}}
-  }
-| SHOW VITESS_METADATA VARIABLES like_opt
-  {
-    $$ = &Show{&ShowBasic{Command: VitessVariables, Filter: $4}}
-  }
-| SHOW VITESS_MIGRATIONS from_database_opt like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: VitessMigrations, Filter: $4, DbName: $3}}
-  }
-| SHOW VITESS_MIGRATION STRING LOGS
-  {
-    $$ = &ShowMigrationLogs{UUID: string($3)}
-  }
-| SHOW VITESS_THROTTLED_APPS
-  {
-    $$ = &ShowThrottledApps{}
-  }
-| SHOW VITESS_REPLICATION_STATUS like_opt
-  {
-    $$ = &Show{&ShowBasic{Command: VitessReplicationStatus, Filter: $3}}
-  }
-| SHOW VITESS_THROTTLER STATUS
-  {
-    $$ = &ShowThrottlerStatus{}
-  }
-| SHOW VSCHEMA TABLES
-  {
-    $$ = &Show{&ShowBasic{Command: VschemaTables}}
-  }
-| SHOW VSCHEMA KEYSPACES
-  {
-    $$ = &Show{&ShowBasic{Command: VschemaKeyspaces}}
-  }
-| SHOW VSCHEMA VINDEXES
-  {
-    $$ = &Show{&ShowBasic{Command: VschemaVindexes}}
-  }
-| SHOW VSCHEMA VINDEXES from_or_on table_name
-  {
-    $$ = &Show{&ShowBasic{Command: VschemaVindexes, Tbl: $5}}
-  }
-| SHOW WARNINGS
-  {
-    $$ = &Show{&ShowBasic{Command: Warnings}}
-  }
-| SHOW VITESS_SHARDS like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: VitessShards, Filter: $3}}
-  }
-| SHOW VITESS_TABLETS like_or_where_opt
-  {
-    $$ = &Show{&ShowBasic{Command: VitessTablets, Filter: $3}}
-  }
-| SHOW VITESS_TARGET
-  {
-    $$ = &Show{&ShowBasic{Command: VitessTarget}}
-  }
-/*
- * Catch-all for show statements without vitess keywords:
- */
-| SHOW ci_identifier ddl_skip_to_end
-  {
-    $$ = &Show{&ShowOther{Command: string($2.String())}}
-  }
-| SHOW CREATE USER ddl_skip_to_end
-  {
-    $$ = &Show{&ShowOther{Command: string($2) + " " + string($3)}}
-   }
-| SHOW BINARY ci_identifier ddl_skip_to_end /* SHOW BINARY ... */
-  {
-    $$ = &Show{&ShowOther{Command: string($2) + " " + $3.String()}}
-  }
-| SHOW BINARY LOGS ddl_skip_to_end /* SHOW BINARY LOGS */
-  {
-    $$ = &Show{&ShowOther{Command: string($2) + " " + string($3)}}
-  }
-| SHOW ENGINE ddl_skip_to_end
-  {
-    $$ = &Show{&ShowOther{Command: string($2)}}
-  }
-| SHOW FUNCTION CODE table_name
-  {
-    $$ = &Show{&ShowOther{Command: string($2) + " " + string($3) + " " + String($4)}}
-  }
-| SHOW PROCEDURE CODE table_name
-  {
-    $$ = &Show{&ShowOther{Command: string($2) + " " + string($3) + " " + String($4)}}
-  }
-| SHOW full_opt PROCESSLIST from_database_opt like_or_where_opt
-  {
-    $$ = &Show{&ShowOther{Command: string($3)}}
-  }
-| SHOW STORAGE ddl_skip_to_end
-  {
-    $$ = &Show{&ShowOther{Command: string($2)}}
-  }
-| SHOW TRANSACTION STATUS for_opt STRING
-  {
-    $$ = &Show{&ShowTransactionStatus{TransactionID: string($5)}}
-  }
-| SHOW UNRESOLVED TRANSACTIONS
-  {
-    $$ = &Show{&ShowTransactionStatus{}}
-  }
-| SHOW UNRESOLVED TRANSACTIONS FOR table_id
-  {
-    $$ = &Show{&ShowTransactionStatus{Keyspace: $5.String()}}
-  }
-
-for_opt:
-  {}
-| FOR
-  {}
-
-extended_opt:
-  /* empty */
-  {
-    $$ = ""
-  }
-  | EXTENDED
-  {
-    $$ = "extended "
-  }
-
-full_opt:
-  /* empty */
-  {
-    $$ = false
-  }
-| FULL
-  {
-    $$ = true
-  }
-
 columns_or_fields:
   COLUMNS
   {
@@ -4679,461 +2098,6 @@ columns_or_fields:
 | FIELDS
   {
     $$ = string($1)
-  }
-
-from_database_opt:
-  /* empty */
-  {
-    $$ = NewIdentifierCS("")
-  }
-| FROM table_id
-  {
-    $$ = $2
-  }
-| IN table_id
-  {
-    $$ = $2
-  }
-
-like_or_where_opt:
-  /* empty */
-  {
-    $$ = nil
-  }
-| LIKE STRING
-  {
-    $$ = &ShowFilter{Like:string($2)}
-  }
-| WHERE expression
-  {
-    $$ = &ShowFilter{Filter:$2}
-  }
-
-like_opt:
-  /* empty */
-    {
-    $$ = nil
-    }
-  | LIKE STRING
-    {
-    $$ = &ShowFilter{Like:string($2)}
-    }
-
-session_or_local_opt:
-  /* empty */
-  {
-    $$ = struct{}{}
-  }
-| SESSION
-  {
-    $$ = struct{}{}
-  }
-| LOCAL
-  {
-    $$ = struct{}{}
-  }
-
-from_or_on:
-  FROM
-  {
-    $$ = string($1)
-  }
-| ON
-  {
-    $$ = string($1)
-  }
-
-use_statement:
-  USE use_table_name
-  {
-    $$ = &Use{DBName: $2}
-  }
-| USE
-  {
-    $$ = &Use{DBName:IdentifierCS{v:""}}
-  }
-| USE use_table_name AT_ID
-  {
-    $$ = &Use{DBName:NewIdentifierCS($2.String()+"@"+string($3))}
-  }
-
-// We use this because what is legal in `USE <tbl>` is not the same as in `SELECT ... FROM <tbl>`
-use_table_name:
-  ID
-  {
-    $$ = NewIdentifierCS(string($1))
-  }
-| AT_ID
-  {
-    $$ = NewIdentifierCS("@"+string($1))
-  }
-| AT_AT_ID
-  {
-    $$ = NewIdentifierCS("@@"+string($1))
-  }
-| non_reserved_keyword
-  {
-    $$ = NewIdentifierCS(string($1))
-  }
-
-
-begin_statement:
-  BEGIN
-  {
-    $$ = &Begin{}
-  }
-| START TRANSACTION tx_chacteristics_opt
-  {
-    $$ = &Begin{TxAccessModes: $3}
-  }
-
-tx_chacteristics_opt:
-  {
-    $$ = nil
-  }
-| tx_chars
-  {
-    $$ = $1
-  }
-
-tx_chars:
-  tx_char
-  {
-    $$ = []TxAccessMode{$1}
-  }
-| tx_chars ',' tx_char
-  {
-    $$ = append($1, $3)
-  }
-
-tx_char:
-  WITH CONSISTENT SNAPSHOT
-  {
-    $$ = WithConsistentSnapshot
-  }
-| READ WRITE
-  {
-    $$ = ReadWrite
-  }
-| READ ONLY
-  {
-    $$ = ReadOnly
-  }
-
-
-commit_statement:
-  COMMIT
-  {
-    $$ = &Commit{}
-  }
-
-rollback_statement:
-  ROLLBACK
-  {
-    $$ = &Rollback{}
-  }
-| ROLLBACK work_opt TO savepoint_opt sql_id
-  {
-    $$ = &SRollback{Name: $5}
-  }
-
-work_opt:
-  { $$ = struct{}{} }
-| WORK
-  { $$ = struct{}{} }
-
-savepoint_opt:
-  { $$ = struct{}{} }
-| SAVEPOINT
-  { $$ = struct{}{} }
-
-savepoint_statement:
-  SAVEPOINT sql_id
-  {
-    $$ = &Savepoint{Name: $2}
-  }
-
-release_statement:
-  RELEASE SAVEPOINT sql_id
-  {
-    $$ = &Release{Name: $3}
-  }
-
-explain_format_opt:
-  {
-    $$ = EmptyType
-  }
-| FORMAT '=' JSON
-  {
-    $$ = JSONType
-  }
-| FORMAT '=' TREE
-  {
-    $$ = TreeType
-  }
-| FORMAT '=' TRADITIONAL
-  {
-    $$ = TraditionalType
-  }
-| ANALYZE
-  {
-    $$ = AnalyzeType
-  }
-
-vexplain_type_opt:
-  {
-    $$ = PlanVExplainType
-  }
-| PLAN
-  {
-    $$ = PlanVExplainType
-  }
-| ALL
-  {
-    $$ = AllVExplainType
-  }
-| QUERIES
-  {
-    $$ = QueriesVExplainType
-  }
-| TRACE
-  {
-    $$ = TraceVExplainType
-  }
-| KEYS
-  {
-    $$ = KeysVExplainType
-  }
-
-explain_synonyms:
-  EXPLAIN
-  {
-    $$ = $1
-  }
-| DESCRIBE
-  {
-    $$ = $1
-  }
-| DESC
-  {
-    $$ = $1
-  }
-
-explainable_statement:
-  select_statement
-  {
-    $$ = $1
-  }
-| update_statement
-  {
-    $$ = $1
-  }
-| insert_statement
-  {
-    $$ = $1
-  }
-| delete_statement
-  {
-    $$ = $1
-  }
-
-wild_opt:
-  {
-    $$ = ""
-  }
-| sql_id
-  {
-    $$ = $1.val
-  }
-| STRING
-  {
-    $$ = encodeSQLString($1)
-  }
-
-explain_statement:
-  explain_synonyms comment_opt table_name wild_opt
-  {
-    $$ = &ExplainTab{Table: $3, Wild: $4}
-  }
-| explain_synonyms comment_opt explain_format_opt explainable_statement
-  {
-    $$ = &ExplainStmt{Type: $3, Statement: $4, Comments: Comments($2).Parsed()}
-  }
-
-vexplain_statement:
-  VEXPLAIN comment_opt vexplain_type_opt explainable_statement
-  {
-    $$ = &VExplainStmt{Type: $3, Statement: $4, Comments: Comments($2).Parsed()}
-  }
-
-other_statement:
-  REPAIR skip_to_end
-  {
-    $$ = &OtherAdmin{}
-  }
-| OPTIMIZE skip_to_end
-  {
-    $$ = &OtherAdmin{}
-  }
-
-lock_statement:
-  LOCK TABLES lock_table_list
-  {
-    $$ = &LockTables{Tables: $3}
-  }
-
-lock_table_list:
-  lock_table
-  {
-    $$ = TableAndLockTypes{$1}
-  }
-| lock_table_list ',' lock_table
-  {
-    $$ = append($1, $3)
-  }
-
-lock_table:
-  aliased_table_name lock_type
-  {
-    $$ = &TableAndLockType{Table:$1, Lock:$2}
-  }
-
-lock_type:
-  READ
-  {
-    $$ = Read
-  }
-| READ LOCAL
-  {
-    $$ = ReadLocal
-  }
-| WRITE
-  {
-    $$ = Write
-  }
-| LOW_PRIORITY WRITE
-  {
-    $$ = LowPriorityWrite
-  }
-
-unlock_statement:
-  UNLOCK TABLES
-  {
-    $$ = &UnlockTables{}
-  }
-
-revert_statement:
-  REVERT comment_opt VITESS_MIGRATION STRING
-  {
-    $$ = &RevertMigration{Comments: Comments($2).Parsed(), UUID: string($4)}
-  }
-
-flush_statement:
-  FLUSH local_opt flush_option_list
-  {
-    $$ = &Flush{IsLocal: $2, FlushOptions:$3}
-  }
-| FLUSH local_opt TABLES
-  {
-    $$ = &Flush{IsLocal: $2}
-  }
-| FLUSH local_opt TABLES WITH READ LOCK
-  {
-    $$ = &Flush{IsLocal: $2, WithLock:true}
-  }
-| FLUSH local_opt TABLES table_name_list
-  {
-    $$ = &Flush{IsLocal: $2, TableNames:$4}
-  }
-| FLUSH local_opt TABLES table_name_list WITH READ LOCK
-  {
-    $$ = &Flush{IsLocal: $2, TableNames:$4, WithLock:true}
-  }
-| FLUSH local_opt TABLES table_name_list FOR EXPORT
-  {
-    $$ = &Flush{IsLocal: $2, TableNames:$4, ForExport:true}
-  }
-
-flush_option_list:
-  flush_option
-  {
-    $$ = []string{$1}
-  }
-| flush_option_list ',' flush_option
-  {
-    $$ = append($1,$3)
-  }
-
-flush_option:
-  BINARY LOGS
-  {
-    $$ = string($1) + " " + string($2)
-  }
-| ENGINE LOGS
-  {
-    $$ = string($1) + " " + string($2)
-  }
-| ERROR LOGS
-  {
-    $$ = string($1) + " " + string($2)
-  }
-| GENERAL LOGS
-  {
-    $$ = string($1) + " " + string($2)
-  }
-| HOSTS
-  {
-    $$ = string($1)
-  }
-| LOGS
-  {
-    $$ = string($1)
-  }
-| PRIVILEGES
-  {
-    $$ = string($1)
-  }
-| RELAY LOGS for_channel_opt
-  {
-    $$ = string($1) + " " + string($2) + $3
-  }
-| SLOW LOGS
-  {
-    $$ = string($1) + " " + string($2)
-  }
-| OPTIMIZER_COSTS
-  {
-    $$ = string($1)
-  }
-| STATUS
-  {
-    $$ = string($1)
-  }
-| USER_RESOURCES
-  {
-    $$ = string($1)
-  }
-
-local_opt:
-  {
-    $$ = false
-  }
-| LOCAL
-  {
-    $$ = true
-  }
-| NO_WRITE_TO_BINLOG
-  {
-    $$ = true
-  }
-
-for_channel_opt:
-  {
-    $$ = ""
-  }
-| FOR CHANNEL ci_identifier
-  {
-    $$ = " " + string($1) + " " + string($2) + " " + $3.String()
   }
 
 comment_opt:
@@ -5169,19 +2133,6 @@ union_op:
     $$ = true
   }
 
-cache_opt:
-{
-    $$ = ""
-}
-| SQL_NO_CACHE
-{
-    $$ = SQLNoCacheStr
-}
-| SQL_CACHE
-{
-    $$ = SQLCacheStr
-}
-
 distinct_opt:
   {
     $$ = false
@@ -5193,45 +2144,6 @@ distinct_opt:
 | DISTINCTROW
   {
     $$ = true
-  }
-
-prepare_statement:
-  PREPARE comment_opt sql_id FROM text_literal_or_arg
-  {
-    $$ = &PrepareStmt{Name:$3, Comments: Comments($2).Parsed(), Statement:$5}
-  }
-| PREPARE comment_opt sql_id FROM user_defined_variable
-  {
-    $$ = &PrepareStmt{
-    	Name:$3,
-    	Comments: Comments($2).Parsed(),
-    	Statement: $5,
-    }
-  }
-
-execute_statement:
-  EXECUTE comment_opt sql_id execute_statement_list_opt
-  {
-    $$ = &ExecuteStmt{Name:$3, Comments: Comments($2).Parsed(), Arguments: $4}
-  }
-
-execute_statement_list_opt: // execute db.foo(@apa) using @foo, @bar
-  {
-    $$ = nil
-  }
-| USING at_id_list
-  {
-    $$ = $2
-  }
-
-deallocate_statement:
-  DEALLOCATE comment_opt PREPARE sql_id
-  {
-    $$ = &DeallocateStmt{Comments: Comments($2).Parsed(), Name:$4}
-  }
-| DROP comment_opt PREPARE sql_id
-  {
-    $$ = &DeallocateStmt{Comments: Comments($2).Parsed(), Name: $4}
   }
 
 select_options_opt:
@@ -5425,31 +2337,12 @@ column_list_opt:
     $$ = $2
   }
 
-column_list_empty:
-  {
-    $$ = nil
-  }
-| column_list
-  {
-    $$ = $1
-  }
-
 column_list:
   sql_id
   {
     $$ = Columns{$1}
   }
 | column_list ',' sql_id
-  {
-    $$ = append($$, $3)
-  }
-
-at_id_list:
-  user_defined_variable
-  {
-    $$ = []*Variable{$1}
-  }
-| at_id_list ',' user_defined_variable
   {
     $$ = append($$, $3)
   }
@@ -5511,7 +2404,6 @@ into_clause_opt:
   { $$ = "" }
 | INTO table_alias
   { $$ = $2.String() }
-
 
 join_condition:
   ON expression
@@ -5605,7 +2497,6 @@ straight_join:
     $$ = ParallelStraightJoinType
   }
 
-
 outer_join:
   LEFT JOIN
   {
@@ -5686,16 +2577,6 @@ natural_join:
     }
   }
 
-into_table_name:
-  INTO table_name
-  {
-    $$ = $2
-  }
-| table_name
-  {
-    $$ = $1
-  }
-
 table_name:
   table_id
   {
@@ -5704,12 +2585,6 @@ table_name:
 | table_id '.' reserved_table_id
   {
     $$ = TableName{Qualifier: $1, Name: $3}
-  }
-
-delete_table_name:
-table_id '.' '*'
-  {
-    $$ = TableName{Name: $1}
   }
 
 index_hint_list_opt:
@@ -5773,7 +2648,6 @@ index_hint_for_opt:
   {
     $$ = GroupByForType
   }
-
 
 where_expression_opt:
   {
@@ -5910,7 +2784,6 @@ regexp_symbol:
 | RLIKE
   {
   }
-
 
 bit_expr:
 bit_expr '|' bit_expr %prec '|'
@@ -6123,7 +2996,6 @@ frame_units:
   {
     $$ = FrameRangeType
   }
-
 
 argument_less_window_expr_type:
   CUME_DIST
@@ -6339,7 +3211,6 @@ boolean_value:
   {
     $$ = BoolVal(false)
   }
-
 
 is_suffix:
  TRUE
@@ -7815,25 +4686,6 @@ column_name_or_offset:
     $$ = &Offset{V: convertStringToInt($1)}
   }
 
-num_val:
-  sql_id
-  {
-    // TODO(sougou): Deprecate this construct.
-    if $1.Lowered() != "value" {
-      yylex.Error("expecting value after next")
-      return 1
-    }
-    $$ = NewIntLiteral("1")
-  }
-| INTEGRAL VALUES
-  {
-    $$ = NewIntLiteral($1)
-  }
-| VALUE_ARG VALUES
-  {
-    $$ = parseBindVariable(yylex, $1[1:])
-  }
-
 group_by_opt:
   {
     $$ = nil
@@ -7851,7 +4703,6 @@ rollup_opt:
   {
     $$ = true
   }
-
 
 having_opt:
   {
@@ -7952,167 +4803,6 @@ LIMIT expression
 | LIMIT expression OFFSET expression
   {
     $$ = &Limit{Offset: $4, Rowcount: $2}
-  }
-
-algorithm_lock_opt:
-  {
-    $$ = nil
-  }
-| lock_index algorithm_index
-  {
-    $$ = []AlterOption{$1,$2}
-  }
-| algorithm_index lock_index
-  {
-    $$ = []AlterOption{$1,$2}
-  }
-| algorithm_index
-  {
-    $$ = []AlterOption{$1}
-  }
-| lock_index
-  {
-    $$ = []AlterOption{$1}
-  }
-
-
-lock_index:
-  LOCK equal_opt DEFAULT
-  {
-    $$ = &LockOption{Type:DefaultType}
-  }
-| LOCK equal_opt NONE
-  {
-    $$ = &LockOption{Type:NoneType}
-  }
-| LOCK equal_opt SHARED
-  {
-    $$ = &LockOption{Type:SharedType}
-  }
-| LOCK equal_opt EXCLUSIVE
-  {
-    $$ = &LockOption{Type:ExclusiveType}
-  }
-
-algorithm_index:
-  ALGORITHM equal_opt DEFAULT
-  {
-    $$ = AlgorithmValue($3)
-  }
-| ALGORITHM equal_opt INPLACE
-  {
-    $$ = AlgorithmValue($3)
-  }
-| ALGORITHM equal_opt COPY
-  {
-    $$ = AlgorithmValue($3)
-  }
-| ALGORITHM equal_opt INSTANT
-  {
-    $$ = AlgorithmValue($3)
-  }
-
-algorithm_view_opt:
-  {
-    $$ = ""
-  }
-| algorithm_view
-
-algorithm_view:
-  ALGORITHM '=' UNDEFINED
-  {
-    $$ = string($3)
-  }
-| ALGORITHM '=' MERGE
-  {
-    $$ = string($3)
-  }
-| ALGORITHM '=' TEMPTABLE
-  {
-    $$ = string($3)
-  }
-
-security_view_opt:
-  {
-    $$ = ""
-  }
-| SQL SECURITY security_view
-  {
-    $$ = $3
-  }
-
-security_view:
-  DEFINER
-  {
-    $$ = string($1)
-  }
-| INVOKER
-  {
-    $$ = string($1)
-  }
-
-check_option_opt:
-  {
-    $$ = ""
-  }
-| WITH cascade_or_local_opt CHECK OPTION
-  {
-    $$ = $2
-  }
-
-cascade_or_local_opt:
-  {
-    $$ = "cascaded"
-  }
-| CASCADED
-  {
-    $$ = string($1)
-  }
-| LOCAL
-  {
-    $$ = string($1)
-  }
-
-proc_params_list_opt:
-  {
-    $$ = nil
-  }
-| proc_params_list
-  {
-    $$ = $1
-  }
-
-proc_params_list:
-  proc_param
-  {
-    $$ = []*ProcParameter{$1}
-  }
-| proc_params_list ',' proc_param
-  {
-    $$ = append($$, $3)
-  }
-
-proc_param:
-  proc_param_mode sql_id column_type
-  {
-    $$ = &ProcParameter{Mode: $1, Name: $2, Type: $3}
-  }
-
-proc_param_mode:
-  {
-    $$ = InMode
-  }
-| IN
-  {
-    $$ = InMode
-  }
-| INOUT
-  {
-    $$ = InoutMode
-  }
-| OUT
-  {
-    $$ = OutMode
   }
 
 definer_opt:
@@ -8360,79 +5050,6 @@ optionally_opt:
     $$ = " optionally"
   }
 
-// insert_data expands all combinations into a single rule.
-// This avoids a shift/reduce conflict while encountering the
-// following two possible constructs:
-// insert into t1(a, b) (select * from t2)
-// insert into t1(select * from t2)
-// Because the rules are together, the parser can keep shifting
-// the tokens until it disambiguates a as sql_id and select as keyword.
-insert_data:
-  value_or_values val_tuple_list row_alias_opt
-  {
-    $$ = &Insert{Rows: $2, RowAlias: $3}
-  }
-| select_statement
-  {
-    $$ = &Insert{Rows: $1}
-  }
-| openb ins_column_list closeb value_or_values val_tuple_list row_alias_opt
-  {
-    $$ = &Insert{Columns: $2, Rows: $5, RowAlias: $6}
-  }
-| openb closeb value_or_values val_tuple_list row_alias_opt
-  {
-    $$ = &Insert{Columns: []IdentifierCI{}, Rows: $4, RowAlias: $5}
-  }
-| openb ins_column_list closeb select_statement
-  {
-    $$ = &Insert{Columns: $2, Rows: $4}
-  }
-
-value_or_values:
-  VALUE
-| VALUES
-
-ins_column_list:
-  sql_id
-  {
-    $$ = Columns{$1}
-  }
-| sql_id '.' sql_id
-  {
-    $$ = Columns{$3}
-  }
-| ins_column_list ',' sql_id
-  {
-    $$ = append($$, $3)
-  }
-| ins_column_list ',' sql_id '.' sql_id
-  {
-    $$ = append($$, $5)
-  }
-
-row_alias_opt:
-  {
-    $$ = nil
-  }
-| AS table_alias
-  {
-    $$ = &RowAlias{TableName: $2}
-  }
-| AS table_alias openb column_list closeb
-  {
-    $$ = &RowAlias{TableName: $2, Columns: $4}
-  }
-
-on_dup_opt:
-  {
-    $$ = nil
-  }
-| ON DUPLICATE KEY UPDATE update_list
-  {
-    $$ = $5
-  }
-
 row_tuple_list:
   row_tuple_or_empty
   {
@@ -8443,32 +5060,12 @@ row_tuple_list:
     $$ = append($1, $3)
   }
 
-val_tuple_list:
-  val_tuple_or_empty
-  {
-    $$ = Values{$1}
-  }
-| val_tuple_list ',' val_tuple_or_empty
-  {
-    $$ = append($1, $3)
-  }
-
 row_tuple_or_empty:
   row_tuple
   {
     $$ = $1
   }
 | ROW openb closeb
-  {
-    $$ = ValTuple{}
-  }
-
-val_tuple_or_empty:
-  val_tuple
-  {
-    $$ = $1
-  }
-| openb closeb
   {
     $$ = ValTuple{}
   }
@@ -8499,22 +5096,6 @@ tuple_expression:
     }
   }
 
-update_list:
-  update_expression
-  {
-    $$ = UpdateExprs{$1}
-  }
-| update_list ',' update_expression
-  {
-    $$ = append($1, $3)
-  }
-
-update_expression:
-  column_name '=' expression
-  {
-    $$ = &UpdateExpr{Name: $1, Expr: $3}
-  }
-
 charset_or_character_set:
   CHARSET
 | CHARACTER SET
@@ -8540,42 +5121,10 @@ charset_value:
     $$ = &Default{}
   }
 
-for_from:
-  FOR
-| FROM
-
-temp_opt:
-  { $$ = false }
-| TEMPORARY
-  { $$ = true }
-
-exists_opt:
-  { $$ = false }
-| IF EXISTS
-  { $$ = true }
-
 not_exists_opt:
   { $$ = false }
 | IF NOT EXISTS
   { $$ = true }
-
-ignore_opt:
-  { $$ = false }
-| IGNORE
-  { $$ = true }
-
-to_opt:
-  { $$ = struct{}{} }
-| TO
-  { $$ = struct{}{} }
-| AS
-  { $$ = struct{}{} }
-
-call_statement:
-  CALL table_name openb expression_list_opt closeb
-  {
-    $$ = &CallProc{Name: $2, Params: $4}
-  }
 
 expression_list_opt:
   {
@@ -8584,17 +5133,6 @@ expression_list_opt:
 | expression_list
   {
     $$ = $1
-  }
-
-using_opt:
-  { $$ = nil }
-| using_index_type
-  { $$ = []*IndexOption{$1} }
-
-using_index_type:
-  USING sql_id
-  {
-    $$ = &IndexOption{Name: string($1), String: string($2.String())}
   }
 
 sql_id:
@@ -8624,16 +5162,6 @@ table_id:
     $$ = NewIdentifierCS(string($1))
   }
 
-table_id_opt:
-  /* empty */ %prec LOWER_THAN_CHARSET
-  {
-    $$ = NewIdentifierCS("")
-  }
-| table_id
-  {
-    $$ = $1
-  }
-
 reserved_table_id:
   table_id
 | reserved_keyword
@@ -8641,36 +5169,6 @@ reserved_table_id:
     $$ = NewIdentifierCS(string($1))
   }
 
-kill_statement:
-  KILL kill_type_opt INTEGRAL
-  {
-    $$ = &Kill{Type: $2, ProcesslistID: convertStringToUInt64($3)}
-  }
-
-kill_type_opt:
-  /* empty */
-  {
-    $$ = ConnectionType
-  }
-| CONNECTION
-  {
-    $$ = ConnectionType
-  }
-| QUERY
-  {
-    $$ = QueryType
-  }
-
-
-/*
-  These are not all necessarily reserved in MySQL, but some are.
-
-  These are more importantly reserved because they may conflict with our grammar.
-  If you want to move one that is not reserved in MySQL (i.e. ESCAPE) to the
-  non_reserved_keywords, you'll need to deal with any conflicts.
-
-  Sorted alphabetically
-*/
 reserved_keyword:
   ADD
 | ALL
@@ -9148,6 +5646,7 @@ non_reserved_keyword:
 | RETRY
 | RETURNING
 | REUSE
+| RETURNS
 | ROLE
 | ROLLBACK
 | ROLLUP
@@ -9281,6 +5780,7 @@ non_reserved_keyword:
 | TRUNCATE
 | UNBOUNDED
 | UNCOMMITTED
+| UNTIL
 | UNDEFINED
 | UNICODE
 | UNKNOWN
@@ -9349,8 +5849,6 @@ non_reserved_keyword:
 | YEAR_MONTH
 | WEIGHT_STRING %prec FUNCTION_CALL_NON_KEYWORD
 
-
-
 openb:
   '('
   {
@@ -9359,22 +5857,4 @@ openb:
 closeb:
   ')'
   {
-  }
-
-skip_to_end:
-{
-  skipToEnd(yylex)
-}
-
-ddl_skip_to_end:
-  {
-    skipToEnd(yylex)
-  }
-| openb
-  {
-    skipToEnd(yylex)
-  }
-| reserved_sql_id
-  {
-    skipToEnd(yylex)
   }

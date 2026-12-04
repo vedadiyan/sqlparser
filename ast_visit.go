@@ -22,38 +22,10 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return nil
 	}
 	switch in := in.(type) {
-	case *AddColumns:
-		return VisitRefOfAddColumns(in, f)
-	case *AddConstraintDefinition:
-		return VisitRefOfAddConstraintDefinition(in, f)
-	case *AddIndexDefinition:
-		return VisitRefOfAddIndexDefinition(in, f)
-	case AlgorithmValue:
-		return VisitAlgorithmValue(in, f)
 	case *AliasedExpr:
 		return VisitRefOfAliasedExpr(in, f)
 	case *AliasedTableExpr:
 		return VisitRefOfAliasedTableExpr(in, f)
-	case *AlterCharset:
-		return VisitRefOfAlterCharset(in, f)
-	case *AlterCheck:
-		return VisitRefOfAlterCheck(in, f)
-	case *AlterColumn:
-		return VisitRefOfAlterColumn(in, f)
-	case *AlterDatabase:
-		return VisitRefOfAlterDatabase(in, f)
-	case *AlterIndex:
-		return VisitRefOfAlterIndex(in, f)
-	case *AlterMigration:
-		return VisitRefOfAlterMigration(in, f)
-	case *AlterTable:
-		return VisitRefOfAlterTable(in, f)
-	case *AlterView:
-		return VisitRefOfAlterView(in, f)
-	case *AlterVschema:
-		return VisitRefOfAlterVschema(in, f)
-	case *Analyze:
-		return VisitRefOfAnalyze(in, f)
 	case *AndExpr:
 		return VisitRefOfAndExpr(in, f)
 	case *AnyValue:
@@ -64,12 +36,8 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfArgumentLessWindowExpr(in, f)
 	case *AssignmentExpr:
 		return VisitRefOfAssignmentExpr(in, f)
-	case *AutoIncSpec:
-		return VisitRefOfAutoIncSpec(in, f)
 	case *Avg:
 		return VisitRefOfAvg(in, f)
-	case *Begin:
-		return VisitRefOfBegin(in, f)
 	case *BeginEndStatement:
 		return VisitRefOfBeginEndStatement(in, f)
 	case *BetweenExpr:
@@ -84,40 +52,28 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfBitXor(in, f)
 	case BoolVal:
 		return VisitBoolVal(in, f)
-	case *CallProc:
-		return VisitRefOfCallProc(in, f)
 	case *CaseExpr:
 		return VisitRefOfCaseExpr(in, f)
 	case *CastExpr:
 		return VisitRefOfCastExpr(in, f)
-	case *ChangeColumn:
-		return VisitRefOfChangeColumn(in, f)
 	case *CharExpr:
 		return VisitRefOfCharExpr(in, f)
-	case *CheckConstraintDefinition:
-		return VisitRefOfCheckConstraintDefinition(in, f)
 	case *ColName:
 		return VisitRefOfColName(in, f)
 	case *CollateExpr:
 		return VisitRefOfCollateExpr(in, f)
-	case *ColumnDefinition:
-		return VisitRefOfColumnDefinition(in, f)
 	case *ColumnType:
 		return VisitRefOfColumnType(in, f)
 	case Columns:
 		return VisitColumns(in, f)
 	case *CommentOnly:
 		return VisitRefOfCommentOnly(in, f)
-	case *Commit:
-		return VisitRefOfCommit(in, f)
 	case *CommonTableExpr:
 		return VisitRefOfCommonTableExpr(in, f)
 	case *ComparisonExpr:
 		return VisitRefOfComparisonExpr(in, f)
 	case *CompoundStatements:
 		return VisitRefOfCompoundStatements(in, f)
-	case *ConstraintDefinition:
-		return VisitRefOfConstraintDefinition(in, f)
 	case *ConvertExpr:
 		return VisitRefOfConvertExpr(in, f)
 	case *ConvertType:
@@ -128,18 +84,10 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfCount(in, f)
 	case *CountStar:
 		return VisitRefOfCountStar(in, f)
-	case *CreateDatabase:
-		return VisitRefOfCreateDatabase(in, f)
-	case *CreateProcedure:
-		return VisitRefOfCreateProcedure(in, f)
-	case *CreateTable:
-		return VisitRefOfCreateTable(in, f)
-	case *CreateView:
-		return VisitRefOfCreateView(in, f)
+	case *CreateFunction:
+		return VisitRefOfCreateFunction(in, f)
 	case *CurTimeFuncExpr:
 		return VisitRefOfCurTimeFuncExpr(in, f)
-	case *DeallocateStmt:
-		return VisitRefOfDeallocateStmt(in, f)
 	case *DeclareCondition:
 		return VisitRefOfDeclareCondition(in, f)
 	case *DeclareHandler:
@@ -150,32 +98,12 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfDefault(in, f)
 	case *Definer:
 		return VisitRefOfDefiner(in, f)
-	case *Delete:
-		return VisitRefOfDelete(in, f)
 	case *DerivedTable:
 		return VisitRefOfDerivedTable(in, f)
-	case *DropColumn:
-		return VisitRefOfDropColumn(in, f)
-	case *DropDatabase:
-		return VisitRefOfDropDatabase(in, f)
-	case *DropKey:
-		return VisitRefOfDropKey(in, f)
-	case *DropProcedure:
-		return VisitRefOfDropProcedure(in, f)
-	case *DropTable:
-		return VisitRefOfDropTable(in, f)
-	case *DropView:
-		return VisitRefOfDropView(in, f)
 	case *ElseIfBlock:
 		return VisitRefOfElseIfBlock(in, f)
-	case *ExecuteStmt:
-		return VisitRefOfExecuteStmt(in, f)
 	case *ExistsExpr:
 		return VisitRefOfExistsExpr(in, f)
-	case *ExplainStmt:
-		return VisitRefOfExplainStmt(in, f)
-	case *ExplainTab:
-		return VisitRefOfExplainTab(in, f)
 	case *Exprs:
 		return VisitRefOfExprs(in, f)
 	case *ExtractFuncExpr:
@@ -184,12 +112,6 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfExtractValueExpr(in, f)
 	case *FirstOrLastValueExpr:
 		return VisitRefOfFirstOrLastValueExpr(in, f)
-	case *Flush:
-		return VisitRefOfFlush(in, f)
-	case *Force:
-		return VisitRefOfForce(in, f)
-	case *ForeignKeyDefinition:
-		return VisitRefOfForeignKeyDefinition(in, f)
 	case *FrameClause:
 		return VisitRefOfFrameClause(in, f)
 	case *FramePoint:
@@ -198,6 +120,12 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfFromFirstLastClause(in, f)
 	case *FuncExpr:
 		return VisitRefOfFuncExpr(in, f)
+	case *FuncOption:
+		return VisitRefOfFuncOption(in, f)
+	case *FuncParameter:
+		return VisitRefOfFuncParameter(in, f)
+	case *FuncReturns:
+		return VisitRefOfFuncReturns(in, f)
 	case *GTIDFuncExpr:
 		return VisitRefOfGTIDFuncExpr(in, f)
 	case *GeoHashFromLatLongExpr:
@@ -242,16 +170,10 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitIdentifierCS(in, f)
 	case *IfStatement:
 		return VisitRefOfIfStatement(in, f)
-	case *IndexDefinition:
-		return VisitRefOfIndexDefinition(in, f)
 	case *IndexHint:
 		return VisitRefOfIndexHint(in, f)
 	case IndexHints:
 		return VisitIndexHints(in, f)
-	case *IndexInfo:
-		return VisitRefOfIndexInfo(in, f)
-	case *Insert:
-		return VisitRefOfInsert(in, f)
 	case *InsertExpr:
 		return VisitRefOfInsertExpr(in, f)
 	case *IntervalDateExpr:
@@ -318,10 +240,6 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfJtColumnDefinition(in, f)
 	case *JtOnResponse:
 		return VisitRefOfJtOnResponse(in, f)
-	case *KeyState:
-		return VisitRefOfKeyState(in, f)
-	case *Kill:
-		return VisitRefOfKill(in, f)
 	case *LagLeadExpr:
 		return VisitRefOfLagLeadExpr(in, f)
 	case *Limit:
@@ -334,14 +252,8 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitListArg(in, f)
 	case *Literal:
 		return VisitRefOfLiteral(in, f)
-	case *Load:
-		return VisitRefOfLoad(in, f)
 	case *LocateExpr:
 		return VisitRefOfLocateExpr(in, f)
-	case *LockOption:
-		return VisitRefOfLockOption(in, f)
-	case *LockTables:
-		return VisitRefOfLockTables(in, f)
 	case *LockingFunc:
 		return VisitRefOfLockingFunc(in, f)
 	case MatchAction:
@@ -354,8 +266,6 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfMemberOfExpr(in, f)
 	case *Min:
 		return VisitRefOfMin(in, f)
-	case *ModifyColumn:
-		return VisitRefOfModifyColumn(in, f)
 	case *MultiLinestringExpr:
 		return VisitRefOfMultiLinestringExpr(in, f)
 	case *MultiPointExpr:
@@ -368,8 +278,6 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfNamedWindow(in, f)
 	case NamedWindows:
 		return VisitNamedWindows(in, f)
-	case *Nextval:
-		return VisitRefOfNextval(in, f)
 	case *NotExpr:
 		return VisitRefOfNotExpr(in, f)
 	case *NtileExpr:
@@ -380,38 +288,18 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfNullVal(in, f)
 	case *Offset:
 		return VisitRefOfOffset(in, f)
-	case OnDup:
-		return VisitOnDup(in, f)
-	case *OptLike:
-		return VisitRefOfOptLike(in, f)
 	case *OrExpr:
 		return VisitRefOfOrExpr(in, f)
 	case *Order:
 		return VisitRefOfOrder(in, f)
 	case OrderBy:
 		return VisitOrderBy(in, f)
-	case *OrderByOption:
-		return VisitRefOfOrderByOption(in, f)
-	case *OtherAdmin:
-		return VisitRefOfOtherAdmin(in, f)
 	case *OverClause:
 		return VisitRefOfOverClause(in, f)
 	case *ParenTableExpr:
 		return VisitRefOfParenTableExpr(in, f)
 	case *ParsedComments:
 		return VisitRefOfParsedComments(in, f)
-	case *PartitionDefinition:
-		return VisitRefOfPartitionDefinition(in, f)
-	case *PartitionDefinitionOptions:
-		return VisitRefOfPartitionDefinitionOptions(in, f)
-	case *PartitionEngine:
-		return VisitRefOfPartitionEngine(in, f)
-	case *PartitionOption:
-		return VisitRefOfPartitionOption(in, f)
-	case *PartitionSpec:
-		return VisitRefOfPartitionSpec(in, f)
-	case *PartitionValueRange:
-		return VisitRefOfPartitionValueRange(in, f)
 	case Partitions:
 		return VisitPartitions(in, f)
 	case *PerformanceSchemaFuncExpr:
@@ -424,16 +312,8 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfPolygonExpr(in, f)
 	case *PolygonPropertyFuncExpr:
 		return VisitRefOfPolygonPropertyFuncExpr(in, f)
-	case *PrepareStmt:
-		return VisitRefOfPrepareStmt(in, f)
-	case *ProcParameter:
-		return VisitRefOfProcParameter(in, f)
-	case *PurgeBinaryLogs:
-		return VisitRefOfPurgeBinaryLogs(in, f)
 	case ReferenceAction:
 		return VisitReferenceAction(in, f)
-	case *ReferenceDefinition:
-		return VisitRefOfReferenceDefinition(in, f)
 	case *RegexpInstrExpr:
 		return VisitRefOfRegexpInstrExpr(in, f)
 	case *RegexpLikeExpr:
@@ -442,58 +322,24 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfRegexpReplaceExpr(in, f)
 	case *RegexpSubstrExpr:
 		return VisitRefOfRegexpSubstrExpr(in, f)
-	case *Release:
-		return VisitRefOfRelease(in, f)
-	case *RenameColumn:
-		return VisitRefOfRenameColumn(in, f)
-	case *RenameIndex:
-		return VisitRefOfRenameIndex(in, f)
-	case *RenameTable:
-		return VisitRefOfRenameTable(in, f)
-	case *RenameTableName:
-		return VisitRefOfRenameTableName(in, f)
-	case *RevertMigration:
-		return VisitRefOfRevertMigration(in, f)
-	case *Rollback:
-		return VisitRefOfRollback(in, f)
+	case *RepeatStatement:
+		return VisitRefOfRepeatStatement(in, f)
+	case *ReturnStatement:
+		return VisitRefOfReturnStatement(in, f)
 	case RootNode:
 		return VisitRootNode(in, f)
-	case *RowAlias:
-		return VisitRefOfRowAlias(in, f)
-	case *SRollback:
-		return VisitRefOfSRollback(in, f)
-	case *Savepoint:
-		return VisitRefOfSavepoint(in, f)
 	case *Select:
 		return VisitRefOfSelect(in, f)
 	case *SelectExprs:
 		return VisitRefOfSelectExprs(in, f)
 	case *SelectInto:
 		return VisitRefOfSelectInto(in, f)
-	case *Set:
-		return VisitRefOfSet(in, f)
 	case *SetExpr:
 		return VisitRefOfSetExpr(in, f)
 	case SetExprs:
 		return VisitSetExprs(in, f)
-	case *Show:
-		return VisitRefOfShow(in, f)
-	case *ShowBasic:
-		return VisitRefOfShowBasic(in, f)
-	case *ShowCreate:
-		return VisitRefOfShowCreate(in, f)
-	case *ShowFilter:
-		return VisitRefOfShowFilter(in, f)
-	case *ShowMigrationLogs:
-		return VisitRefOfShowMigrationLogs(in, f)
-	case *ShowOther:
-		return VisitRefOfShowOther(in, f)
-	case *ShowThrottledApps:
-		return VisitRefOfShowThrottledApps(in, f)
-	case *ShowThrottlerStatus:
-		return VisitRefOfShowThrottlerStatus(in, f)
-	case *ShowTransactionStatus:
-		return VisitRefOfShowTransactionStatus(in, f)
+	case *SetVarStatement:
+		return VisitRefOfSetVarStatement(in, f)
 	case *Signal:
 		return VisitRefOfSignal(in, f)
 	case *SignalSet:
@@ -510,16 +356,6 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfStdPop(in, f)
 	case *StdSamp:
 		return VisitRefOfStdSamp(in, f)
-	case *Stream:
-		return VisitRefOfStream(in, f)
-	case *SubPartition:
-		return VisitRefOfSubPartition(in, f)
-	case *SubPartitionDefinition:
-		return VisitRefOfSubPartitionDefinition(in, f)
-	case *SubPartitionDefinitionOptions:
-		return VisitRefOfSubPartitionDefinitionOptions(in, f)
-	case SubPartitionDefinitions:
-		return VisitSubPartitionDefinitions(in, f)
 	case *Subquery:
 		return VisitRefOfSubquery(in, f)
 	case *SubstrExpr:
@@ -530,44 +366,18 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitTableExprs(in, f)
 	case TableName:
 		return VisitTableName(in, f)
-	case TableNames:
-		return VisitTableNames(in, f)
-	case TableOptions:
-		return VisitTableOptions(in, f)
-	case *TableSpec:
-		return VisitRefOfTableSpec(in, f)
-	case *TablespaceOperation:
-		return VisitRefOfTablespaceOperation(in, f)
 	case *TimestampDiffExpr:
 		return VisitRefOfTimestampDiffExpr(in, f)
 	case *TrimFuncExpr:
 		return VisitRefOfTrimFuncExpr(in, f)
-	case *TruncateTable:
-		return VisitRefOfTruncateTable(in, f)
 	case *UnaryExpr:
 		return VisitRefOfUnaryExpr(in, f)
 	case *Union:
 		return VisitRefOfUnion(in, f)
-	case *UnlockTables:
-		return VisitRefOfUnlockTables(in, f)
-	case *Update:
-		return VisitRefOfUpdate(in, f)
-	case *UpdateExpr:
-		return VisitRefOfUpdateExpr(in, f)
-	case UpdateExprs:
-		return VisitUpdateExprs(in, f)
 	case *UpdateXMLExpr:
 		return VisitRefOfUpdateXMLExpr(in, f)
-	case *Use:
-		return VisitRefOfUse(in, f)
-	case *VExplainStmt:
-		return VisitRefOfVExplainStmt(in, f)
-	case *VStream:
-		return VisitRefOfVStream(in, f)
 	case ValTuple:
 		return VisitValTuple(in, f)
-	case *Validation:
-		return VisitRefOfValidation(in, f)
 	case Values:
 		return VisitValues(in, f)
 	case *ValuesFuncExpr:
@@ -582,16 +392,14 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfVariable(in, f)
 	case *Variance:
 		return VisitRefOfVariance(in, f)
-	case VindexParam:
-		return VisitVindexParam(in, f)
-	case *VindexSpec:
-		return VisitRefOfVindexSpec(in, f)
 	case *WeightStringFuncExpr:
 		return VisitRefOfWeightStringFuncExpr(in, f)
 	case *When:
 		return VisitRefOfWhen(in, f)
 	case *Where:
 		return VisitRefOfWhere(in, f)
+	case *WhileStatement:
+		return VisitRefOfWhileStatement(in, f)
 	case *WindowDefinition:
 		return VisitRefOfWindowDefinition(in, f)
 	case WindowDefinitions:
@@ -608,47 +416,6 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		// this should never happen
 		return nil
 	}
-}
-func VisitRefOfAddColumns(in *AddColumns, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	for _, el := range in.Columns {
-		if err := VisitRefOfColumnDefinition(el, f); err != nil {
-			return err
-		}
-	}
-	if err := VisitRefOfColName(in.After, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfAddConstraintDefinition(in *AddConstraintDefinition, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfConstraintDefinition(in.ConstraintDefinition, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfAddIndexDefinition(in *AddIndexDefinition, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfIndexDefinition(in.IndexDefinition, f); err != nil {
-		return err
-	}
-	return nil
 }
 func VisitRefOfAliasedExpr(in *AliasedExpr, f Visit) error {
 	if in == nil {
@@ -685,166 +452,6 @@ func VisitRefOfAliasedTableExpr(in *AliasedTableExpr, f Visit) error {
 		return err
 	}
 	if err := VisitColumns(in.Columns, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfAlterCharset(in *AlterCharset, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	return nil
-}
-func VisitRefOfAlterCheck(in *AlterCheck, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Name, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfAlterColumn(in *AlterColumn, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfColName(in.Column, f); err != nil {
-		return err
-	}
-	if err := VisitExpr(in.DefaultVal, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfAlterDatabase(in *AlterDatabase, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	if err := VisitIdentifierCS(in.DBName, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfAlterIndex(in *AlterIndex, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Name, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfAlterMigration(in *AlterMigration, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfLiteral(in.Ratio, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfAlterTable(in *AlterTable, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitTableName(in.Table, f); err != nil {
-		return err
-	}
-	for _, el := range in.AlterOptions {
-		if err := VisitAlterOption(el, f); err != nil {
-			return err
-		}
-	}
-	if err := VisitRefOfPartitionSpec(in.PartitionSpec, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfPartitionOption(in.PartitionOption, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfAlterView(in *AlterView, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitTableName(in.ViewName, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfDefiner(in.Definer, f); err != nil {
-		return err
-	}
-	if err := VisitColumns(in.Columns, f); err != nil {
-		return err
-	}
-	if err := VisitTableStatement(in.Select, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfAlterVschema(in *AlterVschema, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitTableName(in.Table, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfVindexSpec(in.VindexSpec, f); err != nil {
-		return err
-	}
-	for _, el := range in.VindexCols {
-		if err := VisitIdentifierCI(el, f); err != nil {
-			return err
-		}
-	}
-	if err := VisitRefOfAutoIncSpec(in.AutoIncSpec, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfAnalyze(in *Analyze, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitTableName(in.Table, f); err != nil {
 		return err
 	}
 	return nil
@@ -912,21 +519,6 @@ func VisitRefOfAssignmentExpr(in *AssignmentExpr, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfAutoIncSpec(in *AutoIncSpec, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Column, f); err != nil {
-		return err
-	}
-	if err := VisitTableName(in.Sequence, f); err != nil {
-		return err
-	}
-	return nil
-}
 func VisitRefOfAvg(in *Avg, f Visit) error {
 	if in == nil {
 		return nil
@@ -938,15 +530,6 @@ func VisitRefOfAvg(in *Avg, f Visit) error {
 		return err
 	}
 	if err := VisitRefOfOverClause(in.OverClause, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfBegin(in *Begin, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
 		return err
 	}
 	return nil
@@ -1041,23 +624,6 @@ func VisitRefOfBitXor(in *BitXor, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfCallProc(in *CallProc, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitTableName(in.Name, f); err != nil {
-		return err
-	}
-	for _, el := range in.Params {
-		if err := VisitExpr(el, f); err != nil {
-			return err
-		}
-	}
-	return nil
-}
 func VisitRefOfCaseExpr(in *CaseExpr, f Visit) error {
 	if in == nil {
 		return nil
@@ -1093,24 +659,6 @@ func VisitRefOfCastExpr(in *CastExpr, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfChangeColumn(in *ChangeColumn, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfColName(in.OldColumn, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfColumnDefinition(in.NewColDefinition, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfColName(in.After, f); err != nil {
-		return err
-	}
-	return nil
-}
 func VisitRefOfCharExpr(in *CharExpr, f Visit) error {
 	if in == nil {
 		return nil
@@ -1122,18 +670,6 @@ func VisitRefOfCharExpr(in *CharExpr, f Visit) error {
 		if err := VisitExpr(el, f); err != nil {
 			return err
 		}
-	}
-	return nil
-}
-func VisitRefOfCheckConstraintDefinition(in *CheckConstraintDefinition, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitExpr(in.Expr, f); err != nil {
-		return err
 	}
 	return nil
 }
@@ -1164,21 +700,6 @@ func VisitRefOfCollateExpr(in *CollateExpr, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfColumnDefinition(in *ColumnDefinition, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Name, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfColumnType(in.Type, f); err != nil {
-		return err
-	}
-	return nil
-}
 func VisitRefOfColumnType(in *ColumnType, f Visit) error {
 	if in == nil {
 		return nil
@@ -1203,15 +724,6 @@ func VisitColumns(in Columns, f Visit) error {
 	return nil
 }
 func VisitRefOfCommentOnly(in *CommentOnly, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	return nil
-}
-func VisitRefOfCommit(in *Commit, f Visit) error {
 	if in == nil {
 		return nil
 	}
@@ -1267,21 +779,6 @@ func VisitRefOfCompoundStatements(in *CompoundStatements, f Visit) error {
 		if err := VisitCompoundStatement(el, f); err != nil {
 			return err
 		}
-	}
-	return nil
-}
-func VisitRefOfConstraintDefinition(in *ConstraintDefinition, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Name, f); err != nil {
-		return err
-	}
-	if err := VisitConstraintInfo(in.Details, f); err != nil {
-		return err
 	}
 	return nil
 }
@@ -1350,7 +847,7 @@ func VisitRefOfCountStar(in *CountStar, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfCreateDatabase(in *CreateDatabase, f Visit) error {
+func VisitRefOfCreateFunction(in *CreateFunction, f Visit) error {
 	if in == nil {
 		return nil
 	}
@@ -1360,78 +857,26 @@ func VisitRefOfCreateDatabase(in *CreateDatabase, f Visit) error {
 	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
 		return err
 	}
-	if err := VisitIdentifierCS(in.DBName, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfCreateProcedure(in *CreateProcedure, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
+	if err := VisitRefOfDefiner(in.Definer, f); err != nil {
 		return err
 	}
 	if err := VisitTableName(in.Name, f); err != nil {
 		return err
 	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfDefiner(in.Definer, f); err != nil {
-		return err
-	}
 	for _, el := range in.Params {
-		if err := VisitRefOfProcParameter(el, f); err != nil {
+		if err := VisitRefOfFuncParameter(el, f); err != nil {
+			return err
+		}
+	}
+	if err := VisitRefOfFuncReturns(in.Returns, f); err != nil {
+		return err
+	}
+	for _, el := range in.Options {
+		if err := VisitRefOfFuncOption(el, f); err != nil {
 			return err
 		}
 	}
 	if err := VisitCompoundStatement(in.Body, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfCreateTable(in *CreateTable, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitTableName(in.Table, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfTableSpec(in.TableSpec, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfOptLike(in.OptLike, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfCreateView(in *CreateView, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitTableName(in.ViewName, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfDefiner(in.Definer, f); err != nil {
-		return err
-	}
-	if err := VisitColumns(in.Columns, f); err != nil {
-		return err
-	}
-	if err := VisitTableStatement(in.Select, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
 		return err
 	}
 	return nil
@@ -1441,21 +886,6 @@ func VisitRefOfCurTimeFuncExpr(in *CurTimeFuncExpr, f Visit) error {
 		return nil
 	}
 	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Name, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfDeallocateStmt(in *DeallocateStmt, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
 		return err
 	}
 	if err := VisitIdentifierCI(in.Name, f); err != nil {
@@ -1530,41 +960,6 @@ func VisitRefOfDefiner(in *Definer, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfDelete(in *Delete, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfWith(in.With, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	for _, el := range in.TableExprs {
-		if err := VisitTableExpr(el, f); err != nil {
-			return err
-		}
-	}
-	if err := VisitTableNames(in.Targets, f); err != nil {
-		return err
-	}
-	if err := VisitPartitions(in.Partitions, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfWhere(in.Where, f); err != nil {
-		return err
-	}
-	if err := VisitOrderBy(in.OrderBy, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfLimit(in.Limit, f); err != nil {
-		return err
-	}
-	return nil
-}
 func VisitRefOfDerivedTable(in *DerivedTable, f Visit) error {
 	if in == nil {
 		return nil
@@ -1573,90 +968,6 @@ func VisitRefOfDerivedTable(in *DerivedTable, f Visit) error {
 		return err
 	}
 	if err := VisitTableStatement(in.Select, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfDropColumn(in *DropColumn, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfColName(in.Name, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfDropDatabase(in *DropDatabase, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	if err := VisitIdentifierCS(in.DBName, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfDropKey(in *DropKey, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Name, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfDropProcedure(in *DropProcedure, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	if err := VisitTableName(in.Name, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfDropTable(in *DropTable, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitTableNames(in.FromTables, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfDropView(in *DropView, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitTableNames(in.FromTables, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
 		return err
 	}
 	return nil
@@ -1676,26 +987,6 @@ func VisitRefOfElseIfBlock(in *ElseIfBlock, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfExecuteStmt(in *ExecuteStmt, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Name, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	for _, el := range in.Arguments {
-		if err := VisitRefOfVariable(el, f); err != nil {
-			return err
-		}
-	}
-	return nil
-}
 func VisitRefOfExistsExpr(in *ExistsExpr, f Visit) error {
 	if in == nil {
 		return nil
@@ -1704,33 +995,6 @@ func VisitRefOfExistsExpr(in *ExistsExpr, f Visit) error {
 		return err
 	}
 	if err := VisitRefOfSubquery(in.Subquery, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfExplainStmt(in *ExplainStmt, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitStatement(in.Statement, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfExplainTab(in *ExplainTab, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitTableName(in.Table, f); err != nil {
 		return err
 	}
 	return nil
@@ -1794,45 +1058,6 @@ func VisitRefOfFirstOrLastValueExpr(in *FirstOrLastValueExpr, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfFlush(in *Flush, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitTableNames(in.TableNames, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfForce(in *Force, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	return nil
-}
-func VisitRefOfForeignKeyDefinition(in *ForeignKeyDefinition, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitColumns(in.Source, f); err != nil {
-		return err
-	}
-	if err := VisitIdentifierCI(in.IndexName, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfReferenceDefinition(in.ReferenceDefinition, f); err != nil {
-		return err
-	}
-	return nil
-}
 func VisitRefOfFrameClause(in *FrameClause, f Visit) error {
 	if in == nil {
 		return nil
@@ -1884,6 +1109,50 @@ func VisitRefOfFuncExpr(in *FuncExpr, f Visit) error {
 	}
 	for _, el := range in.Exprs {
 		if err := VisitExpr(el, f); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+func VisitRefOfFuncOption(in *FuncOption, f Visit) error {
+	if in == nil {
+		return nil
+	}
+	if cont, err := f(in); err != nil || !cont {
+		return err
+	}
+	return nil
+}
+func VisitRefOfFuncParameter(in *FuncParameter, f Visit) error {
+	if in == nil {
+		return nil
+	}
+	if cont, err := f(in); err != nil || !cont {
+		return err
+	}
+	if err := VisitIdentifierCI(in.Name, f); err != nil {
+		return err
+	}
+	if err := VisitRefOfColumnType(in.Type, f); err != nil {
+		return err
+	}
+	if err := VisitExpr(in.Default, f); err != nil {
+		return err
+	}
+	return nil
+}
+func VisitRefOfFuncReturns(in *FuncReturns, f Visit) error {
+	if in == nil {
+		return nil
+	}
+	if cont, err := f(in); err != nil || !cont {
+		return err
+	}
+	if err := VisitRefOfColumnType(in.Type, f); err != nil {
+		return err
+	}
+	for _, el := range in.Table {
+		if err := VisitRefOfFuncParameter(el, f); err != nil {
 			return err
 		}
 	}
@@ -2201,18 +1470,6 @@ func VisitRefOfIfStatement(in *IfStatement, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfIndexDefinition(in *IndexDefinition, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfIndexInfo(in.Info, f); err != nil {
-		return err
-	}
-	return nil
-}
 func VisitRefOfIndexHint(in *IndexHint, f Visit) error {
 	if in == nil {
 		return nil
@@ -2238,51 +1495,6 @@ func VisitIndexHints(in IndexHints, f Visit) error {
 		if err := VisitRefOfIndexHint(el, f); err != nil {
 			return err
 		}
-	}
-	return nil
-}
-func VisitRefOfIndexInfo(in *IndexInfo, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Name, f); err != nil {
-		return err
-	}
-	if err := VisitIdentifierCI(in.ConstraintName, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfInsert(in *Insert, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfAliasedTableExpr(in.Table, f); err != nil {
-		return err
-	}
-	if err := VisitPartitions(in.Partitions, f); err != nil {
-		return err
-	}
-	if err := VisitColumns(in.Columns, f); err != nil {
-		return err
-	}
-	if err := VisitInsertRows(in.Rows, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfRowAlias(in.RowAlias, f); err != nil {
-		return err
-	}
-	if err := VisitOnDup(in.OnDup, f); err != nil {
-		return err
 	}
 	return nil
 }
@@ -2809,24 +2021,6 @@ func VisitRefOfJtOnResponse(in *JtOnResponse, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfKeyState(in *KeyState, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	return nil
-}
-func VisitRefOfKill(in *Kill, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	return nil
-}
 func VisitRefOfLagLeadExpr(in *LagLeadExpr, f Visit) error {
 	if in == nil {
 		return nil
@@ -2904,15 +2098,6 @@ func VisitRefOfLiteral(in *Literal, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfLoad(in *Load, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	return nil
-}
 func VisitRefOfLocateExpr(in *LocateExpr, f Visit) error {
 	if in == nil {
 		return nil
@@ -2927,24 +2112,6 @@ func VisitRefOfLocateExpr(in *LocateExpr, f Visit) error {
 		return err
 	}
 	if err := VisitExpr(in.Pos, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfLockOption(in *LockOption, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	return nil
-}
-func VisitRefOfLockTables(in *LockTables, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
 		return err
 	}
 	return nil
@@ -3022,21 +2189,6 @@ func VisitRefOfMin(in *Min, f Visit) error {
 		return err
 	}
 	if err := VisitRefOfOverClause(in.OverClause, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfModifyColumn(in *ModifyColumn, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfColumnDefinition(in.NewColDefinition, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfColName(in.After, f); err != nil {
 		return err
 	}
 	return nil
@@ -3133,18 +2285,6 @@ func VisitNamedWindows(in NamedWindows, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfNextval(in *Nextval, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitExpr(in.Expr, f); err != nil {
-		return err
-	}
-	return nil
-}
 func VisitRefOfNotExpr(in *NotExpr, f Visit) error {
 	if in == nil {
 		return nil
@@ -3202,32 +2342,6 @@ func VisitRefOfOffset(in *Offset, f Visit) error {
 	}
 	return nil
 }
-func VisitOnDup(in OnDup, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	for _, el := range in {
-		if err := VisitRefOfUpdateExpr(el, f); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-func VisitRefOfOptLike(in *OptLike, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitTableName(in.LikeTable, f); err != nil {
-		return err
-	}
-	return nil
-}
 func VisitRefOfOrExpr(in *OrExpr, f Visit) error {
 	if in == nil {
 		return nil
@@ -3269,27 +2383,6 @@ func VisitOrderBy(in OrderBy, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfOrderByOption(in *OrderByOption, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitColumns(in.Cols, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfOtherAdmin(in *OtherAdmin, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	return nil
-}
 func VisitRefOfOverClause(in *OverClause, f Visit) error {
 	if in == nil {
 		return nil
@@ -3322,115 +2415,6 @@ func VisitRefOfParsedComments(in *ParsedComments, f Visit) error {
 		return nil
 	}
 	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	return nil
-}
-func VisitRefOfPartitionDefinition(in *PartitionDefinition, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Name, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfPartitionDefinitionOptions(in.Options, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfPartitionDefinitionOptions(in *PartitionDefinitionOptions, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfPartitionValueRange(in.ValueRange, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfLiteral(in.Comment, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfPartitionEngine(in.Engine, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfLiteral(in.DataDirectory, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfLiteral(in.IndexDirectory, f); err != nil {
-		return err
-	}
-	if err := VisitSubPartitionDefinitions(in.SubPartitionDefinitions, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfPartitionEngine(in *PartitionEngine, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	return nil
-}
-func VisitRefOfPartitionOption(in *PartitionOption, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitColumns(in.ColList, f); err != nil {
-		return err
-	}
-	if err := VisitExpr(in.Expr, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfSubPartition(in.SubPartition, f); err != nil {
-		return err
-	}
-	for _, el := range in.Definitions {
-		if err := VisitRefOfPartitionDefinition(el, f); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-func VisitRefOfPartitionSpec(in *PartitionSpec, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitPartitions(in.Names, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfLiteral(in.Number, f); err != nil {
-		return err
-	}
-	if err := VisitTableName(in.TableName, f); err != nil {
-		return err
-	}
-	for _, el := range in.Definitions {
-		if err := VisitRefOfPartitionDefinition(el, f); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-func VisitRefOfPartitionValueRange(in *PartitionValueRange, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitValTuple(in.Range, f); err != nil {
 		return err
 	}
 	return nil
@@ -3516,72 +2500,6 @@ func VisitRefOfPolygonPropertyFuncExpr(in *PolygonPropertyFuncExpr, f Visit) err
 		return err
 	}
 	if err := VisitExpr(in.PropertyDefArg, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfPrepareStmt(in *PrepareStmt, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Name, f); err != nil {
-		return err
-	}
-	if err := VisitExpr(in.Statement, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfProcParameter(in *ProcParameter, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Name, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfColumnType(in.Type, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfPurgeBinaryLogs(in *PurgeBinaryLogs, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	return nil
-}
-func VisitRefOfReferenceDefinition(in *ReferenceDefinition, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitTableName(in.ReferencedTable, f); err != nil {
-		return err
-	}
-	if err := VisitColumns(in.ReferencedColumns, f); err != nil {
-		return err
-	}
-	if err := VisitMatchAction(in.Match, f); err != nil {
-		return err
-	}
-	if err := VisitReferenceAction(in.OnDelete, f); err != nil {
-		return err
-	}
-	if err := VisitReferenceAction(in.OnUpdate, f); err != nil {
 		return err
 	}
 	return nil
@@ -3682,86 +2600,29 @@ func VisitRefOfRegexpSubstrExpr(in *RegexpSubstrExpr, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfRelease(in *Release, f Visit) error {
+func VisitRefOfRepeatStatement(in *RepeatStatement, f Visit) error {
 	if in == nil {
 		return nil
 	}
 	if cont, err := f(in); err != nil || !cont {
 		return err
 	}
-	if err := VisitIdentifierCI(in.Name, f); err != nil {
+	if err := VisitRefOfCompoundStatements(in.Statements, f); err != nil {
+		return err
+	}
+	if err := VisitExpr(in.SearchCondition, f); err != nil {
 		return err
 	}
 	return nil
 }
-func VisitRefOfRenameColumn(in *RenameColumn, f Visit) error {
+func VisitRefOfReturnStatement(in *ReturnStatement, f Visit) error {
 	if in == nil {
 		return nil
 	}
 	if cont, err := f(in); err != nil || !cont {
 		return err
 	}
-	if err := VisitRefOfColName(in.OldName, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfColName(in.NewName, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfRenameIndex(in *RenameIndex, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.OldName, f); err != nil {
-		return err
-	}
-	if err := VisitIdentifierCI(in.NewName, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfRenameTable(in *RenameTable, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	return nil
-}
-func VisitRefOfRenameTableName(in *RenameTableName, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitTableName(in.Table, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfRevertMigration(in *RevertMigration, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfRollback(in *Rollback, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
+	if err := VisitExpr(in.Expr, f); err != nil {
 		return err
 	}
 	return nil
@@ -3771,45 +2632,6 @@ func VisitRootNode(in RootNode, f Visit) error {
 		return err
 	}
 	if err := VisitSQLNode(in.SQLNode, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfRowAlias(in *RowAlias, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCS(in.TableName, f); err != nil {
-		return err
-	}
-	if err := VisitColumns(in.Columns, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfSRollback(in *SRollback, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Name, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfSavepoint(in *Savepoint, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Name, f); err != nil {
 		return err
 	}
 	return nil
@@ -3886,21 +2708,6 @@ func VisitRefOfSelectInto(in *SelectInto, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfSet(in *Set, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	if err := VisitSetExprs(in.Exprs, f); err != nil {
-		return err
-	}
-	return nil
-}
 func VisitRefOfSetExpr(in *SetExpr, f Visit) error {
 	if in == nil {
 		return nil
@@ -3930,104 +2737,14 @@ func VisitSetExprs(in SetExprs, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfShow(in *Show, f Visit) error {
+func VisitRefOfSetVarStatement(in *SetVarStatement, f Visit) error {
 	if in == nil {
 		return nil
 	}
 	if cont, err := f(in); err != nil || !cont {
 		return err
 	}
-	if err := VisitShowInternal(in.Internal, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfShowBasic(in *ShowBasic, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitTableName(in.Tbl, f); err != nil {
-		return err
-	}
-	if err := VisitIdentifierCS(in.DbName, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfShowFilter(in.Filter, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfShowCreate(in *ShowCreate, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitTableName(in.Op, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfShowFilter(in *ShowFilter, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitExpr(in.Filter, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfShowMigrationLogs(in *ShowMigrationLogs, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfShowOther(in *ShowOther, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	return nil
-}
-func VisitRefOfShowThrottledApps(in *ShowThrottledApps, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	return nil
-}
-func VisitRefOfShowThrottlerStatus(in *ShowThrottlerStatus, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	return nil
-}
-func VisitRefOfShowTransactionStatus(in *ShowTransactionStatus, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
+	if err := VisitSetExprs(in.Exprs, f); err != nil {
 		return err
 	}
 	return nil
@@ -4145,89 +2862,6 @@ func VisitRefOfStdSamp(in *StdSamp, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfStream(in *Stream, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	if err := VisitSelectExpr(in.SelectExpr, f); err != nil {
-		return err
-	}
-	if err := VisitTableName(in.Table, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfSubPartition(in *SubPartition, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitColumns(in.ColList, f); err != nil {
-		return err
-	}
-	if err := VisitExpr(in.Expr, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfSubPartitionDefinition(in *SubPartitionDefinition, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Name, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfSubPartitionDefinitionOptions(in.Options, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfSubPartitionDefinitionOptions(in *SubPartitionDefinitionOptions, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfLiteral(in.Comment, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfPartitionEngine(in.Engine, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfLiteral(in.DataDirectory, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfLiteral(in.IndexDirectory, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitSubPartitionDefinitions(in SubPartitionDefinitions, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	for _, el := range in {
-		if err := VisitRefOfSubPartitionDefinition(el, f); err != nil {
-			return err
-		}
-	}
-	return nil
-}
 func VisitRefOfSubquery(in *Subquery, f Visit) error {
 	if in == nil {
 		return nil
@@ -4299,63 +2933,6 @@ func VisitTableName(in TableName, f Visit) error {
 	}
 	return nil
 }
-func VisitTableNames(in TableNames, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	for _, el := range in {
-		if err := VisitTableName(el, f); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-func VisitTableOptions(in TableOptions, f Visit) error {
-	_, err := f(in)
-	return err
-}
-func VisitRefOfTableSpec(in *TableSpec, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	for _, el := range in.Columns {
-		if err := VisitRefOfColumnDefinition(el, f); err != nil {
-			return err
-		}
-	}
-	for _, el := range in.Indexes {
-		if err := VisitRefOfIndexDefinition(el, f); err != nil {
-			return err
-		}
-	}
-	for _, el := range in.Constraints {
-		if err := VisitRefOfConstraintDefinition(el, f); err != nil {
-			return err
-		}
-	}
-	if err := VisitTableOptions(in.Options, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfPartitionOption(in.PartitionOption, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfTablespaceOperation(in *TablespaceOperation, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	return nil
-}
 func VisitRefOfTimestampDiffExpr(in *TimestampDiffExpr, f Visit) error {
 	if in == nil {
 		return nil
@@ -4382,18 +2959,6 @@ func VisitRefOfTrimFuncExpr(in *TrimFuncExpr, f Visit) error {
 		return err
 	}
 	if err := VisitExpr(in.StringArg, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfTruncateTable(in *TruncateTable, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitTableName(in.Table, f); err != nil {
 		return err
 	}
 	return nil
@@ -4437,76 +3002,6 @@ func VisitRefOfUnion(in *Union, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfUnlockTables(in *UnlockTables, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	return nil
-}
-func VisitRefOfUpdate(in *Update, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfWith(in.With, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	for _, el := range in.TableExprs {
-		if err := VisitTableExpr(el, f); err != nil {
-			return err
-		}
-	}
-	if err := VisitUpdateExprs(in.Exprs, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfWhere(in.Where, f); err != nil {
-		return err
-	}
-	if err := VisitOrderBy(in.OrderBy, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfLimit(in.Limit, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfUpdateExpr(in *UpdateExpr, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfColName(in.Name, f); err != nil {
-		return err
-	}
-	if err := VisitExpr(in.Expr, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitUpdateExprs(in UpdateExprs, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	for _, el := range in {
-		if err := VisitRefOfUpdateExpr(el, f); err != nil {
-			return err
-		}
-	}
-	return nil
-}
 func VisitRefOfUpdateXMLExpr(in *UpdateXMLExpr, f Visit) error {
 	if in == nil {
 		return nil
@@ -4525,57 +3020,6 @@ func VisitRefOfUpdateXMLExpr(in *UpdateXMLExpr, f Visit) error {
 	}
 	return nil
 }
-func VisitRefOfUse(in *Use, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCS(in.DBName, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfVExplainStmt(in *VExplainStmt, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitStatement(in.Statement, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfVStream(in *VStream, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitRefOfParsedComments(in.Comments, f); err != nil {
-		return err
-	}
-	if err := VisitSelectExpr(in.SelectExpr, f); err != nil {
-		return err
-	}
-	if err := VisitTableName(in.Table, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfWhere(in.Where, f); err != nil {
-		return err
-	}
-	if err := VisitRefOfLimit(in.Limit, f); err != nil {
-		return err
-	}
-	return nil
-}
 func VisitValTuple(in ValTuple, f Visit) error {
 	if in == nil {
 		return nil
@@ -4587,15 +3031,6 @@ func VisitValTuple(in ValTuple, f Visit) error {
 		if err := VisitExpr(el, f); err != nil {
 			return err
 		}
-	}
-	return nil
-}
-func VisitRefOfValidation(in *Validation, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
 	}
 	return nil
 }
@@ -4709,35 +3144,6 @@ func VisitRefOfVariance(in *Variance, f Visit) error {
 	}
 	return nil
 }
-func VisitVindexParam(in VindexParam, f Visit) error {
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Key, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfVindexSpec(in *VindexSpec, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Name, f); err != nil {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Type, f); err != nil {
-		return err
-	}
-	for _, el := range in.Params {
-		if err := VisitVindexParam(el, f); err != nil {
-			return err
-		}
-	}
-	return nil
-}
 func VisitRefOfWeightStringFuncExpr(in *WeightStringFuncExpr, f Visit) error {
 	if in == nil {
 		return nil
@@ -4776,6 +3182,21 @@ func VisitRefOfWhere(in *Where, f Visit) error {
 		return err
 	}
 	if err := VisitExpr(in.Expr, f); err != nil {
+		return err
+	}
+	return nil
+}
+func VisitRefOfWhileStatement(in *WhileStatement, f Visit) error {
+	if in == nil {
+		return nil
+	}
+	if cont, err := f(in); err != nil || !cont {
+		return err
+	}
+	if err := VisitExpr(in.SearchCondition, f); err != nil {
+		return err
+	}
+	if err := VisitRefOfCompoundStatements(in.Statements, f); err != nil {
 		return err
 	}
 	return nil
@@ -4906,62 +3327,6 @@ func VisitAggrFunc(in AggrFunc, f Visit) error {
 		return VisitRefOfVarSamp(in, f)
 	case *Variance:
 		return VisitRefOfVariance(in, f)
-	case Visitable:
-		return VisitVisitable(in, f)
-	default:
-		// this should never happen
-		return nil
-	}
-}
-func VisitAlterOption(in AlterOption, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	switch in := in.(type) {
-	case *AddColumns:
-		return VisitRefOfAddColumns(in, f)
-	case *AddConstraintDefinition:
-		return VisitRefOfAddConstraintDefinition(in, f)
-	case *AddIndexDefinition:
-		return VisitRefOfAddIndexDefinition(in, f)
-	case AlgorithmValue:
-		return VisitAlgorithmValue(in, f)
-	case *AlterCharset:
-		return VisitRefOfAlterCharset(in, f)
-	case *AlterCheck:
-		return VisitRefOfAlterCheck(in, f)
-	case *AlterColumn:
-		return VisitRefOfAlterColumn(in, f)
-	case *AlterIndex:
-		return VisitRefOfAlterIndex(in, f)
-	case *ChangeColumn:
-		return VisitRefOfChangeColumn(in, f)
-	case *DropColumn:
-		return VisitRefOfDropColumn(in, f)
-	case *DropKey:
-		return VisitRefOfDropKey(in, f)
-	case *Force:
-		return VisitRefOfForce(in, f)
-	case *KeyState:
-		return VisitRefOfKeyState(in, f)
-	case *LockOption:
-		return VisitRefOfLockOption(in, f)
-	case *ModifyColumn:
-		return VisitRefOfModifyColumn(in, f)
-	case *OrderByOption:
-		return VisitRefOfOrderByOption(in, f)
-	case *RenameColumn:
-		return VisitRefOfRenameColumn(in, f)
-	case *RenameIndex:
-		return VisitRefOfRenameIndex(in, f)
-	case *RenameTableName:
-		return VisitRefOfRenameTableName(in, f)
-	case TableOptions:
-		return VisitTableOptions(in, f)
-	case *TablespaceOperation:
-		return VisitRefOfTablespaceOperation(in, f)
-	case *Validation:
-		return VisitRefOfValidation(in, f)
 	case Visitable:
 		return VisitVisitable(in, f)
 	default:
@@ -5170,92 +3535,18 @@ func VisitCompoundStatement(in CompoundStatement, f Visit) error {
 		return VisitRefOfDeclareVar(in, f)
 	case *IfStatement:
 		return VisitRefOfIfStatement(in, f)
+	case *RepeatStatement:
+		return VisitRefOfRepeatStatement(in, f)
+	case *ReturnStatement:
+		return VisitRefOfReturnStatement(in, f)
+	case *SetVarStatement:
+		return VisitRefOfSetVarStatement(in, f)
 	case *Signal:
 		return VisitRefOfSignal(in, f)
 	case *SingleStatement:
 		return VisitRefOfSingleStatement(in, f)
-	case Visitable:
-		return VisitVisitable(in, f)
-	default:
-		// this should never happen
-		return nil
-	}
-}
-func VisitConstraintInfo(in ConstraintInfo, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	switch in := in.(type) {
-	case *CheckConstraintDefinition:
-		return VisitRefOfCheckConstraintDefinition(in, f)
-	case *ForeignKeyDefinition:
-		return VisitRefOfForeignKeyDefinition(in, f)
-	case Visitable:
-		return VisitVisitable(in, f)
-	default:
-		// this should never happen
-		return nil
-	}
-}
-func VisitDBDDLStatement(in DBDDLStatement, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	switch in := in.(type) {
-	case *AlterDatabase:
-		return VisitRefOfAlterDatabase(in, f)
-	case *CreateDatabase:
-		return VisitRefOfCreateDatabase(in, f)
-	case *DropDatabase:
-		return VisitRefOfDropDatabase(in, f)
-	case Visitable:
-		return VisitVisitable(in, f)
-	default:
-		// this should never happen
-		return nil
-	}
-}
-func VisitDDLStatement(in DDLStatement, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	switch in := in.(type) {
-	case *AlterTable:
-		return VisitRefOfAlterTable(in, f)
-	case *AlterView:
-		return VisitRefOfAlterView(in, f)
-	case *CreateProcedure:
-		return VisitRefOfCreateProcedure(in, f)
-	case *CreateTable:
-		return VisitRefOfCreateTable(in, f)
-	case *CreateView:
-		return VisitRefOfCreateView(in, f)
-	case *DropProcedure:
-		return VisitRefOfDropProcedure(in, f)
-	case *DropTable:
-		return VisitRefOfDropTable(in, f)
-	case *DropView:
-		return VisitRefOfDropView(in, f)
-	case *RenameTable:
-		return VisitRefOfRenameTable(in, f)
-	case *TruncateTable:
-		return VisitRefOfTruncateTable(in, f)
-	case Visitable:
-		return VisitVisitable(in, f)
-	default:
-		// this should never happen
-		return nil
-	}
-}
-func VisitExplain(in Explain, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	switch in := in.(type) {
-	case *ExplainStmt:
-		return VisitRefOfExplainStmt(in, f)
-	case *ExplainTab:
-		return VisitRefOfExplainTab(in, f)
+	case *WhileStatement:
+		return VisitRefOfWhileStatement(in, f)
 	case Visitable:
 		return VisitVisitable(in, f)
 	default:
@@ -5533,26 +3824,6 @@ func VisitHandlerCondition(in HandlerCondition, f Visit) error {
 		return nil
 	}
 }
-func VisitInsertRows(in InsertRows, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	switch in := in.(type) {
-	case *Select:
-		return VisitRefOfSelect(in, f)
-	case *Union:
-		return VisitRefOfUnion(in, f)
-	case Values:
-		return VisitValues(in, f)
-	case *ValuesStatement:
-		return VisitRefOfValuesStatement(in, f)
-	case Visitable:
-		return VisitVisitable(in, f)
-	default:
-		// this should never happen
-		return nil
-	}
-}
 func VisitSelectExpr(in SelectExpr, f Visit) error {
 	if in == nil {
 		return nil
@@ -5560,8 +3831,6 @@ func VisitSelectExpr(in SelectExpr, f Visit) error {
 	switch in := in.(type) {
 	case *AliasedExpr:
 		return VisitRefOfAliasedExpr(in, f)
-	case *Nextval:
-		return VisitRefOfNextval(in, f)
 	case *StarExpr:
 		return VisitRefOfStarExpr(in, f)
 	case Visitable:
@@ -5580,26 +3849,6 @@ func VisitSelectStatement(in SelectStatement, f Visit) error {
 		return VisitRefOfSelect(in, f)
 	case *Union:
 		return VisitRefOfUnion(in, f)
-	case Visitable:
-		return VisitVisitable(in, f)
-	default:
-		// this should never happen
-		return nil
-	}
-}
-func VisitShowInternal(in ShowInternal, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	switch in := in.(type) {
-	case *ShowBasic:
-		return VisitRefOfShowBasic(in, f)
-	case *ShowCreate:
-		return VisitRefOfShowCreate(in, f)
-	case *ShowOther:
-		return VisitRefOfShowOther(in, f)
-	case *ShowTransactionStatus:
-		return VisitRefOfShowTransactionStatus(in, f)
 	case Visitable:
 		return VisitVisitable(in, f)
 	default:
@@ -5628,108 +3877,14 @@ func VisitStatement(in Statement, f Visit) error {
 		return nil
 	}
 	switch in := in.(type) {
-	case *AlterDatabase:
-		return VisitRefOfAlterDatabase(in, f)
-	case *AlterMigration:
-		return VisitRefOfAlterMigration(in, f)
-	case *AlterTable:
-		return VisitRefOfAlterTable(in, f)
-	case *AlterView:
-		return VisitRefOfAlterView(in, f)
-	case *AlterVschema:
-		return VisitRefOfAlterVschema(in, f)
-	case *Analyze:
-		return VisitRefOfAnalyze(in, f)
-	case *Begin:
-		return VisitRefOfBegin(in, f)
-	case *CallProc:
-		return VisitRefOfCallProc(in, f)
 	case *CommentOnly:
 		return VisitRefOfCommentOnly(in, f)
-	case *Commit:
-		return VisitRefOfCommit(in, f)
-	case *CreateDatabase:
-		return VisitRefOfCreateDatabase(in, f)
-	case *CreateProcedure:
-		return VisitRefOfCreateProcedure(in, f)
-	case *CreateTable:
-		return VisitRefOfCreateTable(in, f)
-	case *CreateView:
-		return VisitRefOfCreateView(in, f)
-	case *DeallocateStmt:
-		return VisitRefOfDeallocateStmt(in, f)
-	case *Delete:
-		return VisitRefOfDelete(in, f)
-	case *DropDatabase:
-		return VisitRefOfDropDatabase(in, f)
-	case *DropProcedure:
-		return VisitRefOfDropProcedure(in, f)
-	case *DropTable:
-		return VisitRefOfDropTable(in, f)
-	case *DropView:
-		return VisitRefOfDropView(in, f)
-	case *ExecuteStmt:
-		return VisitRefOfExecuteStmt(in, f)
-	case *ExplainStmt:
-		return VisitRefOfExplainStmt(in, f)
-	case *ExplainTab:
-		return VisitRefOfExplainTab(in, f)
-	case *Flush:
-		return VisitRefOfFlush(in, f)
-	case *Insert:
-		return VisitRefOfInsert(in, f)
-	case *Kill:
-		return VisitRefOfKill(in, f)
-	case *Load:
-		return VisitRefOfLoad(in, f)
-	case *LockTables:
-		return VisitRefOfLockTables(in, f)
-	case *OtherAdmin:
-		return VisitRefOfOtherAdmin(in, f)
-	case *PrepareStmt:
-		return VisitRefOfPrepareStmt(in, f)
-	case *PurgeBinaryLogs:
-		return VisitRefOfPurgeBinaryLogs(in, f)
-	case *Release:
-		return VisitRefOfRelease(in, f)
-	case *RenameTable:
-		return VisitRefOfRenameTable(in, f)
-	case *RevertMigration:
-		return VisitRefOfRevertMigration(in, f)
-	case *Rollback:
-		return VisitRefOfRollback(in, f)
-	case *SRollback:
-		return VisitRefOfSRollback(in, f)
-	case *Savepoint:
-		return VisitRefOfSavepoint(in, f)
+	case *CreateFunction:
+		return VisitRefOfCreateFunction(in, f)
 	case *Select:
 		return VisitRefOfSelect(in, f)
-	case *Set:
-		return VisitRefOfSet(in, f)
-	case *Show:
-		return VisitRefOfShow(in, f)
-	case *ShowMigrationLogs:
-		return VisitRefOfShowMigrationLogs(in, f)
-	case *ShowThrottledApps:
-		return VisitRefOfShowThrottledApps(in, f)
-	case *ShowThrottlerStatus:
-		return VisitRefOfShowThrottlerStatus(in, f)
-	case *Stream:
-		return VisitRefOfStream(in, f)
-	case *TruncateTable:
-		return VisitRefOfTruncateTable(in, f)
 	case *Union:
 		return VisitRefOfUnion(in, f)
-	case *UnlockTables:
-		return VisitRefOfUnlockTables(in, f)
-	case *Update:
-		return VisitRefOfUpdate(in, f)
-	case *Use:
-		return VisitRefOfUse(in, f)
-	case *VExplainStmt:
-		return VisitRefOfVExplainStmt(in, f)
-	case *VStream:
-		return VisitRefOfVStream(in, f)
 	case *ValuesStatement:
 		return VisitRefOfValuesStatement(in, f)
 	case Visitable:
@@ -5776,10 +3931,6 @@ func VisitTableStatement(in TableStatement, f Visit) error {
 		// this should never happen
 		return nil
 	}
-}
-func VisitAlgorithmValue(in AlgorithmValue, f Visit) error {
-	_, err := f(in)
-	return err
 }
 func VisitBoolVal(in BoolVal, f Visit) error {
 	_, err := f(in)
@@ -5838,18 +3989,6 @@ func VisitRefOfTableName(in *TableName, f Visit) error {
 		return err
 	}
 	if err := VisitIdentifierCS(in.Qualifier, f); err != nil {
-		return err
-	}
-	return nil
-}
-func VisitRefOfVindexParam(in *VindexParam, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	if cont, err := f(in); err != nil || !cont {
-		return err
-	}
-	if err := VisitIdentifierCI(in.Key, f); err != nil {
 		return err
 	}
 	return nil

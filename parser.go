@@ -24,7 +24,6 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/vedadiyan/sqlparser/v2/log"
 	"github.com/vedadiyan/sqlparser/v2/mysql/config"
 	"github.com/vedadiyan/sqlparser/v2/vterrors"
 
@@ -72,30 +71,17 @@ func yyParsePooled(yylex yyLexer) int {
 
 // Parse2 parses the SQL in full and returns a Statement, which
 // is the AST representation of the query, and a set of BindVars, which are all the
-// bind variables that were found in the original SQL query. If a DDL statement
-// is partially parsed but still contains a syntax error, the
-// error is ignored and the DDL is returned anyway.
+// bind variables that were found in the original SQL query.
 func (p *Parser) Parse2(sql string) (Statement, BindVars, error) {
 	tokenizer := p.NewStringTokenizer(sql)
 	if yyParsePooled(tokenizer) != 0 || tokenizer.LastError != nil {
-		if tokenizer.partialDDL != nil {
-			if typ, val := tokenizer.Scan(); typ != 0 {
-				return nil, nil, fmt.Errorf("extra characters encountered after end of DDL: '%s'", val)
-			}
-			log.Warningf("ignoring error parsing DDL '%s': %v", sql, tokenizer.LastError)
-			switch x := tokenizer.partialDDL.(type) {
-			case DBDDLStatement:
-				x.SetFullyParsed(false)
-			case DDLStatement:
-				x.SetFullyParsed(false)
-			}
-			tokenizer.ParseTrees = []Statement{tokenizer.partialDDL}
-			return tokenizer.ParseTrees[0], tokenizer.BindVars, nil
-		}
 		return nil, nil, vterrors.New(vtrpcpb.Code_INVALID_ARGUMENT, tokenizer.LastError.Error())
 	}
 	err := checkParseTreesError(tokenizer)
 	if err != nil {
+		return nil, nil, err
+	}
+	if err := validateStatement(tokenizer.ParseTrees[0]); err != nil {
 		return nil, nil, err
 	}
 	return tokenizer.ParseTrees[0], tokenizer.BindVars, nil
@@ -108,6 +94,9 @@ func (p *Parser) ParseMultiple(sql string) ([]Statement, error) {
 	tokenizer := p.NewStringTokenizer(sql)
 	if yyParsePooled(tokenizer) != 0 {
 		return nil, tokenizer.LastError
+	}
+	if err := validateStatements(tokenizer.ParseTrees); err != nil {
+		return nil, err
 	}
 	return tokenizer.ParseTrees, nil
 }
@@ -134,6 +123,9 @@ func (p *Parser) ParseMultipleIgnoreEmpty(sql string) ([]Statement, error) {
 func parse(tokenizer *Tokenizer) ([]Statement, error) {
 	if yyParsePooled(tokenizer) != 0 {
 		return nil, tokenizer.LastError
+	}
+	if err := validateStatements(tokenizer.ParseTrees); err != nil {
+		return nil, err
 	}
 	return tokenizer.ParseTrees, nil
 }
@@ -203,20 +195,6 @@ func (p *Parser) Parse(sql string) (Statement, error) {
 	return stmt, err
 }
 
-// ParseStrictDDL is the same as Parse except it errors on
-// partially parsed DDL statements.
-func (p *Parser) ParseStrictDDL(sql string) (Statement, error) {
-	tokenizer := p.NewStringTokenizer(sql)
-	if yyParsePooled(tokenizer) != 0 {
-		return nil, tokenizer.LastError
-	}
-	err := checkParseTreesError(tokenizer)
-	if err != nil {
-		return nil, err
-	}
-	return tokenizer.ParseTrees[0], nil
-}
-
 // ErrEmpty is a sentinel error returned when parsing empty statements.
 var ErrEmpty = vterrors.NewErrorf(vtrpcpb.Code_INVALID_ARGUMENT, vterrors.EmptyQuery, "Query was empty")
 
@@ -244,19 +222,19 @@ func (p *Parser) SplitStatement(blob string) (string, string, error) {
 }
 
 var validCreatePrefixes = [][]int{
-	// These are the tokens (in order) for valid "create procedure" forms.
-	{CREATE, PROCEDURE},
-	{CREATE, DEFINER, '=', CURRENT_USER, PROCEDURE},
-	{CREATE, DEFINER, '=', CURRENT_USER, '(', ')', PROCEDURE},
-	{CREATE, DEFINER, '=', STRING, PROCEDURE},
-	{CREATE, DEFINER, '=', STRING, AT_ID, PROCEDURE},
-	{CREATE, DEFINER, '=', ID, PROCEDURE},
-	{CREATE, DEFINER, '=', ID, AT_ID, PROCEDURE},
+	// These are the tokens (in order) for valid "create function" forms.
+	{CREATE, FUNCTION},
+	{CREATE, DEFINER, '=', CURRENT_USER, FUNCTION},
+	{CREATE, DEFINER, '=', CURRENT_USER, '(', ')', FUNCTION},
+	{CREATE, DEFINER, '=', STRING, FUNCTION},
+	{CREATE, DEFINER, '=', STRING, AT_ID, FUNCTION},
+	{CREATE, DEFINER, '=', ID, FUNCTION},
+	{CREATE, DEFINER, '=', ID, AT_ID, FUNCTION},
 }
 
-// matchesCreateProcedurePrefix checks if the given token sequence
-// is a create procedure statement or not.
-func matchesCreateProcedurePrefix(tokens []int) bool {
+// matchesCreateFunctionPrefix checks if the given token sequence
+// is a create function statement or not.
+func matchesCreateFunctionPrefix(tokens []int) bool {
 	// Check each candidate sequence.
 	for _, pattern := range validCreatePrefixes {
 		if len(tokens) >= len(pattern) {
@@ -305,8 +283,8 @@ loop:
 		case ';':
 			// Potential end of the statement.
 			stmt = blob[stmtBegin : tokenizer.Pos-1]
-			// If it's a create procedure statement and is incomplete, skip appending.
-			if matchesCreateProcedurePrefix(startTokens) && p.IsStatementIncomplete(stmt) {
+			// If it's a create function statement and is incomplete, skip appending.
+			if matchesCreateFunctionPrefix(startTokens) && p.IsStatementIncomplete(stmt) {
 				continue
 			}
 			if !emptyStatement {

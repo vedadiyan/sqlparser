@@ -23,38 +23,10 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return true
 	}
 	switch node := node.(type) {
-	case *AddColumns:
-		return a.rewriteRefOfAddColumns(parent, node, replacer)
-	case *AddConstraintDefinition:
-		return a.rewriteRefOfAddConstraintDefinition(parent, node, replacer)
-	case *AddIndexDefinition:
-		return a.rewriteRefOfAddIndexDefinition(parent, node, replacer)
-	case AlgorithmValue:
-		return a.rewriteAlgorithmValue(parent, node, replacer)
 	case *AliasedExpr:
 		return a.rewriteRefOfAliasedExpr(parent, node, replacer)
 	case *AliasedTableExpr:
 		return a.rewriteRefOfAliasedTableExpr(parent, node, replacer)
-	case *AlterCharset:
-		return a.rewriteRefOfAlterCharset(parent, node, replacer)
-	case *AlterCheck:
-		return a.rewriteRefOfAlterCheck(parent, node, replacer)
-	case *AlterColumn:
-		return a.rewriteRefOfAlterColumn(parent, node, replacer)
-	case *AlterDatabase:
-		return a.rewriteRefOfAlterDatabase(parent, node, replacer)
-	case *AlterIndex:
-		return a.rewriteRefOfAlterIndex(parent, node, replacer)
-	case *AlterMigration:
-		return a.rewriteRefOfAlterMigration(parent, node, replacer)
-	case *AlterTable:
-		return a.rewriteRefOfAlterTable(parent, node, replacer)
-	case *AlterView:
-		return a.rewriteRefOfAlterView(parent, node, replacer)
-	case *AlterVschema:
-		return a.rewriteRefOfAlterVschema(parent, node, replacer)
-	case *Analyze:
-		return a.rewriteRefOfAnalyze(parent, node, replacer)
 	case *AndExpr:
 		return a.rewriteRefOfAndExpr(parent, node, replacer)
 	case *AnyValue:
@@ -65,12 +37,8 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteRefOfArgumentLessWindowExpr(parent, node, replacer)
 	case *AssignmentExpr:
 		return a.rewriteRefOfAssignmentExpr(parent, node, replacer)
-	case *AutoIncSpec:
-		return a.rewriteRefOfAutoIncSpec(parent, node, replacer)
 	case *Avg:
 		return a.rewriteRefOfAvg(parent, node, replacer)
-	case *Begin:
-		return a.rewriteRefOfBegin(parent, node, replacer)
 	case *BeginEndStatement:
 		return a.rewriteRefOfBeginEndStatement(parent, node, replacer)
 	case *BetweenExpr:
@@ -85,40 +53,28 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteRefOfBitXor(parent, node, replacer)
 	case BoolVal:
 		return a.rewriteBoolVal(parent, node, replacer)
-	case *CallProc:
-		return a.rewriteRefOfCallProc(parent, node, replacer)
 	case *CaseExpr:
 		return a.rewriteRefOfCaseExpr(parent, node, replacer)
 	case *CastExpr:
 		return a.rewriteRefOfCastExpr(parent, node, replacer)
-	case *ChangeColumn:
-		return a.rewriteRefOfChangeColumn(parent, node, replacer)
 	case *CharExpr:
 		return a.rewriteRefOfCharExpr(parent, node, replacer)
-	case *CheckConstraintDefinition:
-		return a.rewriteRefOfCheckConstraintDefinition(parent, node, replacer)
 	case *ColName:
 		return a.rewriteRefOfColName(parent, node, replacer)
 	case *CollateExpr:
 		return a.rewriteRefOfCollateExpr(parent, node, replacer)
-	case *ColumnDefinition:
-		return a.rewriteRefOfColumnDefinition(parent, node, replacer)
 	case *ColumnType:
 		return a.rewriteRefOfColumnType(parent, node, replacer)
 	case Columns:
 		return a.rewriteColumns(parent, node, replacer)
 	case *CommentOnly:
 		return a.rewriteRefOfCommentOnly(parent, node, replacer)
-	case *Commit:
-		return a.rewriteRefOfCommit(parent, node, replacer)
 	case *CommonTableExpr:
 		return a.rewriteRefOfCommonTableExpr(parent, node, replacer)
 	case *ComparisonExpr:
 		return a.rewriteRefOfComparisonExpr(parent, node, replacer)
 	case *CompoundStatements:
 		return a.rewriteRefOfCompoundStatements(parent, node, replacer)
-	case *ConstraintDefinition:
-		return a.rewriteRefOfConstraintDefinition(parent, node, replacer)
 	case *ConvertExpr:
 		return a.rewriteRefOfConvertExpr(parent, node, replacer)
 	case *ConvertType:
@@ -129,18 +85,10 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteRefOfCount(parent, node, replacer)
 	case *CountStar:
 		return a.rewriteRefOfCountStar(parent, node, replacer)
-	case *CreateDatabase:
-		return a.rewriteRefOfCreateDatabase(parent, node, replacer)
-	case *CreateProcedure:
-		return a.rewriteRefOfCreateProcedure(parent, node, replacer)
-	case *CreateTable:
-		return a.rewriteRefOfCreateTable(parent, node, replacer)
-	case *CreateView:
-		return a.rewriteRefOfCreateView(parent, node, replacer)
+	case *CreateFunction:
+		return a.rewriteRefOfCreateFunction(parent, node, replacer)
 	case *CurTimeFuncExpr:
 		return a.rewriteRefOfCurTimeFuncExpr(parent, node, replacer)
-	case *DeallocateStmt:
-		return a.rewriteRefOfDeallocateStmt(parent, node, replacer)
 	case *DeclareCondition:
 		return a.rewriteRefOfDeclareCondition(parent, node, replacer)
 	case *DeclareHandler:
@@ -151,32 +99,12 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteRefOfDefault(parent, node, replacer)
 	case *Definer:
 		return a.rewriteRefOfDefiner(parent, node, replacer)
-	case *Delete:
-		return a.rewriteRefOfDelete(parent, node, replacer)
 	case *DerivedTable:
 		return a.rewriteRefOfDerivedTable(parent, node, replacer)
-	case *DropColumn:
-		return a.rewriteRefOfDropColumn(parent, node, replacer)
-	case *DropDatabase:
-		return a.rewriteRefOfDropDatabase(parent, node, replacer)
-	case *DropKey:
-		return a.rewriteRefOfDropKey(parent, node, replacer)
-	case *DropProcedure:
-		return a.rewriteRefOfDropProcedure(parent, node, replacer)
-	case *DropTable:
-		return a.rewriteRefOfDropTable(parent, node, replacer)
-	case *DropView:
-		return a.rewriteRefOfDropView(parent, node, replacer)
 	case *ElseIfBlock:
 		return a.rewriteRefOfElseIfBlock(parent, node, replacer)
-	case *ExecuteStmt:
-		return a.rewriteRefOfExecuteStmt(parent, node, replacer)
 	case *ExistsExpr:
 		return a.rewriteRefOfExistsExpr(parent, node, replacer)
-	case *ExplainStmt:
-		return a.rewriteRefOfExplainStmt(parent, node, replacer)
-	case *ExplainTab:
-		return a.rewriteRefOfExplainTab(parent, node, replacer)
 	case *Exprs:
 		return a.rewriteRefOfExprs(parent, node, replacer)
 	case *ExtractFuncExpr:
@@ -185,12 +113,6 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteRefOfExtractValueExpr(parent, node, replacer)
 	case *FirstOrLastValueExpr:
 		return a.rewriteRefOfFirstOrLastValueExpr(parent, node, replacer)
-	case *Flush:
-		return a.rewriteRefOfFlush(parent, node, replacer)
-	case *Force:
-		return a.rewriteRefOfForce(parent, node, replacer)
-	case *ForeignKeyDefinition:
-		return a.rewriteRefOfForeignKeyDefinition(parent, node, replacer)
 	case *FrameClause:
 		return a.rewriteRefOfFrameClause(parent, node, replacer)
 	case *FramePoint:
@@ -199,6 +121,12 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteRefOfFromFirstLastClause(parent, node, replacer)
 	case *FuncExpr:
 		return a.rewriteRefOfFuncExpr(parent, node, replacer)
+	case *FuncOption:
+		return a.rewriteRefOfFuncOption(parent, node, replacer)
+	case *FuncParameter:
+		return a.rewriteRefOfFuncParameter(parent, node, replacer)
+	case *FuncReturns:
+		return a.rewriteRefOfFuncReturns(parent, node, replacer)
 	case *GTIDFuncExpr:
 		return a.rewriteRefOfGTIDFuncExpr(parent, node, replacer)
 	case *GeoHashFromLatLongExpr:
@@ -243,16 +171,10 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteIdentifierCS(parent, node, replacer)
 	case *IfStatement:
 		return a.rewriteRefOfIfStatement(parent, node, replacer)
-	case *IndexDefinition:
-		return a.rewriteRefOfIndexDefinition(parent, node, replacer)
 	case *IndexHint:
 		return a.rewriteRefOfIndexHint(parent, node, replacer)
 	case IndexHints:
 		return a.rewriteIndexHints(parent, node, replacer)
-	case *IndexInfo:
-		return a.rewriteRefOfIndexInfo(parent, node, replacer)
-	case *Insert:
-		return a.rewriteRefOfInsert(parent, node, replacer)
 	case *InsertExpr:
 		return a.rewriteRefOfInsertExpr(parent, node, replacer)
 	case *IntervalDateExpr:
@@ -319,10 +241,6 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteRefOfJtColumnDefinition(parent, node, replacer)
 	case *JtOnResponse:
 		return a.rewriteRefOfJtOnResponse(parent, node, replacer)
-	case *KeyState:
-		return a.rewriteRefOfKeyState(parent, node, replacer)
-	case *Kill:
-		return a.rewriteRefOfKill(parent, node, replacer)
 	case *LagLeadExpr:
 		return a.rewriteRefOfLagLeadExpr(parent, node, replacer)
 	case *Limit:
@@ -335,14 +253,8 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteListArg(parent, node, replacer)
 	case *Literal:
 		return a.rewriteRefOfLiteral(parent, node, replacer)
-	case *Load:
-		return a.rewriteRefOfLoad(parent, node, replacer)
 	case *LocateExpr:
 		return a.rewriteRefOfLocateExpr(parent, node, replacer)
-	case *LockOption:
-		return a.rewriteRefOfLockOption(parent, node, replacer)
-	case *LockTables:
-		return a.rewriteRefOfLockTables(parent, node, replacer)
 	case *LockingFunc:
 		return a.rewriteRefOfLockingFunc(parent, node, replacer)
 	case MatchAction:
@@ -355,8 +267,6 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteRefOfMemberOfExpr(parent, node, replacer)
 	case *Min:
 		return a.rewriteRefOfMin(parent, node, replacer)
-	case *ModifyColumn:
-		return a.rewriteRefOfModifyColumn(parent, node, replacer)
 	case *MultiLinestringExpr:
 		return a.rewriteRefOfMultiLinestringExpr(parent, node, replacer)
 	case *MultiPointExpr:
@@ -369,8 +279,6 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteRefOfNamedWindow(parent, node, replacer)
 	case NamedWindows:
 		return a.rewriteNamedWindows(parent, node, replacer)
-	case *Nextval:
-		return a.rewriteRefOfNextval(parent, node, replacer)
 	case *NotExpr:
 		return a.rewriteRefOfNotExpr(parent, node, replacer)
 	case *NtileExpr:
@@ -381,38 +289,18 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteRefOfNullVal(parent, node, replacer)
 	case *Offset:
 		return a.rewriteRefOfOffset(parent, node, replacer)
-	case OnDup:
-		return a.rewriteOnDup(parent, node, replacer)
-	case *OptLike:
-		return a.rewriteRefOfOptLike(parent, node, replacer)
 	case *OrExpr:
 		return a.rewriteRefOfOrExpr(parent, node, replacer)
 	case *Order:
 		return a.rewriteRefOfOrder(parent, node, replacer)
 	case OrderBy:
 		return a.rewriteOrderBy(parent, node, replacer)
-	case *OrderByOption:
-		return a.rewriteRefOfOrderByOption(parent, node, replacer)
-	case *OtherAdmin:
-		return a.rewriteRefOfOtherAdmin(parent, node, replacer)
 	case *OverClause:
 		return a.rewriteRefOfOverClause(parent, node, replacer)
 	case *ParenTableExpr:
 		return a.rewriteRefOfParenTableExpr(parent, node, replacer)
 	case *ParsedComments:
 		return a.rewriteRefOfParsedComments(parent, node, replacer)
-	case *PartitionDefinition:
-		return a.rewriteRefOfPartitionDefinition(parent, node, replacer)
-	case *PartitionDefinitionOptions:
-		return a.rewriteRefOfPartitionDefinitionOptions(parent, node, replacer)
-	case *PartitionEngine:
-		return a.rewriteRefOfPartitionEngine(parent, node, replacer)
-	case *PartitionOption:
-		return a.rewriteRefOfPartitionOption(parent, node, replacer)
-	case *PartitionSpec:
-		return a.rewriteRefOfPartitionSpec(parent, node, replacer)
-	case *PartitionValueRange:
-		return a.rewriteRefOfPartitionValueRange(parent, node, replacer)
 	case Partitions:
 		return a.rewritePartitions(parent, node, replacer)
 	case *PerformanceSchemaFuncExpr:
@@ -425,16 +313,8 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteRefOfPolygonExpr(parent, node, replacer)
 	case *PolygonPropertyFuncExpr:
 		return a.rewriteRefOfPolygonPropertyFuncExpr(parent, node, replacer)
-	case *PrepareStmt:
-		return a.rewriteRefOfPrepareStmt(parent, node, replacer)
-	case *ProcParameter:
-		return a.rewriteRefOfProcParameter(parent, node, replacer)
-	case *PurgeBinaryLogs:
-		return a.rewriteRefOfPurgeBinaryLogs(parent, node, replacer)
 	case ReferenceAction:
 		return a.rewriteReferenceAction(parent, node, replacer)
-	case *ReferenceDefinition:
-		return a.rewriteRefOfReferenceDefinition(parent, node, replacer)
 	case *RegexpInstrExpr:
 		return a.rewriteRefOfRegexpInstrExpr(parent, node, replacer)
 	case *RegexpLikeExpr:
@@ -443,58 +323,24 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteRefOfRegexpReplaceExpr(parent, node, replacer)
 	case *RegexpSubstrExpr:
 		return a.rewriteRefOfRegexpSubstrExpr(parent, node, replacer)
-	case *Release:
-		return a.rewriteRefOfRelease(parent, node, replacer)
-	case *RenameColumn:
-		return a.rewriteRefOfRenameColumn(parent, node, replacer)
-	case *RenameIndex:
-		return a.rewriteRefOfRenameIndex(parent, node, replacer)
-	case *RenameTable:
-		return a.rewriteRefOfRenameTable(parent, node, replacer)
-	case *RenameTableName:
-		return a.rewriteRefOfRenameTableName(parent, node, replacer)
-	case *RevertMigration:
-		return a.rewriteRefOfRevertMigration(parent, node, replacer)
-	case *Rollback:
-		return a.rewriteRefOfRollback(parent, node, replacer)
+	case *RepeatStatement:
+		return a.rewriteRefOfRepeatStatement(parent, node, replacer)
+	case *ReturnStatement:
+		return a.rewriteRefOfReturnStatement(parent, node, replacer)
 	case RootNode:
 		return a.rewriteRootNode(parent, node, replacer)
-	case *RowAlias:
-		return a.rewriteRefOfRowAlias(parent, node, replacer)
-	case *SRollback:
-		return a.rewriteRefOfSRollback(parent, node, replacer)
-	case *Savepoint:
-		return a.rewriteRefOfSavepoint(parent, node, replacer)
 	case *Select:
 		return a.rewriteRefOfSelect(parent, node, replacer)
 	case *SelectExprs:
 		return a.rewriteRefOfSelectExprs(parent, node, replacer)
 	case *SelectInto:
 		return a.rewriteRefOfSelectInto(parent, node, replacer)
-	case *Set:
-		return a.rewriteRefOfSet(parent, node, replacer)
 	case *SetExpr:
 		return a.rewriteRefOfSetExpr(parent, node, replacer)
 	case SetExprs:
 		return a.rewriteSetExprs(parent, node, replacer)
-	case *Show:
-		return a.rewriteRefOfShow(parent, node, replacer)
-	case *ShowBasic:
-		return a.rewriteRefOfShowBasic(parent, node, replacer)
-	case *ShowCreate:
-		return a.rewriteRefOfShowCreate(parent, node, replacer)
-	case *ShowFilter:
-		return a.rewriteRefOfShowFilter(parent, node, replacer)
-	case *ShowMigrationLogs:
-		return a.rewriteRefOfShowMigrationLogs(parent, node, replacer)
-	case *ShowOther:
-		return a.rewriteRefOfShowOther(parent, node, replacer)
-	case *ShowThrottledApps:
-		return a.rewriteRefOfShowThrottledApps(parent, node, replacer)
-	case *ShowThrottlerStatus:
-		return a.rewriteRefOfShowThrottlerStatus(parent, node, replacer)
-	case *ShowTransactionStatus:
-		return a.rewriteRefOfShowTransactionStatus(parent, node, replacer)
+	case *SetVarStatement:
+		return a.rewriteRefOfSetVarStatement(parent, node, replacer)
 	case *Signal:
 		return a.rewriteRefOfSignal(parent, node, replacer)
 	case *SignalSet:
@@ -511,16 +357,6 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteRefOfStdPop(parent, node, replacer)
 	case *StdSamp:
 		return a.rewriteRefOfStdSamp(parent, node, replacer)
-	case *Stream:
-		return a.rewriteRefOfStream(parent, node, replacer)
-	case *SubPartition:
-		return a.rewriteRefOfSubPartition(parent, node, replacer)
-	case *SubPartitionDefinition:
-		return a.rewriteRefOfSubPartitionDefinition(parent, node, replacer)
-	case *SubPartitionDefinitionOptions:
-		return a.rewriteRefOfSubPartitionDefinitionOptions(parent, node, replacer)
-	case SubPartitionDefinitions:
-		return a.rewriteSubPartitionDefinitions(parent, node, replacer)
 	case *Subquery:
 		return a.rewriteRefOfSubquery(parent, node, replacer)
 	case *SubstrExpr:
@@ -531,44 +367,18 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteTableExprs(parent, node, replacer)
 	case TableName:
 		return a.rewriteTableName(parent, node, replacer)
-	case TableNames:
-		return a.rewriteTableNames(parent, node, replacer)
-	case TableOptions:
-		return a.rewriteTableOptions(parent, node, replacer)
-	case *TableSpec:
-		return a.rewriteRefOfTableSpec(parent, node, replacer)
-	case *TablespaceOperation:
-		return a.rewriteRefOfTablespaceOperation(parent, node, replacer)
 	case *TimestampDiffExpr:
 		return a.rewriteRefOfTimestampDiffExpr(parent, node, replacer)
 	case *TrimFuncExpr:
 		return a.rewriteRefOfTrimFuncExpr(parent, node, replacer)
-	case *TruncateTable:
-		return a.rewriteRefOfTruncateTable(parent, node, replacer)
 	case *UnaryExpr:
 		return a.rewriteRefOfUnaryExpr(parent, node, replacer)
 	case *Union:
 		return a.rewriteRefOfUnion(parent, node, replacer)
-	case *UnlockTables:
-		return a.rewriteRefOfUnlockTables(parent, node, replacer)
-	case *Update:
-		return a.rewriteRefOfUpdate(parent, node, replacer)
-	case *UpdateExpr:
-		return a.rewriteRefOfUpdateExpr(parent, node, replacer)
-	case UpdateExprs:
-		return a.rewriteUpdateExprs(parent, node, replacer)
 	case *UpdateXMLExpr:
 		return a.rewriteRefOfUpdateXMLExpr(parent, node, replacer)
-	case *Use:
-		return a.rewriteRefOfUse(parent, node, replacer)
-	case *VExplainStmt:
-		return a.rewriteRefOfVExplainStmt(parent, node, replacer)
-	case *VStream:
-		return a.rewriteRefOfVStream(parent, node, replacer)
 	case ValTuple:
 		return a.rewriteValTuple(parent, node, replacer)
-	case *Validation:
-		return a.rewriteRefOfValidation(parent, node, replacer)
 	case Values:
 		return a.rewriteValues(parent, node, replacer)
 	case *ValuesFuncExpr:
@@ -583,16 +393,14 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteRefOfVariable(parent, node, replacer)
 	case *Variance:
 		return a.rewriteRefOfVariance(parent, node, replacer)
-	case VindexParam:
-		return a.rewriteVindexParam(parent, node, replacer)
-	case *VindexSpec:
-		return a.rewriteRefOfVindexSpec(parent, node, replacer)
 	case *WeightStringFuncExpr:
 		return a.rewriteRefOfWeightStringFuncExpr(parent, node, replacer)
 	case *When:
 		return a.rewriteRefOfWhen(parent, node, replacer)
 	case *Where:
 		return a.rewriteRefOfWhere(parent, node, replacer)
+	case *WhileStatement:
+		return a.rewriteRefOfWhileStatement(parent, node, replacer)
 	case *WindowDefinition:
 		return a.rewriteRefOfWindowDefinition(parent, node, replacer)
 	case WindowDefinitions:
@@ -609,143 +417,6 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		// this should never happen
 		return true
 	}
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfAddColumns(parent SQLNode, node *AddColumns, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	for x, el := range node.Columns {
-		if a.collectPaths {
-			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(RefOfAddColumnsColumnsOffset))
-			} else {
-				a.cur.current.ChangeOffset(x)
-			}
-		}
-		if !a.rewriteRefOfColumnDefinition(node, el, func(idx int) replacerFunc {
-			return func(newNode, parent SQLNode) {
-				parent.(*AddColumns).Columns[idx] = newNode.(*ColumnDefinition)
-			}
-		}(x)) {
-			return false
-		}
-	}
-	if a.collectPaths && len(node.Columns) > 0 {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfAddColumnsAfter))
-	}
-	if !a.rewriteRefOfColName(node, node.After, func(newNode, parent SQLNode) {
-		parent.(*AddColumns).After = newNode.(*ColName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfAddConstraintDefinition(parent SQLNode, node *AddConstraintDefinition, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfAddConstraintDefinitionConstraintDefinition))
-	}
-	if !a.rewriteRefOfConstraintDefinition(node, node.ConstraintDefinition, func(newNode, parent SQLNode) {
-		parent.(*AddConstraintDefinition).ConstraintDefinition = newNode.(*ConstraintDefinition)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfAddIndexDefinition(parent SQLNode, node *AddIndexDefinition, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfAddIndexDefinitionIndexDefinition))
-	}
-	if !a.rewriteRefOfIndexDefinition(node, node.IndexDefinition, func(newNode, parent SQLNode) {
-		parent.(*AddIndexDefinition).IndexDefinition = newNode.(*IndexDefinition)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
 }
 
 // Function Generation Source: PtrToStructMethod
@@ -856,534 +527,6 @@ func (a *application) rewriteRefOfAliasedTableExpr(parent SQLNode, node *Aliased
 	}
 	if !a.rewriteColumns(node, node.Columns, func(newNode, parent SQLNode) {
 		parent.(*AliasedTableExpr).Columns = newNode.(Columns)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfAlterCharset(parent SQLNode, node *AlterCharset, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfAlterCheck(parent SQLNode, node *AlterCheck, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfAlterCheckName))
-	}
-	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*AlterCheck).Name = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfAlterColumn(parent SQLNode, node *AlterColumn, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfAlterColumnColumn))
-	}
-	if !a.rewriteRefOfColName(node, node.Column, func(newNode, parent SQLNode) {
-		parent.(*AlterColumn).Column = newNode.(*ColName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfAlterColumnDefaultVal))
-	}
-	if !a.rewriteExpr(node, node.DefaultVal, func(newNode, parent SQLNode) {
-		parent.(*AlterColumn).DefaultVal = newNode.(Expr)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfAlterDatabase(parent SQLNode, node *AlterDatabase, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfAlterDatabaseComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*AlterDatabase).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfAlterDatabaseDBName))
-	}
-	if !a.rewriteIdentifierCS(node, node.DBName, func(newNode, parent SQLNode) {
-		parent.(*AlterDatabase).DBName = newNode.(IdentifierCS)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfAlterIndex(parent SQLNode, node *AlterIndex, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfAlterIndexName))
-	}
-	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*AlterIndex).Name = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfAlterMigration(parent SQLNode, node *AlterMigration, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfAlterMigrationRatio))
-	}
-	if !a.rewriteRefOfLiteral(node, node.Ratio, func(newNode, parent SQLNode) {
-		parent.(*AlterMigration).Ratio = newNode.(*Literal)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfAlterTable(parent SQLNode, node *AlterTable, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfAlterTableTable))
-	}
-	if !a.rewriteTableName(node, node.Table, func(newNode, parent SQLNode) {
-		parent.(*AlterTable).Table = newNode.(TableName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	for x, el := range node.AlterOptions {
-		if a.collectPaths {
-			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(RefOfAlterTableAlterOptionsOffset))
-			} else {
-				a.cur.current.ChangeOffset(x)
-			}
-		}
-		if !a.rewriteAlterOption(node, el, func(idx int) replacerFunc {
-			return func(newNode, parent SQLNode) {
-				parent.(*AlterTable).AlterOptions[idx] = newNode.(AlterOption)
-			}
-		}(x)) {
-			return false
-		}
-	}
-	if a.collectPaths && len(node.AlterOptions) > 0 {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfAlterTablePartitionSpec))
-	}
-	if !a.rewriteRefOfPartitionSpec(node, node.PartitionSpec, func(newNode, parent SQLNode) {
-		parent.(*AlterTable).PartitionSpec = newNode.(*PartitionSpec)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfAlterTablePartitionOption))
-	}
-	if !a.rewriteRefOfPartitionOption(node, node.PartitionOption, func(newNode, parent SQLNode) {
-		parent.(*AlterTable).PartitionOption = newNode.(*PartitionOption)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfAlterTableComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*AlterTable).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfAlterView(parent SQLNode, node *AlterView, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfAlterViewViewName))
-	}
-	if !a.rewriteTableName(node, node.ViewName, func(newNode, parent SQLNode) {
-		parent.(*AlterView).ViewName = newNode.(TableName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfAlterViewDefiner))
-	}
-	if !a.rewriteRefOfDefiner(node, node.Definer, func(newNode, parent SQLNode) {
-		parent.(*AlterView).Definer = newNode.(*Definer)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfAlterViewColumns))
-	}
-	if !a.rewriteColumns(node, node.Columns, func(newNode, parent SQLNode) {
-		parent.(*AlterView).Columns = newNode.(Columns)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfAlterViewSelect))
-	}
-	if !a.rewriteTableStatement(node, node.Select, func(newNode, parent SQLNode) {
-		parent.(*AlterView).Select = newNode.(TableStatement)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfAlterViewComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*AlterView).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfAlterVschema(parent SQLNode, node *AlterVschema, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfAlterVschemaTable))
-	}
-	if !a.rewriteTableName(node, node.Table, func(newNode, parent SQLNode) {
-		parent.(*AlterVschema).Table = newNode.(TableName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfAlterVschemaVindexSpec))
-	}
-	if !a.rewriteRefOfVindexSpec(node, node.VindexSpec, func(newNode, parent SQLNode) {
-		parent.(*AlterVschema).VindexSpec = newNode.(*VindexSpec)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	for x, el := range node.VindexCols {
-		if a.collectPaths {
-			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(RefOfAlterVschemaVindexColsOffset))
-			} else {
-				a.cur.current.ChangeOffset(x)
-			}
-		}
-		if !a.rewriteIdentifierCI(node, el, func(idx int) replacerFunc {
-			return func(newNode, parent SQLNode) {
-				parent.(*AlterVschema).VindexCols[idx] = newNode.(IdentifierCI)
-			}
-		}(x)) {
-			return false
-		}
-	}
-	if a.collectPaths && len(node.VindexCols) > 0 {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfAlterVschemaAutoIncSpec))
-	}
-	if !a.rewriteRefOfAutoIncSpec(node, node.AutoIncSpec, func(newNode, parent SQLNode) {
-		parent.(*AlterVschema).AutoIncSpec = newNode.(*AutoIncSpec)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfAnalyze(parent SQLNode, node *Analyze, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfAnalyzeTable))
-	}
-	if !a.rewriteTableName(node, node.Table, func(newNode, parent SQLNode) {
-		parent.(*Analyze).Table = newNode.(TableName)
 	}) {
 		return false
 	}
@@ -1611,55 +754,6 @@ func (a *application) rewriteRefOfAssignmentExpr(parent SQLNode, node *Assignmen
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfAutoIncSpec(parent SQLNode, node *AutoIncSpec, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfAutoIncSpecColumn))
-	}
-	if !a.rewriteIdentifierCI(node, node.Column, func(newNode, parent SQLNode) {
-		parent.(*AutoIncSpec).Column = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfAutoIncSpecSequence))
-	}
-	if !a.rewriteTableName(node, node.Sequence, func(newNode, parent SQLNode) {
-		parent.(*AutoIncSpec).Sequence = newNode.(TableName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfAvg(parent SQLNode, node *Avg, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -1701,37 +795,6 @@ func (a *application) rewriteRefOfAvg(parent SQLNode, node *Avg, replacer replac
 		a.cur.replacer = replacer
 		a.cur.parent = parent
 		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfBegin(parent SQLNode, node *Begin, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
 		if !a.post(&a.cur) {
 			return false
 		}
@@ -2034,65 +1097,6 @@ func (a *application) rewriteRefOfBitXor(parent SQLNode, node *BitXor, replacer 
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfCallProc(parent SQLNode, node *CallProc, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfCallProcName))
-	}
-	if !a.rewriteTableName(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*CallProc).Name = newNode.(TableName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	for x, el := range node.Params {
-		if a.collectPaths {
-			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(RefOfCallProcParamsOffset))
-			} else {
-				a.cur.current.ChangeOffset(x)
-			}
-		}
-		if !a.rewriteExpr(node, el, func(idx int) replacerFunc {
-			return func(newNode, parent SQLNode) {
-				parent.(*CallProc).Params[idx] = newNode.(Expr)
-			}
-		}(x)) {
-			return false
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfCaseExpr(parent SQLNode, node *CaseExpr, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -2210,64 +1214,6 @@ func (a *application) rewriteRefOfCastExpr(parent SQLNode, node *CastExpr, repla
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfChangeColumn(parent SQLNode, node *ChangeColumn, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfChangeColumnOldColumn))
-	}
-	if !a.rewriteRefOfColName(node, node.OldColumn, func(newNode, parent SQLNode) {
-		parent.(*ChangeColumn).OldColumn = newNode.(*ColName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfChangeColumnNewColDefinition))
-	}
-	if !a.rewriteRefOfColumnDefinition(node, node.NewColDefinition, func(newNode, parent SQLNode) {
-		parent.(*ChangeColumn).NewColDefinition = newNode.(*ColumnDefinition)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfChangeColumnAfter))
-	}
-	if !a.rewriteRefOfColName(node, node.After, func(newNode, parent SQLNode) {
-		parent.(*ChangeColumn).After = newNode.(*ColName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfCharExpr(parent SQLNode, node *CharExpr, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -2300,46 +1246,6 @@ func (a *application) rewriteRefOfCharExpr(parent SQLNode, node *CharExpr, repla
 		}(x)) {
 			return false
 		}
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfCheckConstraintDefinition(parent SQLNode, node *CheckConstraintDefinition, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfCheckConstraintDefinitionExpr))
-	}
-	if !a.rewriteExpr(node, node.Expr, func(newNode, parent SQLNode) {
-		parent.(*CheckConstraintDefinition).Expr = newNode.(Expr)
-	}) {
-		return false
 	}
 	if a.collectPaths {
 		a.cur.current.Pop()
@@ -2445,55 +1351,6 @@ func (a *application) rewriteRefOfCollateExpr(parent SQLNode, node *CollateExpr,
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfColumnDefinition(parent SQLNode, node *ColumnDefinition, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfColumnDefinitionName))
-	}
-	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*ColumnDefinition).Name = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfColumnDefinitionType))
-	}
-	if !a.rewriteRefOfColumnType(node, node.Type, func(newNode, parent SQLNode) {
-		parent.(*ColumnDefinition).Type = newNode.(*ColumnType)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfColumnType(parent SQLNode, node *ColumnType, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -2574,37 +1431,6 @@ func (a *application) rewriteColumns(parent SQLNode, node Columns, replacer repl
 
 // Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfCommentOnly(parent SQLNode, node *CommentOnly, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfCommit(parent SQLNode, node *Commit, replacer replacerFunc) bool {
 	if node == nil {
 		return true
 	}
@@ -2783,55 +1609,6 @@ func (a *application) rewriteRefOfCompoundStatements(parent SQLNode, node *Compo
 		}(x)) {
 			return false
 		}
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfConstraintDefinition(parent SQLNode, node *ConstraintDefinition, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfConstraintDefinitionName))
-	}
-	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*ConstraintDefinition).Name = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfConstraintDefinitionDetails))
-	}
-	if !a.rewriteConstraintInfo(node, node.Details, func(newNode, parent SQLNode) {
-		parent.(*ConstraintDefinition).Details = newNode.(ConstraintInfo)
-	}) {
-		return false
 	}
 	if a.collectPaths {
 		a.cur.current.Pop()
@@ -3065,7 +1842,7 @@ func (a *application) rewriteRefOfCountStar(parent SQLNode, node *CountStar, rep
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfCreateDatabase(parent SQLNode, node *CreateDatabase, replacer replacerFunc) bool {
+func (a *application) rewriteRefOfCreateFunction(parent SQLNode, node *CreateFunction, replacer replacerFunc) bool {
 	if node == nil {
 		return true
 	}
@@ -3083,77 +1860,28 @@ func (a *application) rewriteRefOfCreateDatabase(parent SQLNode, node *CreateDat
 		}
 	}
 	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfCreateDatabaseComments))
+		a.cur.current.AddStep(uint16(RefOfCreateFunctionComments))
 	}
 	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*CreateDatabase).Comments = newNode.(*ParsedComments)
+		parent.(*CreateFunction).Comments = newNode.(*ParsedComments)
 	}) {
 		return false
 	}
 	if a.collectPaths {
 		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfCreateDatabaseDBName))
-	}
-	if !a.rewriteIdentifierCS(node, node.DBName, func(newNode, parent SQLNode) {
-		parent.(*CreateDatabase).DBName = newNode.(IdentifierCS)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfCreateProcedure(parent SQLNode, node *CreateProcedure, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfCreateProcedureName))
-	}
-	if !a.rewriteTableName(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*CreateProcedure).Name = newNode.(TableName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfCreateProcedureComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*CreateProcedure).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfCreateProcedureDefiner))
+		a.cur.current.AddStep(uint16(RefOfCreateFunctionDefiner))
 	}
 	if !a.rewriteRefOfDefiner(node, node.Definer, func(newNode, parent SQLNode) {
-		parent.(*CreateProcedure).Definer = newNode.(*Definer)
+		parent.(*CreateFunction).Definer = newNode.(*Definer)
+	}) {
+		return false
+	}
+	if a.collectPaths {
+		a.cur.current.Pop()
+		a.cur.current.AddStep(uint16(RefOfCreateFunctionName))
+	}
+	if !a.rewriteTableName(node, node.Name, func(newNode, parent SQLNode) {
+		parent.(*CreateFunction).Name = newNode.(TableName)
 	}) {
 		return false
 	}
@@ -3163,14 +1891,14 @@ func (a *application) rewriteRefOfCreateProcedure(parent SQLNode, node *CreatePr
 	for x, el := range node.Params {
 		if a.collectPaths {
 			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(RefOfCreateProcedureParamsOffset))
+				a.cur.current.AddStepWithOffset(uint16(RefOfCreateFunctionParamsOffset))
 			} else {
 				a.cur.current.ChangeOffset(x)
 			}
 		}
-		if !a.rewriteRefOfProcParameter(node, el, func(idx int) replacerFunc {
+		if !a.rewriteRefOfFuncParameter(node, el, func(idx int) replacerFunc {
 			return func(newNode, parent SQLNode) {
-				parent.(*CreateProcedure).Params[idx] = newNode.(*ProcParameter)
+				parent.(*CreateFunction).Params[idx] = newNode.(*FuncParameter)
 			}
 		}(x)) {
 			return false
@@ -3178,153 +1906,38 @@ func (a *application) rewriteRefOfCreateProcedure(parent SQLNode, node *CreatePr
 	}
 	if a.collectPaths && len(node.Params) > 0 {
 		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfCreateProcedureBody))
+		a.cur.current.AddStep(uint16(RefOfCreateFunctionReturns))
+	}
+	if !a.rewriteRefOfFuncReturns(node, node.Returns, func(newNode, parent SQLNode) {
+		parent.(*CreateFunction).Returns = newNode.(*FuncReturns)
+	}) {
+		return false
+	}
+	if a.collectPaths {
+		a.cur.current.Pop()
+	}
+	for x, el := range node.Options {
+		if a.collectPaths {
+			if x == 0 {
+				a.cur.current.AddStepWithOffset(uint16(RefOfCreateFunctionOptionsOffset))
+			} else {
+				a.cur.current.ChangeOffset(x)
+			}
+		}
+		if !a.rewriteRefOfFuncOption(node, el, func(idx int) replacerFunc {
+			return func(newNode, parent SQLNode) {
+				parent.(*CreateFunction).Options[idx] = newNode.(*FuncOption)
+			}
+		}(x)) {
+			return false
+		}
+	}
+	if a.collectPaths && len(node.Options) > 0 {
+		a.cur.current.Pop()
+		a.cur.current.AddStep(uint16(RefOfCreateFunctionBody))
 	}
 	if !a.rewriteCompoundStatement(node, node.Body, func(newNode, parent SQLNode) {
-		parent.(*CreateProcedure).Body = newNode.(CompoundStatement)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfCreateTable(parent SQLNode, node *CreateTable, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfCreateTableTable))
-	}
-	if !a.rewriteTableName(node, node.Table, func(newNode, parent SQLNode) {
-		parent.(*CreateTable).Table = newNode.(TableName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfCreateTableTableSpec))
-	}
-	if !a.rewriteRefOfTableSpec(node, node.TableSpec, func(newNode, parent SQLNode) {
-		parent.(*CreateTable).TableSpec = newNode.(*TableSpec)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfCreateTableOptLike))
-	}
-	if !a.rewriteRefOfOptLike(node, node.OptLike, func(newNode, parent SQLNode) {
-		parent.(*CreateTable).OptLike = newNode.(*OptLike)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfCreateTableComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*CreateTable).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfCreateView(parent SQLNode, node *CreateView, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfCreateViewViewName))
-	}
-	if !a.rewriteTableName(node, node.ViewName, func(newNode, parent SQLNode) {
-		parent.(*CreateView).ViewName = newNode.(TableName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfCreateViewDefiner))
-	}
-	if !a.rewriteRefOfDefiner(node, node.Definer, func(newNode, parent SQLNode) {
-		parent.(*CreateView).Definer = newNode.(*Definer)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfCreateViewColumns))
-	}
-	if !a.rewriteColumns(node, node.Columns, func(newNode, parent SQLNode) {
-		parent.(*CreateView).Columns = newNode.(Columns)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfCreateViewSelect))
-	}
-	if !a.rewriteTableStatement(node, node.Select, func(newNode, parent SQLNode) {
-		parent.(*CreateView).Select = newNode.(TableStatement)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfCreateViewComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*CreateView).Comments = newNode.(*ParsedComments)
+		parent.(*CreateFunction).Body = newNode.(CompoundStatement)
 	}) {
 		return false
 	}
@@ -3365,55 +1978,6 @@ func (a *application) rewriteRefOfCurTimeFuncExpr(parent SQLNode, node *CurTimeF
 	}
 	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
 		parent.(*CurTimeFuncExpr).Name = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfDeallocateStmt(parent SQLNode, node *DeallocateStmt, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfDeallocateStmtComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*DeallocateStmt).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfDeallocateStmtName))
-	}
-	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*DeallocateStmt).Name = newNode.(IdentifierCI)
 	}) {
 		return false
 	}
@@ -3657,119 +2221,6 @@ func (a *application) rewriteRefOfDefiner(parent SQLNode, node *Definer, replace
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfDelete(parent SQLNode, node *Delete, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfDeleteWith))
-	}
-	if !a.rewriteRefOfWith(node, node.With, func(newNode, parent SQLNode) {
-		parent.(*Delete).With = newNode.(*With)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfDeleteComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*Delete).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	for x, el := range node.TableExprs {
-		if a.collectPaths {
-			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(RefOfDeleteTableExprsOffset))
-			} else {
-				a.cur.current.ChangeOffset(x)
-			}
-		}
-		if !a.rewriteTableExpr(node, el, func(idx int) replacerFunc {
-			return func(newNode, parent SQLNode) {
-				parent.(*Delete).TableExprs[idx] = newNode.(TableExpr)
-			}
-		}(x)) {
-			return false
-		}
-	}
-	if a.collectPaths && len(node.TableExprs) > 0 {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfDeleteTargets))
-	}
-	if !a.rewriteTableNames(node, node.Targets, func(newNode, parent SQLNode) {
-		parent.(*Delete).Targets = newNode.(TableNames)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfDeletePartitions))
-	}
-	if !a.rewritePartitions(node, node.Partitions, func(newNode, parent SQLNode) {
-		parent.(*Delete).Partitions = newNode.(Partitions)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfDeleteWhere))
-	}
-	if !a.rewriteRefOfWhere(node, node.Where, func(newNode, parent SQLNode) {
-		parent.(*Delete).Where = newNode.(*Where)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfDeleteOrderBy))
-	}
-	if !a.rewriteOrderBy(node, node.OrderBy, func(newNode, parent SQLNode) {
-		parent.(*Delete).OrderBy = newNode.(OrderBy)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfDeleteLimit))
-	}
-	if !a.rewriteRefOfLimit(node, node.Limit, func(newNode, parent SQLNode) {
-		parent.(*Delete).Limit = newNode.(*Limit)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfDerivedTable(parent SQLNode, node *DerivedTable, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -3792,282 +2243,6 @@ func (a *application) rewriteRefOfDerivedTable(parent SQLNode, node *DerivedTabl
 	}
 	if !a.rewriteTableStatement(node, node.Select, func(newNode, parent SQLNode) {
 		parent.(*DerivedTable).Select = newNode.(TableStatement)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfDropColumn(parent SQLNode, node *DropColumn, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfDropColumnName))
-	}
-	if !a.rewriteRefOfColName(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*DropColumn).Name = newNode.(*ColName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfDropDatabase(parent SQLNode, node *DropDatabase, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfDropDatabaseComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*DropDatabase).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfDropDatabaseDBName))
-	}
-	if !a.rewriteIdentifierCS(node, node.DBName, func(newNode, parent SQLNode) {
-		parent.(*DropDatabase).DBName = newNode.(IdentifierCS)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfDropKey(parent SQLNode, node *DropKey, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfDropKeyName))
-	}
-	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*DropKey).Name = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfDropProcedure(parent SQLNode, node *DropProcedure, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfDropProcedureComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*DropProcedure).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfDropProcedureName))
-	}
-	if !a.rewriteTableName(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*DropProcedure).Name = newNode.(TableName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfDropTable(parent SQLNode, node *DropTable, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfDropTableFromTables))
-	}
-	if !a.rewriteTableNames(node, node.FromTables, func(newNode, parent SQLNode) {
-		parent.(*DropTable).FromTables = newNode.(TableNames)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfDropTableComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*DropTable).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfDropView(parent SQLNode, node *DropView, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfDropViewFromTables))
-	}
-	if !a.rewriteTableNames(node, node.FromTables, func(newNode, parent SQLNode) {
-		parent.(*DropView).FromTables = newNode.(TableNames)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfDropViewComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*DropView).Comments = newNode.(*ParsedComments)
 	}) {
 		return false
 	}
@@ -4135,74 +2310,6 @@ func (a *application) rewriteRefOfElseIfBlock(parent SQLNode, node *ElseIfBlock,
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfExecuteStmt(parent SQLNode, node *ExecuteStmt, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfExecuteStmtName))
-	}
-	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*ExecuteStmt).Name = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfExecuteStmtComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*ExecuteStmt).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	for x, el := range node.Arguments {
-		if a.collectPaths {
-			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(RefOfExecuteStmtArgumentsOffset))
-			} else {
-				a.cur.current.ChangeOffset(x)
-			}
-		}
-		if !a.rewriteRefOfVariable(node, el, func(idx int) replacerFunc {
-			return func(newNode, parent SQLNode) {
-				parent.(*ExecuteStmt).Arguments[idx] = newNode.(*Variable)
-			}
-		}(x)) {
-			return false
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfExistsExpr(parent SQLNode, node *ExistsExpr, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -4225,95 +2332,6 @@ func (a *application) rewriteRefOfExistsExpr(parent SQLNode, node *ExistsExpr, r
 	}
 	if !a.rewriteRefOfSubquery(node, node.Subquery, func(newNode, parent SQLNode) {
 		parent.(*ExistsExpr).Subquery = newNode.(*Subquery)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfExplainStmt(parent SQLNode, node *ExplainStmt, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfExplainStmtStatement))
-	}
-	if !a.rewriteStatement(node, node.Statement, func(newNode, parent SQLNode) {
-		parent.(*ExplainStmt).Statement = newNode.(Statement)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfExplainStmtComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*ExplainStmt).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfExplainTab(parent SQLNode, node *ExplainTab, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfExplainTabTable))
-	}
-	if !a.rewriteTableName(node, node.Table, func(newNode, parent SQLNode) {
-		parent.(*ExplainTab).Table = newNode.(TableName)
 	}) {
 		return false
 	}
@@ -4527,135 +2545,6 @@ func (a *application) rewriteRefOfFirstOrLastValueExpr(parent SQLNode, node *Fir
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfFlush(parent SQLNode, node *Flush, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfFlushTableNames))
-	}
-	if !a.rewriteTableNames(node, node.TableNames, func(newNode, parent SQLNode) {
-		parent.(*Flush).TableNames = newNode.(TableNames)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfForce(parent SQLNode, node *Force, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfForeignKeyDefinition(parent SQLNode, node *ForeignKeyDefinition, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfForeignKeyDefinitionSource))
-	}
-	if !a.rewriteColumns(node, node.Source, func(newNode, parent SQLNode) {
-		parent.(*ForeignKeyDefinition).Source = newNode.(Columns)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfForeignKeyDefinitionIndexName))
-	}
-	if !a.rewriteIdentifierCI(node, node.IndexName, func(newNode, parent SQLNode) {
-		parent.(*ForeignKeyDefinition).IndexName = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfForeignKeyDefinitionReferenceDefinition))
-	}
-	if !a.rewriteRefOfReferenceDefinition(node, node.ReferenceDefinition, func(newNode, parent SQLNode) {
-		parent.(*ForeignKeyDefinition).ReferenceDefinition = newNode.(*ReferenceDefinition)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfFrameClause(parent SQLNode, node *FrameClause, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -4824,6 +2713,154 @@ func (a *application) rewriteRefOfFuncExpr(parent SQLNode, node *FuncExpr, repla
 		if !a.rewriteExpr(node, el, func(idx int) replacerFunc {
 			return func(newNode, parent SQLNode) {
 				parent.(*FuncExpr).Exprs[idx] = newNode.(Expr)
+			}
+		}(x)) {
+			return false
+		}
+	}
+	if a.collectPaths {
+		a.cur.current.Pop()
+	}
+	if a.post != nil {
+		a.cur.replacer = replacer
+		a.cur.parent = parent
+		a.cur.node = node
+		if !a.post(&a.cur) {
+			return false
+		}
+	}
+	return true
+}
+
+// Function Generation Source: PtrToStructMethod
+func (a *application) rewriteRefOfFuncOption(parent SQLNode, node *FuncOption, replacer replacerFunc) bool {
+	if node == nil {
+		return true
+	}
+	if a.pre != nil {
+		a.cur.replacer = replacer
+		a.cur.parent = parent
+		a.cur.node = node
+		kontinue := !a.pre(&a.cur)
+		if a.cur.revisit {
+			a.cur.revisit = false
+			return a.rewriteSQLNode(parent, a.cur.node, replacer)
+		}
+		if kontinue {
+			return true
+		}
+	}
+	if a.post != nil {
+		if a.pre == nil {
+			a.cur.replacer = replacer
+			a.cur.parent = parent
+			a.cur.node = node
+		}
+		if !a.post(&a.cur) {
+			return false
+		}
+	}
+	return true
+}
+
+// Function Generation Source: PtrToStructMethod
+func (a *application) rewriteRefOfFuncParameter(parent SQLNode, node *FuncParameter, replacer replacerFunc) bool {
+	if node == nil {
+		return true
+	}
+	if a.pre != nil {
+		a.cur.replacer = replacer
+		a.cur.parent = parent
+		a.cur.node = node
+		kontinue := !a.pre(&a.cur)
+		if a.cur.revisit {
+			a.cur.revisit = false
+			return a.rewriteSQLNode(parent, a.cur.node, replacer)
+		}
+		if kontinue {
+			return true
+		}
+	}
+	if a.collectPaths {
+		a.cur.current.AddStep(uint16(RefOfFuncParameterName))
+	}
+	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
+		parent.(*FuncParameter).Name = newNode.(IdentifierCI)
+	}) {
+		return false
+	}
+	if a.collectPaths {
+		a.cur.current.Pop()
+		a.cur.current.AddStep(uint16(RefOfFuncParameterType))
+	}
+	if !a.rewriteRefOfColumnType(node, node.Type, func(newNode, parent SQLNode) {
+		parent.(*FuncParameter).Type = newNode.(*ColumnType)
+	}) {
+		return false
+	}
+	if a.collectPaths {
+		a.cur.current.Pop()
+		a.cur.current.AddStep(uint16(RefOfFuncParameterDefault))
+	}
+	if !a.rewriteExpr(node, node.Default, func(newNode, parent SQLNode) {
+		parent.(*FuncParameter).Default = newNode.(Expr)
+	}) {
+		return false
+	}
+	if a.collectPaths {
+		a.cur.current.Pop()
+	}
+	if a.post != nil {
+		a.cur.replacer = replacer
+		a.cur.parent = parent
+		a.cur.node = node
+		if !a.post(&a.cur) {
+			return false
+		}
+	}
+	return true
+}
+
+// Function Generation Source: PtrToStructMethod
+func (a *application) rewriteRefOfFuncReturns(parent SQLNode, node *FuncReturns, replacer replacerFunc) bool {
+	if node == nil {
+		return true
+	}
+	if a.pre != nil {
+		a.cur.replacer = replacer
+		a.cur.parent = parent
+		a.cur.node = node
+		kontinue := !a.pre(&a.cur)
+		if a.cur.revisit {
+			a.cur.revisit = false
+			return a.rewriteSQLNode(parent, a.cur.node, replacer)
+		}
+		if kontinue {
+			return true
+		}
+	}
+	if a.collectPaths {
+		a.cur.current.AddStep(uint16(RefOfFuncReturnsType))
+	}
+	if !a.rewriteRefOfColumnType(node, node.Type, func(newNode, parent SQLNode) {
+		parent.(*FuncReturns).Type = newNode.(*ColumnType)
+	}) {
+		return false
+	}
+	if a.collectPaths {
+		a.cur.current.Pop()
+	}
+	for x, el := range node.Table {
+		if a.collectPaths {
+			if x == 0 {
+				a.cur.current.AddStepWithOffset(uint16(RefOfFuncReturnsTableOffset))
+			} else {
+				a.cur.current.ChangeOffset(x)
+			}
+		}
+		if !a.rewriteRefOfFuncParameter(node, el, func(idx int) replacerFunc {
+			return func(newNode, parent SQLNode) {
+				parent.(*FuncReturns).Table[idx] = newNode.(*FuncParameter)
 			}
 		}(x)) {
 			return false
@@ -5888,46 +3925,6 @@ func (a *application) rewriteRefOfIfStatement(parent SQLNode, node *IfStatement,
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfIndexDefinition(parent SQLNode, node *IndexDefinition, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfIndexDefinitionInfo))
-	}
-	if !a.rewriteRefOfIndexInfo(node, node.Info, func(newNode, parent SQLNode) {
-		parent.(*IndexDefinition).Info = newNode.(*IndexInfo)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfIndexHint(parent SQLNode, node *IndexHint, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -6010,149 +4007,6 @@ func (a *application) rewriteIndexHints(parent SQLNode, node IndexHints, replace
 		}
 	}
 	if a.collectPaths && len(node) > 0 {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfIndexInfo(parent SQLNode, node *IndexInfo, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfIndexInfoName))
-	}
-	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*IndexInfo).Name = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfIndexInfoConstraintName))
-	}
-	if !a.rewriteIdentifierCI(node, node.ConstraintName, func(newNode, parent SQLNode) {
-		parent.(*IndexInfo).ConstraintName = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfInsert(parent SQLNode, node *Insert, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfInsertComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*Insert).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfInsertTable))
-	}
-	if !a.rewriteRefOfAliasedTableExpr(node, node.Table, func(newNode, parent SQLNode) {
-		parent.(*Insert).Table = newNode.(*AliasedTableExpr)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfInsertPartitions))
-	}
-	if !a.rewritePartitions(node, node.Partitions, func(newNode, parent SQLNode) {
-		parent.(*Insert).Partitions = newNode.(Partitions)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfInsertColumns))
-	}
-	if !a.rewriteColumns(node, node.Columns, func(newNode, parent SQLNode) {
-		parent.(*Insert).Columns = newNode.(Columns)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfInsertRows))
-	}
-	if !a.rewriteInsertRows(node, node.Rows, func(newNode, parent SQLNode) {
-		parent.(*Insert).Rows = newNode.(InsertRows)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfInsertRowAlias))
-	}
-	if !a.rewriteRefOfRowAlias(node, node.RowAlias, func(newNode, parent SQLNode) {
-		parent.(*Insert).RowAlias = newNode.(*RowAlias)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfInsertOnDup))
-	}
-	if !a.rewriteOnDup(node, node.OnDup, func(newNode, parent SQLNode) {
-		parent.(*Insert).OnDup = newNode.(OnDup)
-	}) {
-		return false
-	}
-	if a.collectPaths {
 		a.cur.current.Pop()
 	}
 	if a.post != nil {
@@ -7908,68 +5762,6 @@ func (a *application) rewriteRefOfJtOnResponse(parent SQLNode, node *JtOnRespons
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfKeyState(parent SQLNode, node *KeyState, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfKill(parent SQLNode, node *Kill, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfLagLeadExpr(parent SQLNode, node *LagLeadExpr, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -8223,37 +6015,6 @@ func (a *application) rewriteRefOfLiteral(parent SQLNode, node *Literal, replace
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfLoad(parent SQLNode, node *Load, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfLocateExpr(parent SQLNode, node *LocateExpr, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -8304,68 +6065,6 @@ func (a *application) rewriteRefOfLocateExpr(parent SQLNode, node *LocateExpr, r
 		a.cur.replacer = replacer
 		a.cur.parent = parent
 		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfLockOption(parent SQLNode, node *LockOption, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfLockTables(parent SQLNode, node *LockTables, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
 		if !a.post(&a.cur) {
 			return false
 		}
@@ -8609,55 +6308,6 @@ func (a *application) rewriteRefOfMin(parent SQLNode, node *Min, replacer replac
 	}
 	if !a.rewriteRefOfOverClause(node, node.OverClause, func(newNode, parent SQLNode) {
 		parent.(*Min).OverClause = newNode.(*OverClause)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfModifyColumn(parent SQLNode, node *ModifyColumn, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfModifyColumnNewColDefinition))
-	}
-	if !a.rewriteRefOfColumnDefinition(node, node.NewColDefinition, func(newNode, parent SQLNode) {
-		parent.(*ModifyColumn).NewColDefinition = newNode.(*ColumnDefinition)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfModifyColumnAfter))
-	}
-	if !a.rewriteRefOfColName(node, node.After, func(newNode, parent SQLNode) {
-		parent.(*ModifyColumn).After = newNode.(*ColName)
 	}) {
 		return false
 	}
@@ -8984,46 +6634,6 @@ func (a *application) rewriteNamedWindows(parent SQLNode, node NamedWindows, rep
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfNextval(parent SQLNode, node *Nextval, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfNextvalExpr))
-	}
-	if !a.rewriteExpr(node, node.Expr, func(newNode, parent SQLNode) {
-		parent.(*Nextval).Expr = newNode.(Expr)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfNotExpr(parent SQLNode, node *NotExpr, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -9214,94 +6824,6 @@ func (a *application) rewriteRefOfOffset(parent SQLNode, node *Offset, replacer 
 	return true
 }
 
-// Function Generation Source: SliceMethod
-func (a *application) rewriteOnDup(parent SQLNode, node OnDup, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	for x, el := range node {
-		if a.collectPaths {
-			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(OnDupOffset))
-			} else {
-				a.cur.current.ChangeOffset(x)
-			}
-		}
-		if !a.rewriteRefOfUpdateExpr(node, el, func(idx int) replacerFunc {
-			return func(newNode, parent SQLNode) {
-				parent.(OnDup)[idx] = newNode.(*UpdateExpr)
-			}
-		}(x)) {
-			return false
-		}
-	}
-	if a.collectPaths && len(node) > 0 {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfOptLike(parent SQLNode, node *OptLike, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfOptLikeLikeTable))
-	}
-	if !a.rewriteTableName(node, node.LikeTable, func(newNode, parent SQLNode) {
-		parent.(*OptLike).LikeTable = newNode.(TableName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
 // Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfOrExpr(parent SQLNode, node *OrExpr, replacer replacerFunc) bool {
 	if node == nil {
@@ -9440,77 +6962,6 @@ func (a *application) rewriteOrderBy(parent SQLNode, node OrderBy, replacer repl
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfOrderByOption(parent SQLNode, node *OrderByOption, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfOrderByOptionCols))
-	}
-	if !a.rewriteColumns(node, node.Cols, func(newNode, parent SQLNode) {
-		parent.(*OrderByOption).Cols = newNode.(Columns)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfOtherAdmin(parent SQLNode, node *OtherAdmin, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfOverClause(parent SQLNode, node *OverClause, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -9623,365 +7074,6 @@ func (a *application) rewriteRefOfParsedComments(parent SQLNode, node *ParsedCom
 			a.cur.parent = parent
 			a.cur.node = node
 		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfPartitionDefinition(parent SQLNode, node *PartitionDefinition, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfPartitionDefinitionName))
-	}
-	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*PartitionDefinition).Name = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfPartitionDefinitionOptions))
-	}
-	if !a.rewriteRefOfPartitionDefinitionOptions(node, node.Options, func(newNode, parent SQLNode) {
-		parent.(*PartitionDefinition).Options = newNode.(*PartitionDefinitionOptions)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfPartitionDefinitionOptions(parent SQLNode, node *PartitionDefinitionOptions, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfPartitionDefinitionOptionsValueRange))
-	}
-	if !a.rewriteRefOfPartitionValueRange(node, node.ValueRange, func(newNode, parent SQLNode) {
-		parent.(*PartitionDefinitionOptions).ValueRange = newNode.(*PartitionValueRange)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfPartitionDefinitionOptionsComment))
-	}
-	if !a.rewriteRefOfLiteral(node, node.Comment, func(newNode, parent SQLNode) {
-		parent.(*PartitionDefinitionOptions).Comment = newNode.(*Literal)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfPartitionDefinitionOptionsEngine))
-	}
-	if !a.rewriteRefOfPartitionEngine(node, node.Engine, func(newNode, parent SQLNode) {
-		parent.(*PartitionDefinitionOptions).Engine = newNode.(*PartitionEngine)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfPartitionDefinitionOptionsDataDirectory))
-	}
-	if !a.rewriteRefOfLiteral(node, node.DataDirectory, func(newNode, parent SQLNode) {
-		parent.(*PartitionDefinitionOptions).DataDirectory = newNode.(*Literal)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfPartitionDefinitionOptionsIndexDirectory))
-	}
-	if !a.rewriteRefOfLiteral(node, node.IndexDirectory, func(newNode, parent SQLNode) {
-		parent.(*PartitionDefinitionOptions).IndexDirectory = newNode.(*Literal)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfPartitionDefinitionOptionsSubPartitionDefinitions))
-	}
-	if !a.rewriteSubPartitionDefinitions(node, node.SubPartitionDefinitions, func(newNode, parent SQLNode) {
-		parent.(*PartitionDefinitionOptions).SubPartitionDefinitions = newNode.(SubPartitionDefinitions)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfPartitionEngine(parent SQLNode, node *PartitionEngine, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfPartitionOption(parent SQLNode, node *PartitionOption, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfPartitionOptionColList))
-	}
-	if !a.rewriteColumns(node, node.ColList, func(newNode, parent SQLNode) {
-		parent.(*PartitionOption).ColList = newNode.(Columns)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfPartitionOptionExpr))
-	}
-	if !a.rewriteExpr(node, node.Expr, func(newNode, parent SQLNode) {
-		parent.(*PartitionOption).Expr = newNode.(Expr)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfPartitionOptionSubPartition))
-	}
-	if !a.rewriteRefOfSubPartition(node, node.SubPartition, func(newNode, parent SQLNode) {
-		parent.(*PartitionOption).SubPartition = newNode.(*SubPartition)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	for x, el := range node.Definitions {
-		if a.collectPaths {
-			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(RefOfPartitionOptionDefinitionsOffset))
-			} else {
-				a.cur.current.ChangeOffset(x)
-			}
-		}
-		if !a.rewriteRefOfPartitionDefinition(node, el, func(idx int) replacerFunc {
-			return func(newNode, parent SQLNode) {
-				parent.(*PartitionOption).Definitions[idx] = newNode.(*PartitionDefinition)
-			}
-		}(x)) {
-			return false
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfPartitionSpec(parent SQLNode, node *PartitionSpec, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfPartitionSpecNames))
-	}
-	if !a.rewritePartitions(node, node.Names, func(newNode, parent SQLNode) {
-		parent.(*PartitionSpec).Names = newNode.(Partitions)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfPartitionSpecNumber))
-	}
-	if !a.rewriteRefOfLiteral(node, node.Number, func(newNode, parent SQLNode) {
-		parent.(*PartitionSpec).Number = newNode.(*Literal)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfPartitionSpecTableName))
-	}
-	if !a.rewriteTableName(node, node.TableName, func(newNode, parent SQLNode) {
-		parent.(*PartitionSpec).TableName = newNode.(TableName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	for x, el := range node.Definitions {
-		if a.collectPaths {
-			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(RefOfPartitionSpecDefinitionsOffset))
-			} else {
-				a.cur.current.ChangeOffset(x)
-			}
-		}
-		if !a.rewriteRefOfPartitionDefinition(node, el, func(idx int) replacerFunc {
-			return func(newNode, parent SQLNode) {
-				parent.(*PartitionSpec).Definitions[idx] = newNode.(*PartitionDefinition)
-			}
-		}(x)) {
-			return false
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfPartitionValueRange(parent SQLNode, node *PartitionValueRange, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfPartitionValueRangeRange))
-	}
-	if !a.rewriteValTuple(node, node.Range, func(newNode, parent SQLNode) {
-		parent.(*PartitionValueRange).Range = newNode.(ValTuple)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
 		if !a.post(&a.cur) {
 			return false
 		}
@@ -10255,220 +7347,6 @@ func (a *application) rewriteRefOfPolygonPropertyFuncExpr(parent SQLNode, node *
 	}
 	if !a.rewriteExpr(node, node.PropertyDefArg, func(newNode, parent SQLNode) {
 		parent.(*PolygonPropertyFuncExpr).PropertyDefArg = newNode.(Expr)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfPrepareStmt(parent SQLNode, node *PrepareStmt, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfPrepareStmtName))
-	}
-	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*PrepareStmt).Name = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfPrepareStmtStatement))
-	}
-	if !a.rewriteExpr(node, node.Statement, func(newNode, parent SQLNode) {
-		parent.(*PrepareStmt).Statement = newNode.(Expr)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfPrepareStmtComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*PrepareStmt).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfProcParameter(parent SQLNode, node *ProcParameter, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfProcParameterName))
-	}
-	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*ProcParameter).Name = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfProcParameterType))
-	}
-	if !a.rewriteRefOfColumnType(node, node.Type, func(newNode, parent SQLNode) {
-		parent.(*ProcParameter).Type = newNode.(*ColumnType)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfPurgeBinaryLogs(parent SQLNode, node *PurgeBinaryLogs, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfReferenceDefinition(parent SQLNode, node *ReferenceDefinition, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfReferenceDefinitionReferencedTable))
-	}
-	if !a.rewriteTableName(node, node.ReferencedTable, func(newNode, parent SQLNode) {
-		parent.(*ReferenceDefinition).ReferencedTable = newNode.(TableName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfReferenceDefinitionReferencedColumns))
-	}
-	if !a.rewriteColumns(node, node.ReferencedColumns, func(newNode, parent SQLNode) {
-		parent.(*ReferenceDefinition).ReferencedColumns = newNode.(Columns)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfReferenceDefinitionMatch))
-	}
-	if !a.rewriteMatchAction(node, node.Match, func(newNode, parent SQLNode) {
-		parent.(*ReferenceDefinition).Match = newNode.(MatchAction)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfReferenceDefinitionOnDelete))
-	}
-	if !a.rewriteReferenceAction(node, node.OnDelete, func(newNode, parent SQLNode) {
-		parent.(*ReferenceDefinition).OnDelete = newNode.(ReferenceAction)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfReferenceDefinitionOnUpdate))
-	}
-	if !a.rewriteReferenceAction(node, node.OnUpdate, func(newNode, parent SQLNode) {
-		parent.(*ReferenceDefinition).OnUpdate = newNode.(ReferenceAction)
 	}) {
 		return false
 	}
@@ -10791,7 +7669,7 @@ func (a *application) rewriteRefOfRegexpSubstrExpr(parent SQLNode, node *RegexpS
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfRelease(parent SQLNode, node *Release, replacer replacerFunc) bool {
+func (a *application) rewriteRefOfRepeatStatement(parent SQLNode, node *RepeatStatement, replacer replacerFunc) bool {
 	if node == nil {
 		return true
 	}
@@ -10809,10 +7687,19 @@ func (a *application) rewriteRefOfRelease(parent SQLNode, node *Release, replace
 		}
 	}
 	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfReleaseName))
+		a.cur.current.AddStep(uint16(RefOfRepeatStatementStatements))
 	}
-	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*Release).Name = newNode.(IdentifierCI)
+	if !a.rewriteRefOfCompoundStatements(node, node.Statements, func(newNode, parent SQLNode) {
+		parent.(*RepeatStatement).Statements = newNode.(*CompoundStatements)
+	}) {
+		return false
+	}
+	if a.collectPaths {
+		a.cur.current.Pop()
+		a.cur.current.AddStep(uint16(RefOfRepeatStatementSearchCondition))
+	}
+	if !a.rewriteExpr(node, node.SearchCondition, func(newNode, parent SQLNode) {
+		parent.(*RepeatStatement).SearchCondition = newNode.(Expr)
 	}) {
 		return false
 	}
@@ -10831,7 +7718,7 @@ func (a *application) rewriteRefOfRelease(parent SQLNode, node *Release, replace
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfRenameColumn(parent SQLNode, node *RenameColumn, replacer replacerFunc) bool {
+func (a *application) rewriteRefOfReturnStatement(parent SQLNode, node *ReturnStatement, replacer replacerFunc) bool {
 	if node == nil {
 		return true
 	}
@@ -10849,19 +7736,10 @@ func (a *application) rewriteRefOfRenameColumn(parent SQLNode, node *RenameColum
 		}
 	}
 	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfRenameColumnOldName))
+		a.cur.current.AddStep(uint16(RefOfReturnStatementExpr))
 	}
-	if !a.rewriteRefOfColName(node, node.OldName, func(newNode, parent SQLNode) {
-		parent.(*RenameColumn).OldName = newNode.(*ColName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfRenameColumnNewName))
-	}
-	if !a.rewriteRefOfColName(node, node.NewName, func(newNode, parent SQLNode) {
-		parent.(*RenameColumn).NewName = newNode.(*ColName)
+	if !a.rewriteExpr(node, node.Expr, func(newNode, parent SQLNode) {
+		parent.(*ReturnStatement).Expr = newNode.(Expr)
 	}) {
 		return false
 	}
@@ -10872,197 +7750,6 @@ func (a *application) rewriteRefOfRenameColumn(parent SQLNode, node *RenameColum
 		a.cur.replacer = replacer
 		a.cur.parent = parent
 		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfRenameIndex(parent SQLNode, node *RenameIndex, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfRenameIndexOldName))
-	}
-	if !a.rewriteIdentifierCI(node, node.OldName, func(newNode, parent SQLNode) {
-		parent.(*RenameIndex).OldName = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfRenameIndexNewName))
-	}
-	if !a.rewriteIdentifierCI(node, node.NewName, func(newNode, parent SQLNode) {
-		parent.(*RenameIndex).NewName = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfRenameTable(parent SQLNode, node *RenameTable, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfRenameTableName(parent SQLNode, node *RenameTableName, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfRenameTableNameTable))
-	}
-	if !a.rewriteTableName(node, node.Table, func(newNode, parent SQLNode) {
-		parent.(*RenameTableName).Table = newNode.(TableName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfRevertMigration(parent SQLNode, node *RevertMigration, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfRevertMigrationComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*RevertMigration).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfRollback(parent SQLNode, node *Rollback, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
 		if !a.post(&a.cur) {
 			return false
 		}
@@ -11090,135 +7777,6 @@ func (a *application) rewriteRootNode(parent SQLNode, node RootNode, replacer re
 	}
 	if !a.rewriteSQLNode(node, node.SQLNode, func(newNode, parent SQLNode) {
 		panic("[BUG] tried to replace 'SQLNode' on 'RootNode'")
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfRowAlias(parent SQLNode, node *RowAlias, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfRowAliasTableName))
-	}
-	if !a.rewriteIdentifierCS(node, node.TableName, func(newNode, parent SQLNode) {
-		parent.(*RowAlias).TableName = newNode.(IdentifierCS)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfRowAliasColumns))
-	}
-	if !a.rewriteColumns(node, node.Columns, func(newNode, parent SQLNode) {
-		parent.(*RowAlias).Columns = newNode.(Columns)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfSRollback(parent SQLNode, node *SRollback, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfSRollbackName))
-	}
-	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*SRollback).Name = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfSavepoint(parent SQLNode, node *Savepoint, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfSavepointName))
-	}
-	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*Savepoint).Name = newNode.(IdentifierCI)
 	}) {
 		return false
 	}
@@ -11473,55 +8031,6 @@ func (a *application) rewriteRefOfSelectInto(parent SQLNode, node *SelectInto, r
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfSet(parent SQLNode, node *Set, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfSetComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*Set).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfSetExprs))
-	}
-	if !a.rewriteSetExprs(node, node.Exprs, func(newNode, parent SQLNode) {
-		parent.(*Set).Exprs = newNode.(SetExprs)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfSetExpr(parent SQLNode, node *SetExpr, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -11619,7 +8128,7 @@ func (a *application) rewriteSetExprs(parent SQLNode, node SetExprs, replacer re
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfShow(parent SQLNode, node *Show, replacer replacerFunc) bool {
+func (a *application) rewriteRefOfSetVarStatement(parent SQLNode, node *SetVarStatement, replacer replacerFunc) bool {
 	if node == nil {
 		return true
 	}
@@ -11637,10 +8146,10 @@ func (a *application) rewriteRefOfShow(parent SQLNode, node *Show, replacer repl
 		}
 	}
 	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfShowInternal))
+		a.cur.current.AddStep(uint16(RefOfSetVarStatementExprs))
 	}
-	if !a.rewriteShowInternal(node, node.Internal, func(newNode, parent SQLNode) {
-		parent.(*Show).Internal = newNode.(ShowInternal)
+	if !a.rewriteSetExprs(node, node.Exprs, func(newNode, parent SQLNode) {
+		parent.(*SetVarStatement).Exprs = newNode.(SetExprs)
 	}) {
 		return false
 	}
@@ -11651,308 +8160,6 @@ func (a *application) rewriteRefOfShow(parent SQLNode, node *Show, replacer repl
 		a.cur.replacer = replacer
 		a.cur.parent = parent
 		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfShowBasic(parent SQLNode, node *ShowBasic, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfShowBasicTbl))
-	}
-	if !a.rewriteTableName(node, node.Tbl, func(newNode, parent SQLNode) {
-		parent.(*ShowBasic).Tbl = newNode.(TableName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfShowBasicDbName))
-	}
-	if !a.rewriteIdentifierCS(node, node.DbName, func(newNode, parent SQLNode) {
-		parent.(*ShowBasic).DbName = newNode.(IdentifierCS)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfShowBasicFilter))
-	}
-	if !a.rewriteRefOfShowFilter(node, node.Filter, func(newNode, parent SQLNode) {
-		parent.(*ShowBasic).Filter = newNode.(*ShowFilter)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfShowCreate(parent SQLNode, node *ShowCreate, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfShowCreateOp))
-	}
-	if !a.rewriteTableName(node, node.Op, func(newNode, parent SQLNode) {
-		parent.(*ShowCreate).Op = newNode.(TableName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfShowFilter(parent SQLNode, node *ShowFilter, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfShowFilterFilter))
-	}
-	if !a.rewriteExpr(node, node.Filter, func(newNode, parent SQLNode) {
-		parent.(*ShowFilter).Filter = newNode.(Expr)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfShowMigrationLogs(parent SQLNode, node *ShowMigrationLogs, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfShowMigrationLogsComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*ShowMigrationLogs).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfShowOther(parent SQLNode, node *ShowOther, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfShowThrottledApps(parent SQLNode, node *ShowThrottledApps, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfShowThrottlerStatus(parent SQLNode, node *ShowThrottlerStatus, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfShowTransactionStatus(parent SQLNode, node *ShowTransactionStatus, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
 		if !a.post(&a.cur) {
 			return false
 		}
@@ -12336,277 +8543,6 @@ func (a *application) rewriteRefOfStdSamp(parent SQLNode, node *StdSamp, replace
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfStream(parent SQLNode, node *Stream, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfStreamComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*Stream).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfStreamSelectExpr))
-	}
-	if !a.rewriteSelectExpr(node, node.SelectExpr, func(newNode, parent SQLNode) {
-		parent.(*Stream).SelectExpr = newNode.(SelectExpr)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfStreamTable))
-	}
-	if !a.rewriteTableName(node, node.Table, func(newNode, parent SQLNode) {
-		parent.(*Stream).Table = newNode.(TableName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfSubPartition(parent SQLNode, node *SubPartition, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfSubPartitionColList))
-	}
-	if !a.rewriteColumns(node, node.ColList, func(newNode, parent SQLNode) {
-		parent.(*SubPartition).ColList = newNode.(Columns)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfSubPartitionExpr))
-	}
-	if !a.rewriteExpr(node, node.Expr, func(newNode, parent SQLNode) {
-		parent.(*SubPartition).Expr = newNode.(Expr)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfSubPartitionDefinition(parent SQLNode, node *SubPartitionDefinition, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfSubPartitionDefinitionName))
-	}
-	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*SubPartitionDefinition).Name = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfSubPartitionDefinitionOptions))
-	}
-	if !a.rewriteRefOfSubPartitionDefinitionOptions(node, node.Options, func(newNode, parent SQLNode) {
-		parent.(*SubPartitionDefinition).Options = newNode.(*SubPartitionDefinitionOptions)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfSubPartitionDefinitionOptions(parent SQLNode, node *SubPartitionDefinitionOptions, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfSubPartitionDefinitionOptionsComment))
-	}
-	if !a.rewriteRefOfLiteral(node, node.Comment, func(newNode, parent SQLNode) {
-		parent.(*SubPartitionDefinitionOptions).Comment = newNode.(*Literal)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfSubPartitionDefinitionOptionsEngine))
-	}
-	if !a.rewriteRefOfPartitionEngine(node, node.Engine, func(newNode, parent SQLNode) {
-		parent.(*SubPartitionDefinitionOptions).Engine = newNode.(*PartitionEngine)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfSubPartitionDefinitionOptionsDataDirectory))
-	}
-	if !a.rewriteRefOfLiteral(node, node.DataDirectory, func(newNode, parent SQLNode) {
-		parent.(*SubPartitionDefinitionOptions).DataDirectory = newNode.(*Literal)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfSubPartitionDefinitionOptionsIndexDirectory))
-	}
-	if !a.rewriteRefOfLiteral(node, node.IndexDirectory, func(newNode, parent SQLNode) {
-		parent.(*SubPartitionDefinitionOptions).IndexDirectory = newNode.(*Literal)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: SliceMethod
-func (a *application) rewriteSubPartitionDefinitions(parent SQLNode, node SubPartitionDefinitions, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	for x, el := range node {
-		if a.collectPaths {
-			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(SubPartitionDefinitionsOffset))
-			} else {
-				a.cur.current.ChangeOffset(x)
-			}
-		}
-		if !a.rewriteRefOfSubPartitionDefinition(node, el, func(idx int) replacerFunc {
-			return func(newNode, parent SQLNode) {
-				parent.(SubPartitionDefinitions)[idx] = newNode.(*SubPartitionDefinition)
-			}
-		}(x)) {
-			return false
-		}
-	}
-	if a.collectPaths && len(node) > 0 {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfSubquery(parent SQLNode, node *Subquery, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -12847,220 +8783,6 @@ func (a *application) rewriteTableName(parent SQLNode, node TableName, replacer 
 	return true
 }
 
-// Function Generation Source: SliceMethod
-func (a *application) rewriteTableNames(parent SQLNode, node TableNames, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	for x, el := range node {
-		if a.collectPaths {
-			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(TableNamesOffset))
-			} else {
-				a.cur.current.ChangeOffset(x)
-			}
-		}
-		if !a.rewriteTableName(node, el, func(idx int) replacerFunc {
-			return func(newNode, parent SQLNode) {
-				parent.(TableNames)[idx] = newNode.(TableName)
-			}
-		}(x)) {
-			return false
-		}
-	}
-	if a.collectPaths && len(node) > 0 {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: SliceMethod
-func (a *application) rewriteTableOptions(parent SQLNode, node TableOptions, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfTableSpec(parent SQLNode, node *TableSpec, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	for x, el := range node.Columns {
-		if a.collectPaths {
-			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(RefOfTableSpecColumnsOffset))
-			} else {
-				a.cur.current.ChangeOffset(x)
-			}
-		}
-		if !a.rewriteRefOfColumnDefinition(node, el, func(idx int) replacerFunc {
-			return func(newNode, parent SQLNode) {
-				parent.(*TableSpec).Columns[idx] = newNode.(*ColumnDefinition)
-			}
-		}(x)) {
-			return false
-		}
-	}
-	if a.collectPaths && len(node.Columns) > 0 {
-		a.cur.current.Pop()
-	}
-	for x, el := range node.Indexes {
-		if a.collectPaths {
-			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(RefOfTableSpecIndexesOffset))
-			} else {
-				a.cur.current.ChangeOffset(x)
-			}
-		}
-		if !a.rewriteRefOfIndexDefinition(node, el, func(idx int) replacerFunc {
-			return func(newNode, parent SQLNode) {
-				parent.(*TableSpec).Indexes[idx] = newNode.(*IndexDefinition)
-			}
-		}(x)) {
-			return false
-		}
-	}
-	if a.collectPaths && len(node.Indexes) > 0 {
-		a.cur.current.Pop()
-	}
-	for x, el := range node.Constraints {
-		if a.collectPaths {
-			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(RefOfTableSpecConstraintsOffset))
-			} else {
-				a.cur.current.ChangeOffset(x)
-			}
-		}
-		if !a.rewriteRefOfConstraintDefinition(node, el, func(idx int) replacerFunc {
-			return func(newNode, parent SQLNode) {
-				parent.(*TableSpec).Constraints[idx] = newNode.(*ConstraintDefinition)
-			}
-		}(x)) {
-			return false
-		}
-	}
-	if a.collectPaths && len(node.Constraints) > 0 {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfTableSpecOptions))
-	}
-	if !a.rewriteTableOptions(node, node.Options, func(newNode, parent SQLNode) {
-		parent.(*TableSpec).Options = newNode.(TableOptions)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfTableSpecPartitionOption))
-	}
-	if !a.rewriteRefOfPartitionOption(node, node.PartitionOption, func(newNode, parent SQLNode) {
-		parent.(*TableSpec).PartitionOption = newNode.(*PartitionOption)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfTablespaceOperation(parent SQLNode, node *TablespaceOperation, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
 // Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfTimestampDiffExpr(parent SQLNode, node *TimestampDiffExpr, replacer replacerFunc) bool {
 	if node == nil {
@@ -13142,46 +8864,6 @@ func (a *application) rewriteRefOfTrimFuncExpr(parent SQLNode, node *TrimFuncExp
 	}
 	if !a.rewriteExpr(node, node.StringArg, func(newNode, parent SQLNode) {
 		parent.(*TrimFuncExpr).StringArg = newNode.(Expr)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfTruncateTable(parent SQLNode, node *TruncateTable, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfTruncateTableTable))
-	}
-	if !a.rewriteTableName(node, node.Table, func(newNode, parent SQLNode) {
-		parent.(*TruncateTable).Table = newNode.(TableName)
 	}) {
 		return false
 	}
@@ -13325,238 +9007,6 @@ func (a *application) rewriteRefOfUnion(parent SQLNode, node *Union, replacer re
 }
 
 // Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfUnlockTables(parent SQLNode, node *UnlockTables, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfUpdate(parent SQLNode, node *Update, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfUpdateWith))
-	}
-	if !a.rewriteRefOfWith(node, node.With, func(newNode, parent SQLNode) {
-		parent.(*Update).With = newNode.(*With)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfUpdateComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*Update).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	for x, el := range node.TableExprs {
-		if a.collectPaths {
-			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(RefOfUpdateTableExprsOffset))
-			} else {
-				a.cur.current.ChangeOffset(x)
-			}
-		}
-		if !a.rewriteTableExpr(node, el, func(idx int) replacerFunc {
-			return func(newNode, parent SQLNode) {
-				parent.(*Update).TableExprs[idx] = newNode.(TableExpr)
-			}
-		}(x)) {
-			return false
-		}
-	}
-	if a.collectPaths && len(node.TableExprs) > 0 {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfUpdateExprs))
-	}
-	if !a.rewriteUpdateExprs(node, node.Exprs, func(newNode, parent SQLNode) {
-		parent.(*Update).Exprs = newNode.(UpdateExprs)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfUpdateWhere))
-	}
-	if !a.rewriteRefOfWhere(node, node.Where, func(newNode, parent SQLNode) {
-		parent.(*Update).Where = newNode.(*Where)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfUpdateOrderBy))
-	}
-	if !a.rewriteOrderBy(node, node.OrderBy, func(newNode, parent SQLNode) {
-		parent.(*Update).OrderBy = newNode.(OrderBy)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfUpdateLimit))
-	}
-	if !a.rewriteRefOfLimit(node, node.Limit, func(newNode, parent SQLNode) {
-		parent.(*Update).Limit = newNode.(*Limit)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfUpdateExpr(parent SQLNode, node *UpdateExpr, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfUpdateExprName))
-	}
-	if !a.rewriteRefOfColName(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*UpdateExpr).Name = newNode.(*ColName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfUpdateExprExpr))
-	}
-	if !a.rewriteExpr(node, node.Expr, func(newNode, parent SQLNode) {
-		parent.(*UpdateExpr).Expr = newNode.(Expr)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: SliceMethod
-func (a *application) rewriteUpdateExprs(parent SQLNode, node UpdateExprs, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	for x, el := range node {
-		if a.collectPaths {
-			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(UpdateExprsOffset))
-			} else {
-				a.cur.current.ChangeOffset(x)
-			}
-		}
-		if !a.rewriteRefOfUpdateExpr(node, el, func(idx int) replacerFunc {
-			return func(newNode, parent SQLNode) {
-				parent.(UpdateExprs)[idx] = newNode.(*UpdateExpr)
-			}
-		}(x)) {
-			return false
-		}
-	}
-	if a.collectPaths && len(node) > 0 {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfUpdateXMLExpr(parent SQLNode, node *UpdateXMLExpr, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -13597,171 +9047,6 @@ func (a *application) rewriteRefOfUpdateXMLExpr(parent SQLNode, node *UpdateXMLE
 	}
 	if !a.rewriteExpr(node, node.NewXML, func(newNode, parent SQLNode) {
 		parent.(*UpdateXMLExpr).NewXML = newNode.(Expr)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfUse(parent SQLNode, node *Use, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfUseDBName))
-	}
-	if !a.rewriteIdentifierCS(node, node.DBName, func(newNode, parent SQLNode) {
-		parent.(*Use).DBName = newNode.(IdentifierCS)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfVExplainStmt(parent SQLNode, node *VExplainStmt, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfVExplainStmtStatement))
-	}
-	if !a.rewriteStatement(node, node.Statement, func(newNode, parent SQLNode) {
-		parent.(*VExplainStmt).Statement = newNode.(Statement)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfVExplainStmtComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*VExplainStmt).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfVStream(parent SQLNode, node *VStream, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfVStreamComments))
-	}
-	if !a.rewriteRefOfParsedComments(node, node.Comments, func(newNode, parent SQLNode) {
-		parent.(*VStream).Comments = newNode.(*ParsedComments)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfVStreamSelectExpr))
-	}
-	if !a.rewriteSelectExpr(node, node.SelectExpr, func(newNode, parent SQLNode) {
-		parent.(*VStream).SelectExpr = newNode.(SelectExpr)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfVStreamTable))
-	}
-	if !a.rewriteTableName(node, node.Table, func(newNode, parent SQLNode) {
-		parent.(*VStream).Table = newNode.(TableName)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfVStreamWhere))
-	}
-	if !a.rewriteRefOfWhere(node, node.Where, func(newNode, parent SQLNode) {
-		parent.(*VStream).Where = newNode.(*Where)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfVStreamLimit))
-	}
-	if !a.rewriteRefOfLimit(node, node.Limit, func(newNode, parent SQLNode) {
-		parent.(*VStream).Limit = newNode.(*Limit)
 	}) {
 		return false
 	}
@@ -13820,37 +9105,6 @@ func (a *application) rewriteValTuple(parent SQLNode, node ValTuple, replacer re
 		a.cur.replacer = replacer
 		a.cur.parent = parent
 		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfValidation(parent SQLNode, node *Validation, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
 		if !a.post(&a.cur) {
 			return false
 		}
@@ -14218,111 +9472,6 @@ func (a *application) rewriteRefOfVariance(parent SQLNode, node *Variance, repla
 	return true
 }
 
-// Function Generation Source: StructMethod
-func (a *application) rewriteVindexParam(parent SQLNode, node VindexParam, replacer replacerFunc) bool {
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(VindexParamKey))
-	}
-	if !a.rewriteIdentifierCI(node, node.Key, func(newNode, parent SQLNode) {
-		panic("[BUG] tried to replace 'Key' on 'VindexParam'")
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfVindexSpec(parent SQLNode, node *VindexSpec, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfVindexSpecName))
-	}
-	if !a.rewriteIdentifierCI(node, node.Name, func(newNode, parent SQLNode) {
-		parent.(*VindexSpec).Name = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-		a.cur.current.AddStep(uint16(RefOfVindexSpecType))
-	}
-	if !a.rewriteIdentifierCI(node, node.Type, func(newNode, parent SQLNode) {
-		parent.(*VindexSpec).Type = newNode.(IdentifierCI)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	for x, el := range node.Params {
-		if a.collectPaths {
-			if x == 0 {
-				a.cur.current.AddStepWithOffset(uint16(RefOfVindexSpecParamsOffset))
-			} else {
-				a.cur.current.ChangeOffset(x)
-			}
-		}
-		if !a.rewriteVindexParam(node, el, func(idx int) replacerFunc {
-			return func(newNode, parent SQLNode) {
-				parent.(*VindexSpec).Params[idx] = newNode.(VindexParam)
-			}
-		}(x)) {
-			return false
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
 // Function Generation Source: PtrToStructMethod
 func (a *application) rewriteRefOfWeightStringFuncExpr(parent SQLNode, node *WeightStringFuncExpr, replacer replacerFunc) bool {
 	if node == nil {
@@ -14444,6 +9593,55 @@ func (a *application) rewriteRefOfWhere(parent SQLNode, node *Where, replacer re
 	}
 	if !a.rewriteExpr(node, node.Expr, func(newNode, parent SQLNode) {
 		parent.(*Where).Expr = newNode.(Expr)
+	}) {
+		return false
+	}
+	if a.collectPaths {
+		a.cur.current.Pop()
+	}
+	if a.post != nil {
+		a.cur.replacer = replacer
+		a.cur.parent = parent
+		a.cur.node = node
+		if !a.post(&a.cur) {
+			return false
+		}
+	}
+	return true
+}
+
+// Function Generation Source: PtrToStructMethod
+func (a *application) rewriteRefOfWhileStatement(parent SQLNode, node *WhileStatement, replacer replacerFunc) bool {
+	if node == nil {
+		return true
+	}
+	if a.pre != nil {
+		a.cur.replacer = replacer
+		a.cur.parent = parent
+		a.cur.node = node
+		kontinue := !a.pre(&a.cur)
+		if a.cur.revisit {
+			a.cur.revisit = false
+			return a.rewriteSQLNode(parent, a.cur.node, replacer)
+		}
+		if kontinue {
+			return true
+		}
+	}
+	if a.collectPaths {
+		a.cur.current.AddStep(uint16(RefOfWhileStatementSearchCondition))
+	}
+	if !a.rewriteExpr(node, node.SearchCondition, func(newNode, parent SQLNode) {
+		parent.(*WhileStatement).SearchCondition = newNode.(Expr)
+	}) {
+		return false
+	}
+	if a.collectPaths {
+		a.cur.current.Pop()
+		a.cur.current.AddStep(uint16(RefOfWhileStatementStatements))
+	}
+	if !a.rewriteRefOfCompoundStatements(node, node.Statements, func(newNode, parent SQLNode) {
+		parent.(*WhileStatement).Statements = newNode.(*CompoundStatements)
 	}) {
 		return false
 	}
@@ -14787,64 +9985,6 @@ func (a *application) rewriteAggrFunc(parent SQLNode, node AggrFunc, replacer re
 }
 
 // Function Generation Source: InterfaceMethod
-func (a *application) rewriteAlterOption(parent SQLNode, node AlterOption, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	switch node := node.(type) {
-	case *AddColumns:
-		return a.rewriteRefOfAddColumns(parent, node, replacer)
-	case *AddConstraintDefinition:
-		return a.rewriteRefOfAddConstraintDefinition(parent, node, replacer)
-	case *AddIndexDefinition:
-		return a.rewriteRefOfAddIndexDefinition(parent, node, replacer)
-	case AlgorithmValue:
-		return a.rewriteAlgorithmValue(parent, node, replacer)
-	case *AlterCharset:
-		return a.rewriteRefOfAlterCharset(parent, node, replacer)
-	case *AlterCheck:
-		return a.rewriteRefOfAlterCheck(parent, node, replacer)
-	case *AlterColumn:
-		return a.rewriteRefOfAlterColumn(parent, node, replacer)
-	case *AlterIndex:
-		return a.rewriteRefOfAlterIndex(parent, node, replacer)
-	case *ChangeColumn:
-		return a.rewriteRefOfChangeColumn(parent, node, replacer)
-	case *DropColumn:
-		return a.rewriteRefOfDropColumn(parent, node, replacer)
-	case *DropKey:
-		return a.rewriteRefOfDropKey(parent, node, replacer)
-	case *Force:
-		return a.rewriteRefOfForce(parent, node, replacer)
-	case *KeyState:
-		return a.rewriteRefOfKeyState(parent, node, replacer)
-	case *LockOption:
-		return a.rewriteRefOfLockOption(parent, node, replacer)
-	case *ModifyColumn:
-		return a.rewriteRefOfModifyColumn(parent, node, replacer)
-	case *OrderByOption:
-		return a.rewriteRefOfOrderByOption(parent, node, replacer)
-	case *RenameColumn:
-		return a.rewriteRefOfRenameColumn(parent, node, replacer)
-	case *RenameIndex:
-		return a.rewriteRefOfRenameIndex(parent, node, replacer)
-	case *RenameTableName:
-		return a.rewriteRefOfRenameTableName(parent, node, replacer)
-	case TableOptions:
-		return a.rewriteTableOptions(parent, node, replacer)
-	case *TablespaceOperation:
-		return a.rewriteRefOfTablespaceOperation(parent, node, replacer)
-	case *Validation:
-		return a.rewriteRefOfValidation(parent, node, replacer)
-	case Visitable:
-		return a.rewriteVisitable(parent, node, replacer)
-	default:
-		// this should never happen
-		return true
-	}
-}
-
-// Function Generation Source: InterfaceMethod
 func (a *application) rewriteCallable(parent SQLNode, node Callable, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -15050,100 +10190,18 @@ func (a *application) rewriteCompoundStatement(parent SQLNode, node CompoundStat
 		return a.rewriteRefOfDeclareVar(parent, node, replacer)
 	case *IfStatement:
 		return a.rewriteRefOfIfStatement(parent, node, replacer)
+	case *RepeatStatement:
+		return a.rewriteRefOfRepeatStatement(parent, node, replacer)
+	case *ReturnStatement:
+		return a.rewriteRefOfReturnStatement(parent, node, replacer)
+	case *SetVarStatement:
+		return a.rewriteRefOfSetVarStatement(parent, node, replacer)
 	case *Signal:
 		return a.rewriteRefOfSignal(parent, node, replacer)
 	case *SingleStatement:
 		return a.rewriteRefOfSingleStatement(parent, node, replacer)
-	case Visitable:
-		return a.rewriteVisitable(parent, node, replacer)
-	default:
-		// this should never happen
-		return true
-	}
-}
-
-// Function Generation Source: InterfaceMethod
-func (a *application) rewriteConstraintInfo(parent SQLNode, node ConstraintInfo, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	switch node := node.(type) {
-	case *CheckConstraintDefinition:
-		return a.rewriteRefOfCheckConstraintDefinition(parent, node, replacer)
-	case *ForeignKeyDefinition:
-		return a.rewriteRefOfForeignKeyDefinition(parent, node, replacer)
-	case Visitable:
-		return a.rewriteVisitable(parent, node, replacer)
-	default:
-		// this should never happen
-		return true
-	}
-}
-
-// Function Generation Source: InterfaceMethod
-func (a *application) rewriteDBDDLStatement(parent SQLNode, node DBDDLStatement, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	switch node := node.(type) {
-	case *AlterDatabase:
-		return a.rewriteRefOfAlterDatabase(parent, node, replacer)
-	case *CreateDatabase:
-		return a.rewriteRefOfCreateDatabase(parent, node, replacer)
-	case *DropDatabase:
-		return a.rewriteRefOfDropDatabase(parent, node, replacer)
-	case Visitable:
-		return a.rewriteVisitable(parent, node, replacer)
-	default:
-		// this should never happen
-		return true
-	}
-}
-
-// Function Generation Source: InterfaceMethod
-func (a *application) rewriteDDLStatement(parent SQLNode, node DDLStatement, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	switch node := node.(type) {
-	case *AlterTable:
-		return a.rewriteRefOfAlterTable(parent, node, replacer)
-	case *AlterView:
-		return a.rewriteRefOfAlterView(parent, node, replacer)
-	case *CreateProcedure:
-		return a.rewriteRefOfCreateProcedure(parent, node, replacer)
-	case *CreateTable:
-		return a.rewriteRefOfCreateTable(parent, node, replacer)
-	case *CreateView:
-		return a.rewriteRefOfCreateView(parent, node, replacer)
-	case *DropProcedure:
-		return a.rewriteRefOfDropProcedure(parent, node, replacer)
-	case *DropTable:
-		return a.rewriteRefOfDropTable(parent, node, replacer)
-	case *DropView:
-		return a.rewriteRefOfDropView(parent, node, replacer)
-	case *RenameTable:
-		return a.rewriteRefOfRenameTable(parent, node, replacer)
-	case *TruncateTable:
-		return a.rewriteRefOfTruncateTable(parent, node, replacer)
-	case Visitable:
-		return a.rewriteVisitable(parent, node, replacer)
-	default:
-		// this should never happen
-		return true
-	}
-}
-
-// Function Generation Source: InterfaceMethod
-func (a *application) rewriteExplain(parent SQLNode, node Explain, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	switch node := node.(type) {
-	case *ExplainStmt:
-		return a.rewriteRefOfExplainStmt(parent, node, replacer)
-	case *ExplainTab:
-		return a.rewriteRefOfExplainTab(parent, node, replacer)
+	case *WhileStatement:
+		return a.rewriteRefOfWhileStatement(parent, node, replacer)
 	case Visitable:
 		return a.rewriteVisitable(parent, node, replacer)
 	default:
@@ -15427,28 +10485,6 @@ func (a *application) rewriteHandlerCondition(parent SQLNode, node HandlerCondit
 }
 
 // Function Generation Source: InterfaceMethod
-func (a *application) rewriteInsertRows(parent SQLNode, node InsertRows, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	switch node := node.(type) {
-	case *Select:
-		return a.rewriteRefOfSelect(parent, node, replacer)
-	case *Union:
-		return a.rewriteRefOfUnion(parent, node, replacer)
-	case Values:
-		return a.rewriteValues(parent, node, replacer)
-	case *ValuesStatement:
-		return a.rewriteRefOfValuesStatement(parent, node, replacer)
-	case Visitable:
-		return a.rewriteVisitable(parent, node, replacer)
-	default:
-		// this should never happen
-		return true
-	}
-}
-
-// Function Generation Source: InterfaceMethod
 func (a *application) rewriteSelectExpr(parent SQLNode, node SelectExpr, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -15456,8 +10492,6 @@ func (a *application) rewriteSelectExpr(parent SQLNode, node SelectExpr, replace
 	switch node := node.(type) {
 	case *AliasedExpr:
 		return a.rewriteRefOfAliasedExpr(parent, node, replacer)
-	case *Nextval:
-		return a.rewriteRefOfNextval(parent, node, replacer)
 	case *StarExpr:
 		return a.rewriteRefOfStarExpr(parent, node, replacer)
 	case Visitable:
@@ -15478,28 +10512,6 @@ func (a *application) rewriteSelectStatement(parent SQLNode, node SelectStatemen
 		return a.rewriteRefOfSelect(parent, node, replacer)
 	case *Union:
 		return a.rewriteRefOfUnion(parent, node, replacer)
-	case Visitable:
-		return a.rewriteVisitable(parent, node, replacer)
-	default:
-		// this should never happen
-		return true
-	}
-}
-
-// Function Generation Source: InterfaceMethod
-func (a *application) rewriteShowInternal(parent SQLNode, node ShowInternal, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	switch node := node.(type) {
-	case *ShowBasic:
-		return a.rewriteRefOfShowBasic(parent, node, replacer)
-	case *ShowCreate:
-		return a.rewriteRefOfShowCreate(parent, node, replacer)
-	case *ShowOther:
-		return a.rewriteRefOfShowOther(parent, node, replacer)
-	case *ShowTransactionStatus:
-		return a.rewriteRefOfShowTransactionStatus(parent, node, replacer)
 	case Visitable:
 		return a.rewriteVisitable(parent, node, replacer)
 	default:
@@ -15532,108 +10544,14 @@ func (a *application) rewriteStatement(parent SQLNode, node Statement, replacer 
 		return true
 	}
 	switch node := node.(type) {
-	case *AlterDatabase:
-		return a.rewriteRefOfAlterDatabase(parent, node, replacer)
-	case *AlterMigration:
-		return a.rewriteRefOfAlterMigration(parent, node, replacer)
-	case *AlterTable:
-		return a.rewriteRefOfAlterTable(parent, node, replacer)
-	case *AlterView:
-		return a.rewriteRefOfAlterView(parent, node, replacer)
-	case *AlterVschema:
-		return a.rewriteRefOfAlterVschema(parent, node, replacer)
-	case *Analyze:
-		return a.rewriteRefOfAnalyze(parent, node, replacer)
-	case *Begin:
-		return a.rewriteRefOfBegin(parent, node, replacer)
-	case *CallProc:
-		return a.rewriteRefOfCallProc(parent, node, replacer)
 	case *CommentOnly:
 		return a.rewriteRefOfCommentOnly(parent, node, replacer)
-	case *Commit:
-		return a.rewriteRefOfCommit(parent, node, replacer)
-	case *CreateDatabase:
-		return a.rewriteRefOfCreateDatabase(parent, node, replacer)
-	case *CreateProcedure:
-		return a.rewriteRefOfCreateProcedure(parent, node, replacer)
-	case *CreateTable:
-		return a.rewriteRefOfCreateTable(parent, node, replacer)
-	case *CreateView:
-		return a.rewriteRefOfCreateView(parent, node, replacer)
-	case *DeallocateStmt:
-		return a.rewriteRefOfDeallocateStmt(parent, node, replacer)
-	case *Delete:
-		return a.rewriteRefOfDelete(parent, node, replacer)
-	case *DropDatabase:
-		return a.rewriteRefOfDropDatabase(parent, node, replacer)
-	case *DropProcedure:
-		return a.rewriteRefOfDropProcedure(parent, node, replacer)
-	case *DropTable:
-		return a.rewriteRefOfDropTable(parent, node, replacer)
-	case *DropView:
-		return a.rewriteRefOfDropView(parent, node, replacer)
-	case *ExecuteStmt:
-		return a.rewriteRefOfExecuteStmt(parent, node, replacer)
-	case *ExplainStmt:
-		return a.rewriteRefOfExplainStmt(parent, node, replacer)
-	case *ExplainTab:
-		return a.rewriteRefOfExplainTab(parent, node, replacer)
-	case *Flush:
-		return a.rewriteRefOfFlush(parent, node, replacer)
-	case *Insert:
-		return a.rewriteRefOfInsert(parent, node, replacer)
-	case *Kill:
-		return a.rewriteRefOfKill(parent, node, replacer)
-	case *Load:
-		return a.rewriteRefOfLoad(parent, node, replacer)
-	case *LockTables:
-		return a.rewriteRefOfLockTables(parent, node, replacer)
-	case *OtherAdmin:
-		return a.rewriteRefOfOtherAdmin(parent, node, replacer)
-	case *PrepareStmt:
-		return a.rewriteRefOfPrepareStmt(parent, node, replacer)
-	case *PurgeBinaryLogs:
-		return a.rewriteRefOfPurgeBinaryLogs(parent, node, replacer)
-	case *Release:
-		return a.rewriteRefOfRelease(parent, node, replacer)
-	case *RenameTable:
-		return a.rewriteRefOfRenameTable(parent, node, replacer)
-	case *RevertMigration:
-		return a.rewriteRefOfRevertMigration(parent, node, replacer)
-	case *Rollback:
-		return a.rewriteRefOfRollback(parent, node, replacer)
-	case *SRollback:
-		return a.rewriteRefOfSRollback(parent, node, replacer)
-	case *Savepoint:
-		return a.rewriteRefOfSavepoint(parent, node, replacer)
+	case *CreateFunction:
+		return a.rewriteRefOfCreateFunction(parent, node, replacer)
 	case *Select:
 		return a.rewriteRefOfSelect(parent, node, replacer)
-	case *Set:
-		return a.rewriteRefOfSet(parent, node, replacer)
-	case *Show:
-		return a.rewriteRefOfShow(parent, node, replacer)
-	case *ShowMigrationLogs:
-		return a.rewriteRefOfShowMigrationLogs(parent, node, replacer)
-	case *ShowThrottledApps:
-		return a.rewriteRefOfShowThrottledApps(parent, node, replacer)
-	case *ShowThrottlerStatus:
-		return a.rewriteRefOfShowThrottlerStatus(parent, node, replacer)
-	case *Stream:
-		return a.rewriteRefOfStream(parent, node, replacer)
-	case *TruncateTable:
-		return a.rewriteRefOfTruncateTable(parent, node, replacer)
 	case *Union:
 		return a.rewriteRefOfUnion(parent, node, replacer)
-	case *UnlockTables:
-		return a.rewriteRefOfUnlockTables(parent, node, replacer)
-	case *Update:
-		return a.rewriteRefOfUpdate(parent, node, replacer)
-	case *Use:
-		return a.rewriteRefOfUse(parent, node, replacer)
-	case *VExplainStmt:
-		return a.rewriteRefOfVExplainStmt(parent, node, replacer)
-	case *VStream:
-		return a.rewriteRefOfVStream(parent, node, replacer)
 	case *ValuesStatement:
 		return a.rewriteRefOfValuesStatement(parent, node, replacer)
 	case Visitable:
@@ -15684,34 +10602,6 @@ func (a *application) rewriteTableStatement(parent SQLNode, node TableStatement,
 		// this should never happen
 		return true
 	}
-}
-
-// Function Generation Source: BasicMethod
-func (a *application) rewriteAlgorithmValue(parent SQLNode, node AlgorithmValue, replacer replacerFunc) bool {
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
 }
 
 // Function Generation Source: BasicMethod
@@ -15960,46 +10850,6 @@ func (a *application) rewriteRefOfTableName(parent SQLNode, node *TableName, rep
 	}
 	if !a.rewriteIdentifierCS(node, node.Qualifier, func(newNode, parent SQLNode) {
 		parent.(*TableName).Qualifier = newNode.(IdentifierCS)
-	}) {
-		return false
-	}
-	if a.collectPaths {
-		a.cur.current.Pop()
-	}
-	if a.post != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: PtrToStructMethod
-func (a *application) rewriteRefOfVindexParam(parent SQLNode, node *VindexParam, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.collectPaths {
-		a.cur.current.AddStep(uint16(RefOfVindexParamKey))
-	}
-	if !a.rewriteIdentifierCI(node, node.Key, func(newNode, parent SQLNode) {
-		parent.(*VindexParam).Key = newNode.(IdentifierCI)
 	}) {
 		return false
 	}

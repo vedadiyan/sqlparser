@@ -26,30 +26,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 		return false
 	}
 	switch a := inA.(type) {
-	case *AddColumns:
-		b, ok := inB.(*AddColumns)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAddColumns(a, b)
-	case *AddConstraintDefinition:
-		b, ok := inB.(*AddConstraintDefinition)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAddConstraintDefinition(a, b)
-	case *AddIndexDefinition:
-		b, ok := inB.(*AddIndexDefinition)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAddIndexDefinition(a, b)
-	case AlgorithmValue:
-		b, ok := inB.(AlgorithmValue)
-		if !ok {
-			return false
-		}
-		return a == b
 	case *AliasedExpr:
 		b, ok := inB.(*AliasedExpr)
 		if !ok {
@@ -62,66 +38,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfAliasedTableExpr(a, b)
-	case *AlterCharset:
-		b, ok := inB.(*AlterCharset)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterCharset(a, b)
-	case *AlterCheck:
-		b, ok := inB.(*AlterCheck)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterCheck(a, b)
-	case *AlterColumn:
-		b, ok := inB.(*AlterColumn)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterColumn(a, b)
-	case *AlterDatabase:
-		b, ok := inB.(*AlterDatabase)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterDatabase(a, b)
-	case *AlterIndex:
-		b, ok := inB.(*AlterIndex)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterIndex(a, b)
-	case *AlterMigration:
-		b, ok := inB.(*AlterMigration)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterMigration(a, b)
-	case *AlterTable:
-		b, ok := inB.(*AlterTable)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterTable(a, b)
-	case *AlterView:
-		b, ok := inB.(*AlterView)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterView(a, b)
-	case *AlterVschema:
-		b, ok := inB.(*AlterVschema)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterVschema(a, b)
-	case *Analyze:
-		b, ok := inB.(*Analyze)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAnalyze(a, b)
 	case *AndExpr:
 		b, ok := inB.(*AndExpr)
 		if !ok {
@@ -152,24 +68,12 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfAssignmentExpr(a, b)
-	case *AutoIncSpec:
-		b, ok := inB.(*AutoIncSpec)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAutoIncSpec(a, b)
 	case *Avg:
 		b, ok := inB.(*Avg)
 		if !ok {
 			return false
 		}
 		return cmp.RefOfAvg(a, b)
-	case *Begin:
-		b, ok := inB.(*Begin)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfBegin(a, b)
 	case *BeginEndStatement:
 		b, ok := inB.(*BeginEndStatement)
 		if !ok {
@@ -212,12 +116,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return a == b
-	case *CallProc:
-		b, ok := inB.(*CallProc)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfCallProc(a, b)
 	case *CaseExpr:
 		b, ok := inB.(*CaseExpr)
 		if !ok {
@@ -230,24 +128,12 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfCastExpr(a, b)
-	case *ChangeColumn:
-		b, ok := inB.(*ChangeColumn)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfChangeColumn(a, b)
 	case *CharExpr:
 		b, ok := inB.(*CharExpr)
 		if !ok {
 			return false
 		}
 		return cmp.RefOfCharExpr(a, b)
-	case *CheckConstraintDefinition:
-		b, ok := inB.(*CheckConstraintDefinition)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfCheckConstraintDefinition(a, b)
 	case *ColName:
 		b, ok := inB.(*ColName)
 		if !ok {
@@ -260,12 +146,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfCollateExpr(a, b)
-	case *ColumnDefinition:
-		b, ok := inB.(*ColumnDefinition)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfColumnDefinition(a, b)
 	case *ColumnType:
 		b, ok := inB.(*ColumnType)
 		if !ok {
@@ -284,12 +164,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfCommentOnly(a, b)
-	case *Commit:
-		b, ok := inB.(*Commit)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfCommit(a, b)
 	case *CommonTableExpr:
 		b, ok := inB.(*CommonTableExpr)
 		if !ok {
@@ -308,12 +182,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfCompoundStatements(a, b)
-	case *ConstraintDefinition:
-		b, ok := inB.(*ConstraintDefinition)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfConstraintDefinition(a, b)
 	case *ConvertExpr:
 		b, ok := inB.(*ConvertExpr)
 		if !ok {
@@ -344,42 +212,18 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfCountStar(a, b)
-	case *CreateDatabase:
-		b, ok := inB.(*CreateDatabase)
+	case *CreateFunction:
+		b, ok := inB.(*CreateFunction)
 		if !ok {
 			return false
 		}
-		return cmp.RefOfCreateDatabase(a, b)
-	case *CreateProcedure:
-		b, ok := inB.(*CreateProcedure)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfCreateProcedure(a, b)
-	case *CreateTable:
-		b, ok := inB.(*CreateTable)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfCreateTable(a, b)
-	case *CreateView:
-		b, ok := inB.(*CreateView)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfCreateView(a, b)
+		return cmp.RefOfCreateFunction(a, b)
 	case *CurTimeFuncExpr:
 		b, ok := inB.(*CurTimeFuncExpr)
 		if !ok {
 			return false
 		}
 		return cmp.RefOfCurTimeFuncExpr(a, b)
-	case *DeallocateStmt:
-		b, ok := inB.(*DeallocateStmt)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDeallocateStmt(a, b)
 	case *DeclareCondition:
 		b, ok := inB.(*DeclareCondition)
 		if !ok {
@@ -410,84 +254,24 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfDefiner(a, b)
-	case *Delete:
-		b, ok := inB.(*Delete)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDelete(a, b)
 	case *DerivedTable:
 		b, ok := inB.(*DerivedTable)
 		if !ok {
 			return false
 		}
 		return cmp.RefOfDerivedTable(a, b)
-	case *DropColumn:
-		b, ok := inB.(*DropColumn)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDropColumn(a, b)
-	case *DropDatabase:
-		b, ok := inB.(*DropDatabase)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDropDatabase(a, b)
-	case *DropKey:
-		b, ok := inB.(*DropKey)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDropKey(a, b)
-	case *DropProcedure:
-		b, ok := inB.(*DropProcedure)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDropProcedure(a, b)
-	case *DropTable:
-		b, ok := inB.(*DropTable)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDropTable(a, b)
-	case *DropView:
-		b, ok := inB.(*DropView)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDropView(a, b)
 	case *ElseIfBlock:
 		b, ok := inB.(*ElseIfBlock)
 		if !ok {
 			return false
 		}
 		return cmp.RefOfElseIfBlock(a, b)
-	case *ExecuteStmt:
-		b, ok := inB.(*ExecuteStmt)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfExecuteStmt(a, b)
 	case *ExistsExpr:
 		b, ok := inB.(*ExistsExpr)
 		if !ok {
 			return false
 		}
 		return cmp.RefOfExistsExpr(a, b)
-	case *ExplainStmt:
-		b, ok := inB.(*ExplainStmt)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfExplainStmt(a, b)
-	case *ExplainTab:
-		b, ok := inB.(*ExplainTab)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfExplainTab(a, b)
 	case *Exprs:
 		b, ok := inB.(*Exprs)
 		if !ok {
@@ -512,24 +296,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfFirstOrLastValueExpr(a, b)
-	case *Flush:
-		b, ok := inB.(*Flush)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfFlush(a, b)
-	case *Force:
-		b, ok := inB.(*Force)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfForce(a, b)
-	case *ForeignKeyDefinition:
-		b, ok := inB.(*ForeignKeyDefinition)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfForeignKeyDefinition(a, b)
 	case *FrameClause:
 		b, ok := inB.(*FrameClause)
 		if !ok {
@@ -554,6 +320,24 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfFuncExpr(a, b)
+	case *FuncOption:
+		b, ok := inB.(*FuncOption)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfFuncOption(a, b)
+	case *FuncParameter:
+		b, ok := inB.(*FuncParameter)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfFuncParameter(a, b)
+	case *FuncReturns:
+		b, ok := inB.(*FuncReturns)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfFuncReturns(a, b)
 	case *GTIDFuncExpr:
 		b, ok := inB.(*GTIDFuncExpr)
 		if !ok {
@@ -686,12 +470,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfIfStatement(a, b)
-	case *IndexDefinition:
-		b, ok := inB.(*IndexDefinition)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfIndexDefinition(a, b)
 	case *IndexHint:
 		b, ok := inB.(*IndexHint)
 		if !ok {
@@ -704,18 +482,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.IndexHints(a, b)
-	case *IndexInfo:
-		b, ok := inB.(*IndexInfo)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfIndexInfo(a, b)
-	case *Insert:
-		b, ok := inB.(*Insert)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfInsert(a, b)
 	case *InsertExpr:
 		b, ok := inB.(*InsertExpr)
 		if !ok {
@@ -914,18 +680,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfJtOnResponse(a, b)
-	case *KeyState:
-		b, ok := inB.(*KeyState)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfKeyState(a, b)
-	case *Kill:
-		b, ok := inB.(*Kill)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfKill(a, b)
 	case *LagLeadExpr:
 		b, ok := inB.(*LagLeadExpr)
 		if !ok {
@@ -962,30 +716,12 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfLiteral(a, b)
-	case *Load:
-		b, ok := inB.(*Load)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfLoad(a, b)
 	case *LocateExpr:
 		b, ok := inB.(*LocateExpr)
 		if !ok {
 			return false
 		}
 		return cmp.RefOfLocateExpr(a, b)
-	case *LockOption:
-		b, ok := inB.(*LockOption)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfLockOption(a, b)
-	case *LockTables:
-		b, ok := inB.(*LockTables)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfLockTables(a, b)
 	case *LockingFunc:
 		b, ok := inB.(*LockingFunc)
 		if !ok {
@@ -1022,12 +758,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfMin(a, b)
-	case *ModifyColumn:
-		b, ok := inB.(*ModifyColumn)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfModifyColumn(a, b)
 	case *MultiLinestringExpr:
 		b, ok := inB.(*MultiLinestringExpr)
 		if !ok {
@@ -1064,12 +794,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.NamedWindows(a, b)
-	case *Nextval:
-		b, ok := inB.(*Nextval)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfNextval(a, b)
 	case *NotExpr:
 		b, ok := inB.(*NotExpr)
 		if !ok {
@@ -1100,18 +824,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfOffset(a, b)
-	case OnDup:
-		b, ok := inB.(OnDup)
-		if !ok {
-			return false
-		}
-		return cmp.OnDup(a, b)
-	case *OptLike:
-		b, ok := inB.(*OptLike)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfOptLike(a, b)
 	case *OrExpr:
 		b, ok := inB.(*OrExpr)
 		if !ok {
@@ -1130,18 +842,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.OrderBy(a, b)
-	case *OrderByOption:
-		b, ok := inB.(*OrderByOption)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfOrderByOption(a, b)
-	case *OtherAdmin:
-		b, ok := inB.(*OtherAdmin)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfOtherAdmin(a, b)
 	case *OverClause:
 		b, ok := inB.(*OverClause)
 		if !ok {
@@ -1160,42 +860,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfParsedComments(a, b)
-	case *PartitionDefinition:
-		b, ok := inB.(*PartitionDefinition)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfPartitionDefinition(a, b)
-	case *PartitionDefinitionOptions:
-		b, ok := inB.(*PartitionDefinitionOptions)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfPartitionDefinitionOptions(a, b)
-	case *PartitionEngine:
-		b, ok := inB.(*PartitionEngine)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfPartitionEngine(a, b)
-	case *PartitionOption:
-		b, ok := inB.(*PartitionOption)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfPartitionOption(a, b)
-	case *PartitionSpec:
-		b, ok := inB.(*PartitionSpec)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfPartitionSpec(a, b)
-	case *PartitionValueRange:
-		b, ok := inB.(*PartitionValueRange)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfPartitionValueRange(a, b)
 	case Partitions:
 		b, ok := inB.(Partitions)
 		if !ok {
@@ -1232,36 +896,12 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfPolygonPropertyFuncExpr(a, b)
-	case *PrepareStmt:
-		b, ok := inB.(*PrepareStmt)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfPrepareStmt(a, b)
-	case *ProcParameter:
-		b, ok := inB.(*ProcParameter)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfProcParameter(a, b)
-	case *PurgeBinaryLogs:
-		b, ok := inB.(*PurgeBinaryLogs)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfPurgeBinaryLogs(a, b)
 	case ReferenceAction:
 		b, ok := inB.(ReferenceAction)
 		if !ok {
 			return false
 		}
 		return a == b
-	case *ReferenceDefinition:
-		b, ok := inB.(*ReferenceDefinition)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfReferenceDefinition(a, b)
 	case *RegexpInstrExpr:
 		b, ok := inB.(*RegexpInstrExpr)
 		if !ok {
@@ -1286,72 +926,24 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfRegexpSubstrExpr(a, b)
-	case *Release:
-		b, ok := inB.(*Release)
+	case *RepeatStatement:
+		b, ok := inB.(*RepeatStatement)
 		if !ok {
 			return false
 		}
-		return cmp.RefOfRelease(a, b)
-	case *RenameColumn:
-		b, ok := inB.(*RenameColumn)
+		return cmp.RefOfRepeatStatement(a, b)
+	case *ReturnStatement:
+		b, ok := inB.(*ReturnStatement)
 		if !ok {
 			return false
 		}
-		return cmp.RefOfRenameColumn(a, b)
-	case *RenameIndex:
-		b, ok := inB.(*RenameIndex)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfRenameIndex(a, b)
-	case *RenameTable:
-		b, ok := inB.(*RenameTable)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfRenameTable(a, b)
-	case *RenameTableName:
-		b, ok := inB.(*RenameTableName)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfRenameTableName(a, b)
-	case *RevertMigration:
-		b, ok := inB.(*RevertMigration)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfRevertMigration(a, b)
-	case *Rollback:
-		b, ok := inB.(*Rollback)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfRollback(a, b)
+		return cmp.RefOfReturnStatement(a, b)
 	case RootNode:
 		b, ok := inB.(RootNode)
 		if !ok {
 			return false
 		}
 		return cmp.RootNode(a, b)
-	case *RowAlias:
-		b, ok := inB.(*RowAlias)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfRowAlias(a, b)
-	case *SRollback:
-		b, ok := inB.(*SRollback)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfSRollback(a, b)
-	case *Savepoint:
-		b, ok := inB.(*Savepoint)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfSavepoint(a, b)
 	case *Select:
 		b, ok := inB.(*Select)
 		if !ok {
@@ -1370,12 +962,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfSelectInto(a, b)
-	case *Set:
-		b, ok := inB.(*Set)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfSet(a, b)
 	case *SetExpr:
 		b, ok := inB.(*SetExpr)
 		if !ok {
@@ -1388,60 +974,12 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.SetExprs(a, b)
-	case *Show:
-		b, ok := inB.(*Show)
+	case *SetVarStatement:
+		b, ok := inB.(*SetVarStatement)
 		if !ok {
 			return false
 		}
-		return cmp.RefOfShow(a, b)
-	case *ShowBasic:
-		b, ok := inB.(*ShowBasic)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfShowBasic(a, b)
-	case *ShowCreate:
-		b, ok := inB.(*ShowCreate)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfShowCreate(a, b)
-	case *ShowFilter:
-		b, ok := inB.(*ShowFilter)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfShowFilter(a, b)
-	case *ShowMigrationLogs:
-		b, ok := inB.(*ShowMigrationLogs)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfShowMigrationLogs(a, b)
-	case *ShowOther:
-		b, ok := inB.(*ShowOther)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfShowOther(a, b)
-	case *ShowThrottledApps:
-		b, ok := inB.(*ShowThrottledApps)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfShowThrottledApps(a, b)
-	case *ShowThrottlerStatus:
-		b, ok := inB.(*ShowThrottlerStatus)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfShowThrottlerStatus(a, b)
-	case *ShowTransactionStatus:
-		b, ok := inB.(*ShowTransactionStatus)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfShowTransactionStatus(a, b)
+		return cmp.RefOfSetVarStatement(a, b)
 	case *Signal:
 		b, ok := inB.(*Signal)
 		if !ok {
@@ -1490,36 +1028,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfStdSamp(a, b)
-	case *Stream:
-		b, ok := inB.(*Stream)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfStream(a, b)
-	case *SubPartition:
-		b, ok := inB.(*SubPartition)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfSubPartition(a, b)
-	case *SubPartitionDefinition:
-		b, ok := inB.(*SubPartitionDefinition)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfSubPartitionDefinition(a, b)
-	case *SubPartitionDefinitionOptions:
-		b, ok := inB.(*SubPartitionDefinitionOptions)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfSubPartitionDefinitionOptions(a, b)
-	case SubPartitionDefinitions:
-		b, ok := inB.(SubPartitionDefinitions)
-		if !ok {
-			return false
-		}
-		return cmp.SubPartitionDefinitions(a, b)
 	case *Subquery:
 		b, ok := inB.(*Subquery)
 		if !ok {
@@ -1550,30 +1058,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.TableName(a, b)
-	case TableNames:
-		b, ok := inB.(TableNames)
-		if !ok {
-			return false
-		}
-		return cmp.TableNames(a, b)
-	case TableOptions:
-		b, ok := inB.(TableOptions)
-		if !ok {
-			return false
-		}
-		return cmp.TableOptions(a, b)
-	case *TableSpec:
-		b, ok := inB.(*TableSpec)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfTableSpec(a, b)
-	case *TablespaceOperation:
-		b, ok := inB.(*TablespaceOperation)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfTablespaceOperation(a, b)
 	case *TimestampDiffExpr:
 		b, ok := inB.(*TimestampDiffExpr)
 		if !ok {
@@ -1586,12 +1070,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfTrimFuncExpr(a, b)
-	case *TruncateTable:
-		b, ok := inB.(*TruncateTable)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfTruncateTable(a, b)
 	case *UnaryExpr:
 		b, ok := inB.(*UnaryExpr)
 		if !ok {
@@ -1604,66 +1082,18 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfUnion(a, b)
-	case *UnlockTables:
-		b, ok := inB.(*UnlockTables)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfUnlockTables(a, b)
-	case *Update:
-		b, ok := inB.(*Update)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfUpdate(a, b)
-	case *UpdateExpr:
-		b, ok := inB.(*UpdateExpr)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfUpdateExpr(a, b)
-	case UpdateExprs:
-		b, ok := inB.(UpdateExprs)
-		if !ok {
-			return false
-		}
-		return cmp.UpdateExprs(a, b)
 	case *UpdateXMLExpr:
 		b, ok := inB.(*UpdateXMLExpr)
 		if !ok {
 			return false
 		}
 		return cmp.RefOfUpdateXMLExpr(a, b)
-	case *Use:
-		b, ok := inB.(*Use)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfUse(a, b)
-	case *VExplainStmt:
-		b, ok := inB.(*VExplainStmt)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfVExplainStmt(a, b)
-	case *VStream:
-		b, ok := inB.(*VStream)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfVStream(a, b)
 	case ValTuple:
 		b, ok := inB.(ValTuple)
 		if !ok {
 			return false
 		}
 		return cmp.ValTuple(a, b)
-	case *Validation:
-		b, ok := inB.(*Validation)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfValidation(a, b)
 	case Values:
 		b, ok := inB.(Values)
 		if !ok {
@@ -1706,18 +1136,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfVariance(a, b)
-	case VindexParam:
-		b, ok := inB.(VindexParam)
-		if !ok {
-			return false
-		}
-		return cmp.VindexParam(a, b)
-	case *VindexSpec:
-		b, ok := inB.(*VindexSpec)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfVindexSpec(a, b)
 	case *WeightStringFuncExpr:
 		b, ok := inB.(*WeightStringFuncExpr)
 		if !ok {
@@ -1736,6 +1154,12 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfWhere(a, b)
+	case *WhileStatement:
+		b, ok := inB.(*WhileStatement)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfWhileStatement(a, b)
 	case *WindowDefinition:
 		b, ok := inB.(*WindowDefinition)
 		if !ok {
@@ -1772,41 +1196,6 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 	}
 }
 
-// RefOfAddColumns does deep equals between the two objects.
-func (cmp *Comparator) RefOfAddColumns(a, b *AddColumns) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.First == b.First &&
-		cmp.SliceOfRefOfColumnDefinition(a.Columns, b.Columns) &&
-		cmp.RefOfColName(a.After, b.After)
-}
-
-// RefOfAddConstraintDefinition does deep equals between the two objects.
-func (cmp *Comparator) RefOfAddConstraintDefinition(a, b *AddConstraintDefinition) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.RefOfConstraintDefinition(a.ConstraintDefinition, b.ConstraintDefinition)
-}
-
-// RefOfAddIndexDefinition does deep equals between the two objects.
-func (cmp *Comparator) RefOfAddIndexDefinition(a, b *AddIndexDefinition) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.RefOfIndexDefinition(a.IndexDefinition, b.IndexDefinition)
-}
-
 // RefOfAliasedExpr does deep equals between the two objects.
 func (cmp *Comparator) RefOfAliasedExpr(a, b *AliasedExpr) bool {
 	if a == b {
@@ -1832,149 +1221,6 @@ func (cmp *Comparator) RefOfAliasedTableExpr(a, b *AliasedTableExpr) bool {
 		cmp.IdentifierCS(a.As, b.As) &&
 		cmp.IndexHints(a.Hints, b.Hints) &&
 		cmp.Columns(a.Columns, b.Columns)
-}
-
-// RefOfAlterCharset does deep equals between the two objects.
-func (cmp *Comparator) RefOfAlterCharset(a, b *AlterCharset) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.CharacterSet == b.CharacterSet &&
-		a.Collate == b.Collate
-}
-
-// RefOfAlterCheck does deep equals between the two objects.
-func (cmp *Comparator) RefOfAlterCheck(a, b *AlterCheck) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Enforced == b.Enforced &&
-		cmp.IdentifierCI(a.Name, b.Name)
-}
-
-// RefOfAlterColumn does deep equals between the two objects.
-func (cmp *Comparator) RefOfAlterColumn(a, b *AlterColumn) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.DropDefault == b.DropDefault &&
-		a.DefaultLiteral == b.DefaultLiteral &&
-		cmp.RefOfColName(a.Column, b.Column) &&
-		cmp.Expr(a.DefaultVal, b.DefaultVal) &&
-		cmp.RefOfBool(a.Invisible, b.Invisible)
-}
-
-// RefOfAlterDatabase does deep equals between the two objects.
-func (cmp *Comparator) RefOfAlterDatabase(a, b *AlterDatabase) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.UpdateDataDirectory == b.UpdateDataDirectory &&
-		a.FullyParsed == b.FullyParsed &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments) &&
-		cmp.IdentifierCS(a.DBName, b.DBName) &&
-		cmp.SliceOfDatabaseOption(a.AlterOptions, b.AlterOptions)
-}
-
-// RefOfAlterIndex does deep equals between the two objects.
-func (cmp *Comparator) RefOfAlterIndex(a, b *AlterIndex) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Invisible == b.Invisible &&
-		cmp.IdentifierCI(a.Name, b.Name)
-}
-
-// RefOfAlterMigration does deep equals between the two objects.
-func (cmp *Comparator) RefOfAlterMigration(a, b *AlterMigration) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.UUID == b.UUID &&
-		a.Expire == b.Expire &&
-		a.Threshold == b.Threshold &&
-		a.Shards == b.Shards &&
-		a.Type == b.Type &&
-		cmp.RefOfLiteral(a.Ratio, b.Ratio)
-}
-
-// RefOfAlterTable does deep equals between the two objects.
-func (cmp *Comparator) RefOfAlterTable(a, b *AlterTable) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.FullyParsed == b.FullyParsed &&
-		cmp.TableName(a.Table, b.Table) &&
-		cmp.SliceOfAlterOption(a.AlterOptions, b.AlterOptions) &&
-		cmp.RefOfPartitionSpec(a.PartitionSpec, b.PartitionSpec) &&
-		cmp.RefOfPartitionOption(a.PartitionOption, b.PartitionOption) &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments)
-}
-
-// RefOfAlterView does deep equals between the two objects.
-func (cmp *Comparator) RefOfAlterView(a, b *AlterView) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Algorithm == b.Algorithm &&
-		a.Security == b.Security &&
-		a.CheckOption == b.CheckOption &&
-		cmp.TableName(a.ViewName, b.ViewName) &&
-		cmp.RefOfDefiner(a.Definer, b.Definer) &&
-		cmp.Columns(a.Columns, b.Columns) &&
-		cmp.TableStatement(a.Select, b.Select) &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments)
-}
-
-// RefOfAlterVschema does deep equals between the two objects.
-func (cmp *Comparator) RefOfAlterVschema(a, b *AlterVschema) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Action == b.Action &&
-		cmp.TableName(a.Table, b.Table) &&
-		cmp.RefOfVindexSpec(a.VindexSpec, b.VindexSpec) &&
-		cmp.SliceOfIdentifierCI(a.VindexCols, b.VindexCols) &&
-		cmp.RefOfAutoIncSpec(a.AutoIncSpec, b.AutoIncSpec)
-}
-
-// RefOfAnalyze does deep equals between the two objects.
-func (cmp *Comparator) RefOfAnalyze(a, b *Analyze) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.IsLocal == b.IsLocal &&
-		cmp.TableName(a.Table, b.Table)
 }
 
 // RefOfAndExpr does deep equals between the two objects.
@@ -2009,9 +1255,9 @@ func (cmp *Comparator) RefOfArgument(a, b *Argument) bool {
 		return false
 	}
 	return a.Name == b.Name &&
+		a.Type == b.Type &&
 		a.Size == b.Size &&
-		a.Scale == b.Scale &&
-		a.Type == b.Type
+		a.Scale == b.Scale
 }
 
 // RefOfArgumentLessWindowExpr does deep equals between the two objects.
@@ -2038,18 +1284,6 @@ func (cmp *Comparator) RefOfAssignmentExpr(a, b *AssignmentExpr) bool {
 		cmp.Expr(a.Right, b.Right)
 }
 
-// RefOfAutoIncSpec does deep equals between the two objects.
-func (cmp *Comparator) RefOfAutoIncSpec(a, b *AutoIncSpec) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.IdentifierCI(a.Column, b.Column) &&
-		cmp.TableName(a.Sequence, b.Sequence)
-}
-
 // RefOfAvg does deep equals between the two objects.
 func (cmp *Comparator) RefOfAvg(a, b *Avg) bool {
 	if a == b {
@@ -2063,17 +1297,6 @@ func (cmp *Comparator) RefOfAvg(a, b *Avg) bool {
 		cmp.RefOfOverClause(a.OverClause, b.OverClause)
 }
 
-// RefOfBegin does deep equals between the two objects.
-func (cmp *Comparator) RefOfBegin(a, b *Begin) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.SliceOfTxAccessMode(a.TxAccessModes, b.TxAccessModes)
-}
-
 // RefOfBeginEndStatement does deep equals between the two objects.
 func (cmp *Comparator) RefOfBeginEndStatement(a, b *BeginEndStatement) bool {
 	if a == b {
@@ -2082,7 +1305,8 @@ func (cmp *Comparator) RefOfBeginEndStatement(a, b *BeginEndStatement) bool {
 	if a == nil || b == nil {
 		return false
 	}
-	return cmp.RefOfCompoundStatements(a.Statements, b.Statements)
+	return a.Atomic == b.Atomic &&
+		cmp.RefOfCompoundStatements(a.Statements, b.Statements)
 }
 
 // RefOfBetweenExpr does deep equals between the two objects.
@@ -2148,18 +1372,6 @@ func (cmp *Comparator) RefOfBitXor(a, b *BitXor) bool {
 		cmp.RefOfOverClause(a.OverClause, b.OverClause)
 }
 
-// RefOfCallProc does deep equals between the two objects.
-func (cmp *Comparator) RefOfCallProc(a, b *CallProc) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.TableName(a.Name, b.Name) &&
-		cmp.SliceOfExpr(a.Params, b.Params)
-}
-
 // RefOfCaseExpr does deep equals between the two objects.
 func (cmp *Comparator) RefOfCaseExpr(a, b *CaseExpr) bool {
 	if a == b {
@@ -2186,20 +1398,6 @@ func (cmp *Comparator) RefOfCastExpr(a, b *CastExpr) bool {
 		cmp.RefOfConvertType(a.Type, b.Type)
 }
 
-// RefOfChangeColumn does deep equals between the two objects.
-func (cmp *Comparator) RefOfChangeColumn(a, b *ChangeColumn) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.First == b.First &&
-		cmp.RefOfColName(a.OldColumn, b.OldColumn) &&
-		cmp.RefOfColumnDefinition(a.NewColDefinition, b.NewColDefinition) &&
-		cmp.RefOfColName(a.After, b.After)
-}
-
 // RefOfCharExpr does deep equals between the two objects.
 func (cmp *Comparator) RefOfCharExpr(a, b *CharExpr) bool {
 	if a == b {
@@ -2210,18 +1408,6 @@ func (cmp *Comparator) RefOfCharExpr(a, b *CharExpr) bool {
 	}
 	return a.Charset == b.Charset &&
 		cmp.SliceOfExpr(a.Exprs, b.Exprs)
-}
-
-// RefOfCheckConstraintDefinition does deep equals between the two objects.
-func (cmp *Comparator) RefOfCheckConstraintDefinition(a, b *CheckConstraintDefinition) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Enforced == b.Enforced &&
-		cmp.Expr(a.Expr, b.Expr)
 }
 
 // RefOfColName does deep equals between the two objects.
@@ -2249,18 +1435,6 @@ func (cmp *Comparator) RefOfCollateExpr(a, b *CollateExpr) bool {
 	}
 	return a.Collation == b.Collation &&
 		cmp.Expr(a.Expr, b.Expr)
-}
-
-// RefOfColumnDefinition does deep equals between the two objects.
-func (cmp *Comparator) RefOfColumnDefinition(a, b *ColumnDefinition) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.IdentifierCI(a.Name, b.Name) &&
-		cmp.RefOfColumnType(a.Type, b.Type)
 }
 
 // RefOfColumnType does deep equals between the two objects.
@@ -2305,17 +1479,6 @@ func (cmp *Comparator) RefOfCommentOnly(a, b *CommentOnly) bool {
 	return cmp.SliceOfString(a.Comments, b.Comments)
 }
 
-// RefOfCommit does deep equals between the two objects.
-func (cmp *Comparator) RefOfCommit(a, b *Commit) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return true
-}
-
 // RefOfCommonTableExpr does deep equals between the two objects.
 func (cmp *Comparator) RefOfCommonTableExpr(a, b *CommonTableExpr) bool {
 	if a == b {
@@ -2353,18 +1516,6 @@ func (cmp *Comparator) RefOfCompoundStatements(a, b *CompoundStatements) bool {
 		return false
 	}
 	return cmp.SliceOfCompoundStatement(a.Statements, b.Statements)
-}
-
-// RefOfConstraintDefinition does deep equals between the two objects.
-func (cmp *Comparator) RefOfConstraintDefinition(a, b *ConstraintDefinition) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.IdentifierCI(a.Name, b.Name) &&
-		cmp.ConstraintInfo(a.Details, b.Details)
 }
 
 // RefOfConvertExpr does deep equals between the two objects.
@@ -2429,71 +1580,24 @@ func (cmp *Comparator) RefOfCountStar(a, b *CountStar) bool {
 	return cmp.RefOfOverClause(a.OverClause, b.OverClause)
 }
 
-// RefOfCreateDatabase does deep equals between the two objects.
-func (cmp *Comparator) RefOfCreateDatabase(a, b *CreateDatabase) bool {
+// RefOfCreateFunction does deep equals between the two objects.
+func (cmp *Comparator) RefOfCreateFunction(a, b *CreateFunction) bool {
 	if a == b {
 		return true
 	}
 	if a == nil || b == nil {
 		return false
 	}
-	return a.IfNotExists == b.IfNotExists &&
-		a.FullyParsed == b.FullyParsed &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments) &&
-		cmp.IdentifierCS(a.DBName, b.DBName) &&
-		cmp.SliceOfDatabaseOption(a.CreateOptions, b.CreateOptions)
-}
-
-// RefOfCreateProcedure does deep equals between the two objects.
-func (cmp *Comparator) RefOfCreateProcedure(a, b *CreateProcedure) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.IfNotExists == b.IfNotExists &&
-		cmp.TableName(a.Name, b.Name) &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments) &&
-		cmp.RefOfDefiner(a.Definer, b.Definer) &&
-		cmp.SliceOfRefOfProcParameter(a.Params, b.Params) &&
-		cmp.CompoundStatement(a.Body, b.Body)
-}
-
-// RefOfCreateTable does deep equals between the two objects.
-func (cmp *Comparator) RefOfCreateTable(a, b *CreateTable) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Temp == b.Temp &&
+	return a.OrReplace == b.OrReplace &&
 		a.IfNotExists == b.IfNotExists &&
-		a.FullyParsed == b.FullyParsed &&
-		cmp.TableName(a.Table, b.Table) &&
-		cmp.RefOfTableSpec(a.TableSpec, b.TableSpec) &&
-		cmp.RefOfOptLike(a.OptLike, b.OptLike) &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments)
-}
-
-// RefOfCreateView does deep equals between the two objects.
-func (cmp *Comparator) RefOfCreateView(a, b *CreateView) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Algorithm == b.Algorithm &&
-		a.Security == b.Security &&
-		a.CheckOption == b.CheckOption &&
-		a.IsReplace == b.IsReplace &&
-		cmp.TableName(a.ViewName, b.ViewName) &&
+		cmp.RefOfParsedComments(a.Comments, b.Comments) &&
 		cmp.RefOfDefiner(a.Definer, b.Definer) &&
-		cmp.Columns(a.Columns, b.Columns) &&
-		cmp.TableStatement(a.Select, b.Select) &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments)
+		cmp.TableName(a.Name, b.Name) &&
+		cmp.SliceOfRefOfFuncParameter(a.Params, b.Params) &&
+		cmp.RefOfFuncReturns(a.Returns, b.Returns) &&
+		cmp.SliceOfRefOfFuncOption(a.Options, b.Options) &&
+		cmp.CompoundStatement(a.Body, b.Body) &&
+		cmp.SliceOfString(a.Definition, b.Definition)
 }
 
 // RefOfCurTimeFuncExpr does deep equals between the two objects.
@@ -2505,18 +1609,6 @@ func (cmp *Comparator) RefOfCurTimeFuncExpr(a, b *CurTimeFuncExpr) bool {
 		return false
 	}
 	return a.Fsp == b.Fsp &&
-		cmp.IdentifierCI(a.Name, b.Name)
-}
-
-// RefOfDeallocateStmt does deep equals between the two objects.
-func (cmp *Comparator) RefOfDeallocateStmt(a, b *DeallocateStmt) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.RefOfParsedComments(a.Comments, b.Comments) &&
 		cmp.IdentifierCI(a.Name, b.Name)
 }
 
@@ -2580,25 +1672,6 @@ func (cmp *Comparator) RefOfDefiner(a, b *Definer) bool {
 		a.Address == b.Address
 }
 
-// RefOfDelete does deep equals between the two objects.
-func (cmp *Comparator) RefOfDelete(a, b *Delete) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.RefOfWith(a.With, b.With) &&
-		a.Ignore == b.Ignore &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments) &&
-		cmp.SliceOfTableExpr(a.TableExprs, b.TableExprs) &&
-		cmp.TableNames(a.Targets, b.Targets) &&
-		cmp.Partitions(a.Partitions, b.Partitions) &&
-		cmp.RefOfWhere(a.Where, b.Where) &&
-		cmp.OrderBy(a.OrderBy, b.OrderBy) &&
-		cmp.RefOfLimit(a.Limit, b.Limit)
-}
-
 // RefOfDerivedTable does deep equals between the two objects.
 func (cmp *Comparator) RefOfDerivedTable(a, b *DerivedTable) bool {
 	if a == b {
@@ -2609,82 +1682,6 @@ func (cmp *Comparator) RefOfDerivedTable(a, b *DerivedTable) bool {
 	}
 	return a.Lateral == b.Lateral &&
 		cmp.TableStatement(a.Select, b.Select)
-}
-
-// RefOfDropColumn does deep equals between the two objects.
-func (cmp *Comparator) RefOfDropColumn(a, b *DropColumn) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.RefOfColName(a.Name, b.Name)
-}
-
-// RefOfDropDatabase does deep equals between the two objects.
-func (cmp *Comparator) RefOfDropDatabase(a, b *DropDatabase) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.IfExists == b.IfExists &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments) &&
-		cmp.IdentifierCS(a.DBName, b.DBName)
-}
-
-// RefOfDropKey does deep equals between the two objects.
-func (cmp *Comparator) RefOfDropKey(a, b *DropKey) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Type == b.Type &&
-		cmp.IdentifierCI(a.Name, b.Name)
-}
-
-// RefOfDropProcedure does deep equals between the two objects.
-func (cmp *Comparator) RefOfDropProcedure(a, b *DropProcedure) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.IfExists == b.IfExists &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments) &&
-		cmp.TableName(a.Name, b.Name)
-}
-
-// RefOfDropTable does deep equals between the two objects.
-func (cmp *Comparator) RefOfDropTable(a, b *DropTable) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Temp == b.Temp &&
-		a.IfExists == b.IfExists &&
-		cmp.TableNames(a.FromTables, b.FromTables) &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments)
-}
-
-// RefOfDropView does deep equals between the two objects.
-func (cmp *Comparator) RefOfDropView(a, b *DropView) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.IfExists == b.IfExists &&
-		cmp.TableNames(a.FromTables, b.FromTables) &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments)
 }
 
 // RefOfElseIfBlock does deep equals between the two objects.
@@ -2699,19 +1696,6 @@ func (cmp *Comparator) RefOfElseIfBlock(a, b *ElseIfBlock) bool {
 		cmp.RefOfCompoundStatements(a.ThenStatements, b.ThenStatements)
 }
 
-// RefOfExecuteStmt does deep equals between the two objects.
-func (cmp *Comparator) RefOfExecuteStmt(a, b *ExecuteStmt) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.IdentifierCI(a.Name, b.Name) &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments) &&
-		cmp.SliceOfRefOfVariable(a.Arguments, b.Arguments)
-}
-
 // RefOfExistsExpr does deep equals between the two objects.
 func (cmp *Comparator) RefOfExistsExpr(a, b *ExistsExpr) bool {
 	if a == b {
@@ -2721,31 +1705,6 @@ func (cmp *Comparator) RefOfExistsExpr(a, b *ExistsExpr) bool {
 		return false
 	}
 	return cmp.RefOfSubquery(a.Subquery, b.Subquery)
-}
-
-// RefOfExplainStmt does deep equals between the two objects.
-func (cmp *Comparator) RefOfExplainStmt(a, b *ExplainStmt) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Type == b.Type &&
-		cmp.Statement(a.Statement, b.Statement) &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments)
-}
-
-// RefOfExplainTab does deep equals between the two objects.
-func (cmp *Comparator) RefOfExplainTab(a, b *ExplainTab) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Wild == b.Wild &&
-		cmp.TableName(a.Table, b.Table)
 }
 
 // RefOfExprs does deep equals between the two objects.
@@ -2797,45 +1756,6 @@ func (cmp *Comparator) RefOfFirstOrLastValueExpr(a, b *FirstOrLastValueExpr) boo
 		cmp.RefOfOverClause(a.OverClause, b.OverClause)
 }
 
-// RefOfFlush does deep equals between the two objects.
-func (cmp *Comparator) RefOfFlush(a, b *Flush) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.IsLocal == b.IsLocal &&
-		a.WithLock == b.WithLock &&
-		a.ForExport == b.ForExport &&
-		cmp.SliceOfString(a.FlushOptions, b.FlushOptions) &&
-		cmp.TableNames(a.TableNames, b.TableNames)
-}
-
-// RefOfForce does deep equals between the two objects.
-func (cmp *Comparator) RefOfForce(a, b *Force) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return true
-}
-
-// RefOfForeignKeyDefinition does deep equals between the two objects.
-func (cmp *Comparator) RefOfForeignKeyDefinition(a, b *ForeignKeyDefinition) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.Columns(a.Source, b.Source) &&
-		cmp.IdentifierCI(a.IndexName, b.IndexName) &&
-		cmp.RefOfReferenceDefinition(a.ReferenceDefinition, b.ReferenceDefinition)
-}
-
 // RefOfFrameClause does deep equals between the two objects.
 func (cmp *Comparator) RefOfFrameClause(a, b *FrameClause) bool {
 	if a == b {
@@ -2884,6 +1804,45 @@ func (cmp *Comparator) RefOfFuncExpr(a, b *FuncExpr) bool {
 	return cmp.IdentifierCS(a.Qualifier, b.Qualifier) &&
 		cmp.IdentifierCI(a.Name, b.Name) &&
 		cmp.SliceOfExpr(a.Exprs, b.Exprs)
+}
+
+// RefOfFuncOption does deep equals between the two objects.
+func (cmp *Comparator) RefOfFuncOption(a, b *FuncOption) bool {
+	if a == b {
+		return true
+	}
+	if a == nil || b == nil {
+		return false
+	}
+	return a.Name == b.Name &&
+		a.Value == b.Value
+}
+
+// RefOfFuncParameter does deep equals between the two objects.
+func (cmp *Comparator) RefOfFuncParameter(a, b *FuncParameter) bool {
+	if a == b {
+		return true
+	}
+	if a == nil || b == nil {
+		return false
+	}
+	return a.Mode == b.Mode &&
+		cmp.IdentifierCI(a.Name, b.Name) &&
+		cmp.RefOfColumnType(a.Type, b.Type) &&
+		cmp.Expr(a.Default, b.Default)
+}
+
+// RefOfFuncReturns does deep equals between the two objects.
+func (cmp *Comparator) RefOfFuncReturns(a, b *FuncReturns) bool {
+	if a == b {
+		return true
+	}
+	if a == nil || b == nil {
+		return false
+	}
+	return a.SetOf == b.SetOf &&
+		cmp.RefOfColumnType(a.Type, b.Type) &&
+		cmp.SliceOfRefOfFuncParameter(a.Table, b.Table)
 }
 
 // RefOfGTIDFuncExpr does deep equals between the two objects.
@@ -3149,19 +2108,6 @@ func (cmp *Comparator) RefOfIfStatement(a, b *IfStatement) bool {
 		cmp.RefOfCompoundStatements(a.ElseStatements, b.ElseStatements)
 }
 
-// RefOfIndexDefinition does deep equals between the two objects.
-func (cmp *Comparator) RefOfIndexDefinition(a, b *IndexDefinition) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.RefOfIndexInfo(a.Info, b.Info) &&
-		cmp.SliceOfRefOfIndexColumn(a.Columns, b.Columns) &&
-		cmp.SliceOfRefOfIndexOption(a.Options, b.Options)
-}
-
 // RefOfIndexHint does deep equals between the two objects.
 func (cmp *Comparator) RefOfIndexHint(a, b *IndexHint) bool {
 	if a == b {
@@ -3188,38 +2134,6 @@ func (cmp *Comparator) IndexHints(a, b IndexHints) bool {
 	return true
 }
 
-// RefOfIndexInfo does deep equals between the two objects.
-func (cmp *Comparator) RefOfIndexInfo(a, b *IndexInfo) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Type == b.Type &&
-		cmp.IdentifierCI(a.Name, b.Name) &&
-		cmp.IdentifierCI(a.ConstraintName, b.ConstraintName)
-}
-
-// RefOfInsert does deep equals between the two objects.
-func (cmp *Comparator) RefOfInsert(a, b *Insert) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Action == b.Action &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments) &&
-		a.Ignore == b.Ignore &&
-		cmp.RefOfAliasedTableExpr(a.Table, b.Table) &&
-		cmp.Partitions(a.Partitions, b.Partitions) &&
-		cmp.Columns(a.Columns, b.Columns) &&
-		cmp.InsertRows(a.Rows, b.Rows) &&
-		cmp.RefOfRowAlias(a.RowAlias, b.RowAlias) &&
-		cmp.OnDup(a.OnDup, b.OnDup)
-}
-
 // RefOfInsertExpr does deep equals between the two objects.
 func (cmp *Comparator) RefOfInsertExpr(a, b *InsertExpr) bool {
 	if a == b {
@@ -3243,9 +2157,9 @@ func (cmp *Comparator) RefOfIntervalDateExpr(a, b *IntervalDateExpr) bool {
 		return false
 	}
 	return a.Syntax == b.Syntax &&
+		a.Unit == b.Unit &&
 		cmp.Expr(a.Date, b.Date) &&
-		cmp.Expr(a.Interval, b.Interval) &&
-		a.Unit == b.Unit
+		cmp.Expr(a.Interval, b.Interval)
 }
 
 // RefOfIntervalFuncExpr does deep equals between the two objects.
@@ -3280,8 +2194,8 @@ func (cmp *Comparator) RefOfIsExpr(a, b *IsExpr) bool {
 	if a == nil || b == nil {
 		return false
 	}
-	return cmp.Expr(a.Left, b.Left) &&
-		a.Right == b.Right
+	return a.Right == b.Right &&
+		cmp.Expr(a.Left, b.Left)
 }
 
 // RefOfJSONArrayAgg does deep equals between the two objects.
@@ -3599,8 +2513,9 @@ func (cmp *Comparator) RefOfJoinTableExpr(a, b *JoinTableExpr) bool {
 	if a == nil || b == nil {
 		return false
 	}
-	return cmp.TableExpr(a.LeftExpr, b.LeftExpr) &&
-		a.Join == b.Join &&
+	return a.Join == b.Join &&
+		a.Into == b.Into &&
+		cmp.TableExpr(a.LeftExpr, b.LeftExpr) &&
 		cmp.TableExpr(a.RightExpr, b.RightExpr) &&
 		cmp.RefOfJoinCondition(a.Condition, b.Condition)
 }
@@ -3628,29 +2543,6 @@ func (cmp *Comparator) RefOfJtOnResponse(a, b *JtOnResponse) bool {
 	}
 	return a.ResponseType == b.ResponseType &&
 		cmp.Expr(a.Expr, b.Expr)
-}
-
-// RefOfKeyState does deep equals between the two objects.
-func (cmp *Comparator) RefOfKeyState(a, b *KeyState) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Enable == b.Enable
-}
-
-// RefOfKill does deep equals between the two objects.
-func (cmp *Comparator) RefOfKill(a, b *Kill) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.ProcesslistID == b.ProcesslistID &&
-		a.Type == b.Type
 }
 
 // RefOfLagLeadExpr does deep equals between the two objects.
@@ -3713,19 +2605,8 @@ func (cmp *Comparator) RefOfLiteral(a, b *Literal) bool {
 	if a == nil || b == nil {
 		return false
 	}
-	return a.Val == b.Val &&
-		a.Type == b.Type
-}
-
-// RefOfLoad does deep equals between the two objects.
-func (cmp *Comparator) RefOfLoad(a, b *Load) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return true
+	return a.Type == b.Type &&
+		a.Val == b.Val
 }
 
 // RefOfLocateExpr does deep equals between the two objects.
@@ -3739,28 +2620,6 @@ func (cmp *Comparator) RefOfLocateExpr(a, b *LocateExpr) bool {
 	return cmp.Expr(a.SubStr, b.SubStr) &&
 		cmp.Expr(a.Str, b.Str) &&
 		cmp.Expr(a.Pos, b.Pos)
-}
-
-// RefOfLockOption does deep equals between the two objects.
-func (cmp *Comparator) RefOfLockOption(a, b *LockOption) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Type == b.Type
-}
-
-// RefOfLockTables does deep equals between the two objects.
-func (cmp *Comparator) RefOfLockTables(a, b *LockTables) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.TableAndLockTypes(a.Tables, b.Tables)
 }
 
 // RefOfLockingFunc does deep equals between the two objects.
@@ -3784,9 +2643,9 @@ func (cmp *Comparator) RefOfMatchExpr(a, b *MatchExpr) bool {
 	if a == nil || b == nil {
 		return false
 	}
-	return cmp.SliceOfRefOfColName(a.Columns, b.Columns) &&
-		cmp.Expr(a.Expr, b.Expr) &&
-		a.Option == b.Option
+	return a.Option == b.Option &&
+		cmp.SliceOfRefOfColName(a.Columns, b.Columns) &&
+		cmp.Expr(a.Expr, b.Expr)
 }
 
 // RefOfMax does deep equals between the two objects.
@@ -3825,19 +2684,6 @@ func (cmp *Comparator) RefOfMin(a, b *Min) bool {
 	return a.Distinct == b.Distinct &&
 		cmp.Expr(a.Arg, b.Arg) &&
 		cmp.RefOfOverClause(a.OverClause, b.OverClause)
-}
-
-// RefOfModifyColumn does deep equals between the two objects.
-func (cmp *Comparator) RefOfModifyColumn(a, b *ModifyColumn) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.First == b.First &&
-		cmp.RefOfColumnDefinition(a.NewColDefinition, b.NewColDefinition) &&
-		cmp.RefOfColName(a.After, b.After)
 }
 
 // RefOfMultiLinestringExpr does deep equals between the two objects.
@@ -3912,17 +2758,6 @@ func (cmp *Comparator) NamedWindows(a, b NamedWindows) bool {
 	return true
 }
 
-// RefOfNextval does deep equals between the two objects.
-func (cmp *Comparator) RefOfNextval(a, b *Nextval) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.Expr(a.Expr, b.Expr)
-}
-
 // RefOfNotExpr does deep equals between the two objects.
 func (cmp *Comparator) RefOfNotExpr(a, b *NotExpr) bool {
 	if a == b {
@@ -3980,30 +2815,6 @@ func (cmp *Comparator) RefOfOffset(a, b *Offset) bool {
 		cmp.Expr(a.Original, b.Original)
 }
 
-// OnDup does deep equals between the two objects.
-func (cmp *Comparator) OnDup(a, b OnDup) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.RefOfUpdateExpr(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
-// RefOfOptLike does deep equals between the two objects.
-func (cmp *Comparator) RefOfOptLike(a, b *OptLike) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.TableName(a.LikeTable, b.LikeTable)
-}
-
 // RefOfOrExpr does deep equals between the two objects.
 func (cmp *Comparator) RefOfOrExpr(a, b *OrExpr) bool {
 	if a == b {
@@ -4024,8 +2835,8 @@ func (cmp *Comparator) RefOfOrder(a, b *Order) bool {
 	if a == nil || b == nil {
 		return false
 	}
-	return cmp.Expr(a.Expr, b.Expr) &&
-		a.Direction == b.Direction
+	return a.Direction == b.Direction &&
+		cmp.Expr(a.Expr, b.Expr)
 }
 
 // OrderBy does deep equals between the two objects.
@@ -4037,28 +2848,6 @@ func (cmp *Comparator) OrderBy(a, b OrderBy) bool {
 		if !cmp.RefOfOrder(a[i], b[i]) {
 			return false
 		}
-	}
-	return true
-}
-
-// RefOfOrderByOption does deep equals between the two objects.
-func (cmp *Comparator) RefOfOrderByOption(a, b *OrderByOption) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.Columns(a.Cols, b.Cols)
-}
-
-// RefOfOtherAdmin does deep equals between the two objects.
-func (cmp *Comparator) RefOfOtherAdmin(a, b *OtherAdmin) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
 	}
 	return true
 }
@@ -4095,97 +2884,6 @@ func (cmp *Comparator) RefOfParsedComments(a, b *ParsedComments) bool {
 		return false
 	}
 	return cmp.Comments(a.comments, b.comments)
-}
-
-// RefOfPartitionDefinition does deep equals between the two objects.
-func (cmp *Comparator) RefOfPartitionDefinition(a, b *PartitionDefinition) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.IdentifierCI(a.Name, b.Name) &&
-		cmp.RefOfPartitionDefinitionOptions(a.Options, b.Options)
-}
-
-// RefOfPartitionDefinitionOptions does deep equals between the two objects.
-func (cmp *Comparator) RefOfPartitionDefinitionOptions(a, b *PartitionDefinitionOptions) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.TableSpace == b.TableSpace &&
-		cmp.RefOfPartitionValueRange(a.ValueRange, b.ValueRange) &&
-		cmp.RefOfLiteral(a.Comment, b.Comment) &&
-		cmp.RefOfPartitionEngine(a.Engine, b.Engine) &&
-		cmp.RefOfLiteral(a.DataDirectory, b.DataDirectory) &&
-		cmp.RefOfLiteral(a.IndexDirectory, b.IndexDirectory) &&
-		cmp.RefOfInt(a.MaxRows, b.MaxRows) &&
-		cmp.RefOfInt(a.MinRows, b.MinRows) &&
-		cmp.SubPartitionDefinitions(a.SubPartitionDefinitions, b.SubPartitionDefinitions)
-}
-
-// RefOfPartitionEngine does deep equals between the two objects.
-func (cmp *Comparator) RefOfPartitionEngine(a, b *PartitionEngine) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Storage == b.Storage &&
-		a.Name == b.Name
-}
-
-// RefOfPartitionOption does deep equals between the two objects.
-func (cmp *Comparator) RefOfPartitionOption(a, b *PartitionOption) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.IsLinear == b.IsLinear &&
-		a.KeyAlgorithm == b.KeyAlgorithm &&
-		a.Partitions == b.Partitions &&
-		a.Type == b.Type &&
-		cmp.Columns(a.ColList, b.ColList) &&
-		cmp.Expr(a.Expr, b.Expr) &&
-		cmp.RefOfSubPartition(a.SubPartition, b.SubPartition) &&
-		cmp.SliceOfRefOfPartitionDefinition(a.Definitions, b.Definitions)
-}
-
-// RefOfPartitionSpec does deep equals between the two objects.
-func (cmp *Comparator) RefOfPartitionSpec(a, b *PartitionSpec) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.IsAll == b.IsAll &&
-		a.WithoutValidation == b.WithoutValidation &&
-		a.Action == b.Action &&
-		cmp.Partitions(a.Names, b.Names) &&
-		cmp.RefOfLiteral(a.Number, b.Number) &&
-		cmp.TableName(a.TableName, b.TableName) &&
-		cmp.SliceOfRefOfPartitionDefinition(a.Definitions, b.Definitions)
-}
-
-// RefOfPartitionValueRange does deep equals between the two objects.
-func (cmp *Comparator) RefOfPartitionValueRange(a, b *PartitionValueRange) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Maxvalue == b.Maxvalue &&
-		a.Type == b.Type &&
-		cmp.ValTuple(a.Range, b.Range)
 }
 
 // Partitions does deep equals between the two objects.
@@ -4262,59 +2960,6 @@ func (cmp *Comparator) RefOfPolygonPropertyFuncExpr(a, b *PolygonPropertyFuncExp
 		cmp.Expr(a.PropertyDefArg, b.PropertyDefArg)
 }
 
-// RefOfPrepareStmt does deep equals between the two objects.
-func (cmp *Comparator) RefOfPrepareStmt(a, b *PrepareStmt) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.IdentifierCI(a.Name, b.Name) &&
-		cmp.Expr(a.Statement, b.Statement) &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments)
-}
-
-// RefOfProcParameter does deep equals between the two objects.
-func (cmp *Comparator) RefOfProcParameter(a, b *ProcParameter) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Mode == b.Mode &&
-		cmp.IdentifierCI(a.Name, b.Name) &&
-		cmp.RefOfColumnType(a.Type, b.Type)
-}
-
-// RefOfPurgeBinaryLogs does deep equals between the two objects.
-func (cmp *Comparator) RefOfPurgeBinaryLogs(a, b *PurgeBinaryLogs) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.To == b.To &&
-		a.Before == b.Before
-}
-
-// RefOfReferenceDefinition does deep equals between the two objects.
-func (cmp *Comparator) RefOfReferenceDefinition(a, b *ReferenceDefinition) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.TableName(a.ReferencedTable, b.ReferencedTable) &&
-		cmp.Columns(a.ReferencedColumns, b.ReferencedColumns) &&
-		a.Match == b.Match &&
-		a.OnDelete == b.OnDelete &&
-		a.OnUpdate == b.OnUpdate
-}
-
 // RefOfRegexpInstrExpr does deep equals between the two objects.
 func (cmp *Comparator) RefOfRegexpInstrExpr(a, b *RegexpInstrExpr) bool {
 	if a == b {
@@ -4375,123 +3020,32 @@ func (cmp *Comparator) RefOfRegexpSubstrExpr(a, b *RegexpSubstrExpr) bool {
 		cmp.Expr(a.MatchType, b.MatchType)
 }
 
-// RefOfRelease does deep equals between the two objects.
-func (cmp *Comparator) RefOfRelease(a, b *Release) bool {
+// RefOfRepeatStatement does deep equals between the two objects.
+func (cmp *Comparator) RefOfRepeatStatement(a, b *RepeatStatement) bool {
 	if a == b {
 		return true
 	}
 	if a == nil || b == nil {
 		return false
 	}
-	return cmp.IdentifierCI(a.Name, b.Name)
+	return cmp.RefOfCompoundStatements(a.Statements, b.Statements) &&
+		cmp.Expr(a.SearchCondition, b.SearchCondition)
 }
 
-// RefOfRenameColumn does deep equals between the two objects.
-func (cmp *Comparator) RefOfRenameColumn(a, b *RenameColumn) bool {
+// RefOfReturnStatement does deep equals between the two objects.
+func (cmp *Comparator) RefOfReturnStatement(a, b *ReturnStatement) bool {
 	if a == b {
 		return true
 	}
 	if a == nil || b == nil {
 		return false
 	}
-	return cmp.RefOfColName(a.OldName, b.OldName) &&
-		cmp.RefOfColName(a.NewName, b.NewName)
-}
-
-// RefOfRenameIndex does deep equals between the two objects.
-func (cmp *Comparator) RefOfRenameIndex(a, b *RenameIndex) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.IdentifierCI(a.OldName, b.OldName) &&
-		cmp.IdentifierCI(a.NewName, b.NewName)
-}
-
-// RefOfRenameTable does deep equals between the two objects.
-func (cmp *Comparator) RefOfRenameTable(a, b *RenameTable) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.SliceOfRefOfRenameTablePair(a.TablePairs, b.TablePairs)
-}
-
-// RefOfRenameTableName does deep equals between the two objects.
-func (cmp *Comparator) RefOfRenameTableName(a, b *RenameTableName) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.TableName(a.Table, b.Table)
-}
-
-// RefOfRevertMigration does deep equals between the two objects.
-func (cmp *Comparator) RefOfRevertMigration(a, b *RevertMigration) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.UUID == b.UUID &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments)
-}
-
-// RefOfRollback does deep equals between the two objects.
-func (cmp *Comparator) RefOfRollback(a, b *Rollback) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return true
+	return cmp.Expr(a.Expr, b.Expr)
 }
 
 // RootNode does deep equals between the two objects.
 func (cmp *Comparator) RootNode(a, b RootNode) bool {
 	return cmp.SQLNode(a.SQLNode, b.SQLNode)
-}
-
-// RefOfRowAlias does deep equals between the two objects.
-func (cmp *Comparator) RefOfRowAlias(a, b *RowAlias) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.IdentifierCS(a.TableName, b.TableName) &&
-		cmp.Columns(a.Columns, b.Columns)
-}
-
-// RefOfSRollback does deep equals between the two objects.
-func (cmp *Comparator) RefOfSRollback(a, b *SRollback) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.IdentifierCI(a.Name, b.Name)
-}
-
-// RefOfSavepoint does deep equals between the two objects.
-func (cmp *Comparator) RefOfSavepoint(a, b *Savepoint) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.IdentifierCI(a.Name, b.Name)
 }
 
 // RefOfSelect does deep equals between the two objects.
@@ -4509,6 +3063,7 @@ func (cmp *Comparator) RefOfSelect(a, b *Select) bool {
 		a.SQLBigResult == b.SQLBigResult &&
 		a.SQLBufferResult == b.SQLBufferResult &&
 		a.SQLCalcFoundRows == b.SQLCalcFoundRows &&
+		a.Lock == b.Lock &&
 		cmp.RefOfBool(a.Cache, b.Cache) &&
 		cmp.RefOfWith(a.With, b.With) &&
 		cmp.SliceOfTableExpr(a.From, b.From) &&
@@ -4520,7 +3075,6 @@ func (cmp *Comparator) RefOfSelect(a, b *Select) bool {
 		cmp.NamedWindows(a.Windows, b.Windows) &&
 		cmp.OrderBy(a.OrderBy, b.OrderBy) &&
 		cmp.RefOfLimit(a.Limit, b.Limit) &&
-		a.Lock == b.Lock &&
 		cmp.RefOfSelectInto(a.Into, b.Into)
 }
 
@@ -4543,26 +3097,14 @@ func (cmp *Comparator) RefOfSelectInto(a, b *SelectInto) bool {
 	if a == nil || b == nil {
 		return false
 	}
-	return a.FileName == b.FileName &&
+	return a.Type == b.Type &&
+		a.FileName == b.FileName &&
 		a.FormatOption == b.FormatOption &&
 		a.ExportOption == b.ExportOption &&
 		a.Manifest == b.Manifest &&
 		a.Overwrite == b.Overwrite &&
-		a.Type == b.Type &&
 		cmp.SliceOfRefOfVariable(a.VarList, b.VarList) &&
 		cmp.ColumnCharset(a.Charset, b.Charset)
-}
-
-// RefOfSet does deep equals between the two objects.
-func (cmp *Comparator) RefOfSet(a, b *Set) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.RefOfParsedComments(a.Comments, b.Comments) &&
-		cmp.SetExprs(a.Exprs, b.Exprs)
 }
 
 // RefOfSetExpr does deep equals between the two objects.
@@ -4590,111 +3132,15 @@ func (cmp *Comparator) SetExprs(a, b SetExprs) bool {
 	return true
 }
 
-// RefOfShow does deep equals between the two objects.
-func (cmp *Comparator) RefOfShow(a, b *Show) bool {
+// RefOfSetVarStatement does deep equals between the two objects.
+func (cmp *Comparator) RefOfSetVarStatement(a, b *SetVarStatement) bool {
 	if a == b {
 		return true
 	}
 	if a == nil || b == nil {
 		return false
 	}
-	return cmp.ShowInternal(a.Internal, b.Internal)
-}
-
-// RefOfShowBasic does deep equals between the two objects.
-func (cmp *Comparator) RefOfShowBasic(a, b *ShowBasic) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Full == b.Full &&
-		a.Command == b.Command &&
-		cmp.TableName(a.Tbl, b.Tbl) &&
-		cmp.IdentifierCS(a.DbName, b.DbName) &&
-		cmp.RefOfShowFilter(a.Filter, b.Filter)
-}
-
-// RefOfShowCreate does deep equals between the two objects.
-func (cmp *Comparator) RefOfShowCreate(a, b *ShowCreate) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Command == b.Command &&
-		cmp.TableName(a.Op, b.Op)
-}
-
-// RefOfShowFilter does deep equals between the two objects.
-func (cmp *Comparator) RefOfShowFilter(a, b *ShowFilter) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Like == b.Like &&
-		cmp.Expr(a.Filter, b.Filter)
-}
-
-// RefOfShowMigrationLogs does deep equals between the two objects.
-func (cmp *Comparator) RefOfShowMigrationLogs(a, b *ShowMigrationLogs) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.UUID == b.UUID &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments)
-}
-
-// RefOfShowOther does deep equals between the two objects.
-func (cmp *Comparator) RefOfShowOther(a, b *ShowOther) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Command == b.Command
-}
-
-// RefOfShowThrottledApps does deep equals between the two objects.
-func (cmp *Comparator) RefOfShowThrottledApps(a, b *ShowThrottledApps) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.Comments(a.Comments, b.Comments)
-}
-
-// RefOfShowThrottlerStatus does deep equals between the two objects.
-func (cmp *Comparator) RefOfShowThrottlerStatus(a, b *ShowThrottlerStatus) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.Comments(a.Comments, b.Comments)
-}
-
-// RefOfShowTransactionStatus does deep equals between the two objects.
-func (cmp *Comparator) RefOfShowTransactionStatus(a, b *ShowTransactionStatus) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Keyspace == b.Keyspace &&
-		a.TransactionID == b.TransactionID
+	return cmp.SetExprs(a.Exprs, b.Exprs)
 }
 
 // RefOfSignal does deep equals between the two objects.
@@ -4791,77 +3237,6 @@ func (cmp *Comparator) RefOfStdSamp(a, b *StdSamp) bool {
 		cmp.RefOfOverClause(a.OverClause, b.OverClause)
 }
 
-// RefOfStream does deep equals between the two objects.
-func (cmp *Comparator) RefOfStream(a, b *Stream) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.RefOfParsedComments(a.Comments, b.Comments) &&
-		cmp.SelectExpr(a.SelectExpr, b.SelectExpr) &&
-		cmp.TableName(a.Table, b.Table)
-}
-
-// RefOfSubPartition does deep equals between the two objects.
-func (cmp *Comparator) RefOfSubPartition(a, b *SubPartition) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.IsLinear == b.IsLinear &&
-		a.KeyAlgorithm == b.KeyAlgorithm &&
-		a.SubPartitions == b.SubPartitions &&
-		a.Type == b.Type &&
-		cmp.Columns(a.ColList, b.ColList) &&
-		cmp.Expr(a.Expr, b.Expr)
-}
-
-// RefOfSubPartitionDefinition does deep equals between the two objects.
-func (cmp *Comparator) RefOfSubPartitionDefinition(a, b *SubPartitionDefinition) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.IdentifierCI(a.Name, b.Name) &&
-		cmp.RefOfSubPartitionDefinitionOptions(a.Options, b.Options)
-}
-
-// RefOfSubPartitionDefinitionOptions does deep equals between the two objects.
-func (cmp *Comparator) RefOfSubPartitionDefinitionOptions(a, b *SubPartitionDefinitionOptions) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.TableSpace == b.TableSpace &&
-		cmp.RefOfLiteral(a.Comment, b.Comment) &&
-		cmp.RefOfPartitionEngine(a.Engine, b.Engine) &&
-		cmp.RefOfLiteral(a.DataDirectory, b.DataDirectory) &&
-		cmp.RefOfLiteral(a.IndexDirectory, b.IndexDirectory) &&
-		cmp.RefOfInt(a.MaxRows, b.MaxRows) &&
-		cmp.RefOfInt(a.MinRows, b.MinRows)
-}
-
-// SubPartitionDefinitions does deep equals between the two objects.
-func (cmp *Comparator) SubPartitionDefinitions(a, b SubPartitionDefinitions) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.RefOfSubPartitionDefinition(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
 // RefOfSubquery does deep equals between the two objects.
 func (cmp *Comparator) RefOfSubquery(a, b *Subquery) bool {
 	if a == b {
@@ -4918,58 +3293,6 @@ func (cmp *Comparator) TableName(a, b TableName) bool {
 		cmp.IdentifierCS(a.Qualifier, b.Qualifier)
 }
 
-// TableNames does deep equals between the two objects.
-func (cmp *Comparator) TableNames(a, b TableNames) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.TableName(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
-// TableOptions does deep equals between the two objects.
-func (cmp *Comparator) TableOptions(a, b TableOptions) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.RefOfTableOption(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
-// RefOfTableSpec does deep equals between the two objects.
-func (cmp *Comparator) RefOfTableSpec(a, b *TableSpec) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.SliceOfRefOfColumnDefinition(a.Columns, b.Columns) &&
-		cmp.SliceOfRefOfIndexDefinition(a.Indexes, b.Indexes) &&
-		cmp.SliceOfRefOfConstraintDefinition(a.Constraints, b.Constraints) &&
-		cmp.TableOptions(a.Options, b.Options) &&
-		cmp.RefOfPartitionOption(a.PartitionOption, b.PartitionOption)
-}
-
-// RefOfTablespaceOperation does deep equals between the two objects.
-func (cmp *Comparator) RefOfTablespaceOperation(a, b *TablespaceOperation) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Import == b.Import
-}
-
 // RefOfTimestampDiffExpr does deep equals between the two objects.
 func (cmp *Comparator) RefOfTimestampDiffExpr(a, b *TimestampDiffExpr) bool {
 	if a == b {
@@ -4978,9 +3301,9 @@ func (cmp *Comparator) RefOfTimestampDiffExpr(a, b *TimestampDiffExpr) bool {
 	if a == nil || b == nil {
 		return false
 	}
-	return cmp.Expr(a.Expr1, b.Expr1) &&
-		cmp.Expr(a.Expr2, b.Expr2) &&
-		a.Unit == b.Unit
+	return a.Unit == b.Unit &&
+		cmp.Expr(a.Expr1, b.Expr1) &&
+		cmp.Expr(a.Expr2, b.Expr2)
 }
 
 // RefOfTrimFuncExpr does deep equals between the two objects.
@@ -4995,17 +3318,6 @@ func (cmp *Comparator) RefOfTrimFuncExpr(a, b *TrimFuncExpr) bool {
 		a.Type == b.Type &&
 		cmp.Expr(a.TrimArg, b.TrimArg) &&
 		cmp.Expr(a.StringArg, b.StringArg)
-}
-
-// RefOfTruncateTable does deep equals between the two objects.
-func (cmp *Comparator) RefOfTruncateTable(a, b *TruncateTable) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.TableName(a.Table, b.Table)
 }
 
 // RefOfUnaryExpr does deep equals between the two objects.
@@ -5029,67 +3341,13 @@ func (cmp *Comparator) RefOfUnion(a, b *Union) bool {
 		return false
 	}
 	return a.Distinct == b.Distinct &&
+		a.Lock == b.Lock &&
 		cmp.RefOfWith(a.With, b.With) &&
 		cmp.TableStatement(a.Left, b.Left) &&
 		cmp.TableStatement(a.Right, b.Right) &&
 		cmp.OrderBy(a.OrderBy, b.OrderBy) &&
 		cmp.RefOfLimit(a.Limit, b.Limit) &&
-		a.Lock == b.Lock &&
 		cmp.RefOfSelectInto(a.Into, b.Into)
-}
-
-// RefOfUnlockTables does deep equals between the two objects.
-func (cmp *Comparator) RefOfUnlockTables(a, b *UnlockTables) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return true
-}
-
-// RefOfUpdate does deep equals between the two objects.
-func (cmp *Comparator) RefOfUpdate(a, b *Update) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.RefOfWith(a.With, b.With) &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments) &&
-		a.Ignore == b.Ignore &&
-		cmp.SliceOfTableExpr(a.TableExprs, b.TableExprs) &&
-		cmp.UpdateExprs(a.Exprs, b.Exprs) &&
-		cmp.RefOfWhere(a.Where, b.Where) &&
-		cmp.OrderBy(a.OrderBy, b.OrderBy) &&
-		cmp.RefOfLimit(a.Limit, b.Limit)
-}
-
-// RefOfUpdateExpr does deep equals between the two objects.
-func (cmp *Comparator) RefOfUpdateExpr(a, b *UpdateExpr) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.RefOfColName(a.Name, b.Name) &&
-		cmp.Expr(a.Expr, b.Expr)
-}
-
-// UpdateExprs does deep equals between the two objects.
-func (cmp *Comparator) UpdateExprs(a, b UpdateExprs) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.RefOfUpdateExpr(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
 }
 
 // RefOfUpdateXMLExpr does deep equals between the two objects.
@@ -5105,45 +3363,6 @@ func (cmp *Comparator) RefOfUpdateXMLExpr(a, b *UpdateXMLExpr) bool {
 		cmp.Expr(a.NewXML, b.NewXML)
 }
 
-// RefOfUse does deep equals between the two objects.
-func (cmp *Comparator) RefOfUse(a, b *Use) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.IdentifierCS(a.DBName, b.DBName)
-}
-
-// RefOfVExplainStmt does deep equals between the two objects.
-func (cmp *Comparator) RefOfVExplainStmt(a, b *VExplainStmt) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Type == b.Type &&
-		cmp.Statement(a.Statement, b.Statement) &&
-		cmp.RefOfParsedComments(a.Comments, b.Comments)
-}
-
-// RefOfVStream does deep equals between the two objects.
-func (cmp *Comparator) RefOfVStream(a, b *VStream) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.RefOfParsedComments(a.Comments, b.Comments) &&
-		cmp.SelectExpr(a.SelectExpr, b.SelectExpr) &&
-		cmp.TableName(a.Table, b.Table) &&
-		cmp.RefOfWhere(a.Where, b.Where) &&
-		cmp.RefOfLimit(a.Limit, b.Limit)
-}
-
 // ValTuple does deep equals between the two objects.
 func (cmp *Comparator) ValTuple(a, b ValTuple) bool {
 	if len(a) != len(b) {
@@ -5155,17 +3374,6 @@ func (cmp *Comparator) ValTuple(a, b ValTuple) bool {
 		}
 	}
 	return true
-}
-
-// RefOfValidation does deep equals between the two objects.
-func (cmp *Comparator) RefOfValidation(a, b *Validation) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.With == b.With
 }
 
 // Values does deep equals between the two objects.
@@ -5200,9 +3408,9 @@ func (cmp *Comparator) RefOfValuesStatement(a, b *ValuesStatement) bool {
 	if a == nil || b == nil {
 		return false
 	}
-	return cmp.RefOfWith(a.With, b.With) &&
+	return a.ListArg == b.ListArg &&
+		cmp.RefOfWith(a.With, b.With) &&
 		cmp.Values(a.Rows, b.Rows) &&
-		a.ListArg == b.ListArg &&
 		cmp.RefOfParsedComments(a.Comments, b.Comments) &&
 		cmp.OrderBy(a.Order, b.Order) &&
 		cmp.RefOfLimit(a.Limit, b.Limit)
@@ -5256,25 +3464,6 @@ func (cmp *Comparator) RefOfVariance(a, b *Variance) bool {
 		cmp.RefOfOverClause(a.OverClause, b.OverClause)
 }
 
-// VindexParam does deep equals between the two objects.
-func (cmp *Comparator) VindexParam(a, b VindexParam) bool {
-	return a.Val == b.Val &&
-		cmp.IdentifierCI(a.Key, b.Key)
-}
-
-// RefOfVindexSpec does deep equals between the two objects.
-func (cmp *Comparator) RefOfVindexSpec(a, b *VindexSpec) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.IdentifierCI(a.Name, b.Name) &&
-		cmp.IdentifierCI(a.Type, b.Type) &&
-		cmp.SliceOfVindexParam(a.Params, b.Params)
-}
-
 // RefOfWeightStringFuncExpr does deep equals between the two objects.
 func (cmp *Comparator) RefOfWeightStringFuncExpr(a, b *WeightStringFuncExpr) bool {
 	if a == b {
@@ -5309,6 +3498,18 @@ func (cmp *Comparator) RefOfWhere(a, b *Where) bool {
 	}
 	return a.Type == b.Type &&
 		cmp.Expr(a.Expr, b.Expr)
+}
+
+// RefOfWhileStatement does deep equals between the two objects.
+func (cmp *Comparator) RefOfWhileStatement(a, b *WhileStatement) bool {
+	if a == b {
+		return true
+	}
+	if a == nil || b == nil {
+		return false
+	}
+	return cmp.Expr(a.SearchCondition, b.SearchCondition) &&
+		cmp.RefOfCompoundStatements(a.Statements, b.Statements)
 }
 
 // RefOfWindowDefinition does deep equals between the two objects.
@@ -5503,153 +3704,6 @@ func (cmp *Comparator) AggrFunc(inA, inB AggrFunc) bool {
 			return false
 		}
 		return cmp.RefOfVariance(a, b)
-	default:
-		// this should never happen
-		return false
-	}
-}
-
-// AlterOption does deep equals between the two objects.
-func (cmp *Comparator) AlterOption(inA, inB AlterOption) bool {
-	if inA == nil && inB == nil {
-		return true
-	}
-	if inA == nil || inB == nil {
-		return false
-	}
-	switch a := inA.(type) {
-	case *AddColumns:
-		b, ok := inB.(*AddColumns)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAddColumns(a, b)
-	case *AddConstraintDefinition:
-		b, ok := inB.(*AddConstraintDefinition)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAddConstraintDefinition(a, b)
-	case *AddIndexDefinition:
-		b, ok := inB.(*AddIndexDefinition)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAddIndexDefinition(a, b)
-	case AlgorithmValue:
-		b, ok := inB.(AlgorithmValue)
-		if !ok {
-			return false
-		}
-		return a == b
-	case *AlterCharset:
-		b, ok := inB.(*AlterCharset)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterCharset(a, b)
-	case *AlterCheck:
-		b, ok := inB.(*AlterCheck)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterCheck(a, b)
-	case *AlterColumn:
-		b, ok := inB.(*AlterColumn)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterColumn(a, b)
-	case *AlterIndex:
-		b, ok := inB.(*AlterIndex)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterIndex(a, b)
-	case *ChangeColumn:
-		b, ok := inB.(*ChangeColumn)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfChangeColumn(a, b)
-	case *DropColumn:
-		b, ok := inB.(*DropColumn)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDropColumn(a, b)
-	case *DropKey:
-		b, ok := inB.(*DropKey)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDropKey(a, b)
-	case *Force:
-		b, ok := inB.(*Force)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfForce(a, b)
-	case *KeyState:
-		b, ok := inB.(*KeyState)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfKeyState(a, b)
-	case *LockOption:
-		b, ok := inB.(*LockOption)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfLockOption(a, b)
-	case *ModifyColumn:
-		b, ok := inB.(*ModifyColumn)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfModifyColumn(a, b)
-	case *OrderByOption:
-		b, ok := inB.(*OrderByOption)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfOrderByOption(a, b)
-	case *RenameColumn:
-		b, ok := inB.(*RenameColumn)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfRenameColumn(a, b)
-	case *RenameIndex:
-		b, ok := inB.(*RenameIndex)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfRenameIndex(a, b)
-	case *RenameTableName:
-		b, ok := inB.(*RenameTableName)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfRenameTableName(a, b)
-	case TableOptions:
-		b, ok := inB.(TableOptions)
-		if !ok {
-			return false
-		}
-		return cmp.TableOptions(a, b)
-	case *TablespaceOperation:
-		b, ok := inB.(*TablespaceOperation)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfTablespaceOperation(a, b)
-	case *Validation:
-		b, ok := inB.(*Validation)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfValidation(a, b)
 	default:
 		// this should never happen
 		return false
@@ -6211,6 +4265,24 @@ func (cmp *Comparator) CompoundStatement(inA, inB CompoundStatement) bool {
 			return false
 		}
 		return cmp.RefOfIfStatement(a, b)
+	case *RepeatStatement:
+		b, ok := inB.(*RepeatStatement)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfRepeatStatement(a, b)
+	case *ReturnStatement:
+		b, ok := inB.(*ReturnStatement)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfReturnStatement(a, b)
+	case *SetVarStatement:
+		b, ok := inB.(*SetVarStatement)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfSetVarStatement(a, b)
 	case *Signal:
 		b, ok := inB.(*Signal)
 		if !ok {
@@ -6223,168 +4295,12 @@ func (cmp *Comparator) CompoundStatement(inA, inB CompoundStatement) bool {
 			return false
 		}
 		return cmp.RefOfSingleStatement(a, b)
-	default:
-		// this should never happen
-		return false
-	}
-}
-
-// ConstraintInfo does deep equals between the two objects.
-func (cmp *Comparator) ConstraintInfo(inA, inB ConstraintInfo) bool {
-	if inA == nil && inB == nil {
-		return true
-	}
-	if inA == nil || inB == nil {
-		return false
-	}
-	switch a := inA.(type) {
-	case *CheckConstraintDefinition:
-		b, ok := inB.(*CheckConstraintDefinition)
+	case *WhileStatement:
+		b, ok := inB.(*WhileStatement)
 		if !ok {
 			return false
 		}
-		return cmp.RefOfCheckConstraintDefinition(a, b)
-	case *ForeignKeyDefinition:
-		b, ok := inB.(*ForeignKeyDefinition)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfForeignKeyDefinition(a, b)
-	default:
-		// this should never happen
-		return false
-	}
-}
-
-// DBDDLStatement does deep equals between the two objects.
-func (cmp *Comparator) DBDDLStatement(inA, inB DBDDLStatement) bool {
-	if inA == nil && inB == nil {
-		return true
-	}
-	if inA == nil || inB == nil {
-		return false
-	}
-	switch a := inA.(type) {
-	case *AlterDatabase:
-		b, ok := inB.(*AlterDatabase)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterDatabase(a, b)
-	case *CreateDatabase:
-		b, ok := inB.(*CreateDatabase)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfCreateDatabase(a, b)
-	case *DropDatabase:
-		b, ok := inB.(*DropDatabase)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDropDatabase(a, b)
-	default:
-		// this should never happen
-		return false
-	}
-}
-
-// DDLStatement does deep equals between the two objects.
-func (cmp *Comparator) DDLStatement(inA, inB DDLStatement) bool {
-	if inA == nil && inB == nil {
-		return true
-	}
-	if inA == nil || inB == nil {
-		return false
-	}
-	switch a := inA.(type) {
-	case *AlterTable:
-		b, ok := inB.(*AlterTable)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterTable(a, b)
-	case *AlterView:
-		b, ok := inB.(*AlterView)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterView(a, b)
-	case *CreateProcedure:
-		b, ok := inB.(*CreateProcedure)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfCreateProcedure(a, b)
-	case *CreateTable:
-		b, ok := inB.(*CreateTable)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfCreateTable(a, b)
-	case *CreateView:
-		b, ok := inB.(*CreateView)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfCreateView(a, b)
-	case *DropProcedure:
-		b, ok := inB.(*DropProcedure)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDropProcedure(a, b)
-	case *DropTable:
-		b, ok := inB.(*DropTable)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDropTable(a, b)
-	case *DropView:
-		b, ok := inB.(*DropView)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDropView(a, b)
-	case *RenameTable:
-		b, ok := inB.(*RenameTable)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfRenameTable(a, b)
-	case *TruncateTable:
-		b, ok := inB.(*TruncateTable)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfTruncateTable(a, b)
-	default:
-		// this should never happen
-		return false
-	}
-}
-
-// Explain does deep equals between the two objects.
-func (cmp *Comparator) Explain(inA, inB Explain) bool {
-	if inA == nil && inB == nil {
-		return true
-	}
-	if inA == nil || inB == nil {
-		return false
-	}
-	switch a := inA.(type) {
-	case *ExplainStmt:
-		b, ok := inB.(*ExplainStmt)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfExplainStmt(a, b)
-	case *ExplainTab:
-		b, ok := inB.(*ExplainTab)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfExplainTab(a, b)
+		return cmp.RefOfWhileStatement(a, b)
 	default:
 		// this should never happen
 		return false
@@ -7159,45 +5075,6 @@ func (cmp *Comparator) HandlerCondition(inA, inB HandlerCondition) bool {
 	}
 }
 
-// InsertRows does deep equals between the two objects.
-func (cmp *Comparator) InsertRows(inA, inB InsertRows) bool {
-	if inA == nil && inB == nil {
-		return true
-	}
-	if inA == nil || inB == nil {
-		return false
-	}
-	switch a := inA.(type) {
-	case *Select:
-		b, ok := inB.(*Select)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfSelect(a, b)
-	case *Union:
-		b, ok := inB.(*Union)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfUnion(a, b)
-	case Values:
-		b, ok := inB.(Values)
-		if !ok {
-			return false
-		}
-		return cmp.Values(a, b)
-	case *ValuesStatement:
-		b, ok := inB.(*ValuesStatement)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfValuesStatement(a, b)
-	default:
-		// this should never happen
-		return false
-	}
-}
-
 // SelectExpr does deep equals between the two objects.
 func (cmp *Comparator) SelectExpr(inA, inB SelectExpr) bool {
 	if inA == nil && inB == nil {
@@ -7213,12 +5090,6 @@ func (cmp *Comparator) SelectExpr(inA, inB SelectExpr) bool {
 			return false
 		}
 		return cmp.RefOfAliasedExpr(a, b)
-	case *Nextval:
-		b, ok := inB.(*Nextval)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfNextval(a, b)
 	case *StarExpr:
 		b, ok := inB.(*StarExpr)
 		if !ok {
@@ -7252,45 +5123,6 @@ func (cmp *Comparator) SelectStatement(inA, inB SelectStatement) bool {
 			return false
 		}
 		return cmp.RefOfUnion(a, b)
-	default:
-		// this should never happen
-		return false
-	}
-}
-
-// ShowInternal does deep equals between the two objects.
-func (cmp *Comparator) ShowInternal(inA, inB ShowInternal) bool {
-	if inA == nil && inB == nil {
-		return true
-	}
-	if inA == nil || inB == nil {
-		return false
-	}
-	switch a := inA.(type) {
-	case *ShowBasic:
-		b, ok := inB.(*ShowBasic)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfShowBasic(a, b)
-	case *ShowCreate:
-		b, ok := inB.(*ShowCreate)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfShowCreate(a, b)
-	case *ShowOther:
-		b, ok := inB.(*ShowOther)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfShowOther(a, b)
-	case *ShowTransactionStatus:
-		b, ok := inB.(*ShowTransactionStatus)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfShowTransactionStatus(a, b)
 	default:
 		// this should never happen
 		return false
@@ -7333,312 +5165,30 @@ func (cmp *Comparator) Statement(inA, inB Statement) bool {
 		return false
 	}
 	switch a := inA.(type) {
-	case *AlterDatabase:
-		b, ok := inB.(*AlterDatabase)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterDatabase(a, b)
-	case *AlterMigration:
-		b, ok := inB.(*AlterMigration)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterMigration(a, b)
-	case *AlterTable:
-		b, ok := inB.(*AlterTable)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterTable(a, b)
-	case *AlterView:
-		b, ok := inB.(*AlterView)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterView(a, b)
-	case *AlterVschema:
-		b, ok := inB.(*AlterVschema)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAlterVschema(a, b)
-	case *Analyze:
-		b, ok := inB.(*Analyze)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfAnalyze(a, b)
-	case *Begin:
-		b, ok := inB.(*Begin)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfBegin(a, b)
-	case *CallProc:
-		b, ok := inB.(*CallProc)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfCallProc(a, b)
 	case *CommentOnly:
 		b, ok := inB.(*CommentOnly)
 		if !ok {
 			return false
 		}
 		return cmp.RefOfCommentOnly(a, b)
-	case *Commit:
-		b, ok := inB.(*Commit)
+	case *CreateFunction:
+		b, ok := inB.(*CreateFunction)
 		if !ok {
 			return false
 		}
-		return cmp.RefOfCommit(a, b)
-	case *CreateDatabase:
-		b, ok := inB.(*CreateDatabase)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfCreateDatabase(a, b)
-	case *CreateProcedure:
-		b, ok := inB.(*CreateProcedure)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfCreateProcedure(a, b)
-	case *CreateTable:
-		b, ok := inB.(*CreateTable)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfCreateTable(a, b)
-	case *CreateView:
-		b, ok := inB.(*CreateView)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfCreateView(a, b)
-	case *DeallocateStmt:
-		b, ok := inB.(*DeallocateStmt)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDeallocateStmt(a, b)
-	case *Delete:
-		b, ok := inB.(*Delete)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDelete(a, b)
-	case *DropDatabase:
-		b, ok := inB.(*DropDatabase)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDropDatabase(a, b)
-	case *DropProcedure:
-		b, ok := inB.(*DropProcedure)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDropProcedure(a, b)
-	case *DropTable:
-		b, ok := inB.(*DropTable)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDropTable(a, b)
-	case *DropView:
-		b, ok := inB.(*DropView)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfDropView(a, b)
-	case *ExecuteStmt:
-		b, ok := inB.(*ExecuteStmt)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfExecuteStmt(a, b)
-	case *ExplainStmt:
-		b, ok := inB.(*ExplainStmt)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfExplainStmt(a, b)
-	case *ExplainTab:
-		b, ok := inB.(*ExplainTab)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfExplainTab(a, b)
-	case *Flush:
-		b, ok := inB.(*Flush)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfFlush(a, b)
-	case *Insert:
-		b, ok := inB.(*Insert)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfInsert(a, b)
-	case *Kill:
-		b, ok := inB.(*Kill)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfKill(a, b)
-	case *Load:
-		b, ok := inB.(*Load)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfLoad(a, b)
-	case *LockTables:
-		b, ok := inB.(*LockTables)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfLockTables(a, b)
-	case *OtherAdmin:
-		b, ok := inB.(*OtherAdmin)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfOtherAdmin(a, b)
-	case *PrepareStmt:
-		b, ok := inB.(*PrepareStmt)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfPrepareStmt(a, b)
-	case *PurgeBinaryLogs:
-		b, ok := inB.(*PurgeBinaryLogs)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfPurgeBinaryLogs(a, b)
-	case *Release:
-		b, ok := inB.(*Release)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfRelease(a, b)
-	case *RenameTable:
-		b, ok := inB.(*RenameTable)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfRenameTable(a, b)
-	case *RevertMigration:
-		b, ok := inB.(*RevertMigration)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfRevertMigration(a, b)
-	case *Rollback:
-		b, ok := inB.(*Rollback)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfRollback(a, b)
-	case *SRollback:
-		b, ok := inB.(*SRollback)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfSRollback(a, b)
-	case *Savepoint:
-		b, ok := inB.(*Savepoint)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfSavepoint(a, b)
+		return cmp.RefOfCreateFunction(a, b)
 	case *Select:
 		b, ok := inB.(*Select)
 		if !ok {
 			return false
 		}
 		return cmp.RefOfSelect(a, b)
-	case *Set:
-		b, ok := inB.(*Set)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfSet(a, b)
-	case *Show:
-		b, ok := inB.(*Show)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfShow(a, b)
-	case *ShowMigrationLogs:
-		b, ok := inB.(*ShowMigrationLogs)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfShowMigrationLogs(a, b)
-	case *ShowThrottledApps:
-		b, ok := inB.(*ShowThrottledApps)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfShowThrottledApps(a, b)
-	case *ShowThrottlerStatus:
-		b, ok := inB.(*ShowThrottlerStatus)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfShowThrottlerStatus(a, b)
-	case *Stream:
-		b, ok := inB.(*Stream)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfStream(a, b)
-	case *TruncateTable:
-		b, ok := inB.(*TruncateTable)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfTruncateTable(a, b)
 	case *Union:
 		b, ok := inB.(*Union)
 		if !ok {
 			return false
 		}
 		return cmp.RefOfUnion(a, b)
-	case *UnlockTables:
-		b, ok := inB.(*UnlockTables)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfUnlockTables(a, b)
-	case *Update:
-		b, ok := inB.(*Update)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfUpdate(a, b)
-	case *Use:
-		b, ok := inB.(*Use)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfUse(a, b)
-	case *VExplainStmt:
-		b, ok := inB.(*VExplainStmt)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfVExplainStmt(a, b)
-	case *VStream:
-		b, ok := inB.(*VStream)
-		if !ok {
-			return false
-		}
-		return cmp.RefOfVStream(a, b)
 	case *ValuesStatement:
 		b, ok := inB.(*ValuesStatement)
 		if !ok {
@@ -7723,76 +5273,13 @@ func (cmp *Comparator) TableStatement(inA, inB TableStatement) bool {
 	}
 }
 
-// SliceOfRefOfColumnDefinition does deep equals between the two objects.
-func (cmp *Comparator) SliceOfRefOfColumnDefinition(a, b []*ColumnDefinition) bool {
+// SliceOfRefOfWhen does deep equals between the two objects.
+func (cmp *Comparator) SliceOfRefOfWhen(a, b []*When) bool {
 	if len(a) != len(b) {
 		return false
 	}
 	for i := 0; i < len(a); i++ {
-		if !cmp.RefOfColumnDefinition(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
-// RefOfBool does deep equals between the two objects.
-func (cmp *Comparator) RefOfBool(a, b *bool) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return *a == *b
-}
-
-// SliceOfDatabaseOption does deep equals between the two objects.
-func (cmp *Comparator) SliceOfDatabaseOption(a, b []DatabaseOption) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.DatabaseOption(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
-// SliceOfAlterOption does deep equals between the two objects.
-func (cmp *Comparator) SliceOfAlterOption(a, b []AlterOption) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.AlterOption(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
-// SliceOfIdentifierCI does deep equals between the two objects.
-func (cmp *Comparator) SliceOfIdentifierCI(a, b []IdentifierCI) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.IdentifierCI(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
-// SliceOfTxAccessMode does deep equals between the two objects.
-func (cmp *Comparator) SliceOfTxAccessMode(a, b []TxAccessMode) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if a[i] != b[i] {
+		if !cmp.RefOfWhen(a[i], b[i]) {
 			return false
 		}
 	}
@@ -7812,19 +5299,6 @@ func (cmp *Comparator) SliceOfExpr(a, b []Expr) bool {
 	return true
 }
 
-// SliceOfRefOfWhen does deep equals between the two objects.
-func (cmp *Comparator) SliceOfRefOfWhen(a, b []*When) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.RefOfWhen(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
 // RefOfColumnTypeOptions does deep equals between the two objects.
 func (cmp *Comparator) RefOfColumnTypeOptions(a, b *ColumnTypeOptions) bool {
 	if a == b {
@@ -7833,22 +5307,9 @@ func (cmp *Comparator) RefOfColumnTypeOptions(a, b *ColumnTypeOptions) bool {
 	if a == nil || b == nil {
 		return false
 	}
-	return a.Autoincrement == b.Autoincrement &&
-		a.DefaultLiteral == b.DefaultLiteral &&
+	return a.DefaultLiteral == b.DefaultLiteral &&
 		a.Collate == b.Collate &&
-		cmp.RefOfBool(a.Null, b.Null) &&
-		cmp.Expr(a.Default, b.Default) &&
-		cmp.Expr(a.OnUpdate, b.OnUpdate) &&
-		cmp.Expr(a.As, b.As) &&
-		cmp.RefOfLiteral(a.Comment, b.Comment) &&
-		a.Storage == b.Storage &&
-		cmp.RefOfReferenceDefinition(a.Reference, b.Reference) &&
-		a.KeyOpt == b.KeyOpt &&
-		cmp.RefOfBool(a.Invisible, b.Invisible) &&
-		a.Format == b.Format &&
-		cmp.RefOfLiteral(a.EngineAttribute, b.EngineAttribute) &&
-		cmp.RefOfLiteral(a.SecondaryEngineAttribute, b.SecondaryEngineAttribute) &&
-		cmp.RefOfLiteral(a.SRID, b.SRID)
+		cmp.Expr(a.Default, b.Default)
 }
 
 // RefOfInt does deep equals between the two objects.
@@ -7894,13 +5355,26 @@ func (cmp *Comparator) SliceOfCompoundStatement(a, b []CompoundStatement) bool {
 	return true
 }
 
-// SliceOfRefOfProcParameter does deep equals between the two objects.
-func (cmp *Comparator) SliceOfRefOfProcParameter(a, b []*ProcParameter) bool {
+// SliceOfRefOfFuncParameter does deep equals between the two objects.
+func (cmp *Comparator) SliceOfRefOfFuncParameter(a, b []*FuncParameter) bool {
 	if len(a) != len(b) {
 		return false
 	}
 	for i := 0; i < len(a); i++ {
-		if !cmp.RefOfProcParameter(a[i], b[i]) {
+		if !cmp.RefOfFuncParameter(a[i], b[i]) {
+			return false
+		}
+	}
+	return true
+}
+
+// SliceOfRefOfFuncOption does deep equals between the two objects.
+func (cmp *Comparator) SliceOfRefOfFuncOption(a, b []*FuncOption) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := 0; i < len(a); i++ {
+		if !cmp.RefOfFuncOption(a[i], b[i]) {
 			return false
 		}
 	}
@@ -7920,26 +5394,13 @@ func (cmp *Comparator) SliceOfHandlerCondition(a, b []HandlerCondition) bool {
 	return true
 }
 
-// SliceOfTableExpr does deep equals between the two objects.
-func (cmp *Comparator) SliceOfTableExpr(a, b []TableExpr) bool {
+// SliceOfIdentifierCI does deep equals between the two objects.
+func (cmp *Comparator) SliceOfIdentifierCI(a, b []IdentifierCI) bool {
 	if len(a) != len(b) {
 		return false
 	}
 	for i := 0; i < len(a); i++ {
-		if !cmp.TableExpr(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
-// SliceOfRefOfVariable does deep equals between the two objects.
-func (cmp *Comparator) SliceOfRefOfVariable(a, b []*Variable) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.RefOfVariable(a[i], b[i]) {
+		if !cmp.IdentifierCI(a[i], b[i]) {
 			return false
 		}
 	}
@@ -7976,32 +5437,6 @@ func (cmp *Comparator) SliceOfRefOfElseIfBlock(a, b []*ElseIfBlock) bool {
 	}
 	for i := 0; i < len(a); i++ {
 		if !cmp.RefOfElseIfBlock(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
-// SliceOfRefOfIndexColumn does deep equals between the two objects.
-func (cmp *Comparator) SliceOfRefOfIndexColumn(a, b []*IndexColumn) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.RefOfIndexColumn(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
-// SliceOfRefOfIndexOption does deep equals between the two objects.
-func (cmp *Comparator) SliceOfRefOfIndexOption(a, b []*IndexOption) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.RefOfIndexOption(a[i], b[i]) {
 			return false
 		}
 	}
@@ -8073,19 +5508,6 @@ func (cmp *Comparator) RefOfJtNestedPathColDef(a, b *JtNestedPathColDef) bool {
 		cmp.SliceOfRefOfJtColumnDefinition(a.Columns, b.Columns)
 }
 
-// TableAndLockTypes does deep equals between the two objects.
-func (cmp *Comparator) TableAndLockTypes(a, b TableAndLockTypes) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.RefOfTableAndLockType(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
 // SliceOfRefOfColName does deep equals between the two objects.
 func (cmp *Comparator) SliceOfRefOfColName(a, b []*ColName) bool {
 	if len(a) != len(b) {
@@ -8112,32 +5534,6 @@ func (cmp *Comparator) Comments(a, b Comments) bool {
 	return true
 }
 
-// SliceOfRefOfPartitionDefinition does deep equals between the two objects.
-func (cmp *Comparator) SliceOfRefOfPartitionDefinition(a, b []*PartitionDefinition) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.RefOfPartitionDefinition(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
-// SliceOfRefOfRenameTablePair does deep equals between the two objects.
-func (cmp *Comparator) SliceOfRefOfRenameTablePair(a, b []*RenameTablePair) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.RefOfRenameTablePair(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
 // RefOfRootNode does deep equals between the two objects.
 func (cmp *Comparator) RefOfRootNode(a, b *RootNode) bool {
 	if a == b {
@@ -8149,6 +5545,30 @@ func (cmp *Comparator) RefOfRootNode(a, b *RootNode) bool {
 	return cmp.SQLNode(a.SQLNode, b.SQLNode)
 }
 
+// RefOfBool does deep equals between the two objects.
+func (cmp *Comparator) RefOfBool(a, b *bool) bool {
+	if a == b {
+		return true
+	}
+	if a == nil || b == nil {
+		return false
+	}
+	return *a == *b
+}
+
+// SliceOfTableExpr does deep equals between the two objects.
+func (cmp *Comparator) SliceOfTableExpr(a, b []TableExpr) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := 0; i < len(a); i++ {
+		if !cmp.TableExpr(a[i], b[i]) {
+			return false
+		}
+	}
+	return true
+}
+
 // SliceOfSelectExpr does deep equals between the two objects.
 func (cmp *Comparator) SliceOfSelectExpr(a, b []SelectExpr) bool {
 	if len(a) != len(b) {
@@ -8156,6 +5576,19 @@ func (cmp *Comparator) SliceOfSelectExpr(a, b []SelectExpr) bool {
 	}
 	for i := 0; i < len(a); i++ {
 		if !cmp.SelectExpr(a[i], b[i]) {
+			return false
+		}
+	}
+	return true
+}
+
+// SliceOfRefOfVariable does deep equals between the two objects.
+func (cmp *Comparator) SliceOfRefOfVariable(a, b []*Variable) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := 0; i < len(a); i++ {
+		if !cmp.RefOfVariable(a[i], b[i]) {
 			return false
 		}
 	}
@@ -8187,72 +5620,6 @@ func (cmp *Comparator) RefOfTableName(a, b *TableName) bool {
 		cmp.IdentifierCS(a.Qualifier, b.Qualifier)
 }
 
-// RefOfTableOption does deep equals between the two objects.
-func (cmp *Comparator) RefOfTableOption(a, b *TableOption) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Name == b.Name &&
-		a.String == b.String &&
-		a.CaseSensitive == b.CaseSensitive &&
-		cmp.RefOfLiteral(a.Value, b.Value) &&
-		cmp.TableNames(a.Tables, b.Tables)
-}
-
-// SliceOfRefOfIndexDefinition does deep equals between the two objects.
-func (cmp *Comparator) SliceOfRefOfIndexDefinition(a, b []*IndexDefinition) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.RefOfIndexDefinition(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
-// SliceOfRefOfConstraintDefinition does deep equals between the two objects.
-func (cmp *Comparator) SliceOfRefOfConstraintDefinition(a, b []*ConstraintDefinition) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.RefOfConstraintDefinition(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
-// RefOfVindexParam does deep equals between the two objects.
-func (cmp *Comparator) RefOfVindexParam(a, b *VindexParam) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Val == b.Val &&
-		cmp.IdentifierCI(a.Key, b.Key)
-}
-
-// SliceOfVindexParam does deep equals between the two objects.
-func (cmp *Comparator) SliceOfVindexParam(a, b []VindexParam) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.VindexParam(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
 // SliceOfRefOfCommonTableExpr does deep equals between the two objects.
 func (cmp *Comparator) SliceOfRefOfCommonTableExpr(a, b []*CommonTableExpr) bool {
 	if len(a) != len(b) {
@@ -8266,13 +5633,6 @@ func (cmp *Comparator) SliceOfRefOfCommonTableExpr(a, b []*CommonTableExpr) bool
 	return true
 }
 
-// DatabaseOption does deep equals between the two objects.
-func (cmp *Comparator) DatabaseOption(a, b DatabaseOption) bool {
-	return a.IsDefault == b.IsDefault &&
-		a.Value == b.Value &&
-		a.Type == b.Type
-}
-
 // RefOfColumnCharset does deep equals between the two objects.
 func (cmp *Comparator) RefOfColumnCharset(a, b *ColumnCharset) bool {
 	if a == b {
@@ -8283,70 +5643,6 @@ func (cmp *Comparator) RefOfColumnCharset(a, b *ColumnCharset) bool {
 	}
 	return a.Name == b.Name &&
 		a.Binary == b.Binary
-}
-
-// RefOfIndexColumn does deep equals between the two objects.
-func (cmp *Comparator) RefOfIndexColumn(a, b *IndexColumn) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.IdentifierCI(a.Column, b.Column) &&
-		cmp.RefOfInt(a.Length, b.Length) &&
-		cmp.Expr(a.Expression, b.Expression) &&
-		a.Direction == b.Direction
-}
-
-// RefOfIndexOption does deep equals between the two objects.
-func (cmp *Comparator) RefOfIndexOption(a, b *IndexOption) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.Name == b.Name &&
-		a.String == b.String &&
-		cmp.RefOfLiteral(a.Value, b.Value)
-}
-
-// RefOfTableAndLockType does deep equals between the two objects.
-func (cmp *Comparator) RefOfTableAndLockType(a, b *TableAndLockType) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.TableExpr(a.Table, b.Table) &&
-		a.Lock == b.Lock
-}
-
-// RefOfRenameTablePair does deep equals between the two objects.
-func (cmp *Comparator) RefOfRenameTablePair(a, b *RenameTablePair) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return cmp.TableName(a.FromTable, b.FromTable) &&
-		cmp.TableName(a.ToTable, b.ToTable)
-}
-
-// RefOfDatabaseOption does deep equals between the two objects.
-func (cmp *Comparator) RefOfDatabaseOption(a, b *DatabaseOption) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil {
-		return false
-	}
-	return a.IsDefault == b.IsDefault &&
-		a.Value == b.Value &&
-		a.Type == b.Type
 }
 
 type Comparator struct {

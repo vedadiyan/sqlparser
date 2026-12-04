@@ -159,11 +159,9 @@ func newNormalizer(
 
 func (nz *normalizer) determineQueryRewriteStrategy(in Statement) {
 	switch in.(type) {
-	case *Select, *Union, *Insert, *Update, *Delete, *CallProc, *Stream, *VExplainStmt:
+	case *Select, *Union:
 		nz.useASTQuery = true
-	case *Set:
-		nz.useASTQuery = true
-		nz.parameterize = false
+
 	default:
 		nz.parameterize = false
 	}
@@ -173,8 +171,8 @@ func (nz *normalizer) determineQueryRewriteStrategy(in Statement) {
 // It handles normalization logic based on node types.
 func (nz *normalizer) walkDown(node, _ SQLNode) bool {
 	switch node := node.(type) {
-	case *Begin, *Commit, *Rollback, *Savepoint, *SRollback, *Release, *OtherAdmin, *Analyze,
-		*PrepareStmt, *ExecuteStmt, *FramePoint, *ColName, TableName, *ConvertType:
+	case
+		*FramePoint, *ColName, TableName, *ConvertType:
 		// These statement do not need normalizing
 		return false
 	case *AssignmentExpr:
@@ -191,20 +189,12 @@ func (nz *normalizer) walkDown(node, _ SQLNode) bool {
 		nz.noteAliasedExprName(node)
 	case *ComparisonExpr:
 		nz.convertComparison(node)
-	case *UpdateExpr:
-		nz.convertUpdateExpr(node)
+
 	case *StarExpr:
 		nz.hasStarInSelect = true
 		// No rewriting needed for prepare or execute statements.
 		return false
-	case *ShowBasic:
-		if node.Command != VariableGlobal && node.Command != VariableSession {
-			break
-		}
-		varsToAdd := sysvars.GetInterestingVariables()
-		for _, sysVar := range varsToAdd {
-			nz.bindVarNeeds.AddSysVar(sysVar)
-		}
+
 	}
 	b := nz.err == nil
 	if !b {
@@ -278,8 +268,7 @@ func (nz *normalizer) walkUp(cursor *Cursor) bool {
 		nz.rewriteNotExpr(cursor, node)
 	case *AliasedTableExpr:
 		nz.rewriteAliasedTable(cursor, node)
-	case *ShowBasic:
-		nz.rewriteShowBasic(node)
+
 	case *ExistsExpr:
 		nz.existsRewrite(cursor, node)
 	case DistinctableAggr:
@@ -475,14 +464,6 @@ func (nz *normalizer) rewriteInComparisons(node *ComparisonExpr) {
 	node.Right = ListArg(bvname)
 }
 
-// convertUpdateExpr parameterizes expressions in UPDATE statements.
-func (nz *normalizer) convertUpdateExpr(node *UpdateExpr) {
-	newR := nz.normalizeComparisonWithBindVar(node.Name, node.Expr)
-	if newR != nil {
-		node.Expr = newR
-	}
-}
-
 // literalToBindvar converts a SQLNode to a BindVariable if possible.
 func literalToBindvar(node SQLNode) *querypb.BindVariable {
 	lit, ok := node.(*Literal)
@@ -615,16 +596,6 @@ func (nz *normalizer) rewriteAliasedTable(cursor *Cursor, node *AliasedTableExpr
 	node.Expr = &DerivedTable{Select: Clone(view)}
 	if node.As.IsEmpty() {
 		node.As = NewIdentifierCS(tblName)
-	}
-}
-
-// rewriteShowBasic handles the rewriting of SHOW statements, particularly for system variables.
-func (nz *normalizer) rewriteShowBasic(node *ShowBasic) {
-	if node.Command == VariableGlobal || node.Command == VariableSession {
-		varsToAdd := sysvars.GetInterestingVariables()
-		for _, sysVar := range varsToAdd {
-			nz.bindVarNeeds.AddSysVar(sysVar)
-		}
 	}
 }
 

@@ -115,12 +115,6 @@ func (node *Union) Format(buf *TrackedBuffer) {
 }
 
 // Format formats the node.
-func (node *VStream) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "vstream %v%v from %v",
-		node.Comments, node.SelectExpr, node.Table)
-}
-
-// Format formats the node.
 func (node *ValuesStatement) Format(buf *TrackedBuffer) {
 	if node.With != nil {
 		buf.astPrintf(node, "%v", node.With)
@@ -138,34 +132,6 @@ func (node *ValuesStatement) Format(buf *TrackedBuffer) {
 	}
 	buf.astPrintf(node, "%v%v",
 		node.Order, node.Limit)
-}
-
-// Format formats the node.
-func (node *Stream) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "stream %v%v from %v",
-		node.Comments, node.SelectExpr, node.Table)
-}
-
-// Format formats the node.
-func (node *Insert) Format(buf *TrackedBuffer) {
-	switch node.Action {
-	case InsertAct:
-		buf.astPrintf(node, "%s %v%sinto %v%v%v %v%v%v",
-			InsertStr,
-			node.Comments, node.Ignore.ToString(),
-			node.Table.Expr, node.Partitions, node.Columns, node.Rows, node.RowAlias, node.OnDup)
-	case ReplaceAct:
-		buf.astPrintf(node, "%s %v%sinto %v%v%v %v%v%v",
-			ReplaceStr,
-			node.Comments, node.Ignore.ToString(),
-			node.Table.Expr, node.Partitions, node.Columns, node.Rows, node.RowAlias, node.OnDup)
-	default:
-		buf.astPrintf(node, "%s %v%sinto %v%v%v %v%v%v",
-			"Unkown Insert Action",
-			node.Comments, node.Ignore.ToString(),
-			node.Table.Expr, node.Partitions, node.Columns, node.Rows, node.RowAlias, node.OnDup)
-	}
-
 }
 
 // Format formats the node.
@@ -191,211 +157,87 @@ func (node *CommonTableExpr) Format(buf *TrackedBuffer) {
 }
 
 // Format formats the node.
-func (node *Update) Format(buf *TrackedBuffer) {
-	if node.With != nil {
-		buf.astPrintf(node, "%v", node.With)
-	}
-	buf.astPrintf(node, "update %v%s",
-		node.Comments, node.Ignore.ToString())
-	prefix := ""
-	for _, expr := range node.TableExprs {
-		buf.astPrintf(node, "%s%v", prefix, expr)
-		prefix = ", "
-	}
-	buf.astPrintf(node, " set %v%v%v%v", node.Exprs, node.Where, node.OrderBy, node.Limit)
-}
-
-// Format formats the node.
-func (node *Delete) Format(buf *TrackedBuffer) {
-	if node.With != nil {
-		buf.astPrintf(node, "%v", node.With)
-	}
-	buf.astPrintf(node, "delete %v", node.Comments)
-	if node.Ignore {
-		buf.literal("ignore ")
-	}
-	if node.Targets != nil && !node.IsSingleAliasExpr() {
-		buf.astPrintf(node, "%v ", node.Targets)
-	}
-	prefix := "from "
-	for _, expr := range node.TableExprs {
-		buf.astPrintf(node, "%s%v", prefix, expr)
-		prefix = ", "
-	}
-	buf.astPrintf(node, "%v%v%v%v", node.Partitions, node.Where, node.OrderBy, node.Limit)
-}
-
-// Format formats the node.
-func (node *Set) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "set %v%v", node.Comments, node.Exprs)
-}
-
-// Format formats the node.
-func (node *DropDatabase) Format(buf *TrackedBuffer) {
-	exists := ""
-	if node.IfExists {
-		exists = "if exists "
-	}
-	buf.astPrintf(node, "%s %vdatabase %s%v", DropStr, node.Comments, exists, node.DBName)
-}
-
-// Format formats the node.
-func (node *Flush) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "%s", FlushStr)
-	if node.IsLocal {
-		buf.literal(" local")
-	}
-	if len(node.FlushOptions) != 0 {
-		prefix := " "
-		for _, option := range node.FlushOptions {
-			buf.astPrintf(node, "%s%s", prefix, option)
-			prefix = ", "
-		}
-	} else {
-		buf.literal(" tables")
-		if len(node.TableNames) != 0 {
-			buf.astPrintf(node, " %v", node.TableNames)
-		}
-		if node.ForExport {
-			buf.literal(" for export")
-		}
-		if node.WithLock {
-			buf.literal(" with read lock")
-		}
-	}
-}
-
-// Format formats the node.
-func (node *AlterVschema) Format(buf *TrackedBuffer) {
-	switch node.Action {
-	case CreateVindexDDLAction:
-		buf.astPrintf(node, "alter vschema create vindex %v %v", node.Table, node.VindexSpec)
-	case DropVindexDDLAction:
-		buf.astPrintf(node, "alter vschema drop vindex %v", node.Table)
-	case AddVschemaTableDDLAction:
-		buf.astPrintf(node, "alter vschema add table %v", node.Table)
-	case DropVschemaTableDDLAction:
-		buf.astPrintf(node, "alter vschema drop table %v", node.Table)
-	case AddColVindexDDLAction:
-		buf.astPrintf(node, "alter vschema on %v add vindex %v (", node.Table, node.VindexSpec.Name)
-		for i, col := range node.VindexCols {
-			if i != 0 {
-				buf.astPrintf(node, ", %v", col)
-			} else {
-				buf.astPrintf(node, "%v", col)
-			}
-		}
-		buf.astPrintf(node, ")")
-		if node.VindexSpec.Type.String() != "" {
-			buf.astPrintf(node, " %v", node.VindexSpec)
-		}
-	case DropColVindexDDLAction:
-		buf.astPrintf(node, "alter vschema on %v drop vindex %v", node.Table, node.VindexSpec.Name)
-	case AddSequenceDDLAction:
-		buf.astPrintf(node, "alter vschema add sequence %v", node.Table)
-	case DropSequenceDDLAction:
-		buf.astPrintf(node, "alter vschema drop sequence %v", node.Table)
-	case AddAutoIncDDLAction:
-		buf.astPrintf(node, "alter vschema on %v add auto_increment %v", node.Table, node.AutoIncSpec)
-	case DropAutoIncDDLAction:
-		buf.astPrintf(node, "alter vschema on %v drop auto_increment %v", node.Table, node.AutoIncSpec)
-	default:
-		buf.astPrintf(node, "%s table %v", node.Action.ToString(), node.Table)
-	}
-}
-
-// Format formats the node.
-func (node *AlterMigration) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "alter vitess_migration")
-	if node.UUID != "" {
-		buf.astPrintf(node, " '%#s'", node.UUID)
-	}
-	var alterType string
-	switch node.Type {
-	case RetryMigrationType:
-		alterType = "retry"
-	case CleanupMigrationType:
-		alterType = "cleanup"
-	case CleanupAllMigrationType:
-		alterType = "cleanup all"
-	case LaunchMigrationType:
-		alterType = "launch"
-	case LaunchAllMigrationType:
-		alterType = "launch all"
-	case CompleteMigrationType:
-		alterType = "complete"
-	case CompleteAllMigrationType:
-		alterType = "complete all"
-	case PostponeCompleteMigrationType:
-		alterType = "postpone complete"
-	case PostponeCompleteAllMigrationType:
-		alterType = "postpone complete all"
-	case CancelMigrationType:
-		alterType = "cancel"
-	case CancelAllMigrationType:
-		alterType = "cancel all"
-	case ThrottleMigrationType:
-		alterType = "throttle"
-	case ThrottleAllMigrationType:
-		alterType = "throttle all"
-	case UnthrottleMigrationType:
-		alterType = "unthrottle"
-	case UnthrottleAllMigrationType:
-		alterType = "unthrottle all"
-	case ForceCutOverMigrationType:
-		alterType = "force_cutover"
-	case ForceCutOverAllMigrationType:
-		alterType = "force_cutover all"
-	case SetCutOverThresholdMigrationType:
-		alterType = "cutover_threshold"
-	}
-	buf.astPrintf(node, " %#s", alterType)
-	if node.Threshold != "" {
-		buf.astPrintf(node, " '%#s'", node.Threshold)
-	}
-	if node.Expire != "" {
-		buf.astPrintf(node, " expire '%#s'", node.Expire)
-	}
-	if node.Ratio != nil {
-		buf.astPrintf(node, " ratio %v", node.Ratio)
-	}
-	if node.Shards != "" {
-		buf.astPrintf(node, " vitess_shards '%#s'", node.Shards)
-	}
-}
-
-// Format formats the node.
-func (node *CreateProcedure) Format(buf *TrackedBuffer) {
+func (node *CreateFunction) Format(buf *TrackedBuffer) {
 	buf.astPrintf(node, "create %v", node.Comments)
+	if node.OrReplace {
+		buf.literal("or replace ")
+	}
 	if node.Definer != nil {
 		buf.astPrintf(node, "definer = %v ", node.Definer)
 	}
-	buf.literal("procedure ")
+	buf.literal("function ")
 	if node.IfNotExists {
 		buf.literal("if not exists ")
 	}
-	buf.astPrintf(node, "%v (", node.Name)
+	buf.astPrintf(node, "%v(", node.Name)
 	prefix := ""
 	for _, param := range node.Params {
 		buf.astPrintf(node, "%s%v", prefix, param)
 		prefix = ", "
 	}
-	buf.literal(") ")
-	buf.astPrintf(node, "%v", node.Body)
-}
-
-// Format formats the node.
-func (node *DropProcedure) Format(buf *TrackedBuffer) {
-	exists := ""
-	if node.IfExists {
-		exists = "if exists "
+	buf.literal(")")
+	if node.Returns != nil {
+		buf.astPrintf(node, " returns %v", node.Returns)
 	}
-	buf.astPrintf(node, "%s %vprocedure %s%v", DropStr, node.Comments, exists, node.Name)
+	for _, opt := range node.Options {
+		buf.astPrintf(node, " %v", opt)
+	}
+	if len(node.Definition) > 0 {
+		buf.literal(" as ")
+		for i, def := range node.Definition {
+			if i > 0 {
+				buf.literal(", ")
+			}
+			buf.literal(DollarQuote(def))
+		}
+	}
+	if node.Body != nil {
+		buf.astPrintf(node, " %v", node.Body)
+	}
 }
 
 // Format formats the node.
-func (pp *ProcParameter) Format(buf *TrackedBuffer) {
-	buf.astPrintf(pp, "%s %v %v", pp.Mode.ToString(), pp.Name, pp.Type)
+func (node *FuncParameter) Format(buf *TrackedBuffer) {
+	if mode := node.Mode.ToString(); mode != "" {
+		buf.astPrintf(node, "%s ", mode)
+	}
+	if !node.Name.IsEmpty() {
+		buf.astPrintf(node, "%v ", node.Name)
+	}
+	buf.astPrintf(node, "%v", node.Type)
+	if node.Default != nil {
+		buf.astPrintf(node, " default %v", node.Default)
+	}
+}
+
+// Format formats the node.
+func (node *FuncReturns) Format(buf *TrackedBuffer) {
+	if node.Table != nil {
+		buf.literal("table (")
+		prefix := ""
+		for _, col := range node.Table {
+			buf.astPrintf(node, "%s%v", prefix, col)
+			prefix = ", "
+		}
+		buf.literal(")")
+		return
+	}
+	if node.SetOf {
+		buf.literal("setof ")
+	}
+	buf.astPrintf(node, "%v", node.Type)
+}
+
+// Format formats the node.
+func (node *FuncOption) Format(buf *TrackedBuffer) {
+	buf.literal(node.Name)
+	switch {
+	case node.Name == "comment":
+		buf.WriteByte(' ')
+		sqltypes.MakeTrusted(sqltypes.VarChar, []byte(node.Value)).EncodeSQL(buf)
+	case node.Value != "":
+		buf.astPrintf(node, " %s", node.Value)
+	}
 }
 
 // Format formats the node.
@@ -405,7 +247,31 @@ func (s *SingleStatement) Format(buf *TrackedBuffer) {
 
 // Format formats the node.
 func (bes *BeginEndStatement) Format(buf *TrackedBuffer) {
+	if bes.Atomic {
+		buf.astPrintf(bes, "begin atomic%v end;", bes.Statements)
+		return
+	}
 	buf.astPrintf(bes, "begin%v end;", bes.Statements)
+}
+
+// Format formats the node.
+func (rs *ReturnStatement) Format(buf *TrackedBuffer) {
+	buf.astPrintf(rs, "return %v;", rs.Expr)
+}
+
+// Format formats the node.
+func (svs *SetVarStatement) Format(buf *TrackedBuffer) {
+	buf.astPrintf(svs, "set %v;", svs.Exprs)
+}
+
+// Format formats the node.
+func (ws *WhileStatement) Format(buf *TrackedBuffer) {
+	buf.astPrintf(ws, "while %v do%v end while;", ws.SearchCondition, ws.Statements)
+}
+
+// Format formats the node.
+func (rs *RepeatStatement) Format(buf *TrackedBuffer) {
+	buf.astPrintf(rs, "repeat%v until %v end repeat;", rs.Statements, rs.SearchCondition)
 }
 
 // Format formats the node.
@@ -509,381 +375,6 @@ func (hcnf *HandlerConditionNotFound) Format(buf *TrackedBuffer) {
 	buf.literal("not found")
 }
 
-// Format formats the node.
-func (node *RevertMigration) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "revert %vvitess_migration '%#s'", node.Comments, node.UUID)
-}
-
-// Format formats the node.
-func (node *ShowMigrationLogs) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "show vitess_migration '%#s' logs", node.UUID)
-}
-
-// Format formats the node.
-func (node *ShowThrottledApps) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "show vitess_throttled_apps")
-}
-
-// Format formats the node.
-func (node *ShowThrottlerStatus) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "show vitess_throttler status")
-}
-
-// Format formats the node.
-func (node *OptLike) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "like %v", node.LikeTable)
-}
-
-// Format formats the node.
-func (node *PartitionSpec) Format(buf *TrackedBuffer) {
-	switch node.Action {
-	case ReorganizeAction:
-		buf.astPrintf(node, "%s ", ReorganizeStr)
-		for i, n := range node.Names {
-			if i != 0 {
-				buf.literal(", ")
-			}
-			buf.astPrintf(node, "%v", n)
-		}
-		buf.literal(" into (")
-		for i, pd := range node.Definitions {
-			if i != 0 {
-				buf.literal(", ")
-			}
-			buf.astPrintf(node, "%v", pd)
-		}
-		buf.astPrintf(node, ")")
-	case AddAction:
-		buf.astPrintf(node, "%s (%v)", AddStr, node.Definitions[0])
-	case DropAction:
-		buf.astPrintf(node, "%s ", DropPartitionStr)
-		for i, n := range node.Names {
-			if i != 0 {
-				buf.literal(", ")
-			}
-			buf.astPrintf(node, "%v", n)
-		}
-	case DiscardAction:
-		buf.astPrintf(node, "%s ", DiscardStr)
-		if node.IsAll {
-			buf.literal("all")
-		} else {
-			prefix := ""
-			for _, n := range node.Names {
-				buf.astPrintf(node, "%s%v", prefix, n)
-				prefix = ", "
-			}
-		}
-		buf.literal(" tablespace")
-	case ImportAction:
-		buf.astPrintf(node, "%s ", ImportStr)
-		if node.IsAll {
-			buf.literal("all")
-		} else {
-			prefix := ""
-			for _, n := range node.Names {
-				buf.astPrintf(node, "%s%v", prefix, n)
-				prefix = ", "
-			}
-		}
-		buf.literal(" tablespace")
-	case TruncateAction:
-		buf.astPrintf(node, "%s ", TruncatePartitionStr)
-		if node.IsAll {
-			buf.literal("all")
-		} else {
-			prefix := ""
-			for _, n := range node.Names {
-				buf.astPrintf(node, "%s%v", prefix, n)
-				prefix = ", "
-			}
-		}
-	case CoalesceAction:
-		buf.astPrintf(node, "%s %v", CoalesceStr, node.Number)
-	case ExchangeAction:
-		buf.astPrintf(node, "%s %v with table %v", ExchangeStr, node.Names[0], node.TableName)
-		if node.WithoutValidation {
-			buf.literal(" without validation")
-		}
-	case AnalyzeAction:
-		buf.astPrintf(node, "%s ", AnalyzePartitionStr)
-		if node.IsAll {
-			buf.literal("all")
-		} else {
-			prefix := ""
-			for _, n := range node.Names {
-				buf.astPrintf(node, "%s%v", prefix, n)
-				prefix = ", "
-			}
-		}
-	case CheckAction:
-		buf.astPrintf(node, "%s ", CheckStr)
-		if node.IsAll {
-			buf.literal("all")
-		} else {
-			prefix := ""
-			for _, n := range node.Names {
-				buf.astPrintf(node, "%s%v", prefix, n)
-				prefix = ", "
-			}
-		}
-	case OptimizeAction:
-		buf.astPrintf(node, "%s ", OptimizeStr)
-		if node.IsAll {
-			buf.literal("all")
-		} else {
-			prefix := ""
-			for _, n := range node.Names {
-				buf.astPrintf(node, "%s%v", prefix, n)
-				prefix = ", "
-			}
-		}
-	case RebuildAction:
-		buf.astPrintf(node, "%s ", RebuildStr)
-		if node.IsAll {
-			buf.literal("all")
-		} else {
-			prefix := ""
-			for _, n := range node.Names {
-				buf.astPrintf(node, "%s%v", prefix, n)
-				prefix = ", "
-			}
-		}
-	case RepairAction:
-		buf.astPrintf(node, "%s ", RepairStr)
-		if node.IsAll {
-			buf.literal("all")
-		} else {
-			prefix := ""
-			for _, n := range node.Names {
-				buf.astPrintf(node, "%s%v", prefix, n)
-				prefix = ", "
-			}
-		}
-	case RemoveAction:
-		buf.literal(RemoveStr)
-	case UpgradeAction:
-		buf.literal(UpgradeStr)
-	default:
-		panic("unimplemented")
-	}
-}
-
-// Format formats the node
-func (node *PartitionDefinition) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "partition %v", node.Name)
-	buf.astPrintf(node, "%v", node.Options)
-}
-
-// Format formats the node
-func (node *PartitionDefinitionOptions) Format(buf *TrackedBuffer) {
-	if node.ValueRange != nil {
-		buf.astPrintf(node, " %v", node.ValueRange)
-	}
-	if node.Engine != nil {
-		buf.astPrintf(node, " %v", node.Engine)
-	}
-	if node.Comment != nil {
-		buf.astPrintf(node, " comment %v", node.Comment)
-	}
-	if node.DataDirectory != nil {
-		buf.astPrintf(node, " data directory %v", node.DataDirectory)
-	}
-	if node.IndexDirectory != nil {
-		buf.astPrintf(node, " index directory %v", node.IndexDirectory)
-	}
-	if node.MaxRows != nil {
-		buf.astPrintf(node, " max_rows %d", *node.MaxRows)
-	}
-	if node.MinRows != nil {
-		buf.astPrintf(node, " min_rows %d", *node.MinRows)
-	}
-	if node.TableSpace != "" {
-		buf.astPrintf(node, " tablespace %#s", node.TableSpace)
-	}
-	if node.SubPartitionDefinitions != nil {
-		buf.astPrintf(node, " (%v)", node.SubPartitionDefinitions)
-	}
-}
-
-// Format formats the node
-func (node SubPartitionDefinitions) Format(buf *TrackedBuffer) {
-	var prefix string
-	for _, n := range node {
-		buf.astPrintf(node, "%s%v", prefix, n)
-		prefix = ", "
-	}
-}
-
-// Format formats the node
-func (node *SubPartitionDefinition) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "subpartition %v", node.Name)
-	buf.astPrintf(node, "%v", node.Options)
-}
-
-// Format formats the node
-func (node *SubPartitionDefinitionOptions) Format(buf *TrackedBuffer) {
-	if node.Engine != nil {
-		buf.astPrintf(node, " %v", node.Engine)
-	}
-	if node.Comment != nil {
-		buf.astPrintf(node, " comment %v", node.Comment)
-	}
-	if node.DataDirectory != nil {
-		buf.astPrintf(node, " data directory %v", node.DataDirectory)
-	}
-	if node.IndexDirectory != nil {
-		buf.astPrintf(node, " index directory %v", node.IndexDirectory)
-	}
-	if node.MaxRows != nil {
-		buf.astPrintf(node, " max_rows %d", *node.MaxRows)
-	}
-	if node.MinRows != nil {
-		buf.astPrintf(node, " min_rows %d", *node.MinRows)
-	}
-	if node.TableSpace != "" {
-		buf.astPrintf(node, " tablespace %#s", node.TableSpace)
-	}
-}
-
-// Format formats the node
-func (node *PartitionValueRange) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "values %s", node.Type.ToString())
-	if node.Maxvalue {
-		buf.literal(" maxvalue")
-	} else {
-		buf.astPrintf(node, " %v", node.Range)
-	}
-}
-
-// Format formats the node
-func (node *PartitionEngine) Format(buf *TrackedBuffer) {
-	if node.Storage {
-		buf.astPrintf(node, "%s", "storage ")
-	}
-	buf.astPrintf(node, "%s", "engine ")
-	buf.astPrintf(node, "%#s", node.Name)
-}
-
-// Format formats the node.
-func (node *PartitionOption) Format(buf *TrackedBuffer) {
-	buf.literal("\npartition by")
-	if node.IsLinear {
-		buf.literal(" linear")
-	}
-
-	switch node.Type {
-	case HashType:
-		buf.astPrintf(node, " hash (%v)", node.Expr)
-	case KeyType:
-		buf.literal(" key")
-		if node.KeyAlgorithm != 0 {
-			buf.astPrintf(node, " algorithm = %d", node.KeyAlgorithm)
-		}
-		if len(node.ColList) == 0 {
-			buf.literal(" ()")
-		} else {
-			buf.astPrintf(node, " %v", node.ColList)
-		}
-	case RangeType, ListType:
-		buf.astPrintf(node, " %s", node.Type.ToString())
-		if node.Expr != nil {
-			buf.astPrintf(node, " (%v)", node.Expr)
-		} else {
-			buf.astPrintf(node, " columns %v", node.ColList)
-		}
-	}
-
-	if node.Partitions != -1 {
-		buf.astPrintf(node, " partitions %d", node.Partitions)
-	}
-	if node.SubPartition != nil {
-		buf.astPrintf(node, " %v", node.SubPartition)
-	}
-	if node.Definitions != nil {
-		buf.literal("\n(")
-		for i, pd := range node.Definitions {
-			if i != 0 {
-				buf.literal(",\n ")
-			}
-			buf.astPrintf(node, "%v", pd)
-		}
-		buf.WriteByte(')')
-	}
-}
-
-// Format formats the node.
-func (node *SubPartition) Format(buf *TrackedBuffer) {
-	buf.literal("subpartition by")
-	if node.IsLinear {
-		buf.literal(" linear")
-	}
-
-	switch node.Type {
-	case HashType:
-		buf.astPrintf(node, " hash (%v)", node.Expr)
-	case KeyType:
-		buf.literal(" key")
-		if node.KeyAlgorithm != 0 {
-			buf.astPrintf(node, " algorithm = %d", node.KeyAlgorithm)
-		}
-		if len(node.ColList) == 0 {
-			buf.literal(" ()")
-		} else {
-			buf.astPrintf(node, " %v", node.ColList)
-		}
-	}
-
-	if node.SubPartitions != -1 {
-		buf.astPrintf(node, " subpartitions %d", node.SubPartitions)
-	}
-}
-
-// Format formats the node.
-func (ts *TableSpec) Format(buf *TrackedBuffer) {
-	buf.astPrintf(ts, "(\n")
-	for i, col := range ts.Columns {
-		if i == 0 {
-			buf.astPrintf(ts, "\t%v", col)
-		} else {
-			buf.astPrintf(ts, ",\n\t%v", col)
-		}
-	}
-	for _, idx := range ts.Indexes {
-		buf.astPrintf(ts, ",\n\t%v", idx)
-	}
-	for _, c := range ts.Constraints {
-		buf.astPrintf(ts, ",\n\t%v", c)
-	}
-
-	buf.astPrintf(ts, "\n)")
-	for i, opt := range ts.Options {
-		if i != 0 {
-			buf.literal(",\n ")
-		}
-		buf.astPrintf(ts, " %s", opt.Name)
-		if opt.String != "" {
-			if opt.CaseSensitive {
-				buf.astPrintf(ts, " %#s", opt.String)
-			} else {
-				buf.astPrintf(ts, " %s", opt.String)
-			}
-		} else if opt.Value != nil {
-			buf.astPrintf(ts, " %v", opt.Value)
-		} else {
-			buf.astPrintf(ts, " (%v)", opt.Tables)
-		}
-	}
-	if ts.PartitionOption != nil {
-		buf.astPrintf(ts, "%v", ts.PartitionOption)
-	}
-}
-
-// Format formats the node.
-func (col *ColumnDefinition) Format(buf *TrackedBuffer) {
-	buf.astPrintf(col, "%v %v", col.Name, col.Type)
-}
-
 // Format returns a canonical string representation of the type and all relevant options
 func (ct *ColumnType) Format(buf *TrackedBuffer) {
 	buf.astPrintf(ct, "%#s", ct.Type)
@@ -922,13 +413,6 @@ func (ct *ColumnType) Format(buf *TrackedBuffer) {
 		if ct.Options.Collate != "" {
 			buf.astPrintf(ct, " %s %#s", keywordStrings[COLLATE], ct.Options.Collate)
 		}
-		if ct.Options.Null != nil && ct.Options.As == nil {
-			if *ct.Options.Null {
-				buf.astPrintf(ct, " %s", keywordStrings[NULL])
-			} else {
-				buf.astPrintf(ct, " %s %s", keywordStrings[NOT], keywordStrings[NULL])
-			}
-		}
 		if ct.Options.Default != nil {
 			buf.astPrintf(ct, " %s", keywordStrings[DEFAULT])
 			if ct.Options.DefaultLiteral {
@@ -937,166 +421,7 @@ func (ct *ColumnType) Format(buf *TrackedBuffer) {
 				buf.astPrintf(ct, " (%v)", ct.Options.Default)
 			}
 		}
-		if ct.Options.OnUpdate != nil {
-			buf.astPrintf(ct, " %s %s %v", keywordStrings[ON], keywordStrings[UPDATE], ct.Options.OnUpdate)
-		}
-		if ct.Options.As != nil {
-			buf.astPrintf(ct, " %s (%v)", keywordStrings[AS], ct.Options.As)
-
-			switch ct.Options.Storage {
-			case VirtualStorage:
-				buf.astPrintf(ct, " %s", keywordStrings[VIRTUAL])
-			case StoredStorage:
-				buf.astPrintf(ct, " %s", keywordStrings[STORED])
-			}
-			if ct.Options.Null != nil {
-				if *ct.Options.Null {
-					buf.astPrintf(ct, " %s", keywordStrings[NULL])
-				} else {
-					buf.astPrintf(ct, " %s %s", keywordStrings[NOT], keywordStrings[NULL])
-				}
-			}
-		}
-		if ct.Options.Autoincrement {
-			buf.astPrintf(ct, " %s", keywordStrings[AUTO_INCREMENT])
-		}
-		if ct.Options.Comment != nil {
-			buf.astPrintf(ct, " %s %v", keywordStrings[COMMENT_KEYWORD], ct.Options.Comment)
-		}
-		if ct.Options.Invisible != nil {
-			if *ct.Options.Invisible {
-				buf.astPrintf(ct, " %s", keywordStrings[INVISIBLE])
-			} else {
-				buf.astPrintf(ct, " %s", keywordStrings[VISIBLE])
-			}
-		}
-		if ct.Options.Format != UnspecifiedFormat {
-			buf.astPrintf(ct, " %s %s", keywordStrings[COLUMN_FORMAT], ct.Options.Format.ToString())
-		}
-		if ct.Options.EngineAttribute != nil {
-			buf.astPrintf(ct, " %s %v", keywordStrings[ENGINE_ATTRIBUTE], ct.Options.EngineAttribute)
-		}
-		if ct.Options.SecondaryEngineAttribute != nil {
-			buf.astPrintf(ct, " %s %v", keywordStrings[SECONDARY_ENGINE_ATTRIBUTE], ct.Options.SecondaryEngineAttribute)
-		}
-		if ct.Options.KeyOpt == ColKeyPrimary {
-			buf.astPrintf(ct, " %s %s", keywordStrings[PRIMARY], keywordStrings[KEY])
-		}
-		if ct.Options.KeyOpt == ColKeyUnique {
-			buf.astPrintf(ct, " %s", keywordStrings[UNIQUE])
-		}
-		if ct.Options.KeyOpt == ColKeyUniqueKey {
-			buf.astPrintf(ct, " %s %s", keywordStrings[UNIQUE], keywordStrings[KEY])
-		}
-		if ct.Options.KeyOpt == ColKeySpatialKey {
-			buf.astPrintf(ct, " %s %s", keywordStrings[SPATIAL], keywordStrings[KEY])
-		}
-		if ct.Options.KeyOpt == ColKeyFulltextKey {
-			buf.astPrintf(ct, " %s %s", keywordStrings[FULLTEXT], keywordStrings[KEY])
-		}
-		if ct.Options.KeyOpt == ColKey {
-			buf.astPrintf(ct, " %s", keywordStrings[KEY])
-		}
-		if ct.Options.Reference != nil {
-			buf.astPrintf(ct, " %v", ct.Options.Reference)
-		}
-		if ct.Options.SRID != nil {
-			buf.astPrintf(ct, " %s %v", keywordStrings[SRID], ct.Options.SRID)
-		}
 	}
-}
-
-// Format formats the node.
-func (idx *IndexDefinition) Format(buf *TrackedBuffer) {
-	buf.astPrintf(idx, "%v (", idx.Info)
-	for i, col := range idx.Columns {
-		if i != 0 {
-			buf.astPrintf(idx, ", ")
-		}
-		if col.Expression != nil {
-			buf.astPrintf(idx, "(%v)", col.Expression)
-		} else {
-			buf.astPrintf(idx, "%v", col.Column)
-			if col.Length != nil {
-				buf.astPrintf(idx, "(%d)", *col.Length)
-			}
-		}
-		if col.Direction == DescOrder {
-			buf.astPrintf(idx, " desc")
-		}
-	}
-	buf.astPrintf(idx, ")")
-
-	for _, opt := range idx.Options {
-		if opt.Name != "" {
-			buf.astPrintf(idx, " %s", opt.Name)
-		}
-		if opt.String != "" {
-			buf.astPrintf(idx, " %#s", opt.String)
-		} else if opt.Value != nil {
-			buf.astPrintf(idx, " %v", opt.Value)
-		}
-	}
-}
-
-// Format formats the node.
-func (ii *IndexInfo) Format(buf *TrackedBuffer) {
-	if ii.ConstraintName.NotEmpty() {
-		buf.astPrintf(ii, "constraint %v ", ii.ConstraintName)
-	}
-	switch ii.Type {
-	case IndexTypePrimary:
-		buf.astPrintf(ii, "%s %s", keywordStrings[PRIMARY], keywordStrings[KEY])
-		return
-	case IndexTypeDefault:
-		buf.astPrintf(ii, "%s", keywordStrings[KEY])
-	case IndexTypeUnique:
-		buf.astPrintf(ii, "%s %s", keywordStrings[UNIQUE], keywordStrings[KEY])
-	case IndexTypeSpatial:
-		buf.astPrintf(ii, "%s %s", keywordStrings[SPATIAL], keywordStrings[KEY])
-	case IndexTypeFullText:
-		buf.astPrintf(ii, "%s %s", keywordStrings[FULLTEXT], keywordStrings[KEY])
-	}
-	if ii.Name.NotEmpty() {
-		buf.astPrintf(ii, " %v", ii.Name)
-	}
-}
-
-// Format formats the node.
-func (node *AutoIncSpec) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "%v ", node.Column)
-	buf.astPrintf(node, "using %v", node.Sequence)
-}
-
-// Format formats the node. The "CREATE VINDEX" preamble was formatted in
-// the containing DDL node Format, so this just prints the type, any
-// parameters, and optionally the owner
-func (node *VindexSpec) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "using %v", node.Type)
-
-	numParams := len(node.Params)
-	if numParams != 0 {
-		buf.astPrintf(node, " with ")
-		for i, p := range node.Params {
-			if i != 0 {
-				buf.astPrintf(node, ", ")
-			}
-			buf.astPrintf(node, "%v", p)
-		}
-	}
-}
-
-// Format formats the node.
-func (node VindexParam) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "%#s=%#s", node.Key.String(), node.Val)
-}
-
-// Format formats the node.
-func (c *ConstraintDefinition) Format(buf *TrackedBuffer) {
-	if c.Name.NotEmpty() {
-		buf.astPrintf(c, "constraint %v ", c.Name)
-	}
-	c.Details.Format(buf)
 }
 
 // Format formats the node.
@@ -1125,173 +450,6 @@ func (a MatchAction) Format(buf *TrackedBuffer) {
 	case Partial:
 		buf.literal("partial")
 	}
-}
-
-// Format formats the node.
-func (f *ForeignKeyDefinition) Format(buf *TrackedBuffer) {
-	buf.astPrintf(f, "foreign key %v%v %v", f.IndexName, f.Source, f.ReferenceDefinition)
-}
-
-// Format formats the node.
-func (ref *ReferenceDefinition) Format(buf *TrackedBuffer) {
-	buf.astPrintf(ref, "references %v %v", ref.ReferencedTable, ref.ReferencedColumns)
-	if ref.Match != DefaultMatch {
-		buf.astPrintf(ref, " match %v", ref.Match)
-	}
-	if ref.OnDelete != DefaultAction {
-		buf.astPrintf(ref, " on delete %v", ref.OnDelete)
-	}
-	if ref.OnUpdate != DefaultAction {
-		buf.astPrintf(ref, " on update %v", ref.OnUpdate)
-	}
-}
-
-// Format formats the node.
-func (c *CheckConstraintDefinition) Format(buf *TrackedBuffer) {
-	buf.astPrintf(c, "check (%v)", c.Expr)
-	if !c.Enforced {
-		buf.astPrintf(c, " not enforced")
-	}
-}
-
-// Format formats the node.
-func (node *Show) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "%v", node.Internal)
-}
-
-// Format formats the node.
-func (node *ShowFilter) Format(buf *TrackedBuffer) {
-	if node == nil {
-		return
-	}
-	if node.Like != "" {
-		buf.astPrintf(node, " like ")
-		sqltypes.BufEncodeStringSQL(buf.Builder, node.Like)
-	} else {
-		buf.astPrintf(node, " where %v", node.Filter)
-	}
-}
-
-// Format formats the node.
-func (node *Use) Format(buf *TrackedBuffer) {
-	if node.DBName.v != "" {
-		buf.astPrintf(node, "use %v", node.DBName)
-	} else {
-		buf.astPrintf(node, "use")
-	}
-}
-
-// Format formats the node.
-func (node *Commit) Format(buf *TrackedBuffer) {
-	buf.literal("commit")
-}
-
-// Format formats the node.
-func (node *Begin) Format(buf *TrackedBuffer) {
-	if node.TxAccessModes == nil {
-		buf.literal("begin")
-		return
-	}
-	buf.literal("start transaction")
-	for idx, accessMode := range node.TxAccessModes {
-		if idx == 0 {
-			buf.astPrintf(node, " %s", accessMode.ToString())
-			continue
-		}
-		buf.astPrintf(node, ", %s", accessMode.ToString())
-	}
-
-}
-
-// Format formats the node.
-func (node *Rollback) Format(buf *TrackedBuffer) {
-	buf.literal("rollback")
-}
-
-// Format formats the node.
-func (node *SRollback) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "rollback to %v", node.Name)
-}
-
-// Format formats the node.
-func (node *Savepoint) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "savepoint %v", node.Name)
-}
-
-// Format formats the node.
-func (node *Release) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "release savepoint %v", node.Name)
-}
-
-// Format formats the node.
-func (node *ExplainStmt) Format(buf *TrackedBuffer) {
-	format := ""
-	switch node.Type {
-	case EmptyType:
-	case AnalyzeType:
-		format = AnalyzeStr + " "
-	default:
-		format = "format = " + node.Type.ToString() + " "
-	}
-	buf.astPrintf(node, "explain %v%s%v", node.Comments, format, node.Statement)
-}
-
-// Format formats the node.
-func (node *VExplainStmt) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "vexplain %v%s %v", node.Comments, node.Type.ToString(), node.Statement)
-}
-
-// Format formats the node.
-func (node *ExplainTab) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "explain %v", node.Table)
-	if node.Wild != "" {
-		buf.astPrintf(node, " %s", node.Wild)
-	}
-}
-
-// Format formats the node.
-func (node *PrepareStmt) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "prepare %v%v from ", node.Comments, node.Name)
-	if node.Statement != nil {
-		buf.astPrintf(node, "%v", node.Statement)
-	}
-}
-
-// Format formats the node.
-func (node *ExecuteStmt) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "execute %v%v", node.Comments, node.Name)
-	if len(node.Arguments) > 0 {
-		buf.literal(" using ")
-	}
-	var prefix string
-	for _, n := range node.Arguments {
-		buf.astPrintf(node, "%s%v", prefix, n)
-		prefix = ", "
-	}
-}
-
-// Format formats the node.
-func (node *DeallocateStmt) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "deallocate %vprepare %v", node.Comments, node.Name)
-}
-
-// Format formats the node.
-func (node *CallProc) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "call %v(%n)", node.Name, node.Params)
-}
-
-// Format formats the node.
-func (node *Analyze) Format(buf *TrackedBuffer) {
-	buf.literal("analyze ")
-	if node.IsLocal {
-		buf.literal("local ")
-	}
-	buf.astPrintf(node, "table %v", node.Table)
-}
-
-// Format formats the node.
-func (node *OtherAdmin) Format(buf *TrackedBuffer) {
-	buf.literal("otheradmin")
 }
 
 // Format formats the node.
@@ -1327,11 +485,6 @@ func (node *AliasedExpr) Format(buf *TrackedBuffer) {
 	if node.As.NotEmpty() {
 		buf.astPrintf(node, " as %v", node.As)
 	}
-}
-
-// Format formats the node.
-func (node *Nextval) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "next %v values", node.Expr)
 }
 
 // Format formats the node.
@@ -1386,15 +539,6 @@ func (node *AliasedTableExpr) Format(buf *TrackedBuffer) {
 }
 
 // Format formats the node.
-func (node TableNames) Format(buf *TrackedBuffer) {
-	var prefix string
-	for _, n := range node {
-		buf.astPrintf(node, "%s%v", prefix, n)
-		prefix = ", "
-	}
-}
-
-// Format formats the node.
 func (node TableName) Format(buf *TrackedBuffer) {
 	if node.IsEmpty() {
 		return
@@ -1426,6 +570,9 @@ func (node *JoinCondition) Format(buf *TrackedBuffer) {
 // Format formats the node.
 func (node *JoinTableExpr) Format(buf *TrackedBuffer) {
 	buf.astPrintf(node, "%v %s %v%v", node.LeftExpr, node.Join.ToString(), node.RightExpr, node.Condition)
+	if node.Into != "" {
+		buf.astPrintf(node, " into %s", node.Into)
+	}
 }
 
 // Format formats the node.
@@ -2246,20 +1393,6 @@ func (node Values) Format(buf *TrackedBuffer) {
 }
 
 // Format formats the node.
-func (node UpdateExprs) Format(buf *TrackedBuffer) {
-	var prefix string
-	for _, n := range node {
-		buf.astPrintf(node, "%s%v", prefix, n)
-		prefix = ", "
-	}
-}
-
-// Format formats the node.
-func (node *UpdateExpr) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "%v = %v", node.Name, node.Expr)
-}
-
-// Format formats the node.
 func (node SetExprs) Format(buf *TrackedBuffer) {
 	var prefix string
 	for _, n := range node {
@@ -2280,26 +1413,6 @@ func (node *SetExpr) Format(buf *TrackedBuffer) {
 }
 
 // Format formats the node.
-func (node OnDup) Format(buf *TrackedBuffer) {
-	if node == nil {
-		return
-	}
-	buf.astPrintf(node, " on duplicate key update %v", UpdateExprs(node))
-}
-
-func (node *RowAlias) Format(buf *TrackedBuffer) {
-	if node == nil {
-		return
-	}
-
-	buf.astPrintf(node, " as %v", node.TableName)
-
-	if node.Columns != nil {
-		buf.astPrintf(node, " %v", node.Columns)
-	}
-}
-
-// Format formats the node.
 func (node IdentifierCI) Format(buf *TrackedBuffer) {
 	if node.IsEmpty() {
 		return
@@ -2310,48 +1423,6 @@ func (node IdentifierCI) Format(buf *TrackedBuffer) {
 // Format formats the node.
 func (node IdentifierCS) Format(buf *TrackedBuffer) {
 	formatID(buf, node.v, NoAt)
-}
-
-// Format formats the node.
-func (node *Load) Format(buf *TrackedBuffer) {
-	buf.literal("AST node missing for Load type")
-}
-
-// Format formats the node.
-func (node *ShowBasic) Format(buf *TrackedBuffer) {
-	buf.literal("show")
-	if node.Full {
-		buf.literal(" full")
-	}
-	buf.astPrintf(node, "%s", node.Command.ToString())
-	if !node.Tbl.IsEmpty() {
-		buf.astPrintf(node, " from %v", node.Tbl)
-	}
-	if node.DbName.NotEmpty() {
-		buf.astPrintf(node, " from %v", node.DbName)
-	}
-	buf.astPrintf(node, "%v", node.Filter)
-}
-
-func (node *ShowTransactionStatus) Format(buf *TrackedBuffer) {
-	if node.TransactionID == "" {
-		buf.astPrintf(node, "show unresolved transactions")
-		if node.Keyspace != "" {
-			buf.astPrintf(node, " for %#s", node.Keyspace)
-		}
-		return
-	}
-	buf.astPrintf(node, "show transaction status for '%#s'", node.TransactionID)
-}
-
-// Format formats the node.
-func (node *ShowCreate) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "show%s %v", node.Command.ToString(), node.Op)
-}
-
-// Format formats the node.
-func (node *ShowOther) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "show %s", node.Command)
 }
 
 // Format formats the node.
@@ -2375,390 +1446,10 @@ func (node *SelectInto) Format(buf *TrackedBuffer) {
 	buf.astPrintf(node, "%#s%#s%#s%#s", node.FormatOption, node.ExportOption, node.Manifest, node.Overwrite)
 }
 
-// Format formats the node.
-func (node *CreateDatabase) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "create %vdatabase ", node.Comments)
-	if node.IfNotExists {
-		buf.literal("if not exists ")
-	}
-	buf.astPrintf(node, "%v", node.DBName)
-	if node.CreateOptions != nil {
-		for _, createOption := range node.CreateOptions {
-			if createOption.IsDefault {
-				buf.literal(" default")
-			}
-			buf.literal(createOption.Type.ToString())
-			buf.WriteByte(' ')
-			buf.literal(createOption.Value)
-		}
-	}
-}
-
-// Format formats the node.
-func (node *AlterDatabase) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "alter %vdatabase", node.Comments)
-	if node.DBName.NotEmpty() {
-		buf.astPrintf(node, " %v", node.DBName)
-	}
-	if node.UpdateDataDirectory {
-		buf.literal(" upgrade data directory name")
-	}
-	if node.AlterOptions != nil {
-		for _, createOption := range node.AlterOptions {
-			if createOption.IsDefault {
-				buf.literal(" default")
-			}
-			buf.literal(createOption.Type.ToString())
-			buf.WriteByte(' ')
-			buf.literal(createOption.Value)
-		}
-	}
-}
-
-// Format formats the node.
-func (node *CreateTable) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "create %v", node.Comments)
-	if node.Temp {
-		buf.literal("temporary ")
-	}
-	buf.literal("table ")
-
-	if node.IfNotExists {
-		buf.literal("if not exists ")
-	}
-	buf.astPrintf(node, "%v", node.Table)
-
-	if node.OptLike != nil {
-		buf.astPrintf(node, " %v", node.OptLike)
-	}
-	if node.TableSpec != nil {
-		buf.astPrintf(node, " %v", node.TableSpec)
-	}
-}
-
-// Format formats the node.
-func (node *CreateView) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "create %v", node.Comments)
-	if node.IsReplace {
-		buf.literal("or replace ")
-	}
-	if node.Algorithm != "" {
-		buf.astPrintf(node, "algorithm = %#s ", node.Algorithm)
-	}
-	if node.Definer != nil {
-		buf.astPrintf(node, "definer = %v ", node.Definer)
-	}
-	if node.Security != "" {
-		buf.astPrintf(node, "sql security %s ", node.Security)
-	}
-	buf.astPrintf(node, "view %v", node.ViewName)
-	buf.astPrintf(node, "%v as %v", node.Columns, node.Select)
-	if node.CheckOption != "" {
-		buf.astPrintf(node, " with %s check option", node.CheckOption)
-	}
-}
-
-// Format formats the LockTables node.
-func (node *LockTables) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "lock tables %v %s", node.Tables[0].Table, node.Tables[0].Lock.ToString())
-	for i := 1; i < len(node.Tables); i++ {
-		buf.astPrintf(node, ", %v %s", node.Tables[i].Table, node.Tables[i].Lock.ToString())
-	}
-}
-
-// Format formats the UnlockTables node.
-func (node *UnlockTables) Format(buf *TrackedBuffer) {
-	buf.literal("unlock tables")
-}
-
-// Format formats the node.
-func (node *AlterView) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "alter %v", node.Comments)
-	if node.Algorithm != "" {
-		buf.astPrintf(node, "algorithm = %s ", node.Algorithm)
-	}
-	if node.Definer != nil {
-		buf.astPrintf(node, "definer = %v ", node.Definer)
-	}
-	if node.Security != "" {
-		buf.astPrintf(node, "sql security %s ", node.Security)
-	}
-	buf.astPrintf(node, "view %v", node.ViewName)
-	buf.astPrintf(node, "%v as %v", node.Columns, node.Select)
-	if node.CheckOption != "" {
-		buf.astPrintf(node, " with %s check option", node.CheckOption)
-	}
-}
-
 func (definer *Definer) Format(buf *TrackedBuffer) {
 	buf.astPrintf(definer, "%#s", definer.Name)
 	if definer.Address != "" {
 		buf.astPrintf(definer, "@%#s", definer.Address)
-	}
-}
-
-// Format formats the node.
-func (node *DropTable) Format(buf *TrackedBuffer) {
-	temp := ""
-	if node.Temp {
-		temp = "temporary "
-	}
-	exists := ""
-	if node.IfExists {
-		exists = " if exists"
-	}
-	buf.astPrintf(node, "drop %v%stable%s %v", node.Comments, temp, exists, node.FromTables)
-}
-
-// Format formats the node.
-func (node *DropView) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "drop %v", node.Comments)
-	exists := ""
-	if node.IfExists {
-		exists = " if exists"
-	}
-	buf.astPrintf(node, "view%s %v", exists, node.FromTables)
-}
-
-// Format formats the AlterTable node.
-func (node *AlterTable) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "alter %vtable %v", node.Comments, node.Table)
-	prefix := ""
-	for i, option := range node.AlterOptions {
-		if i != 0 {
-			buf.WriteByte(',')
-		}
-		buf.astPrintf(node, " %v", option)
-		if node.PartitionSpec != nil && node.PartitionSpec.Action != RemoveAction {
-			prefix = ","
-		}
-	}
-	if node.PartitionSpec != nil {
-		buf.astPrintf(node, "%s %v", prefix, node.PartitionSpec)
-	}
-	if node.PartitionOption != nil {
-		buf.astPrintf(node, "%s %v", prefix, node.PartitionOption)
-	}
-}
-
-// Format formats the node.
-func (node *AddConstraintDefinition) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "add %v", node.ConstraintDefinition)
-}
-
-func (node *AlterCheck) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "alter check %v", node.Name)
-	if node.Enforced {
-		buf.astPrintf(node, " %s", keywordStrings[ENFORCED])
-	} else {
-		buf.astPrintf(node, " %s %s", keywordStrings[NOT], keywordStrings[ENFORCED])
-	}
-}
-
-// Format formats the node.
-func (node *AddIndexDefinition) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "add %v", node.IndexDefinition)
-}
-
-// Format formats the node.
-func (node *AddColumns) Format(buf *TrackedBuffer) {
-
-	if len(node.Columns) == 1 {
-		buf.astPrintf(node, "add column %v", node.Columns[0])
-		if node.First {
-			buf.astPrintf(node, " first")
-		}
-		if node.After != nil {
-			buf.astPrintf(node, " after %v", node.After)
-		}
-	} else {
-		for i, col := range node.Columns {
-			if i == 0 {
-				buf.astPrintf(node, "add column (%v", col)
-			} else {
-				buf.astPrintf(node, ", %v", col)
-			}
-		}
-		buf.WriteByte(')')
-	}
-}
-
-// Format formats the node.
-func (node AlgorithmValue) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "algorithm = %#s", string(node))
-}
-
-// Format formats the node
-func (node *AlterColumn) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "alter column %v", node.Column)
-	if node.DropDefault {
-		buf.astPrintf(node, " drop default")
-	} else if node.DefaultVal != nil {
-		if node.DefaultLiteral {
-			buf.astPrintf(node, " set default %v", node.DefaultVal)
-		} else {
-			buf.astPrintf(node, " set default (%v)", node.DefaultVal)
-		}
-	}
-	if node.Invisible != nil {
-		if *node.Invisible {
-			buf.astPrintf(node, " set invisible")
-		} else {
-			buf.astPrintf(node, " set visible")
-		}
-	}
-}
-
-// Format formats the node
-func (node *AlterIndex) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "alter index %v", node.Name)
-	if node.Invisible {
-		buf.astPrintf(node, " invisible")
-	} else {
-		buf.astPrintf(node, " visible")
-	}
-}
-
-// Format formats the node
-func (node *ChangeColumn) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "change column %v %v", node.OldColumn, node.NewColDefinition)
-	if node.First {
-		buf.astPrintf(node, " first")
-	}
-	if node.After != nil {
-		buf.astPrintf(node, " after %v", node.After)
-	}
-}
-
-// Format formats the node
-func (node *ModifyColumn) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "modify column %v", node.NewColDefinition)
-	if node.First {
-		buf.astPrintf(node, " first")
-	}
-	if node.After != nil {
-		buf.astPrintf(node, " after %v", node.After)
-	}
-}
-
-// Format formats the node
-func (node *RenameColumn) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "rename column %v to %v", node.OldName, node.NewName)
-}
-
-// Format formats the node
-func (node *AlterCharset) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "convert to character set %#s", node.CharacterSet)
-	if node.Collate != "" {
-		buf.astPrintf(node, " collate %#s", node.Collate)
-	}
-}
-
-// Format formats the node
-func (node *KeyState) Format(buf *TrackedBuffer) {
-	if node.Enable {
-		buf.literal("enable keys")
-	} else {
-		buf.literal("disable keys")
-	}
-
-}
-
-// Format formats the node
-func (node *TablespaceOperation) Format(buf *TrackedBuffer) {
-	if node.Import {
-		buf.literal("import tablespace")
-	} else {
-		buf.literal("discard tablespace")
-	}
-}
-
-// Format formats the node
-func (node *DropColumn) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "drop column %v", node.Name)
-}
-
-// Format formats the node
-func (node *DropKey) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "drop %s", node.Type.ToString())
-	if node.Name.NotEmpty() {
-		buf.astPrintf(node, " %v", node.Name)
-	}
-}
-
-// Format formats the node
-func (node *Force) Format(buf *TrackedBuffer) {
-	buf.literal("force")
-}
-
-// Format formats the node
-func (node *LockOption) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "lock %s", node.Type.ToString())
-}
-
-// Format formats the node
-func (node *OrderByOption) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "order by ")
-	prefix := ""
-	for _, n := range node.Cols {
-		buf.astPrintf(node, "%s%v", prefix, n)
-		prefix = ", "
-	}
-}
-
-// Format formats the node
-func (node *RenameTableName) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "rename %v", node.Table)
-}
-
-// Format formats the node
-func (node *RenameIndex) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "rename index %v to %v", node.OldName, node.NewName)
-}
-
-// Format formats the node
-func (node *Validation) Format(buf *TrackedBuffer) {
-	if node.With {
-		buf.literal("with validation")
-	} else {
-		buf.literal("without validation")
-	}
-}
-
-// Format formats the node
-func (node TableOptions) Format(buf *TrackedBuffer) {
-	for i, option := range node {
-		if i != 0 {
-			buf.WriteByte(' ')
-		}
-		buf.astPrintf(node, "%s", option.Name)
-		switch {
-		case option.String != "":
-			if option.CaseSensitive {
-				buf.astPrintf(node, " %#s", option.String)
-			} else {
-				buf.astPrintf(node, " %s", option.String)
-			}
-		case option.Value != nil:
-			buf.astPrintf(node, " %v", option.Value)
-		default:
-			buf.astPrintf(node, " (%v)", option.Tables)
-		}
-	}
-}
-
-// Format formats the node
-func (node *TruncateTable) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "truncate table %v", node.Table)
-}
-
-// Format formats the node.
-func (node *RenameTable) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "rename table")
-	prefix := " "
-	for _, pair := range node.TablePairs {
-		buf.astPrintf(node, "%s%v to %v", prefix, pair.FromTable, pair.ToTable)
-		prefix = ", "
 	}
 }
 
@@ -3206,16 +1897,6 @@ func (node *PolygonExpr) Format(buf *TrackedBuffer) {
 	buf.astPrintf(node, "polygon(%n)", node.LinestringParams)
 }
 
-// Format formats the node.
-func (node *PurgeBinaryLogs) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "purge binary logs")
-	if node.To != "" {
-		buf.astPrintf(node, " to '%#s'", node.To)
-	} else {
-		buf.astPrintf(node, " before '%#s'", node.Before)
-	}
-}
-
 func (node *MultiPolygonExpr) Format(buf *TrackedBuffer) {
 	buf.astPrintf(node, "multipolygon(%n)", node.PolygonParams)
 }
@@ -3345,9 +2026,4 @@ func (node *GeomFromGeoJSONExpr) Format(buf *TrackedBuffer) {
 		buf.astPrintf(node, ", %v", node.Srid)
 	}
 	buf.WriteByte(')')
-}
-
-// Format formats the kill statement
-func (node *Kill) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "kill %s %d", node.Type.ToString(), node.ProcesslistID)
 }

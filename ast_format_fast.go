@@ -131,15 +131,7 @@ func (node *Union) FormatFast(buf *TrackedBuffer) {
 	buf.WriteString(node.Lock.ToString())
 }
 
-// FormatFast formats the node.
-func (node *VStream) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("vstream ")
-	node.Comments.FormatFast(buf)
-	node.SelectExpr.FormatFast(buf)
-	buf.WriteString(" from ")
-	node.Table.FormatFast(buf)
-
-}
+// Format formats the node.
 
 // FormatFast formats the node.
 func (node *ValuesStatement) FormatFast(buf *TrackedBuffer) {
@@ -165,85 +157,9 @@ func (node *ValuesStatement) FormatFast(buf *TrackedBuffer) {
 
 }
 
-// FormatFast formats the node.
-func (node *Stream) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("stream ")
-	node.Comments.FormatFast(buf)
-	node.SelectExpr.FormatFast(buf)
-	buf.WriteString(" from ")
-	node.Table.FormatFast(buf)
+// Format formats the node.
 
-}
-
-// FormatFast formats the node.
-func (node *Insert) FormatFast(buf *TrackedBuffer) {
-	switch node.Action {
-	case InsertAct:
-		buf.WriteString(InsertStr)
-		buf.WriteByte(' ')
-
-		node.Comments.FormatFast(buf)
-		buf.WriteString(node.Ignore.ToString())
-		buf.WriteString("into ")
-
-		node.Table.Expr.FormatFast(buf)
-
-		node.Partitions.FormatFast(buf)
-
-		node.Columns.FormatFast(buf)
-		buf.WriteByte(' ')
-
-		node.Rows.FormatFast(buf)
-
-		node.RowAlias.FormatFast(buf)
-
-		node.OnDup.FormatFast(buf)
-
-	case ReplaceAct:
-		buf.WriteString(ReplaceStr)
-		buf.WriteByte(' ')
-
-		node.Comments.FormatFast(buf)
-		buf.WriteString(node.Ignore.ToString())
-		buf.WriteString("into ")
-
-		node.Table.Expr.FormatFast(buf)
-
-		node.Partitions.FormatFast(buf)
-
-		node.Columns.FormatFast(buf)
-		buf.WriteByte(' ')
-
-		node.Rows.FormatFast(buf)
-
-		node.RowAlias.FormatFast(buf)
-
-		node.OnDup.FormatFast(buf)
-
-	default:
-		buf.WriteString("Unkown Insert Action")
-		buf.WriteByte(' ')
-
-		node.Comments.FormatFast(buf)
-		buf.WriteString(node.Ignore.ToString())
-		buf.WriteString("into ")
-
-		node.Table.Expr.FormatFast(buf)
-
-		node.Partitions.FormatFast(buf)
-
-		node.Columns.FormatFast(buf)
-		buf.WriteByte(' ')
-
-		node.Rows.FormatFast(buf)
-
-		node.RowAlias.FormatFast(buf)
-
-		node.OnDup.FormatFast(buf)
-
-	}
-
-}
+// Format formats the node.
 
 // FormatFast formats the node.
 func (node *With) FormatFast(buf *TrackedBuffer) {
@@ -272,282 +188,115 @@ func (node *CommonTableExpr) FormatFast(buf *TrackedBuffer) {
 	buf.WriteString(") ")
 }
 
-// FormatFast formats the node.
-func (node *Update) FormatFast(buf *TrackedBuffer) {
-	if node.With != nil {
-		node.With.FormatFast(buf)
-	}
-	buf.WriteString("update ")
-	node.Comments.FormatFast(buf)
-	buf.WriteString(node.Ignore.ToString())
-	prefix := ""
-	for _, expr := range node.TableExprs {
-		buf.WriteString(prefix)
-		expr.FormatFast(buf)
-		prefix = ", "
-	}
-	buf.WriteString(" set ")
-	node.Exprs.FormatFast(buf)
-	node.Where.FormatFast(buf)
-	node.OrderBy.FormatFast(buf)
-	node.Limit.FormatFast(buf)
-}
+// Format formats the node.
+
+// Format formats the node.
+
+// Format formats the node.
+
+// Format formats the node.
+
+// Format formats the node.
+
+// Format formats the node.
+
+// Format formats the node.
 
 // FormatFast formats the node.
-func (node *Delete) FormatFast(buf *TrackedBuffer) {
-	if node.With != nil {
-		node.With.FormatFast(buf)
-	}
-	buf.WriteString("delete ")
-	node.Comments.FormatFast(buf)
-	if node.Ignore {
-		buf.WriteString("ignore ")
-	}
-	if node.Targets != nil && !node.IsSingleAliasExpr() {
-		node.Targets.FormatFast(buf)
-		buf.WriteByte(' ')
-	}
-	prefix := "from "
-	for _, expr := range node.TableExprs {
-		buf.WriteString(prefix)
-		expr.FormatFast(buf)
-		prefix = ", "
-	}
-	node.Partitions.FormatFast(buf)
-	node.Where.FormatFast(buf)
-	node.OrderBy.FormatFast(buf)
-	node.Limit.FormatFast(buf)
-}
-
-// FormatFast formats the node.
-func (node *Set) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("set ")
-	node.Comments.FormatFast(buf)
-	node.Exprs.FormatFast(buf)
-}
-
-// FormatFast formats the node.
-func (node *DropDatabase) FormatFast(buf *TrackedBuffer) {
-	exists := ""
-	if node.IfExists {
-		exists = "if exists "
-	}
-	buf.WriteString(DropStr)
-	buf.WriteByte(' ')
-	node.Comments.FormatFast(buf)
-	buf.WriteString("database ")
-	buf.WriteString(exists)
-	node.DBName.FormatFast(buf)
-}
-
-// FormatFast formats the node.
-func (node *Flush) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString(FlushStr)
-	if node.IsLocal {
-		buf.WriteString(" local")
-	}
-	if len(node.FlushOptions) != 0 {
-		prefix := " "
-		for _, option := range node.FlushOptions {
-			buf.WriteString(prefix)
-			buf.WriteString(option)
-			prefix = ", "
-		}
-	} else {
-		buf.WriteString(" tables")
-		if len(node.TableNames) != 0 {
-			buf.WriteByte(' ')
-			node.TableNames.FormatFast(buf)
-		}
-		if node.ForExport {
-			buf.WriteString(" for export")
-		}
-		if node.WithLock {
-			buf.WriteString(" with read lock")
-		}
-	}
-}
-
-// FormatFast formats the node.
-func (node *AlterVschema) FormatFast(buf *TrackedBuffer) {
-	switch node.Action {
-	case CreateVindexDDLAction:
-		buf.WriteString("alter vschema create vindex ")
-		node.Table.FormatFast(buf)
-		buf.WriteByte(' ')
-		node.VindexSpec.FormatFast(buf)
-	case DropVindexDDLAction:
-		buf.WriteString("alter vschema drop vindex ")
-		node.Table.FormatFast(buf)
-	case AddVschemaTableDDLAction:
-		buf.WriteString("alter vschema add table ")
-		node.Table.FormatFast(buf)
-	case DropVschemaTableDDLAction:
-		buf.WriteString("alter vschema drop table ")
-		node.Table.FormatFast(buf)
-	case AddColVindexDDLAction:
-		buf.WriteString("alter vschema on ")
-		node.Table.FormatFast(buf)
-		buf.WriteString(" add vindex ")
-		node.VindexSpec.Name.FormatFast(buf)
-		buf.WriteString(" (")
-		for i, col := range node.VindexCols {
-			if i != 0 {
-				buf.WriteString(", ")
-				col.FormatFast(buf)
-			} else {
-				col.FormatFast(buf)
-			}
-		}
-		buf.WriteByte(')')
-		if node.VindexSpec.Type.String() != "" {
-			buf.WriteByte(' ')
-			node.VindexSpec.FormatFast(buf)
-		}
-	case DropColVindexDDLAction:
-		buf.WriteString("alter vschema on ")
-		node.Table.FormatFast(buf)
-		buf.WriteString(" drop vindex ")
-		node.VindexSpec.Name.FormatFast(buf)
-	case AddSequenceDDLAction:
-		buf.WriteString("alter vschema add sequence ")
-		node.Table.FormatFast(buf)
-	case DropSequenceDDLAction:
-		buf.WriteString("alter vschema drop sequence ")
-		node.Table.FormatFast(buf)
-	case AddAutoIncDDLAction:
-		buf.WriteString("alter vschema on ")
-		node.Table.FormatFast(buf)
-		buf.WriteString(" add auto_increment ")
-		node.AutoIncSpec.FormatFast(buf)
-	case DropAutoIncDDLAction:
-		buf.WriteString("alter vschema on ")
-		node.Table.FormatFast(buf)
-		buf.WriteString(" drop auto_increment ")
-		node.AutoIncSpec.FormatFast(buf)
-	default:
-		buf.WriteString(node.Action.ToString())
-		buf.WriteString(" table ")
-		node.Table.FormatFast(buf)
-	}
-}
-
-// FormatFast formats the node.
-func (node *AlterMigration) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("alter vitess_migration")
-	if node.UUID != "" {
-		buf.WriteString(" '")
-		buf.WriteString(node.UUID)
-		buf.WriteByte('\'')
-	}
-	var alterType string
-	switch node.Type {
-	case RetryMigrationType:
-		alterType = "retry"
-	case CleanupMigrationType:
-		alterType = "cleanup"
-	case CleanupAllMigrationType:
-		alterType = "cleanup all"
-	case LaunchMigrationType:
-		alterType = "launch"
-	case LaunchAllMigrationType:
-		alterType = "launch all"
-	case CompleteMigrationType:
-		alterType = "complete"
-	case CompleteAllMigrationType:
-		alterType = "complete all"
-	case PostponeCompleteMigrationType:
-		alterType = "postpone complete"
-	case PostponeCompleteAllMigrationType:
-		alterType = "postpone complete all"
-	case CancelMigrationType:
-		alterType = "cancel"
-	case CancelAllMigrationType:
-		alterType = "cancel all"
-	case ThrottleMigrationType:
-		alterType = "throttle"
-	case ThrottleAllMigrationType:
-		alterType = "throttle all"
-	case UnthrottleMigrationType:
-		alterType = "unthrottle"
-	case UnthrottleAllMigrationType:
-		alterType = "unthrottle all"
-	case ForceCutOverMigrationType:
-		alterType = "force_cutover"
-	case ForceCutOverAllMigrationType:
-		alterType = "force_cutover all"
-	case SetCutOverThresholdMigrationType:
-		alterType = "cutover_threshold"
-	}
-	buf.WriteByte(' ')
-	buf.WriteString(alterType)
-	if node.Threshold != "" {
-		buf.WriteString(" '")
-		buf.WriteString(node.Threshold)
-		buf.WriteByte('\'')
-	}
-	if node.Expire != "" {
-		buf.WriteString(" expire '")
-		buf.WriteString(node.Expire)
-		buf.WriteByte('\'')
-	}
-	if node.Ratio != nil {
-		buf.WriteString(" ratio ")
-		node.Ratio.FormatFast(buf)
-	}
-	if node.Shards != "" {
-		buf.WriteString(" vitess_shards '")
-		buf.WriteString(node.Shards)
-		buf.WriteByte('\'')
-	}
-}
-
-// FormatFast formats the node.
-func (node *CreateProcedure) FormatFast(buf *TrackedBuffer) {
+func (node *CreateFunction) FormatFast(buf *TrackedBuffer) {
 	buf.WriteString("create ")
 	node.Comments.FormatFast(buf)
+	if node.OrReplace {
+		buf.WriteString("or replace ")
+	}
 	if node.Definer != nil {
 		buf.WriteString("definer = ")
 		node.Definer.FormatFast(buf)
 		buf.WriteByte(' ')
 	}
-	buf.WriteString("procedure ")
+	buf.WriteString("function ")
 	if node.IfNotExists {
 		buf.WriteString("if not exists ")
 	}
 	node.Name.FormatFast(buf)
-	buf.WriteString(" (")
+	buf.WriteByte('(')
 	prefix := ""
 	for _, param := range node.Params {
 		buf.WriteString(prefix)
 		param.FormatFast(buf)
 		prefix = ", "
 	}
-	buf.WriteString(") ")
-	node.Body.FormatFast(buf)
-}
-
-// FormatFast formats the node.
-func (node *DropProcedure) FormatFast(buf *TrackedBuffer) {
-	exists := ""
-	if node.IfExists {
-		exists = "if exists "
+	buf.WriteString(")")
+	if node.Returns != nil {
+		buf.WriteString(" returns ")
+		node.Returns.FormatFast(buf)
 	}
-	buf.WriteString(DropStr)
-	buf.WriteByte(' ')
-	node.Comments.FormatFast(buf)
-	buf.WriteString("procedure ")
-	buf.WriteString(exists)
-	node.Name.FormatFast(buf)
+	for _, opt := range node.Options {
+		buf.WriteByte(' ')
+		opt.FormatFast(buf)
+	}
+	if len(node.Definition) > 0 {
+		buf.WriteString(" as ")
+		for i, def := range node.Definition {
+			if i > 0 {
+				buf.WriteString(", ")
+			}
+			buf.WriteString(DollarQuote(def))
+		}
+	}
+	if node.Body != nil {
+		buf.WriteByte(' ')
+		node.Body.FormatFast(buf)
+	}
 }
 
 // FormatFast formats the node.
-func (pp *ProcParameter) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString(pp.Mode.ToString())
-	buf.WriteByte(' ')
-	pp.Name.FormatFast(buf)
-	buf.WriteByte(' ')
-	pp.Type.FormatFast(buf)
+func (node *FuncParameter) FormatFast(buf *TrackedBuffer) {
+	if mode := node.Mode.ToString(); mode != "" {
+		buf.WriteString(mode)
+		buf.WriteByte(' ')
+	}
+	if !node.Name.IsEmpty() {
+		node.Name.FormatFast(buf)
+		buf.WriteByte(' ')
+	}
+	node.Type.FormatFast(buf)
+	if node.Default != nil {
+		buf.WriteString(" default ")
+		node.Default.FormatFast(buf)
+	}
+}
+
+// FormatFast formats the node.
+func (node *FuncReturns) FormatFast(buf *TrackedBuffer) {
+	if node.Table != nil {
+		buf.WriteString("table (")
+		prefix := ""
+		for _, col := range node.Table {
+			buf.WriteString(prefix)
+			col.FormatFast(buf)
+			prefix = ", "
+		}
+		buf.WriteString(")")
+		return
+	}
+	if node.SetOf {
+		buf.WriteString("setof ")
+	}
+	node.Type.FormatFast(buf)
+}
+
+// FormatFast formats the node.
+func (node *FuncOption) FormatFast(buf *TrackedBuffer) {
+	buf.WriteString(node.Name)
+	switch {
+	case node.Name == "comment":
+		buf.WriteByte(' ')
+		sqltypes.MakeTrusted(sqltypes.VarChar, []byte(node.Value)).EncodeSQL(buf)
+	case node.Value != "":
+		buf.WriteByte(' ')
+		buf.WriteString(node.Value)
+	}
 }
 
 // FormatFast formats the node.
@@ -558,9 +307,47 @@ func (s *SingleStatement) FormatFast(buf *TrackedBuffer) {
 
 // FormatFast formats the node.
 func (bes *BeginEndStatement) FormatFast(buf *TrackedBuffer) {
+	if bes.Atomic {
+		buf.WriteString("begin atomic")
+		bes.Statements.FormatFast(buf)
+		buf.WriteString(" end;")
+		return
+	}
 	buf.WriteString("begin")
 	bes.Statements.FormatFast(buf)
 	buf.WriteString(" end;")
+}
+
+// FormatFast formats the node.
+func (rs *ReturnStatement) FormatFast(buf *TrackedBuffer) {
+	buf.WriteString("return ")
+	rs.Expr.FormatFast(buf)
+	buf.WriteByte(';')
+}
+
+// FormatFast formats the node.
+func (svs *SetVarStatement) FormatFast(buf *TrackedBuffer) {
+	buf.WriteString("set ")
+	svs.Exprs.FormatFast(buf)
+	buf.WriteByte(';')
+}
+
+// FormatFast formats the node.
+func (ws *WhileStatement) FormatFast(buf *TrackedBuffer) {
+	buf.WriteString("while ")
+	ws.SearchCondition.FormatFast(buf)
+	buf.WriteString(" do")
+	ws.Statements.FormatFast(buf)
+	buf.WriteString(" end while;")
+}
+
+// FormatFast formats the node.
+func (rs *RepeatStatement) FormatFast(buf *TrackedBuffer) {
+	buf.WriteString("repeat")
+	rs.Statements.FormatFast(buf)
+	buf.WriteString(" until ")
+	rs.SearchCondition.FormatFast(buf)
+	buf.WriteString(" end repeat;")
 }
 
 // FormatFast formats the node.
@@ -689,463 +476,39 @@ func (hcnf *HandlerConditionNotFound) FormatFast(buf *TrackedBuffer) {
 	buf.WriteString("not found")
 }
 
-// FormatFast formats the node.
-func (node *RevertMigration) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("revert ")
-	node.Comments.FormatFast(buf)
-	buf.WriteString("vitess_migration '")
-	buf.WriteString(node.UUID)
-	buf.WriteByte('\'')
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *ShowMigrationLogs) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("show vitess_migration '")
-	buf.WriteString(node.UUID)
-	buf.WriteString("' logs")
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *ShowThrottledApps) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("show vitess_throttled_apps")
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *ShowThrottlerStatus) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("show vitess_throttler status")
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *OptLike) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("like ")
-	node.LikeTable.FormatFast(buf)
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *PartitionSpec) FormatFast(buf *TrackedBuffer) {
-	switch node.Action {
-	case ReorganizeAction:
-		buf.WriteString(ReorganizeStr)
-		buf.WriteByte(' ')
-		for i, n := range node.Names {
-			if i != 0 {
-				buf.WriteString(", ")
-			}
-			n.FormatFast(buf)
-		}
-		buf.WriteString(" into (")
-		for i, pd := range node.Definitions {
-			if i != 0 {
-				buf.WriteString(", ")
-			}
-			pd.FormatFast(buf)
-		}
-		buf.WriteByte(')')
-	case AddAction:
-		buf.WriteString(AddStr)
-		buf.WriteString(" (")
-		node.Definitions[0].FormatFast(buf)
-		buf.WriteByte(')')
-	case DropAction:
-		buf.WriteString(DropPartitionStr)
-		buf.WriteByte(' ')
-		for i, n := range node.Names {
-			if i != 0 {
-				buf.WriteString(", ")
-			}
-			n.FormatFast(buf)
-		}
-	case DiscardAction:
-		buf.WriteString(DiscardStr)
-		buf.WriteByte(' ')
-		if node.IsAll {
-			buf.WriteString("all")
-		} else {
-			prefix := ""
-			for _, n := range node.Names {
-				buf.WriteString(prefix)
-				n.FormatFast(buf)
-				prefix = ", "
-			}
-		}
-		buf.WriteString(" tablespace")
-	case ImportAction:
-		buf.WriteString(ImportStr)
-		buf.WriteByte(' ')
-		if node.IsAll {
-			buf.WriteString("all")
-		} else {
-			prefix := ""
-			for _, n := range node.Names {
-				buf.WriteString(prefix)
-				n.FormatFast(buf)
-				prefix = ", "
-			}
-		}
-		buf.WriteString(" tablespace")
-	case TruncateAction:
-		buf.WriteString(TruncatePartitionStr)
-		buf.WriteByte(' ')
-		if node.IsAll {
-			buf.WriteString("all")
-		} else {
-			prefix := ""
-			for _, n := range node.Names {
-				buf.WriteString(prefix)
-				n.FormatFast(buf)
-				prefix = ", "
-			}
-		}
-	case CoalesceAction:
-		buf.WriteString(CoalesceStr)
-		buf.WriteByte(' ')
-		node.Number.FormatFast(buf)
-	case ExchangeAction:
-		buf.WriteString(ExchangeStr)
-		buf.WriteByte(' ')
-		node.Names[0].FormatFast(buf)
-		buf.WriteString(" with table ")
-		node.TableName.FormatFast(buf)
-		if node.WithoutValidation {
-			buf.WriteString(" without validation")
-		}
-	case AnalyzeAction:
-		buf.WriteString(AnalyzePartitionStr)
-		buf.WriteByte(' ')
-		if node.IsAll {
-			buf.WriteString("all")
-		} else {
-			prefix := ""
-			for _, n := range node.Names {
-				buf.WriteString(prefix)
-				n.FormatFast(buf)
-				prefix = ", "
-			}
-		}
-	case CheckAction:
-		buf.WriteString(CheckStr)
-		buf.WriteByte(' ')
-		if node.IsAll {
-			buf.WriteString("all")
-		} else {
-			prefix := ""
-			for _, n := range node.Names {
-				buf.WriteString(prefix)
-				n.FormatFast(buf)
-				prefix = ", "
-			}
-		}
-	case OptimizeAction:
-		buf.WriteString(OptimizeStr)
-		buf.WriteByte(' ')
-		if node.IsAll {
-			buf.WriteString("all")
-		} else {
-			prefix := ""
-			for _, n := range node.Names {
-				buf.WriteString(prefix)
-				n.FormatFast(buf)
-				prefix = ", "
-			}
-		}
-	case RebuildAction:
-		buf.WriteString(RebuildStr)
-		buf.WriteByte(' ')
-		if node.IsAll {
-			buf.WriteString("all")
-		} else {
-			prefix := ""
-			for _, n := range node.Names {
-				buf.WriteString(prefix)
-				n.FormatFast(buf)
-				prefix = ", "
-			}
-		}
-	case RepairAction:
-		buf.WriteString(RepairStr)
-		buf.WriteByte(' ')
-		if node.IsAll {
-			buf.WriteString("all")
-		} else {
-			prefix := ""
-			for _, n := range node.Names {
-				buf.WriteString(prefix)
-				n.FormatFast(buf)
-				prefix = ", "
-			}
-		}
-	case RemoveAction:
-		buf.WriteString(RemoveStr)
-	case UpgradeAction:
-		buf.WriteString(UpgradeStr)
-	default:
-		panic("unimplemented")
-	}
-}
+// Format formats the node.
 
-// FormatFast formats the node
-func (node *PartitionDefinition) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("partition ")
-	node.Name.FormatFast(buf)
-	node.Options.FormatFast(buf)
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *PartitionDefinitionOptions) FormatFast(buf *TrackedBuffer) {
-	if node.ValueRange != nil {
-		buf.WriteByte(' ')
-		node.ValueRange.FormatFast(buf)
-	}
-	if node.Engine != nil {
-		buf.WriteByte(' ')
-		node.Engine.FormatFast(buf)
-	}
-	if node.Comment != nil {
-		buf.WriteString(" comment ")
-		node.Comment.FormatFast(buf)
-	}
-	if node.DataDirectory != nil {
-		buf.WriteString(" data directory ")
-		node.DataDirectory.FormatFast(buf)
-	}
-	if node.IndexDirectory != nil {
-		buf.WriteString(" index directory ")
-		node.IndexDirectory.FormatFast(buf)
-	}
-	if node.MaxRows != nil {
-		buf.WriteString(" max_rows ")
-		buf.WriteString(fmt.Sprintf("%d", *node.MaxRows))
-	}
-	if node.MinRows != nil {
-		buf.WriteString(" min_rows ")
-		buf.WriteString(fmt.Sprintf("%d", *node.MinRows))
-	}
-	if node.TableSpace != "" {
-		buf.WriteString(" tablespace ")
-		buf.WriteString(node.TableSpace)
-	}
-	if node.SubPartitionDefinitions != nil {
-		buf.WriteString(" (")
-		node.SubPartitionDefinitions.FormatFast(buf)
-		buf.WriteByte(')')
-	}
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node SubPartitionDefinitions) FormatFast(buf *TrackedBuffer) {
-	var prefix string
-	for _, n := range node {
-		buf.WriteString(prefix)
-		n.FormatFast(buf)
-		prefix = ", "
-	}
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *SubPartitionDefinition) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("subpartition ")
-	node.Name.FormatFast(buf)
-	node.Options.FormatFast(buf)
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *SubPartitionDefinitionOptions) FormatFast(buf *TrackedBuffer) {
-	if node.Engine != nil {
-		buf.WriteByte(' ')
-		node.Engine.FormatFast(buf)
-	}
-	if node.Comment != nil {
-		buf.WriteString(" comment ")
-		node.Comment.FormatFast(buf)
-	}
-	if node.DataDirectory != nil {
-		buf.WriteString(" data directory ")
-		node.DataDirectory.FormatFast(buf)
-	}
-	if node.IndexDirectory != nil {
-		buf.WriteString(" index directory ")
-		node.IndexDirectory.FormatFast(buf)
-	}
-	if node.MaxRows != nil {
-		buf.WriteString(" max_rows ")
-		buf.WriteString(fmt.Sprintf("%d", *node.MaxRows))
-	}
-	if node.MinRows != nil {
-		buf.WriteString(" min_rows ")
-		buf.WriteString(fmt.Sprintf("%d", *node.MinRows))
-	}
-	if node.TableSpace != "" {
-		buf.WriteString(" tablespace ")
-		buf.WriteString(node.TableSpace)
-	}
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *PartitionValueRange) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("values ")
-	buf.WriteString(node.Type.ToString())
-	if node.Maxvalue {
-		buf.WriteString(" maxvalue")
-	} else {
-		buf.WriteByte(' ')
-		node.Range.FormatFast(buf)
-	}
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *PartitionEngine) FormatFast(buf *TrackedBuffer) {
-	if node.Storage {
-		buf.WriteString("storage ")
-	}
-	buf.WriteString("engine ")
-	buf.WriteString(node.Name)
-}
+// Format formats the node
 
-// FormatFast formats the node.
-func (node *PartitionOption) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("\npartition by")
-	if node.IsLinear {
-		buf.WriteString(" linear")
-	}
+// Format formats the node.
 
-	switch node.Type {
-	case HashType:
-		buf.WriteString(" hash (")
-		node.Expr.FormatFast(buf)
-		buf.WriteByte(')')
-	case KeyType:
-		buf.WriteString(" key")
-		if node.KeyAlgorithm != 0 {
-			buf.WriteString(" algorithm = ")
-			buf.WriteString(fmt.Sprintf("%d", node.KeyAlgorithm))
-		}
-		if len(node.ColList) == 0 {
-			buf.WriteString(" ()")
-		} else {
-			buf.WriteByte(' ')
-			node.ColList.FormatFast(buf)
-		}
-	case RangeType, ListType:
-		buf.WriteByte(' ')
-		buf.WriteString(node.Type.ToString())
-		if node.Expr != nil {
-			buf.WriteString(" (")
-			node.Expr.FormatFast(buf)
-			buf.WriteByte(')')
-		} else {
-			buf.WriteString(" columns ")
-			node.ColList.FormatFast(buf)
-		}
-	}
+// Format formats the node.
 
-	if node.Partitions != -1 {
-		buf.WriteString(" partitions ")
-		buf.WriteString(fmt.Sprintf("%d", node.Partitions))
-	}
-	if node.SubPartition != nil {
-		buf.WriteByte(' ')
-		node.SubPartition.FormatFast(buf)
-	}
-	if node.Definitions != nil {
-		buf.WriteString("\n(")
-		for i, pd := range node.Definitions {
-			if i != 0 {
-				buf.WriteString(",\n ")
-			}
-			pd.FormatFast(buf)
-		}
-		buf.WriteByte(')')
-	}
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *SubPartition) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("subpartition by")
-	if node.IsLinear {
-		buf.WriteString(" linear")
-	}
-
-	switch node.Type {
-	case HashType:
-		buf.WriteString(" hash (")
-		node.Expr.FormatFast(buf)
-		buf.WriteByte(')')
-	case KeyType:
-		buf.WriteString(" key")
-		if node.KeyAlgorithm != 0 {
-			buf.WriteString(" algorithm = ")
-			buf.WriteString(fmt.Sprintf("%d", node.KeyAlgorithm))
-		}
-		if len(node.ColList) == 0 {
-			buf.WriteString(" ()")
-		} else {
-			buf.WriteByte(' ')
-			node.ColList.FormatFast(buf)
-		}
-	}
-
-	if node.SubPartitions != -1 {
-		buf.WriteString(" subpartitions ")
-		buf.WriteString(fmt.Sprintf("%d", node.SubPartitions))
-	}
-}
-
-// FormatFast formats the node.
-func (ts *TableSpec) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("(\n")
-	for i, col := range ts.Columns {
-		if i == 0 {
-			buf.WriteByte('\t')
-			col.FormatFast(buf)
-		} else {
-			buf.WriteString(",\n\t")
-			col.FormatFast(buf)
-		}
-	}
-	for _, idx := range ts.Indexes {
-		buf.WriteString(",\n\t")
-		idx.FormatFast(buf)
-	}
-	for _, c := range ts.Constraints {
-		buf.WriteString(",\n\t")
-		c.FormatFast(buf)
-	}
-
-	buf.WriteString("\n)")
-	for i, opt := range ts.Options {
-		if i != 0 {
-			buf.WriteString(",\n ")
-		}
-		buf.WriteByte(' ')
-		buf.WriteString(opt.Name)
-		if opt.String != "" {
-			if opt.CaseSensitive {
-				buf.WriteByte(' ')
-				buf.WriteString(opt.String)
-			} else {
-				buf.WriteByte(' ')
-				buf.WriteString(opt.String)
-			}
-		} else if opt.Value != nil {
-			buf.WriteByte(' ')
-			opt.Value.FormatFast(buf)
-		} else {
-			buf.WriteString(" (")
-			opt.Tables.FormatFast(buf)
-			buf.WriteByte(')')
-		}
-	}
-	if ts.PartitionOption != nil {
-		ts.PartitionOption.FormatFast(buf)
-	}
-}
-
-// FormatFast formats the node.
-func (col *ColumnDefinition) FormatFast(buf *TrackedBuffer) {
-	col.Name.FormatFast(buf)
-	buf.WriteByte(' ')
-	col.Type.FormatFast(buf)
-}
+// Format formats the node.
 
 // FormatFast returns a canonical string representation of the type and all relevant options
 func (ct *ColumnType) FormatFast(buf *TrackedBuffer) {
@@ -1202,17 +565,6 @@ func (ct *ColumnType) FormatFast(buf *TrackedBuffer) {
 			buf.WriteByte(' ')
 			buf.WriteString(ct.Options.Collate)
 		}
-		if ct.Options.Null != nil && ct.Options.As == nil {
-			if *ct.Options.Null {
-				buf.WriteByte(' ')
-				buf.WriteString(keywordStrings[NULL])
-			} else {
-				buf.WriteByte(' ')
-				buf.WriteString(keywordStrings[NOT])
-				buf.WriteByte(' ')
-				buf.WriteString(keywordStrings[NULL])
-			}
-		}
 		if ct.Options.Default != nil {
 			buf.WriteByte(' ')
 			buf.WriteString(keywordStrings[DEFAULT])
@@ -1225,241 +577,22 @@ func (ct *ColumnType) FormatFast(buf *TrackedBuffer) {
 				buf.WriteByte(')')
 			}
 		}
-		if ct.Options.OnUpdate != nil {
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[ON])
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[UPDATE])
-			buf.WriteByte(' ')
-			ct.Options.OnUpdate.FormatFast(buf)
-		}
-		if ct.Options.As != nil {
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[AS])
-			buf.WriteString(" (")
-			ct.Options.As.FormatFast(buf)
-			buf.WriteByte(')')
-
-			switch ct.Options.Storage {
-			case VirtualStorage:
-				buf.WriteByte(' ')
-				buf.WriteString(keywordStrings[VIRTUAL])
-			case StoredStorage:
-				buf.WriteByte(' ')
-				buf.WriteString(keywordStrings[STORED])
-			}
-			if ct.Options.Null != nil {
-				if *ct.Options.Null {
-					buf.WriteByte(' ')
-					buf.WriteString(keywordStrings[NULL])
-				} else {
-					buf.WriteByte(' ')
-					buf.WriteString(keywordStrings[NOT])
-					buf.WriteByte(' ')
-					buf.WriteString(keywordStrings[NULL])
-				}
-			}
-		}
-		if ct.Options.Autoincrement {
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[AUTO_INCREMENT])
-		}
-		if ct.Options.Comment != nil {
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[COMMENT_KEYWORD])
-			buf.WriteByte(' ')
-			ct.Options.Comment.FormatFast(buf)
-		}
-		if ct.Options.Invisible != nil {
-			if *ct.Options.Invisible {
-				buf.WriteByte(' ')
-				buf.WriteString(keywordStrings[INVISIBLE])
-			} else {
-				buf.WriteByte(' ')
-				buf.WriteString(keywordStrings[VISIBLE])
-			}
-		}
-		if ct.Options.Format != UnspecifiedFormat {
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[COLUMN_FORMAT])
-			buf.WriteByte(' ')
-			buf.WriteString(ct.Options.Format.ToString())
-		}
-		if ct.Options.EngineAttribute != nil {
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[ENGINE_ATTRIBUTE])
-			buf.WriteByte(' ')
-			ct.Options.EngineAttribute.FormatFast(buf)
-		}
-		if ct.Options.SecondaryEngineAttribute != nil {
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[SECONDARY_ENGINE_ATTRIBUTE])
-			buf.WriteByte(' ')
-			ct.Options.SecondaryEngineAttribute.FormatFast(buf)
-		}
-		if ct.Options.KeyOpt == ColKeyPrimary {
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[PRIMARY])
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[KEY])
-		}
-		if ct.Options.KeyOpt == ColKeyUnique {
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[UNIQUE])
-		}
-		if ct.Options.KeyOpt == ColKeyUniqueKey {
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[UNIQUE])
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[KEY])
-		}
-		if ct.Options.KeyOpt == ColKeySpatialKey {
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[SPATIAL])
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[KEY])
-		}
-		if ct.Options.KeyOpt == ColKeyFulltextKey {
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[FULLTEXT])
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[KEY])
-		}
-		if ct.Options.KeyOpt == ColKey {
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[KEY])
-		}
-		if ct.Options.Reference != nil {
-			buf.WriteByte(' ')
-			ct.Options.Reference.FormatFast(buf)
-		}
-		if ct.Options.SRID != nil {
-			buf.WriteByte(' ')
-			buf.WriteString(keywordStrings[SRID])
-			buf.WriteByte(' ')
-			ct.Options.SRID.FormatFast(buf)
-		}
 	}
 }
 
-// FormatFast formats the node.
-func (idx *IndexDefinition) FormatFast(buf *TrackedBuffer) {
-	idx.Info.FormatFast(buf)
-	buf.WriteString(" (")
-	for i, col := range idx.Columns {
-		if i != 0 {
-			buf.WriteString(", ")
-		}
-		if col.Expression != nil {
-			buf.WriteByte('(')
-			col.Expression.FormatFast(buf)
-			buf.WriteByte(')')
-		} else {
-			col.Column.FormatFast(buf)
-			if col.Length != nil {
-				buf.WriteByte('(')
-				buf.WriteString(fmt.Sprintf("%d", *col.Length))
-				buf.WriteByte(')')
-			}
-		}
-		if col.Direction == DescOrder {
-			buf.WriteString(" desc")
-		}
-	}
-	buf.WriteByte(')')
+// Format formats the node.
 
-	for _, opt := range idx.Options {
-		if opt.Name != "" {
-			buf.WriteByte(' ')
-			buf.WriteString(opt.Name)
-		}
-		if opt.String != "" {
-			buf.WriteByte(' ')
-			buf.WriteString(opt.String)
-		} else if opt.Value != nil {
-			buf.WriteByte(' ')
-			opt.Value.FormatFast(buf)
-		}
-	}
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (ii *IndexInfo) FormatFast(buf *TrackedBuffer) {
-	if ii.ConstraintName.NotEmpty() {
-		buf.WriteString("constraint ")
-		ii.ConstraintName.FormatFast(buf)
-		buf.WriteByte(' ')
-	}
-	switch ii.Type {
-	case IndexTypePrimary:
-		buf.WriteString(keywordStrings[PRIMARY])
-		buf.WriteByte(' ')
-		buf.WriteString(keywordStrings[KEY])
-		return
-	case IndexTypeDefault:
-		buf.WriteString(keywordStrings[KEY])
-	case IndexTypeUnique:
-		buf.WriteString(keywordStrings[UNIQUE])
-		buf.WriteByte(' ')
-		buf.WriteString(keywordStrings[KEY])
-	case IndexTypeSpatial:
-		buf.WriteString(keywordStrings[SPATIAL])
-		buf.WriteByte(' ')
-		buf.WriteString(keywordStrings[KEY])
-	case IndexTypeFullText:
-		buf.WriteString(keywordStrings[FULLTEXT])
-		buf.WriteByte(' ')
-		buf.WriteString(keywordStrings[KEY])
-	}
-	if ii.Name.NotEmpty() {
-		buf.WriteByte(' ')
-		ii.Name.FormatFast(buf)
-	}
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *AutoIncSpec) FormatFast(buf *TrackedBuffer) {
-	node.Column.FormatFast(buf)
-	buf.WriteByte(' ')
-	buf.WriteString("using ")
-	node.Sequence.FormatFast(buf)
-}
-
-// FormatFast formats the node. The "CREATE VINDEX" preamble was formatted in
+// Format formats the node. The "CREATE VINDEX" preamble was formatted in
 // the containing DDL node Format, so this just prints the type, any
 // parameters, and optionally the owner
-func (node *VindexSpec) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("using ")
-	node.Type.FormatFast(buf)
 
-	numParams := len(node.Params)
-	if numParams != 0 {
-		buf.WriteString(" with ")
-		for i, p := range node.Params {
-			if i != 0 {
-				buf.WriteString(", ")
-			}
-			p.FormatFast(buf)
-		}
-	}
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node VindexParam) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString(node.Key.String())
-	buf.WriteByte('=')
-	buf.WriteString(node.Val)
-}
-
-// FormatFast formats the node.
-func (c *ConstraintDefinition) FormatFast(buf *TrackedBuffer) {
-	if c.Name.NotEmpty() {
-		buf.WriteString("constraint ")
-		c.Name.FormatFast(buf)
-		buf.WriteByte(' ')
-	}
-	c.Details.Format(buf)
-}
+// Format formats the node.
 
 // FormatFast formats the node.
 func (a ReferenceAction) FormatFast(buf *TrackedBuffer) {
@@ -1489,214 +622,47 @@ func (a MatchAction) FormatFast(buf *TrackedBuffer) {
 	}
 }
 
-// FormatFast formats the node.
-func (f *ForeignKeyDefinition) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("foreign key ")
-	f.IndexName.FormatFast(buf)
-	f.Source.FormatFast(buf)
-	buf.WriteByte(' ')
-	f.ReferenceDefinition.FormatFast(buf)
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (ref *ReferenceDefinition) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("references ")
-	ref.ReferencedTable.FormatFast(buf)
-	buf.WriteByte(' ')
-	ref.ReferencedColumns.FormatFast(buf)
-	if ref.Match != DefaultMatch {
-		buf.WriteString(" match ")
-		ref.Match.FormatFast(buf)
-	}
-	if ref.OnDelete != DefaultAction {
-		buf.WriteString(" on delete ")
-		ref.OnDelete.FormatFast(buf)
-	}
-	if ref.OnUpdate != DefaultAction {
-		buf.WriteString(" on update ")
-		ref.OnUpdate.FormatFast(buf)
-	}
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (c *CheckConstraintDefinition) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("check (")
-	c.Expr.FormatFast(buf)
-	buf.WriteByte(')')
-	if !c.Enforced {
-		buf.WriteString(" not enforced")
-	}
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *Show) FormatFast(buf *TrackedBuffer) {
-	node.Internal.FormatFast(buf)
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *ShowFilter) FormatFast(buf *TrackedBuffer) {
-	if node == nil {
-		return
-	}
-	if node.Like != "" {
-		buf.WriteString(" like ")
-		sqltypes.BufEncodeStringSQL(buf.Builder, node.Like)
-	} else {
-		buf.WriteString(" where ")
-		node.Filter.FormatFast(buf)
-	}
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *Use) FormatFast(buf *TrackedBuffer) {
-	if node.DBName.v != "" {
-		buf.WriteString("use ")
-		node.DBName.FormatFast(buf)
-	} else {
-		buf.WriteString("use")
-	}
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *Commit) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("commit")
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *Begin) FormatFast(buf *TrackedBuffer) {
-	if node.TxAccessModes == nil {
-		buf.WriteString("begin")
-		return
-	}
-	buf.WriteString("start transaction")
-	for idx, accessMode := range node.TxAccessModes {
-		if idx == 0 {
-			buf.WriteByte(' ')
-			buf.WriteString(accessMode.ToString())
-			continue
-		}
-		buf.WriteString(", ")
-		buf.WriteString(accessMode.ToString())
-	}
+// Format formats the node.
 
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *Rollback) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("rollback")
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *SRollback) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("rollback to ")
-	node.Name.FormatFast(buf)
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *Savepoint) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("savepoint ")
-	node.Name.FormatFast(buf)
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *Release) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("release savepoint ")
-	node.Name.FormatFast(buf)
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *ExplainStmt) FormatFast(buf *TrackedBuffer) {
-	format := ""
-	switch node.Type {
-	case EmptyType:
-	case AnalyzeType:
-		format = AnalyzeStr + " "
-	default:
-		format = "format = " + node.Type.ToString() + " "
-	}
-	buf.WriteString("explain ")
-	node.Comments.FormatFast(buf)
-	buf.WriteString(format)
-	node.Statement.FormatFast(buf)
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *VExplainStmt) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("vexplain ")
-	node.Comments.FormatFast(buf)
-	buf.WriteString(node.Type.ToString())
-	buf.WriteByte(' ')
-	node.Statement.FormatFast(buf)
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *ExplainTab) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("explain ")
-	node.Table.FormatFast(buf)
-	if node.Wild != "" {
-		buf.WriteByte(' ')
-		buf.WriteString(node.Wild)
-	}
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *PrepareStmt) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("prepare ")
-	node.Comments.FormatFast(buf)
-	node.Name.FormatFast(buf)
-	buf.WriteString(" from ")
-	if node.Statement != nil {
-		node.Statement.FormatFast(buf)
-	}
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *ExecuteStmt) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("execute ")
-	node.Comments.FormatFast(buf)
-	node.Name.FormatFast(buf)
-	if len(node.Arguments) > 0 {
-		buf.WriteString(" using ")
-	}
-	var prefix string
-	for _, n := range node.Arguments {
-		buf.WriteString(prefix)
-		n.FormatFast(buf)
-		prefix = ", "
-	}
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *DeallocateStmt) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("deallocate ")
-	node.Comments.FormatFast(buf)
-	buf.WriteString("prepare ")
-	node.Name.FormatFast(buf)
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *CallProc) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("call ")
-	node.Name.FormatFast(buf)
-	buf.WriteByte('(')
-	buf.formatExprs(node.Params)
-	buf.WriteByte(')')
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *Analyze) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("analyze ")
-	if node.IsLocal {
-		buf.WriteString("local ")
-	}
-	buf.WriteString("table ")
-	node.Table.FormatFast(buf)
-}
-
-// FormatFast formats the node.
-func (node *OtherAdmin) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("otheradmin")
-}
+// Format formats the node.
 
 // FormatFast formats the node.
 func (node *ParsedComments) FormatFast(buf *TrackedBuffer) {
@@ -1737,12 +703,7 @@ func (node *AliasedExpr) FormatFast(buf *TrackedBuffer) {
 	}
 }
 
-// FormatFast formats the node.
-func (node *Nextval) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("next ")
-	node.Expr.FormatFast(buf)
-	buf.WriteString(" values")
-}
+// Format formats the node.
 
 // FormatFast formats the node.
 func (node Columns) FormatFast(buf *TrackedBuffer) {
@@ -1800,15 +761,7 @@ func (node *AliasedTableExpr) FormatFast(buf *TrackedBuffer) {
 	}
 }
 
-// FormatFast formats the node.
-func (node TableNames) FormatFast(buf *TrackedBuffer) {
-	var prefix string
-	for _, n := range node {
-		buf.WriteString(prefix)
-		n.FormatFast(buf)
-		prefix = ", "
-	}
-}
+// Format formats the node.
 
 // FormatFast formats the node.
 func (node TableName) FormatFast(buf *TrackedBuffer) {
@@ -1852,6 +805,10 @@ func (node *JoinTableExpr) FormatFast(buf *TrackedBuffer) {
 	buf.WriteByte(' ')
 	node.RightExpr.FormatFast(buf)
 	node.Condition.FormatFast(buf)
+	if node.Into != "" {
+		buf.WriteString(" into ")
+		buf.WriteString(node.Into)
+	}
 }
 
 // FormatFast formats the node.
@@ -2959,22 +1916,9 @@ func (node Values) FormatFast(buf *TrackedBuffer) {
 	}
 }
 
-// FormatFast formats the node.
-func (node UpdateExprs) FormatFast(buf *TrackedBuffer) {
-	var prefix string
-	for _, n := range node {
-		buf.WriteString(prefix)
-		n.FormatFast(buf)
-		prefix = ", "
-	}
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *UpdateExpr) FormatFast(buf *TrackedBuffer) {
-	node.Name.FormatFast(buf)
-	buf.WriteString(" = ")
-	node.Expr.FormatFast(buf)
-}
+// Format formats the node.
 
 // FormatFast formats the node.
 func (node SetExprs) FormatFast(buf *TrackedBuffer) {
@@ -3001,28 +1945,7 @@ func (node *SetExpr) FormatFast(buf *TrackedBuffer) {
 	}
 }
 
-// FormatFast formats the node.
-func (node OnDup) FormatFast(buf *TrackedBuffer) {
-	if node == nil {
-		return
-	}
-	buf.WriteString(" on duplicate key update ")
-	UpdateExprs(node).FormatFast(buf)
-}
-
-func (node *RowAlias) FormatFast(buf *TrackedBuffer) {
-	if node == nil {
-		return
-	}
-
-	buf.WriteString(" as ")
-	node.TableName.FormatFast(buf)
-
-	if node.Columns != nil {
-		buf.WriteByte(' ')
-		node.Columns.FormatFast(buf)
-	}
-}
+// Format formats the node.
 
 // FormatFast formats the node.
 func (node IdentifierCI) FormatFast(buf *TrackedBuffer) {
@@ -3037,56 +1960,13 @@ func (node IdentifierCS) FormatFast(buf *TrackedBuffer) {
 	formatID(buf, node.v, NoAt)
 }
 
-// FormatFast formats the node.
-func (node *Load) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("AST node missing for Load type")
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *ShowBasic) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("show")
-	if node.Full {
-		buf.WriteString(" full")
-	}
-	buf.WriteString(node.Command.ToString())
-	if !node.Tbl.IsEmpty() {
-		buf.WriteString(" from ")
-		node.Tbl.FormatFast(buf)
-	}
-	if node.DbName.NotEmpty() {
-		buf.WriteString(" from ")
-		node.DbName.FormatFast(buf)
-	}
-	node.Filter.FormatFast(buf)
-}
+// Format formats the node.
 
-func (node *ShowTransactionStatus) FormatFast(buf *TrackedBuffer) {
-	if node.TransactionID == "" {
-		buf.WriteString("show unresolved transactions")
-		if node.Keyspace != "" {
-			buf.WriteString(" for ")
-			buf.WriteString(node.Keyspace)
-		}
-		return
-	}
-	buf.WriteString("show transaction status for '")
-	buf.WriteString(node.TransactionID)
-	buf.WriteByte('\'')
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *ShowCreate) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("show")
-	buf.WriteString(node.Command.ToString())
-	buf.WriteByte(' ')
-	node.Op.FormatFast(buf)
-}
-
-// FormatFast formats the node.
-func (node *ShowOther) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("show ")
-	buf.WriteString(node.Command)
-}
+// Format formats the node.
 
 // FormatFast formats the node.
 func (node *SelectInto) FormatFast(buf *TrackedBuffer) {
@@ -3115,158 +1995,19 @@ func (node *SelectInto) FormatFast(buf *TrackedBuffer) {
 	buf.WriteString(node.Overwrite)
 }
 
-// FormatFast formats the node.
-func (node *CreateDatabase) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("create ")
-	node.Comments.FormatFast(buf)
-	buf.WriteString("database ")
-	if node.IfNotExists {
-		buf.WriteString("if not exists ")
-	}
-	node.DBName.FormatFast(buf)
-	if node.CreateOptions != nil {
-		for _, createOption := range node.CreateOptions {
-			if createOption.IsDefault {
-				buf.WriteString(" default")
-			}
-			buf.WriteString(createOption.Type.ToString())
-			buf.WriteByte(' ')
-			buf.WriteString(createOption.Value)
-		}
-	}
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *AlterDatabase) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("alter ")
-	node.Comments.FormatFast(buf)
-	buf.WriteString("database")
-	if node.DBName.NotEmpty() {
-		buf.WriteByte(' ')
-		node.DBName.FormatFast(buf)
-	}
-	if node.UpdateDataDirectory {
-		buf.WriteString(" upgrade data directory name")
-	}
-	if node.AlterOptions != nil {
-		for _, createOption := range node.AlterOptions {
-			if createOption.IsDefault {
-				buf.WriteString(" default")
-			}
-			buf.WriteString(createOption.Type.ToString())
-			buf.WriteByte(' ')
-			buf.WriteString(createOption.Value)
-		}
-	}
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *CreateTable) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("create ")
-	node.Comments.FormatFast(buf)
-	if node.Temp {
-		buf.WriteString("temporary ")
-	}
-	buf.WriteString("table ")
+// Format formats the node.
 
-	if node.IfNotExists {
-		buf.WriteString("if not exists ")
-	}
-	node.Table.FormatFast(buf)
+// Format formats the node.
 
-	if node.OptLike != nil {
-		buf.WriteByte(' ')
-		node.OptLike.FormatFast(buf)
-	}
-	if node.TableSpec != nil {
-		buf.WriteByte(' ')
-		node.TableSpec.FormatFast(buf)
-	}
-}
+// Format formats the LockTables node.
 
-// FormatFast formats the node.
-func (node *CreateView) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("create ")
-	node.Comments.FormatFast(buf)
-	if node.IsReplace {
-		buf.WriteString("or replace ")
-	}
-	if node.Algorithm != "" {
-		buf.WriteString("algorithm = ")
-		buf.WriteString(node.Algorithm)
-		buf.WriteByte(' ')
-	}
-	if node.Definer != nil {
-		buf.WriteString("definer = ")
-		node.Definer.FormatFast(buf)
-		buf.WriteByte(' ')
-	}
-	if node.Security != "" {
-		buf.WriteString("sql security ")
-		buf.WriteString(node.Security)
-		buf.WriteByte(' ')
-	}
-	buf.WriteString("view ")
-	node.ViewName.FormatFast(buf)
-	node.Columns.FormatFast(buf)
-	buf.WriteString(" as ")
-	node.Select.FormatFast(buf)
-	if node.CheckOption != "" {
-		buf.WriteString(" with ")
-		buf.WriteString(node.CheckOption)
-		buf.WriteString(" check option")
-	}
-}
+// Format formats the UnlockTables node.
 
-// FormatFast formats the LockTables node.
-func (node *LockTables) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("lock tables ")
-	node.Tables[0].Table.FormatFast(buf)
-	buf.WriteByte(' ')
-	buf.WriteString(node.Tables[0].Lock.ToString())
-	for i := 1; i < len(node.Tables); i++ {
-		buf.WriteString(", ")
-		node.Tables[i].Table.FormatFast(buf)
-		buf.WriteByte(' ')
-		buf.WriteString(node.Tables[i].Lock.ToString())
-	}
-}
-
-// FormatFast formats the UnlockTables node.
-func (node *UnlockTables) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("unlock tables")
-}
-
-// FormatFast formats the node.
-func (node *AlterView) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("alter ")
-	node.Comments.FormatFast(buf)
-	if node.Algorithm != "" {
-		buf.WriteString("algorithm = ")
-		buf.WriteString(node.Algorithm)
-		buf.WriteByte(' ')
-	}
-	if node.Definer != nil {
-		buf.WriteString("definer = ")
-		node.Definer.FormatFast(buf)
-		buf.WriteByte(' ')
-	}
-	if node.Security != "" {
-		buf.WriteString("sql security ")
-		buf.WriteString(node.Security)
-		buf.WriteByte(' ')
-	}
-	buf.WriteString("view ")
-	node.ViewName.FormatFast(buf)
-	node.Columns.FormatFast(buf)
-	buf.WriteString(" as ")
-	node.Select.FormatFast(buf)
-	if node.CheckOption != "" {
-		buf.WriteString(" with ")
-		buf.WriteString(node.CheckOption)
-		buf.WriteString(" check option")
-	}
-}
+// Format formats the node.
 
 func (definer *Definer) FormatFast(buf *TrackedBuffer) {
 	buf.WriteString(definer.Name)
@@ -3276,334 +2017,57 @@ func (definer *Definer) FormatFast(buf *TrackedBuffer) {
 	}
 }
 
-// FormatFast formats the node.
-func (node *DropTable) FormatFast(buf *TrackedBuffer) {
-	temp := ""
-	if node.Temp {
-		temp = "temporary "
-	}
-	exists := ""
-	if node.IfExists {
-		exists = " if exists"
-	}
-	buf.WriteString("drop ")
-	node.Comments.FormatFast(buf)
-	buf.WriteString(temp)
-	buf.WriteString("table")
-	buf.WriteString(exists)
-	buf.WriteByte(' ')
-	node.FromTables.FormatFast(buf)
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *DropView) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("drop ")
-	node.Comments.FormatFast(buf)
-	exists := ""
-	if node.IfExists {
-		exists = " if exists"
-	}
-	buf.WriteString("view")
-	buf.WriteString(exists)
-	buf.WriteByte(' ')
-	node.FromTables.FormatFast(buf)
-}
+// Format formats the node.
 
-// FormatFast formats the AlterTable node.
-func (node *AlterTable) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("alter ")
-	node.Comments.FormatFast(buf)
-	buf.WriteString("table ")
-	node.Table.FormatFast(buf)
-	prefix := ""
-	for i, option := range node.AlterOptions {
-		if i != 0 {
-			buf.WriteByte(',')
-		}
-		buf.WriteByte(' ')
-		option.FormatFast(buf)
-		if node.PartitionSpec != nil && node.PartitionSpec.Action != RemoveAction {
-			prefix = ","
-		}
-	}
-	if node.PartitionSpec != nil {
-		buf.WriteString(prefix)
-		buf.WriteByte(' ')
-		node.PartitionSpec.FormatFast(buf)
-	}
-	if node.PartitionOption != nil {
-		buf.WriteString(prefix)
-		buf.WriteByte(' ')
-		node.PartitionOption.FormatFast(buf)
-	}
-}
+// Format formats the AlterTable node.
 
-// FormatFast formats the node.
-func (node *AddConstraintDefinition) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("add ")
-	node.ConstraintDefinition.FormatFast(buf)
-}
+// Format formats the node.
 
-func (node *AlterCheck) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("alter check ")
-	node.Name.FormatFast(buf)
-	if node.Enforced {
-		buf.WriteByte(' ')
-		buf.WriteString(keywordStrings[ENFORCED])
-	} else {
-		buf.WriteByte(' ')
-		buf.WriteString(keywordStrings[NOT])
-		buf.WriteByte(' ')
-		buf.WriteString(keywordStrings[ENFORCED])
-	}
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *AddIndexDefinition) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("add ")
-	node.IndexDefinition.FormatFast(buf)
-}
+// Format formats the node.
 
-// FormatFast formats the node.
-func (node *AddColumns) FormatFast(buf *TrackedBuffer) {
+// Format formats the node.
 
-	if len(node.Columns) == 1 {
-		buf.WriteString("add column ")
-		node.Columns[0].FormatFast(buf)
-		if node.First {
-			buf.WriteString(" first")
-		}
-		if node.After != nil {
-			buf.WriteString(" after ")
-			node.After.FormatFast(buf)
-		}
-	} else {
-		for i, col := range node.Columns {
-			if i == 0 {
-				buf.WriteString("add column (")
-				col.FormatFast(buf)
-			} else {
-				buf.WriteString(", ")
-				col.FormatFast(buf)
-			}
-		}
-		buf.WriteByte(')')
-	}
-}
+// Format formats the node
 
-// FormatFast formats the node.
-func (node AlgorithmValue) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("algorithm = ")
-	buf.WriteString(string(node))
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *AlterColumn) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("alter column ")
-	node.Column.FormatFast(buf)
-	if node.DropDefault {
-		buf.WriteString(" drop default")
-	} else if node.DefaultVal != nil {
-		if node.DefaultLiteral {
-			buf.WriteString(" set default ")
-			node.DefaultVal.FormatFast(buf)
-		} else {
-			buf.WriteString(" set default (")
-			node.DefaultVal.FormatFast(buf)
-			buf.WriteByte(')')
-		}
-	}
-	if node.Invisible != nil {
-		if *node.Invisible {
-			buf.WriteString(" set invisible")
-		} else {
-			buf.WriteString(" set visible")
-		}
-	}
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *AlterIndex) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("alter index ")
-	node.Name.FormatFast(buf)
-	if node.Invisible {
-		buf.WriteString(" invisible")
-	} else {
-		buf.WriteString(" visible")
-	}
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *ChangeColumn) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("change column ")
-	node.OldColumn.FormatFast(buf)
-	buf.WriteByte(' ')
-	node.NewColDefinition.FormatFast(buf)
-	if node.First {
-		buf.WriteString(" first")
-	}
-	if node.After != nil {
-		buf.WriteString(" after ")
-		node.After.FormatFast(buf)
-	}
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *ModifyColumn) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("modify column ")
-	node.NewColDefinition.FormatFast(buf)
-	if node.First {
-		buf.WriteString(" first")
-	}
-	if node.After != nil {
-		buf.WriteString(" after ")
-		node.After.FormatFast(buf)
-	}
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *RenameColumn) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("rename column ")
-	node.OldName.FormatFast(buf)
-	buf.WriteString(" to ")
-	node.NewName.FormatFast(buf)
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *AlterCharset) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("convert to character set ")
-	buf.WriteString(node.CharacterSet)
-	if node.Collate != "" {
-		buf.WriteString(" collate ")
-		buf.WriteString(node.Collate)
-	}
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *KeyState) FormatFast(buf *TrackedBuffer) {
-	if node.Enable {
-		buf.WriteString("enable keys")
-	} else {
-		buf.WriteString("disable keys")
-	}
+// Format formats the node
 
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *TablespaceOperation) FormatFast(buf *TrackedBuffer) {
-	if node.Import {
-		buf.WriteString("import tablespace")
-	} else {
-		buf.WriteString("discard tablespace")
-	}
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *DropColumn) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("drop column ")
-	node.Name.FormatFast(buf)
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *DropKey) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("drop ")
-	buf.WriteString(node.Type.ToString())
-	if node.Name.NotEmpty() {
-		buf.WriteByte(' ')
-		node.Name.FormatFast(buf)
-	}
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *Force) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("force")
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *LockOption) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("lock ")
-	buf.WriteString(node.Type.ToString())
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *OrderByOption) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("order by ")
-	prefix := ""
-	for _, n := range node.Cols {
-		buf.WriteString(prefix)
-		n.FormatFast(buf)
-		prefix = ", "
-	}
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *RenameTableName) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("rename ")
-	node.Table.FormatFast(buf)
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *RenameIndex) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("rename index ")
-	node.OldName.FormatFast(buf)
-	buf.WriteString(" to ")
-	node.NewName.FormatFast(buf)
-}
+// Format formats the node
 
-// FormatFast formats the node
-func (node *Validation) FormatFast(buf *TrackedBuffer) {
-	if node.With {
-		buf.WriteString("with validation")
-	} else {
-		buf.WriteString("without validation")
-	}
-}
-
-// FormatFast formats the node
-func (node TableOptions) FormatFast(buf *TrackedBuffer) {
-	for i, option := range node {
-		if i != 0 {
-			buf.WriteByte(' ')
-		}
-		buf.WriteString(option.Name)
-		switch {
-		case option.String != "":
-			if option.CaseSensitive {
-				buf.WriteByte(' ')
-				buf.WriteString(option.String)
-			} else {
-				buf.WriteByte(' ')
-				buf.WriteString(option.String)
-			}
-		case option.Value != nil:
-			buf.WriteByte(' ')
-			option.Value.FormatFast(buf)
-		default:
-			buf.WriteString(" (")
-			option.Tables.FormatFast(buf)
-			buf.WriteByte(')')
-		}
-	}
-}
-
-// FormatFast formats the node
-func (node *TruncateTable) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("truncate table ")
-	node.Table.FormatFast(buf)
-}
-
-// FormatFast formats the node.
-func (node *RenameTable) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("rename table")
-	prefix := " "
-	for _, pair := range node.TablePairs {
-		buf.WriteString(prefix)
-		pair.FromTable.FormatFast(buf)
-		buf.WriteString(" to ")
-		pair.ToTable.FormatFast(buf)
-		prefix = ", "
-	}
-}
+// Format formats the node.
 
 func (node *JSONTableExpr) FormatFast(buf *TrackedBuffer) {
 	buf.WriteString("json_table(")
@@ -4203,19 +2667,7 @@ func (node *PolygonExpr) FormatFast(buf *TrackedBuffer) {
 	buf.WriteByte(')')
 }
 
-// FormatFast formats the node.
-func (node *PurgeBinaryLogs) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("purge binary logs")
-	if node.To != "" {
-		buf.WriteString(" to '")
-		buf.WriteString(node.To)
-		buf.WriteByte('\'')
-	} else {
-		buf.WriteString(" before '")
-		buf.WriteString(node.Before)
-		buf.WriteByte('\'')
-	}
-}
+// Format formats the node.
 
 func (node *MultiPolygonExpr) FormatFast(buf *TrackedBuffer) {
 	buf.WriteString("multipolygon(")
@@ -4399,10 +2851,4 @@ func (node *GeomFromGeoJSONExpr) FormatFast(buf *TrackedBuffer) {
 	buf.WriteByte(')')
 }
 
-// FormatFast formats the kill statement
-func (node *Kill) FormatFast(buf *TrackedBuffer) {
-	buf.WriteString("kill ")
-	buf.WriteString(node.Type.ToString())
-	buf.WriteByte(' ')
-	buf.WriteString(fmt.Sprintf("%d", node.ProcesslistID))
-}
+// Format formats the kill statement

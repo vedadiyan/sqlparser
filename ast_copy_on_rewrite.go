@@ -22,38 +22,10 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return n, false
 	}
 	switch n := n.(type) {
-	case *AddColumns:
-		return c.copyOnRewriteRefOfAddColumns(n, parent)
-	case *AddConstraintDefinition:
-		return c.copyOnRewriteRefOfAddConstraintDefinition(n, parent)
-	case *AddIndexDefinition:
-		return c.copyOnRewriteRefOfAddIndexDefinition(n, parent)
-	case AlgorithmValue:
-		return c.copyOnRewriteAlgorithmValue(n, parent)
 	case *AliasedExpr:
 		return c.copyOnRewriteRefOfAliasedExpr(n, parent)
 	case *AliasedTableExpr:
 		return c.copyOnRewriteRefOfAliasedTableExpr(n, parent)
-	case *AlterCharset:
-		return c.copyOnRewriteRefOfAlterCharset(n, parent)
-	case *AlterCheck:
-		return c.copyOnRewriteRefOfAlterCheck(n, parent)
-	case *AlterColumn:
-		return c.copyOnRewriteRefOfAlterColumn(n, parent)
-	case *AlterDatabase:
-		return c.copyOnRewriteRefOfAlterDatabase(n, parent)
-	case *AlterIndex:
-		return c.copyOnRewriteRefOfAlterIndex(n, parent)
-	case *AlterMigration:
-		return c.copyOnRewriteRefOfAlterMigration(n, parent)
-	case *AlterTable:
-		return c.copyOnRewriteRefOfAlterTable(n, parent)
-	case *AlterView:
-		return c.copyOnRewriteRefOfAlterView(n, parent)
-	case *AlterVschema:
-		return c.copyOnRewriteRefOfAlterVschema(n, parent)
-	case *Analyze:
-		return c.copyOnRewriteRefOfAnalyze(n, parent)
 	case *AndExpr:
 		return c.copyOnRewriteRefOfAndExpr(n, parent)
 	case *AnyValue:
@@ -64,12 +36,8 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfArgumentLessWindowExpr(n, parent)
 	case *AssignmentExpr:
 		return c.copyOnRewriteRefOfAssignmentExpr(n, parent)
-	case *AutoIncSpec:
-		return c.copyOnRewriteRefOfAutoIncSpec(n, parent)
 	case *Avg:
 		return c.copyOnRewriteRefOfAvg(n, parent)
-	case *Begin:
-		return c.copyOnRewriteRefOfBegin(n, parent)
 	case *BeginEndStatement:
 		return c.copyOnRewriteRefOfBeginEndStatement(n, parent)
 	case *BetweenExpr:
@@ -84,40 +52,28 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfBitXor(n, parent)
 	case BoolVal:
 		return c.copyOnRewriteBoolVal(n, parent)
-	case *CallProc:
-		return c.copyOnRewriteRefOfCallProc(n, parent)
 	case *CaseExpr:
 		return c.copyOnRewriteRefOfCaseExpr(n, parent)
 	case *CastExpr:
 		return c.copyOnRewriteRefOfCastExpr(n, parent)
-	case *ChangeColumn:
-		return c.copyOnRewriteRefOfChangeColumn(n, parent)
 	case *CharExpr:
 		return c.copyOnRewriteRefOfCharExpr(n, parent)
-	case *CheckConstraintDefinition:
-		return c.copyOnRewriteRefOfCheckConstraintDefinition(n, parent)
 	case *ColName:
 		return c.copyOnRewriteRefOfColName(n, parent)
 	case *CollateExpr:
 		return c.copyOnRewriteRefOfCollateExpr(n, parent)
-	case *ColumnDefinition:
-		return c.copyOnRewriteRefOfColumnDefinition(n, parent)
 	case *ColumnType:
 		return c.copyOnRewriteRefOfColumnType(n, parent)
 	case Columns:
 		return c.copyOnRewriteColumns(n, parent)
 	case *CommentOnly:
 		return c.copyOnRewriteRefOfCommentOnly(n, parent)
-	case *Commit:
-		return c.copyOnRewriteRefOfCommit(n, parent)
 	case *CommonTableExpr:
 		return c.copyOnRewriteRefOfCommonTableExpr(n, parent)
 	case *ComparisonExpr:
 		return c.copyOnRewriteRefOfComparisonExpr(n, parent)
 	case *CompoundStatements:
 		return c.copyOnRewriteRefOfCompoundStatements(n, parent)
-	case *ConstraintDefinition:
-		return c.copyOnRewriteRefOfConstraintDefinition(n, parent)
 	case *ConvertExpr:
 		return c.copyOnRewriteRefOfConvertExpr(n, parent)
 	case *ConvertType:
@@ -128,18 +84,10 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfCount(n, parent)
 	case *CountStar:
 		return c.copyOnRewriteRefOfCountStar(n, parent)
-	case *CreateDatabase:
-		return c.copyOnRewriteRefOfCreateDatabase(n, parent)
-	case *CreateProcedure:
-		return c.copyOnRewriteRefOfCreateProcedure(n, parent)
-	case *CreateTable:
-		return c.copyOnRewriteRefOfCreateTable(n, parent)
-	case *CreateView:
-		return c.copyOnRewriteRefOfCreateView(n, parent)
+	case *CreateFunction:
+		return c.copyOnRewriteRefOfCreateFunction(n, parent)
 	case *CurTimeFuncExpr:
 		return c.copyOnRewriteRefOfCurTimeFuncExpr(n, parent)
-	case *DeallocateStmt:
-		return c.copyOnRewriteRefOfDeallocateStmt(n, parent)
 	case *DeclareCondition:
 		return c.copyOnRewriteRefOfDeclareCondition(n, parent)
 	case *DeclareHandler:
@@ -150,32 +98,12 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfDefault(n, parent)
 	case *Definer:
 		return c.copyOnRewriteRefOfDefiner(n, parent)
-	case *Delete:
-		return c.copyOnRewriteRefOfDelete(n, parent)
 	case *DerivedTable:
 		return c.copyOnRewriteRefOfDerivedTable(n, parent)
-	case *DropColumn:
-		return c.copyOnRewriteRefOfDropColumn(n, parent)
-	case *DropDatabase:
-		return c.copyOnRewriteRefOfDropDatabase(n, parent)
-	case *DropKey:
-		return c.copyOnRewriteRefOfDropKey(n, parent)
-	case *DropProcedure:
-		return c.copyOnRewriteRefOfDropProcedure(n, parent)
-	case *DropTable:
-		return c.copyOnRewriteRefOfDropTable(n, parent)
-	case *DropView:
-		return c.copyOnRewriteRefOfDropView(n, parent)
 	case *ElseIfBlock:
 		return c.copyOnRewriteRefOfElseIfBlock(n, parent)
-	case *ExecuteStmt:
-		return c.copyOnRewriteRefOfExecuteStmt(n, parent)
 	case *ExistsExpr:
 		return c.copyOnRewriteRefOfExistsExpr(n, parent)
-	case *ExplainStmt:
-		return c.copyOnRewriteRefOfExplainStmt(n, parent)
-	case *ExplainTab:
-		return c.copyOnRewriteRefOfExplainTab(n, parent)
 	case *Exprs:
 		return c.copyOnRewriteRefOfExprs(n, parent)
 	case *ExtractFuncExpr:
@@ -184,12 +112,6 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfExtractValueExpr(n, parent)
 	case *FirstOrLastValueExpr:
 		return c.copyOnRewriteRefOfFirstOrLastValueExpr(n, parent)
-	case *Flush:
-		return c.copyOnRewriteRefOfFlush(n, parent)
-	case *Force:
-		return c.copyOnRewriteRefOfForce(n, parent)
-	case *ForeignKeyDefinition:
-		return c.copyOnRewriteRefOfForeignKeyDefinition(n, parent)
 	case *FrameClause:
 		return c.copyOnRewriteRefOfFrameClause(n, parent)
 	case *FramePoint:
@@ -198,6 +120,12 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfFromFirstLastClause(n, parent)
 	case *FuncExpr:
 		return c.copyOnRewriteRefOfFuncExpr(n, parent)
+	case *FuncOption:
+		return c.copyOnRewriteRefOfFuncOption(n, parent)
+	case *FuncParameter:
+		return c.copyOnRewriteRefOfFuncParameter(n, parent)
+	case *FuncReturns:
+		return c.copyOnRewriteRefOfFuncReturns(n, parent)
 	case *GTIDFuncExpr:
 		return c.copyOnRewriteRefOfGTIDFuncExpr(n, parent)
 	case *GeoHashFromLatLongExpr:
@@ -242,16 +170,10 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteIdentifierCS(n, parent)
 	case *IfStatement:
 		return c.copyOnRewriteRefOfIfStatement(n, parent)
-	case *IndexDefinition:
-		return c.copyOnRewriteRefOfIndexDefinition(n, parent)
 	case *IndexHint:
 		return c.copyOnRewriteRefOfIndexHint(n, parent)
 	case IndexHints:
 		return c.copyOnRewriteIndexHints(n, parent)
-	case *IndexInfo:
-		return c.copyOnRewriteRefOfIndexInfo(n, parent)
-	case *Insert:
-		return c.copyOnRewriteRefOfInsert(n, parent)
 	case *InsertExpr:
 		return c.copyOnRewriteRefOfInsertExpr(n, parent)
 	case *IntervalDateExpr:
@@ -318,10 +240,6 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfJtColumnDefinition(n, parent)
 	case *JtOnResponse:
 		return c.copyOnRewriteRefOfJtOnResponse(n, parent)
-	case *KeyState:
-		return c.copyOnRewriteRefOfKeyState(n, parent)
-	case *Kill:
-		return c.copyOnRewriteRefOfKill(n, parent)
 	case *LagLeadExpr:
 		return c.copyOnRewriteRefOfLagLeadExpr(n, parent)
 	case *Limit:
@@ -334,14 +252,8 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteListArg(n, parent)
 	case *Literal:
 		return c.copyOnRewriteRefOfLiteral(n, parent)
-	case *Load:
-		return c.copyOnRewriteRefOfLoad(n, parent)
 	case *LocateExpr:
 		return c.copyOnRewriteRefOfLocateExpr(n, parent)
-	case *LockOption:
-		return c.copyOnRewriteRefOfLockOption(n, parent)
-	case *LockTables:
-		return c.copyOnRewriteRefOfLockTables(n, parent)
 	case *LockingFunc:
 		return c.copyOnRewriteRefOfLockingFunc(n, parent)
 	case MatchAction:
@@ -354,8 +266,6 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfMemberOfExpr(n, parent)
 	case *Min:
 		return c.copyOnRewriteRefOfMin(n, parent)
-	case *ModifyColumn:
-		return c.copyOnRewriteRefOfModifyColumn(n, parent)
 	case *MultiLinestringExpr:
 		return c.copyOnRewriteRefOfMultiLinestringExpr(n, parent)
 	case *MultiPointExpr:
@@ -368,8 +278,6 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfNamedWindow(n, parent)
 	case NamedWindows:
 		return c.copyOnRewriteNamedWindows(n, parent)
-	case *Nextval:
-		return c.copyOnRewriteRefOfNextval(n, parent)
 	case *NotExpr:
 		return c.copyOnRewriteRefOfNotExpr(n, parent)
 	case *NtileExpr:
@@ -380,38 +288,18 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfNullVal(n, parent)
 	case *Offset:
 		return c.copyOnRewriteRefOfOffset(n, parent)
-	case OnDup:
-		return c.copyOnRewriteOnDup(n, parent)
-	case *OptLike:
-		return c.copyOnRewriteRefOfOptLike(n, parent)
 	case *OrExpr:
 		return c.copyOnRewriteRefOfOrExpr(n, parent)
 	case *Order:
 		return c.copyOnRewriteRefOfOrder(n, parent)
 	case OrderBy:
 		return c.copyOnRewriteOrderBy(n, parent)
-	case *OrderByOption:
-		return c.copyOnRewriteRefOfOrderByOption(n, parent)
-	case *OtherAdmin:
-		return c.copyOnRewriteRefOfOtherAdmin(n, parent)
 	case *OverClause:
 		return c.copyOnRewriteRefOfOverClause(n, parent)
 	case *ParenTableExpr:
 		return c.copyOnRewriteRefOfParenTableExpr(n, parent)
 	case *ParsedComments:
 		return c.copyOnRewriteRefOfParsedComments(n, parent)
-	case *PartitionDefinition:
-		return c.copyOnRewriteRefOfPartitionDefinition(n, parent)
-	case *PartitionDefinitionOptions:
-		return c.copyOnRewriteRefOfPartitionDefinitionOptions(n, parent)
-	case *PartitionEngine:
-		return c.copyOnRewriteRefOfPartitionEngine(n, parent)
-	case *PartitionOption:
-		return c.copyOnRewriteRefOfPartitionOption(n, parent)
-	case *PartitionSpec:
-		return c.copyOnRewriteRefOfPartitionSpec(n, parent)
-	case *PartitionValueRange:
-		return c.copyOnRewriteRefOfPartitionValueRange(n, parent)
 	case Partitions:
 		return c.copyOnRewritePartitions(n, parent)
 	case *PerformanceSchemaFuncExpr:
@@ -424,16 +312,8 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfPolygonExpr(n, parent)
 	case *PolygonPropertyFuncExpr:
 		return c.copyOnRewriteRefOfPolygonPropertyFuncExpr(n, parent)
-	case *PrepareStmt:
-		return c.copyOnRewriteRefOfPrepareStmt(n, parent)
-	case *ProcParameter:
-		return c.copyOnRewriteRefOfProcParameter(n, parent)
-	case *PurgeBinaryLogs:
-		return c.copyOnRewriteRefOfPurgeBinaryLogs(n, parent)
 	case ReferenceAction:
 		return c.copyOnRewriteReferenceAction(n, parent)
-	case *ReferenceDefinition:
-		return c.copyOnRewriteRefOfReferenceDefinition(n, parent)
 	case *RegexpInstrExpr:
 		return c.copyOnRewriteRefOfRegexpInstrExpr(n, parent)
 	case *RegexpLikeExpr:
@@ -442,58 +322,24 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfRegexpReplaceExpr(n, parent)
 	case *RegexpSubstrExpr:
 		return c.copyOnRewriteRefOfRegexpSubstrExpr(n, parent)
-	case *Release:
-		return c.copyOnRewriteRefOfRelease(n, parent)
-	case *RenameColumn:
-		return c.copyOnRewriteRefOfRenameColumn(n, parent)
-	case *RenameIndex:
-		return c.copyOnRewriteRefOfRenameIndex(n, parent)
-	case *RenameTable:
-		return c.copyOnRewriteRefOfRenameTable(n, parent)
-	case *RenameTableName:
-		return c.copyOnRewriteRefOfRenameTableName(n, parent)
-	case *RevertMigration:
-		return c.copyOnRewriteRefOfRevertMigration(n, parent)
-	case *Rollback:
-		return c.copyOnRewriteRefOfRollback(n, parent)
+	case *RepeatStatement:
+		return c.copyOnRewriteRefOfRepeatStatement(n, parent)
+	case *ReturnStatement:
+		return c.copyOnRewriteRefOfReturnStatement(n, parent)
 	case RootNode:
 		return c.copyOnRewriteRootNode(n, parent)
-	case *RowAlias:
-		return c.copyOnRewriteRefOfRowAlias(n, parent)
-	case *SRollback:
-		return c.copyOnRewriteRefOfSRollback(n, parent)
-	case *Savepoint:
-		return c.copyOnRewriteRefOfSavepoint(n, parent)
 	case *Select:
 		return c.copyOnRewriteRefOfSelect(n, parent)
 	case *SelectExprs:
 		return c.copyOnRewriteRefOfSelectExprs(n, parent)
 	case *SelectInto:
 		return c.copyOnRewriteRefOfSelectInto(n, parent)
-	case *Set:
-		return c.copyOnRewriteRefOfSet(n, parent)
 	case *SetExpr:
 		return c.copyOnRewriteRefOfSetExpr(n, parent)
 	case SetExprs:
 		return c.copyOnRewriteSetExprs(n, parent)
-	case *Show:
-		return c.copyOnRewriteRefOfShow(n, parent)
-	case *ShowBasic:
-		return c.copyOnRewriteRefOfShowBasic(n, parent)
-	case *ShowCreate:
-		return c.copyOnRewriteRefOfShowCreate(n, parent)
-	case *ShowFilter:
-		return c.copyOnRewriteRefOfShowFilter(n, parent)
-	case *ShowMigrationLogs:
-		return c.copyOnRewriteRefOfShowMigrationLogs(n, parent)
-	case *ShowOther:
-		return c.copyOnRewriteRefOfShowOther(n, parent)
-	case *ShowThrottledApps:
-		return c.copyOnRewriteRefOfShowThrottledApps(n, parent)
-	case *ShowThrottlerStatus:
-		return c.copyOnRewriteRefOfShowThrottlerStatus(n, parent)
-	case *ShowTransactionStatus:
-		return c.copyOnRewriteRefOfShowTransactionStatus(n, parent)
+	case *SetVarStatement:
+		return c.copyOnRewriteRefOfSetVarStatement(n, parent)
 	case *Signal:
 		return c.copyOnRewriteRefOfSignal(n, parent)
 	case *SignalSet:
@@ -510,16 +356,6 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfStdPop(n, parent)
 	case *StdSamp:
 		return c.copyOnRewriteRefOfStdSamp(n, parent)
-	case *Stream:
-		return c.copyOnRewriteRefOfStream(n, parent)
-	case *SubPartition:
-		return c.copyOnRewriteRefOfSubPartition(n, parent)
-	case *SubPartitionDefinition:
-		return c.copyOnRewriteRefOfSubPartitionDefinition(n, parent)
-	case *SubPartitionDefinitionOptions:
-		return c.copyOnRewriteRefOfSubPartitionDefinitionOptions(n, parent)
-	case SubPartitionDefinitions:
-		return c.copyOnRewriteSubPartitionDefinitions(n, parent)
 	case *Subquery:
 		return c.copyOnRewriteRefOfSubquery(n, parent)
 	case *SubstrExpr:
@@ -530,44 +366,18 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteTableExprs(n, parent)
 	case TableName:
 		return c.copyOnRewriteTableName(n, parent)
-	case TableNames:
-		return c.copyOnRewriteTableNames(n, parent)
-	case TableOptions:
-		return c.copyOnRewriteTableOptions(n, parent)
-	case *TableSpec:
-		return c.copyOnRewriteRefOfTableSpec(n, parent)
-	case *TablespaceOperation:
-		return c.copyOnRewriteRefOfTablespaceOperation(n, parent)
 	case *TimestampDiffExpr:
 		return c.copyOnRewriteRefOfTimestampDiffExpr(n, parent)
 	case *TrimFuncExpr:
 		return c.copyOnRewriteRefOfTrimFuncExpr(n, parent)
-	case *TruncateTable:
-		return c.copyOnRewriteRefOfTruncateTable(n, parent)
 	case *UnaryExpr:
 		return c.copyOnRewriteRefOfUnaryExpr(n, parent)
 	case *Union:
 		return c.copyOnRewriteRefOfUnion(n, parent)
-	case *UnlockTables:
-		return c.copyOnRewriteRefOfUnlockTables(n, parent)
-	case *Update:
-		return c.copyOnRewriteRefOfUpdate(n, parent)
-	case *UpdateExpr:
-		return c.copyOnRewriteRefOfUpdateExpr(n, parent)
-	case UpdateExprs:
-		return c.copyOnRewriteUpdateExprs(n, parent)
 	case *UpdateXMLExpr:
 		return c.copyOnRewriteRefOfUpdateXMLExpr(n, parent)
-	case *Use:
-		return c.copyOnRewriteRefOfUse(n, parent)
-	case *VExplainStmt:
-		return c.copyOnRewriteRefOfVExplainStmt(n, parent)
-	case *VStream:
-		return c.copyOnRewriteRefOfVStream(n, parent)
 	case ValTuple:
 		return c.copyOnRewriteValTuple(n, parent)
-	case *Validation:
-		return c.copyOnRewriteRefOfValidation(n, parent)
 	case Values:
 		return c.copyOnRewriteValues(n, parent)
 	case *ValuesFuncExpr:
@@ -582,16 +392,14 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfVariable(n, parent)
 	case *Variance:
 		return c.copyOnRewriteRefOfVariance(n, parent)
-	case VindexParam:
-		return c.copyOnRewriteVindexParam(n, parent)
-	case *VindexSpec:
-		return c.copyOnRewriteRefOfVindexSpec(n, parent)
 	case *WeightStringFuncExpr:
 		return c.copyOnRewriteRefOfWeightStringFuncExpr(n, parent)
 	case *When:
 		return c.copyOnRewriteRefOfWhen(n, parent)
 	case *Where:
 		return c.copyOnRewriteRefOfWhere(n, parent)
+	case *WhileStatement:
+		return c.copyOnRewriteRefOfWhileStatement(n, parent)
 	case *WindowDefinition:
 		return c.copyOnRewriteRefOfWindowDefinition(n, parent)
 	case WindowDefinitions:
@@ -608,82 +416,6 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		// this should never happen
 		return nil, false
 	}
-}
-func (c *cow) copyOnRewriteRefOfAddColumns(n *AddColumns, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		var changedColumns bool
-		_Columns := make([]*ColumnDefinition, len(n.Columns))
-		for x, el := range n.Columns {
-			this, changed := c.copyOnRewriteRefOfColumnDefinition(el, n)
-			_Columns[x] = this.(*ColumnDefinition)
-			if changed {
-				changedColumns = true
-			}
-		}
-		_After, changedAfter := c.copyOnRewriteRefOfColName(n.After, n)
-		if changedColumns || changedAfter {
-			res := *n
-			res.Columns = _Columns
-			res.After, _ = _After.(*ColName)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfAddConstraintDefinition(n *AddConstraintDefinition, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_ConstraintDefinition, changedConstraintDefinition := c.copyOnRewriteRefOfConstraintDefinition(n.ConstraintDefinition, n)
-		if changedConstraintDefinition {
-			res := *n
-			res.ConstraintDefinition, _ = _ConstraintDefinition.(*ConstraintDefinition)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfAddIndexDefinition(n *AddIndexDefinition, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_IndexDefinition, changedIndexDefinition := c.copyOnRewriteRefOfIndexDefinition(n.IndexDefinition, n)
-		if changedIndexDefinition {
-			res := *n
-			res.IndexDefinition, _ = _IndexDefinition.(*IndexDefinition)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
 }
 func (c *cow) copyOnRewriteRefOfAliasedExpr(n *AliasedExpr, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
@@ -727,258 +459,6 @@ func (c *cow) copyOnRewriteRefOfAliasedTableExpr(n *AliasedTableExpr, parent SQL
 			res.As, _ = _As.(IdentifierCS)
 			res.Hints, _ = _Hints.(IndexHints)
 			res.Columns, _ = _Columns.(Columns)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfAlterCharset(n *AlterCharset, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfAlterCheck(n *AlterCheck, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
-		if changedName {
-			res := *n
-			res.Name, _ = _Name.(IdentifierCI)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfAlterColumn(n *AlterColumn, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Column, changedColumn := c.copyOnRewriteRefOfColName(n.Column, n)
-		_DefaultVal, changedDefaultVal := c.copyOnRewriteExpr(n.DefaultVal, n)
-		if changedColumn || changedDefaultVal {
-			res := *n
-			res.Column, _ = _Column.(*ColName)
-			res.DefaultVal, _ = _DefaultVal.(Expr)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfAlterDatabase(n *AlterDatabase, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		_DBName, changedDBName := c.copyOnRewriteIdentifierCS(n.DBName, n)
-		if changedComments || changedDBName {
-			res := *n
-			res.Comments, _ = _Comments.(*ParsedComments)
-			res.DBName, _ = _DBName.(IdentifierCS)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfAlterIndex(n *AlterIndex, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
-		if changedName {
-			res := *n
-			res.Name, _ = _Name.(IdentifierCI)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfAlterMigration(n *AlterMigration, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Ratio, changedRatio := c.copyOnRewriteRefOfLiteral(n.Ratio, n)
-		if changedRatio {
-			res := *n
-			res.Ratio, _ = _Ratio.(*Literal)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfAlterTable(n *AlterTable, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Table, changedTable := c.copyOnRewriteTableName(n.Table, n)
-		var changedAlterOptions bool
-		_AlterOptions := make([]AlterOption, len(n.AlterOptions))
-		for x, el := range n.AlterOptions {
-			this, changed := c.copyOnRewriteAlterOption(el, n)
-			_AlterOptions[x] = this.(AlterOption)
-			if changed {
-				changedAlterOptions = true
-			}
-		}
-		_PartitionSpec, changedPartitionSpec := c.copyOnRewriteRefOfPartitionSpec(n.PartitionSpec, n)
-		_PartitionOption, changedPartitionOption := c.copyOnRewriteRefOfPartitionOption(n.PartitionOption, n)
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		if changedTable || changedAlterOptions || changedPartitionSpec || changedPartitionOption || changedComments {
-			res := *n
-			res.Table, _ = _Table.(TableName)
-			res.AlterOptions = _AlterOptions
-			res.PartitionSpec, _ = _PartitionSpec.(*PartitionSpec)
-			res.PartitionOption, _ = _PartitionOption.(*PartitionOption)
-			res.Comments, _ = _Comments.(*ParsedComments)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfAlterView(n *AlterView, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_ViewName, changedViewName := c.copyOnRewriteTableName(n.ViewName, n)
-		_Definer, changedDefiner := c.copyOnRewriteRefOfDefiner(n.Definer, n)
-		_Columns, changedColumns := c.copyOnRewriteColumns(n.Columns, n)
-		_Select, changedSelect := c.copyOnRewriteTableStatement(n.Select, n)
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		if changedViewName || changedDefiner || changedColumns || changedSelect || changedComments {
-			res := *n
-			res.ViewName, _ = _ViewName.(TableName)
-			res.Definer, _ = _Definer.(*Definer)
-			res.Columns, _ = _Columns.(Columns)
-			res.Select, _ = _Select.(TableStatement)
-			res.Comments, _ = _Comments.(*ParsedComments)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfAlterVschema(n *AlterVschema, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Table, changedTable := c.copyOnRewriteTableName(n.Table, n)
-		_VindexSpec, changedVindexSpec := c.copyOnRewriteRefOfVindexSpec(n.VindexSpec, n)
-		var changedVindexCols bool
-		_VindexCols := make([]IdentifierCI, len(n.VindexCols))
-		for x, el := range n.VindexCols {
-			this, changed := c.copyOnRewriteIdentifierCI(el, n)
-			_VindexCols[x] = this.(IdentifierCI)
-			if changed {
-				changedVindexCols = true
-			}
-		}
-		_AutoIncSpec, changedAutoIncSpec := c.copyOnRewriteRefOfAutoIncSpec(n.AutoIncSpec, n)
-		if changedTable || changedVindexSpec || changedVindexCols || changedAutoIncSpec {
-			res := *n
-			res.Table, _ = _Table.(TableName)
-			res.VindexSpec, _ = _VindexSpec.(*VindexSpec)
-			res.VindexCols = _VindexCols
-			res.AutoIncSpec, _ = _AutoIncSpec.(*AutoIncSpec)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfAnalyze(n *Analyze, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Table, changedTable := c.copyOnRewriteTableName(n.Table, n)
-		if changedTable {
-			res := *n
-			res.Table, _ = _Table.(TableName)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -1095,30 +575,6 @@ func (c *cow) copyOnRewriteRefOfAssignmentExpr(n *AssignmentExpr, parent SQLNode
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfAutoIncSpec(n *AutoIncSpec, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Column, changedColumn := c.copyOnRewriteIdentifierCI(n.Column, n)
-		_Sequence, changedSequence := c.copyOnRewriteTableName(n.Sequence, n)
-		if changedColumn || changedSequence {
-			res := *n
-			res.Column, _ = _Column.(IdentifierCI)
-			res.Sequence, _ = _Sequence.(TableName)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfAvg(n *Avg, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -1137,18 +593,6 @@ func (c *cow) copyOnRewriteRefOfAvg(n *Avg, parent SQLNode) (out SQLNode, change
 			}
 			changed = true
 		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfBegin(n *Begin, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
 	}
 	if c.post != nil {
 		out, changed = c.postVisit(out, parent, changed)
@@ -1299,38 +743,6 @@ func (c *cow) copyOnRewriteRefOfBitXor(n *BitXor, parent SQLNode) (out SQLNode, 
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfCallProc(n *CallProc, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteTableName(n.Name, n)
-		var changedParams bool
-		_Params := make([]Expr, len(n.Params))
-		for x, el := range n.Params {
-			this, changed := c.copyOnRewriteExpr(el, n)
-			_Params[x] = this.(Expr)
-			if changed {
-				changedParams = true
-			}
-		}
-		if changedName || changedParams {
-			res := *n
-			res.Name, _ = _Name.(TableName)
-			res.Params = _Params
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfCaseExpr(n *CaseExpr, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -1389,32 +801,6 @@ func (c *cow) copyOnRewriteRefOfCastExpr(n *CastExpr, parent SQLNode) (out SQLNo
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfChangeColumn(n *ChangeColumn, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_OldColumn, changedOldColumn := c.copyOnRewriteRefOfColName(n.OldColumn, n)
-		_NewColDefinition, changedNewColDefinition := c.copyOnRewriteRefOfColumnDefinition(n.NewColDefinition, n)
-		_After, changedAfter := c.copyOnRewriteRefOfColName(n.After, n)
-		if changedOldColumn || changedNewColDefinition || changedAfter {
-			res := *n
-			res.OldColumn, _ = _OldColumn.(*ColName)
-			res.NewColDefinition, _ = _NewColDefinition.(*ColumnDefinition)
-			res.After, _ = _After.(*ColName)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfCharExpr(n *CharExpr, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -1433,28 +819,6 @@ func (c *cow) copyOnRewriteRefOfCharExpr(n *CharExpr, parent SQLNode) (out SQLNo
 		if changedExprs {
 			res := *n
 			res.Exprs = _Exprs
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfCheckConstraintDefinition(n *CheckConstraintDefinition, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Expr, changedExpr := c.copyOnRewriteExpr(n.Expr, n)
-		if changedExpr {
-			res := *n
-			res.Expr, _ = _Expr.(Expr)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -1513,30 +877,6 @@ func (c *cow) copyOnRewriteRefOfCollateExpr(n *CollateExpr, parent SQLNode) (out
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfColumnDefinition(n *ColumnDefinition, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
-		_Type, changedType := c.copyOnRewriteRefOfColumnType(n.Type, n)
-		if changedName || changedType {
-			res := *n
-			res.Name, _ = _Name.(IdentifierCI)
-			res.Type, _ = _Type.(*ColumnType)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfColumnType(n *ColumnType, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -1573,18 +913,6 @@ func (c *cow) copyOnRewriteColumns(n Columns, parent SQLNode) (out SQLNode, chan
 	return
 }
 func (c *cow) copyOnRewriteRefOfCommentOnly(n *CommentOnly, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfCommit(n *Commit, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
 	}
@@ -1666,30 +994,6 @@ func (c *cow) copyOnRewriteRefOfCompoundStatements(n *CompoundStatements, parent
 		if changedStatements {
 			res := *n
 			res.Statements = _Statements
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfConstraintDefinition(n *ConstraintDefinition, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
-		_Details, changedDetails := c.copyOnRewriteConstraintInfo(n.Details, n)
-		if changedName || changedDetails {
-			res := *n
-			res.Name, _ = _Name.(IdentifierCI)
-			res.Details, _ = _Details.(ConstraintInfo)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -1814,114 +1118,44 @@ func (c *cow) copyOnRewriteRefOfCountStar(n *CountStar, parent SQLNode) (out SQL
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfCreateDatabase(n *CreateDatabase, parent SQLNode) (out SQLNode, changed bool) {
+func (c *cow) copyOnRewriteRefOfCreateFunction(n *CreateFunction, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
 	}
 	out = n
 	if c.pre == nil || c.pre(n, parent) {
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		_DBName, changedDBName := c.copyOnRewriteIdentifierCS(n.DBName, n)
-		if changedComments || changedDBName {
-			res := *n
-			res.Comments, _ = _Comments.(*ParsedComments)
-			res.DBName, _ = _DBName.(IdentifierCS)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfCreateProcedure(n *CreateProcedure, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteTableName(n.Name, n)
 		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
 		_Definer, changedDefiner := c.copyOnRewriteRefOfDefiner(n.Definer, n)
+		_Name, changedName := c.copyOnRewriteTableName(n.Name, n)
 		var changedParams bool
-		_Params := make([]*ProcParameter, len(n.Params))
+		_Params := make([]*FuncParameter, len(n.Params))
 		for x, el := range n.Params {
-			this, changed := c.copyOnRewriteRefOfProcParameter(el, n)
-			_Params[x] = this.(*ProcParameter)
+			this, changed := c.copyOnRewriteRefOfFuncParameter(el, n)
+			_Params[x] = this.(*FuncParameter)
 			if changed {
 				changedParams = true
 			}
 		}
+		_Returns, changedReturns := c.copyOnRewriteRefOfFuncReturns(n.Returns, n)
+		var changedOptions bool
+		_Options := make([]*FuncOption, len(n.Options))
+		for x, el := range n.Options {
+			this, changed := c.copyOnRewriteRefOfFuncOption(el, n)
+			_Options[x] = this.(*FuncOption)
+			if changed {
+				changedOptions = true
+			}
+		}
 		_Body, changedBody := c.copyOnRewriteCompoundStatement(n.Body, n)
-		if changedName || changedComments || changedDefiner || changedParams || changedBody {
+		if changedComments || changedDefiner || changedName || changedParams || changedReturns || changedOptions || changedBody {
 			res := *n
+			res.Comments, _ = _Comments.(*ParsedComments)
+			res.Definer, _ = _Definer.(*Definer)
 			res.Name, _ = _Name.(TableName)
-			res.Comments, _ = _Comments.(*ParsedComments)
-			res.Definer, _ = _Definer.(*Definer)
 			res.Params = _Params
+			res.Returns, _ = _Returns.(*FuncReturns)
+			res.Options = _Options
 			res.Body, _ = _Body.(CompoundStatement)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfCreateTable(n *CreateTable, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Table, changedTable := c.copyOnRewriteTableName(n.Table, n)
-		_TableSpec, changedTableSpec := c.copyOnRewriteRefOfTableSpec(n.TableSpec, n)
-		_OptLike, changedOptLike := c.copyOnRewriteRefOfOptLike(n.OptLike, n)
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		if changedTable || changedTableSpec || changedOptLike || changedComments {
-			res := *n
-			res.Table, _ = _Table.(TableName)
-			res.TableSpec, _ = _TableSpec.(*TableSpec)
-			res.OptLike, _ = _OptLike.(*OptLike)
-			res.Comments, _ = _Comments.(*ParsedComments)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfCreateView(n *CreateView, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_ViewName, changedViewName := c.copyOnRewriteTableName(n.ViewName, n)
-		_Definer, changedDefiner := c.copyOnRewriteRefOfDefiner(n.Definer, n)
-		_Columns, changedColumns := c.copyOnRewriteColumns(n.Columns, n)
-		_Select, changedSelect := c.copyOnRewriteTableStatement(n.Select, n)
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		if changedViewName || changedDefiner || changedColumns || changedSelect || changedComments {
-			res := *n
-			res.ViewName, _ = _ViewName.(TableName)
-			res.Definer, _ = _Definer.(*Definer)
-			res.Columns, _ = _Columns.(Columns)
-			res.Select, _ = _Select.(TableStatement)
-			res.Comments, _ = _Comments.(*ParsedComments)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -1943,30 +1177,6 @@ func (c *cow) copyOnRewriteRefOfCurTimeFuncExpr(n *CurTimeFuncExpr, parent SQLNo
 		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
 		if changedName {
 			res := *n
-			res.Name, _ = _Name.(IdentifierCI)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfDeallocateStmt(n *DeallocateStmt, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
-		if changedComments || changedName {
-			res := *n
-			res.Comments, _ = _Comments.(*ParsedComments)
 			res.Name, _ = _Name.(IdentifierCI)
 			out = &res
 			if c.cloned != nil {
@@ -2092,50 +1302,6 @@ func (c *cow) copyOnRewriteRefOfDefiner(n *Definer, parent SQLNode) (out SQLNode
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfDelete(n *Delete, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_With, changedWith := c.copyOnRewriteRefOfWith(n.With, n)
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		var changedTableExprs bool
-		_TableExprs := make([]TableExpr, len(n.TableExprs))
-		for x, el := range n.TableExprs {
-			this, changed := c.copyOnRewriteTableExpr(el, n)
-			_TableExprs[x] = this.(TableExpr)
-			if changed {
-				changedTableExprs = true
-			}
-		}
-		_Targets, changedTargets := c.copyOnRewriteTableNames(n.Targets, n)
-		_Partitions, changedPartitions := c.copyOnRewritePartitions(n.Partitions, n)
-		_Where, changedWhere := c.copyOnRewriteRefOfWhere(n.Where, n)
-		_OrderBy, changedOrderBy := c.copyOnRewriteOrderBy(n.OrderBy, n)
-		_Limit, changedLimit := c.copyOnRewriteRefOfLimit(n.Limit, n)
-		if changedWith || changedComments || changedTableExprs || changedTargets || changedPartitions || changedWhere || changedOrderBy || changedLimit {
-			res := *n
-			res.With, _ = _With.(*With)
-			res.Comments, _ = _Comments.(*ParsedComments)
-			res.TableExprs = _TableExprs
-			res.Targets, _ = _Targets.(TableNames)
-			res.Partitions, _ = _Partitions.(Partitions)
-			res.Where, _ = _Where.(*Where)
-			res.OrderBy, _ = _OrderBy.(OrderBy)
-			res.Limit, _ = _Limit.(*Limit)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfDerivedTable(n *DerivedTable, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -2146,146 +1312,6 @@ func (c *cow) copyOnRewriteRefOfDerivedTable(n *DerivedTable, parent SQLNode) (o
 		if changedSelect {
 			res := *n
 			res.Select, _ = _Select.(TableStatement)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfDropColumn(n *DropColumn, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteRefOfColName(n.Name, n)
-		if changedName {
-			res := *n
-			res.Name, _ = _Name.(*ColName)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfDropDatabase(n *DropDatabase, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		_DBName, changedDBName := c.copyOnRewriteIdentifierCS(n.DBName, n)
-		if changedComments || changedDBName {
-			res := *n
-			res.Comments, _ = _Comments.(*ParsedComments)
-			res.DBName, _ = _DBName.(IdentifierCS)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfDropKey(n *DropKey, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
-		if changedName {
-			res := *n
-			res.Name, _ = _Name.(IdentifierCI)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfDropProcedure(n *DropProcedure, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		_Name, changedName := c.copyOnRewriteTableName(n.Name, n)
-		if changedComments || changedName {
-			res := *n
-			res.Comments, _ = _Comments.(*ParsedComments)
-			res.Name, _ = _Name.(TableName)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfDropTable(n *DropTable, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_FromTables, changedFromTables := c.copyOnRewriteTableNames(n.FromTables, n)
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		if changedFromTables || changedComments {
-			res := *n
-			res.FromTables, _ = _FromTables.(TableNames)
-			res.Comments, _ = _Comments.(*ParsedComments)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfDropView(n *DropView, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_FromTables, changedFromTables := c.copyOnRewriteTableNames(n.FromTables, n)
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		if changedFromTables || changedComments {
-			res := *n
-			res.FromTables, _ = _FromTables.(TableNames)
-			res.Comments, _ = _Comments.(*ParsedComments)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -2322,40 +1348,6 @@ func (c *cow) copyOnRewriteRefOfElseIfBlock(n *ElseIfBlock, parent SQLNode) (out
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfExecuteStmt(n *ExecuteStmt, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		var changedArguments bool
-		_Arguments := make([]*Variable, len(n.Arguments))
-		for x, el := range n.Arguments {
-			this, changed := c.copyOnRewriteRefOfVariable(el, n)
-			_Arguments[x] = this.(*Variable)
-			if changed {
-				changedArguments = true
-			}
-		}
-		if changedName || changedComments || changedArguments {
-			res := *n
-			res.Name, _ = _Name.(IdentifierCI)
-			res.Comments, _ = _Comments.(*ParsedComments)
-			res.Arguments = _Arguments
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfExistsExpr(n *ExistsExpr, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -2366,52 +1358,6 @@ func (c *cow) copyOnRewriteRefOfExistsExpr(n *ExistsExpr, parent SQLNode) (out S
 		if changedSubquery {
 			res := *n
 			res.Subquery, _ = _Subquery.(*Subquery)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfExplainStmt(n *ExplainStmt, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Statement, changedStatement := c.copyOnRewriteStatement(n.Statement, n)
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		if changedStatement || changedComments {
-			res := *n
-			res.Statement, _ = _Statement.(Statement)
-			res.Comments, _ = _Comments.(*ParsedComments)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfExplainTab(n *ExplainTab, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Table, changedTable := c.copyOnRewriteTableName(n.Table, n)
-		if changedTable {
-			res := *n
-			res.Table, _ = _Table.(TableName)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -2526,66 +1472,6 @@ func (c *cow) copyOnRewriteRefOfFirstOrLastValueExpr(n *FirstOrLastValueExpr, pa
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfFlush(n *Flush, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_TableNames, changedTableNames := c.copyOnRewriteTableNames(n.TableNames, n)
-		if changedTableNames {
-			res := *n
-			res.TableNames, _ = _TableNames.(TableNames)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfForce(n *Force, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfForeignKeyDefinition(n *ForeignKeyDefinition, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Source, changedSource := c.copyOnRewriteColumns(n.Source, n)
-		_IndexName, changedIndexName := c.copyOnRewriteIdentifierCI(n.IndexName, n)
-		_ReferenceDefinition, changedReferenceDefinition := c.copyOnRewriteRefOfReferenceDefinition(n.ReferenceDefinition, n)
-		if changedSource || changedIndexName || changedReferenceDefinition {
-			res := *n
-			res.Source, _ = _Source.(Columns)
-			res.IndexName, _ = _IndexName.(IdentifierCI)
-			res.ReferenceDefinition, _ = _ReferenceDefinition.(*ReferenceDefinition)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfFrameClause(n *FrameClause, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -2666,6 +1552,76 @@ func (c *cow) copyOnRewriteRefOfFuncExpr(n *FuncExpr, parent SQLNode) (out SQLNo
 			res.Qualifier, _ = _Qualifier.(IdentifierCS)
 			res.Name, _ = _Name.(IdentifierCI)
 			res.Exprs = _Exprs
+			out = &res
+			if c.cloned != nil {
+				c.cloned(n, out)
+			}
+			changed = true
+		}
+	}
+	if c.post != nil {
+		out, changed = c.postVisit(out, parent, changed)
+	}
+	return
+}
+func (c *cow) copyOnRewriteRefOfFuncOption(n *FuncOption, parent SQLNode) (out SQLNode, changed bool) {
+	if n == nil || c.cursor.stop {
+		return n, false
+	}
+	out = n
+	if c.pre == nil || c.pre(n, parent) {
+	}
+	if c.post != nil {
+		out, changed = c.postVisit(out, parent, changed)
+	}
+	return
+}
+func (c *cow) copyOnRewriteRefOfFuncParameter(n *FuncParameter, parent SQLNode) (out SQLNode, changed bool) {
+	if n == nil || c.cursor.stop {
+		return n, false
+	}
+	out = n
+	if c.pre == nil || c.pre(n, parent) {
+		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
+		_Type, changedType := c.copyOnRewriteRefOfColumnType(n.Type, n)
+		_Default, changedDefault := c.copyOnRewriteExpr(n.Default, n)
+		if changedName || changedType || changedDefault {
+			res := *n
+			res.Name, _ = _Name.(IdentifierCI)
+			res.Type, _ = _Type.(*ColumnType)
+			res.Default, _ = _Default.(Expr)
+			out = &res
+			if c.cloned != nil {
+				c.cloned(n, out)
+			}
+			changed = true
+		}
+	}
+	if c.post != nil {
+		out, changed = c.postVisit(out, parent, changed)
+	}
+	return
+}
+func (c *cow) copyOnRewriteRefOfFuncReturns(n *FuncReturns, parent SQLNode) (out SQLNode, changed bool) {
+	if n == nil || c.cursor.stop {
+		return n, false
+	}
+	out = n
+	if c.pre == nil || c.pre(n, parent) {
+		_Type, changedType := c.copyOnRewriteRefOfColumnType(n.Type, n)
+		var changedTable bool
+		_Table := make([]*FuncParameter, len(n.Table))
+		for x, el := range n.Table {
+			this, changed := c.copyOnRewriteRefOfFuncParameter(el, n)
+			_Table[x] = this.(*FuncParameter)
+			if changed {
+				changedTable = true
+			}
+		}
+		if changedType || changedTable {
+			res := *n
+			res.Type, _ = _Type.(*ColumnType)
+			res.Table = _Table
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -3164,28 +2120,6 @@ func (c *cow) copyOnRewriteRefOfIfStatement(n *IfStatement, parent SQLNode) (out
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfIndexDefinition(n *IndexDefinition, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Info, changedInfo := c.copyOnRewriteRefOfIndexInfo(n.Info, n)
-		if changedInfo {
-			res := *n
-			res.Info, _ = _Info.(*IndexInfo)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfIndexHint(n *IndexHint, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -3232,64 +2166,6 @@ func (c *cow) copyOnRewriteIndexHints(n IndexHints, parent SQLNode) (out SQLNode
 		}
 		if changed {
 			out = res
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfIndexInfo(n *IndexInfo, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
-		_ConstraintName, changedConstraintName := c.copyOnRewriteIdentifierCI(n.ConstraintName, n)
-		if changedName || changedConstraintName {
-			res := *n
-			res.Name, _ = _Name.(IdentifierCI)
-			res.ConstraintName, _ = _ConstraintName.(IdentifierCI)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfInsert(n *Insert, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		_Table, changedTable := c.copyOnRewriteRefOfAliasedTableExpr(n.Table, n)
-		_Partitions, changedPartitions := c.copyOnRewritePartitions(n.Partitions, n)
-		_Columns, changedColumns := c.copyOnRewriteColumns(n.Columns, n)
-		_Rows, changedRows := c.copyOnRewriteInsertRows(n.Rows, n)
-		_RowAlias, changedRowAlias := c.copyOnRewriteRefOfRowAlias(n.RowAlias, n)
-		_OnDup, changedOnDup := c.copyOnRewriteOnDup(n.OnDup, n)
-		if changedComments || changedTable || changedPartitions || changedColumns || changedRows || changedRowAlias || changedOnDup {
-			res := *n
-			res.Comments, _ = _Comments.(*ParsedComments)
-			res.Table, _ = _Table.(*AliasedTableExpr)
-			res.Partitions, _ = _Partitions.(Partitions)
-			res.Columns, _ = _Columns.(Columns)
-			res.Rows, _ = _Rows.(InsertRows)
-			res.RowAlias, _ = _RowAlias.(*RowAlias)
-			res.OnDup, _ = _OnDup.(OnDup)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
 		}
 	}
 	if c.post != nil {
@@ -4173,30 +3049,6 @@ func (c *cow) copyOnRewriteRefOfJtOnResponse(n *JtOnResponse, parent SQLNode) (o
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfKeyState(n *KeyState, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfKill(n *Kill, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfLagLeadExpr(n *LagLeadExpr, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -4317,18 +3169,6 @@ func (c *cow) copyOnRewriteRefOfLiteral(n *Literal, parent SQLNode) (out SQLNode
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfLoad(n *Load, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfLocateExpr(n *LocateExpr, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -4349,30 +3189,6 @@ func (c *cow) copyOnRewriteRefOfLocateExpr(n *LocateExpr, parent SQLNode) (out S
 			}
 			changed = true
 		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfLockOption(n *LockOption, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfLockTables(n *LockTables, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
 	}
 	if c.post != nil {
 		out, changed = c.postVisit(out, parent, changed)
@@ -4495,30 +3311,6 @@ func (c *cow) copyOnRewriteRefOfMin(n *Min, parent SQLNode) (out SQLNode, change
 			res := *n
 			res.Arg, _ = _Arg.(Expr)
 			res.OverClause, _ = _OverClause.(*OverClause)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfModifyColumn(n *ModifyColumn, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_NewColDefinition, changedNewColDefinition := c.copyOnRewriteRefOfColumnDefinition(n.NewColDefinition, n)
-		_After, changedAfter := c.copyOnRewriteRefOfColName(n.After, n)
-		if changedNewColDefinition || changedAfter {
-			res := *n
-			res.NewColDefinition, _ = _NewColDefinition.(*ColumnDefinition)
-			res.After, _ = _After.(*ColName)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -4696,28 +3488,6 @@ func (c *cow) copyOnRewriteNamedWindows(n NamedWindows, parent SQLNode) (out SQL
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfNextval(n *Nextval, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Expr, changedExpr := c.copyOnRewriteExpr(n.Expr, n)
-		if changedExpr {
-			res := *n
-			res.Expr, _ = _Expr.(Expr)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfNotExpr(n *NotExpr, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -4810,51 +3580,6 @@ func (c *cow) copyOnRewriteRefOfOffset(n *Offset, parent SQLNode) (out SQLNode, 
 	}
 	return
 }
-func (c *cow) copyOnRewriteOnDup(n OnDup, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		res := make(OnDup, len(n))
-		for x, el := range n {
-			this, change := c.copyOnRewriteRefOfUpdateExpr(el, n)
-			res[x] = this.(*UpdateExpr)
-			if change {
-				changed = true
-			}
-		}
-		if changed {
-			out = res
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfOptLike(n *OptLike, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_LikeTable, changedLikeTable := c.copyOnRewriteTableName(n.LikeTable, n)
-		if changedLikeTable {
-			res := *n
-			res.LikeTable, _ = _LikeTable.(TableName)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfOrExpr(n *OrExpr, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -4924,40 +3649,6 @@ func (c *cow) copyOnRewriteOrderBy(n OrderBy, parent SQLNode) (out SQLNode, chan
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfOrderByOption(n *OrderByOption, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Cols, changedCols := c.copyOnRewriteColumns(n.Cols, n)
-		if changedCols {
-			res := *n
-			res.Cols, _ = _Cols.(Columns)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfOtherAdmin(n *OtherAdmin, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfOverClause(n *OverClause, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -5010,168 +3701,6 @@ func (c *cow) copyOnRewriteRefOfParsedComments(n *ParsedComments, parent SQLNode
 	}
 	out = n
 	if c.pre == nil || c.pre(n, parent) {
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfPartitionDefinition(n *PartitionDefinition, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
-		_Options, changedOptions := c.copyOnRewriteRefOfPartitionDefinitionOptions(n.Options, n)
-		if changedName || changedOptions {
-			res := *n
-			res.Name, _ = _Name.(IdentifierCI)
-			res.Options, _ = _Options.(*PartitionDefinitionOptions)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfPartitionDefinitionOptions(n *PartitionDefinitionOptions, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_ValueRange, changedValueRange := c.copyOnRewriteRefOfPartitionValueRange(n.ValueRange, n)
-		_Comment, changedComment := c.copyOnRewriteRefOfLiteral(n.Comment, n)
-		_Engine, changedEngine := c.copyOnRewriteRefOfPartitionEngine(n.Engine, n)
-		_DataDirectory, changedDataDirectory := c.copyOnRewriteRefOfLiteral(n.DataDirectory, n)
-		_IndexDirectory, changedIndexDirectory := c.copyOnRewriteRefOfLiteral(n.IndexDirectory, n)
-		_SubPartitionDefinitions, changedSubPartitionDefinitions := c.copyOnRewriteSubPartitionDefinitions(n.SubPartitionDefinitions, n)
-		if changedValueRange || changedComment || changedEngine || changedDataDirectory || changedIndexDirectory || changedSubPartitionDefinitions {
-			res := *n
-			res.ValueRange, _ = _ValueRange.(*PartitionValueRange)
-			res.Comment, _ = _Comment.(*Literal)
-			res.Engine, _ = _Engine.(*PartitionEngine)
-			res.DataDirectory, _ = _DataDirectory.(*Literal)
-			res.IndexDirectory, _ = _IndexDirectory.(*Literal)
-			res.SubPartitionDefinitions, _ = _SubPartitionDefinitions.(SubPartitionDefinitions)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfPartitionEngine(n *PartitionEngine, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfPartitionOption(n *PartitionOption, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_ColList, changedColList := c.copyOnRewriteColumns(n.ColList, n)
-		_Expr, changedExpr := c.copyOnRewriteExpr(n.Expr, n)
-		_SubPartition, changedSubPartition := c.copyOnRewriteRefOfSubPartition(n.SubPartition, n)
-		var changedDefinitions bool
-		_Definitions := make([]*PartitionDefinition, len(n.Definitions))
-		for x, el := range n.Definitions {
-			this, changed := c.copyOnRewriteRefOfPartitionDefinition(el, n)
-			_Definitions[x] = this.(*PartitionDefinition)
-			if changed {
-				changedDefinitions = true
-			}
-		}
-		if changedColList || changedExpr || changedSubPartition || changedDefinitions {
-			res := *n
-			res.ColList, _ = _ColList.(Columns)
-			res.Expr, _ = _Expr.(Expr)
-			res.SubPartition, _ = _SubPartition.(*SubPartition)
-			res.Definitions = _Definitions
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfPartitionSpec(n *PartitionSpec, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Names, changedNames := c.copyOnRewritePartitions(n.Names, n)
-		_Number, changedNumber := c.copyOnRewriteRefOfLiteral(n.Number, n)
-		_TableName, changedTableName := c.copyOnRewriteTableName(n.TableName, n)
-		var changedDefinitions bool
-		_Definitions := make([]*PartitionDefinition, len(n.Definitions))
-		for x, el := range n.Definitions {
-			this, changed := c.copyOnRewriteRefOfPartitionDefinition(el, n)
-			_Definitions[x] = this.(*PartitionDefinition)
-			if changed {
-				changedDefinitions = true
-			}
-		}
-		if changedNames || changedNumber || changedTableName || changedDefinitions {
-			res := *n
-			res.Names, _ = _Names.(Partitions)
-			res.Number, _ = _Number.(*Literal)
-			res.TableName, _ = _TableName.(TableName)
-			res.Definitions = _Definitions
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfPartitionValueRange(n *PartitionValueRange, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Range, changedRange := c.copyOnRewriteValTuple(n.Range, n)
-		if changedRange {
-			res := *n
-			res.Range, _ = _Range.(ValTuple)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
 	}
 	if c.post != nil {
 		out, changed = c.postVisit(out, parent, changed)
@@ -5325,98 +3854,6 @@ func (c *cow) copyOnRewriteRefOfPolygonPropertyFuncExpr(n *PolygonPropertyFuncEx
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfPrepareStmt(n *PrepareStmt, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
-		_Statement, changedStatement := c.copyOnRewriteExpr(n.Statement, n)
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		if changedName || changedStatement || changedComments {
-			res := *n
-			res.Name, _ = _Name.(IdentifierCI)
-			res.Statement, _ = _Statement.(Expr)
-			res.Comments, _ = _Comments.(*ParsedComments)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfProcParameter(n *ProcParameter, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
-		_Type, changedType := c.copyOnRewriteRefOfColumnType(n.Type, n)
-		if changedName || changedType {
-			res := *n
-			res.Name, _ = _Name.(IdentifierCI)
-			res.Type, _ = _Type.(*ColumnType)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfPurgeBinaryLogs(n *PurgeBinaryLogs, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfReferenceDefinition(n *ReferenceDefinition, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_ReferencedTable, changedReferencedTable := c.copyOnRewriteTableName(n.ReferencedTable, n)
-		_ReferencedColumns, changedReferencedColumns := c.copyOnRewriteColumns(n.ReferencedColumns, n)
-		_Match, changedMatch := c.copyOnRewriteMatchAction(n.Match, n)
-		_OnDelete, changedOnDelete := c.copyOnRewriteReferenceAction(n.OnDelete, n)
-		_OnUpdate, changedOnUpdate := c.copyOnRewriteReferenceAction(n.OnUpdate, n)
-		if changedReferencedTable || changedReferencedColumns || changedMatch || changedOnDelete || changedOnUpdate {
-			res := *n
-			res.ReferencedTable, _ = _ReferencedTable.(TableName)
-			res.ReferencedColumns, _ = _ReferencedColumns.(Columns)
-			res.Match, _ = _Match.(MatchAction)
-			res.OnDelete, _ = _OnDelete.(ReferenceAction)
-			res.OnUpdate, _ = _OnUpdate.(ReferenceAction)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfRegexpInstrExpr(n *RegexpInstrExpr, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -5537,16 +3974,18 @@ func (c *cow) copyOnRewriteRefOfRegexpSubstrExpr(n *RegexpSubstrExpr, parent SQL
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfRelease(n *Release, parent SQLNode) (out SQLNode, changed bool) {
+func (c *cow) copyOnRewriteRefOfRepeatStatement(n *RepeatStatement, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
 	}
 	out = n
 	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
-		if changedName {
+		_Statements, changedStatements := c.copyOnRewriteRefOfCompoundStatements(n.Statements, n)
+		_SearchCondition, changedSearchCondition := c.copyOnRewriteExpr(n.SearchCondition, n)
+		if changedStatements || changedSearchCondition {
 			res := *n
-			res.Name, _ = _Name.(IdentifierCI)
+			res.Statements, _ = _Statements.(*CompoundStatements)
+			res.SearchCondition, _ = _SearchCondition.(Expr)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -5559,116 +3998,22 @@ func (c *cow) copyOnRewriteRefOfRelease(n *Release, parent SQLNode) (out SQLNode
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfRenameColumn(n *RenameColumn, parent SQLNode) (out SQLNode, changed bool) {
+func (c *cow) copyOnRewriteRefOfReturnStatement(n *ReturnStatement, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
 	}
 	out = n
 	if c.pre == nil || c.pre(n, parent) {
-		_OldName, changedOldName := c.copyOnRewriteRefOfColName(n.OldName, n)
-		_NewName, changedNewName := c.copyOnRewriteRefOfColName(n.NewName, n)
-		if changedOldName || changedNewName {
+		_Expr, changedExpr := c.copyOnRewriteExpr(n.Expr, n)
+		if changedExpr {
 			res := *n
-			res.OldName, _ = _OldName.(*ColName)
-			res.NewName, _ = _NewName.(*ColName)
+			res.Expr, _ = _Expr.(Expr)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
 			}
 			changed = true
 		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfRenameIndex(n *RenameIndex, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_OldName, changedOldName := c.copyOnRewriteIdentifierCI(n.OldName, n)
-		_NewName, changedNewName := c.copyOnRewriteIdentifierCI(n.NewName, n)
-		if changedOldName || changedNewName {
-			res := *n
-			res.OldName, _ = _OldName.(IdentifierCI)
-			res.NewName, _ = _NewName.(IdentifierCI)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfRenameTable(n *RenameTable, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfRenameTableName(n *RenameTableName, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Table, changedTable := c.copyOnRewriteTableName(n.Table, n)
-		if changedTable {
-			res := *n
-			res.Table, _ = _Table.(TableName)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfRevertMigration(n *RevertMigration, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		if changedComments {
-			res := *n
-			res.Comments, _ = _Comments.(*ParsedComments)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfRollback(n *Rollback, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
 	}
 	if c.post != nil {
 		out, changed = c.postVisit(out, parent, changed)
@@ -5682,74 +4027,6 @@ func (c *cow) copyOnRewriteRootNode(n RootNode, parent SQLNode) (out SQLNode, ch
 		if changedSQLNode {
 			res := n
 			res.SQLNode, _ = _SQLNode.(SQLNode)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfRowAlias(n *RowAlias, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_TableName, changedTableName := c.copyOnRewriteIdentifierCS(n.TableName, n)
-		_Columns, changedColumns := c.copyOnRewriteColumns(n.Columns, n)
-		if changedTableName || changedColumns {
-			res := *n
-			res.TableName, _ = _TableName.(IdentifierCS)
-			res.Columns, _ = _Columns.(Columns)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfSRollback(n *SRollback, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
-		if changedName {
-			res := *n
-			res.Name, _ = _Name.(IdentifierCI)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfSavepoint(n *Savepoint, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
-		if changedName {
-			res := *n
-			res.Name, _ = _Name.(IdentifierCI)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -5872,30 +4149,6 @@ func (c *cow) copyOnRewriteRefOfSelectInto(n *SelectInto, parent SQLNode) (out S
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfSet(n *Set, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		_Exprs, changedExprs := c.copyOnRewriteSetExprs(n.Exprs, n)
-		if changedComments || changedExprs {
-			res := *n
-			res.Comments, _ = _Comments.(*ParsedComments)
-			res.Exprs, _ = _Exprs.(SetExprs)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfSetExpr(n *SetExpr, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -5943,162 +4196,22 @@ func (c *cow) copyOnRewriteSetExprs(n SetExprs, parent SQLNode) (out SQLNode, ch
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfShow(n *Show, parent SQLNode) (out SQLNode, changed bool) {
+func (c *cow) copyOnRewriteRefOfSetVarStatement(n *SetVarStatement, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
 	}
 	out = n
 	if c.pre == nil || c.pre(n, parent) {
-		_Internal, changedInternal := c.copyOnRewriteShowInternal(n.Internal, n)
-		if changedInternal {
+		_Exprs, changedExprs := c.copyOnRewriteSetExprs(n.Exprs, n)
+		if changedExprs {
 			res := *n
-			res.Internal, _ = _Internal.(ShowInternal)
+			res.Exprs, _ = _Exprs.(SetExprs)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
 			}
 			changed = true
 		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfShowBasic(n *ShowBasic, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Tbl, changedTbl := c.copyOnRewriteTableName(n.Tbl, n)
-		_DbName, changedDbName := c.copyOnRewriteIdentifierCS(n.DbName, n)
-		_Filter, changedFilter := c.copyOnRewriteRefOfShowFilter(n.Filter, n)
-		if changedTbl || changedDbName || changedFilter {
-			res := *n
-			res.Tbl, _ = _Tbl.(TableName)
-			res.DbName, _ = _DbName.(IdentifierCS)
-			res.Filter, _ = _Filter.(*ShowFilter)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfShowCreate(n *ShowCreate, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Op, changedOp := c.copyOnRewriteTableName(n.Op, n)
-		if changedOp {
-			res := *n
-			res.Op, _ = _Op.(TableName)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfShowFilter(n *ShowFilter, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Filter, changedFilter := c.copyOnRewriteExpr(n.Filter, n)
-		if changedFilter {
-			res := *n
-			res.Filter, _ = _Filter.(Expr)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfShowMigrationLogs(n *ShowMigrationLogs, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		if changedComments {
-			res := *n
-			res.Comments, _ = _Comments.(*ParsedComments)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfShowOther(n *ShowOther, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfShowThrottledApps(n *ShowThrottledApps, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfShowThrottlerStatus(n *ShowThrottlerStatus, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfShowTransactionStatus(n *ShowTransactionStatus, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
 	}
 	if c.post != nil {
 		out, changed = c.postVisit(out, parent, changed)
@@ -6299,131 +4412,6 @@ func (c *cow) copyOnRewriteRefOfStdSamp(n *StdSamp, parent SQLNode) (out SQLNode
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfStream(n *Stream, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		_SelectExpr, changedSelectExpr := c.copyOnRewriteSelectExpr(n.SelectExpr, n)
-		_Table, changedTable := c.copyOnRewriteTableName(n.Table, n)
-		if changedComments || changedSelectExpr || changedTable {
-			res := *n
-			res.Comments, _ = _Comments.(*ParsedComments)
-			res.SelectExpr, _ = _SelectExpr.(SelectExpr)
-			res.Table, _ = _Table.(TableName)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfSubPartition(n *SubPartition, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_ColList, changedColList := c.copyOnRewriteColumns(n.ColList, n)
-		_Expr, changedExpr := c.copyOnRewriteExpr(n.Expr, n)
-		if changedColList || changedExpr {
-			res := *n
-			res.ColList, _ = _ColList.(Columns)
-			res.Expr, _ = _Expr.(Expr)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfSubPartitionDefinition(n *SubPartitionDefinition, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
-		_Options, changedOptions := c.copyOnRewriteRefOfSubPartitionDefinitionOptions(n.Options, n)
-		if changedName || changedOptions {
-			res := *n
-			res.Name, _ = _Name.(IdentifierCI)
-			res.Options, _ = _Options.(*SubPartitionDefinitionOptions)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfSubPartitionDefinitionOptions(n *SubPartitionDefinitionOptions, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Comment, changedComment := c.copyOnRewriteRefOfLiteral(n.Comment, n)
-		_Engine, changedEngine := c.copyOnRewriteRefOfPartitionEngine(n.Engine, n)
-		_DataDirectory, changedDataDirectory := c.copyOnRewriteRefOfLiteral(n.DataDirectory, n)
-		_IndexDirectory, changedIndexDirectory := c.copyOnRewriteRefOfLiteral(n.IndexDirectory, n)
-		if changedComment || changedEngine || changedDataDirectory || changedIndexDirectory {
-			res := *n
-			res.Comment, _ = _Comment.(*Literal)
-			res.Engine, _ = _Engine.(*PartitionEngine)
-			res.DataDirectory, _ = _DataDirectory.(*Literal)
-			res.IndexDirectory, _ = _IndexDirectory.(*Literal)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteSubPartitionDefinitions(n SubPartitionDefinitions, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		res := make(SubPartitionDefinitions, len(n))
-		for x, el := range n {
-			this, change := c.copyOnRewriteRefOfSubPartitionDefinition(el, n)
-			res[x] = this.(*SubPartitionDefinition)
-			if change {
-				changed = true
-			}
-		}
-		if changed {
-			out = res
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfSubquery(n *Subquery, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -6540,108 +4528,6 @@ func (c *cow) copyOnRewriteTableName(n TableName, parent SQLNode) (out SQLNode, 
 	}
 	return
 }
-func (c *cow) copyOnRewriteTableNames(n TableNames, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		res := make(TableNames, len(n))
-		for x, el := range n {
-			this, change := c.copyOnRewriteTableName(el, n)
-			res[x] = this.(TableName)
-			if change {
-				changed = true
-			}
-		}
-		if changed {
-			out = res
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteTableOptions(n TableOptions, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre != nil {
-		c.pre(n, parent)
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfTableSpec(n *TableSpec, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		var changedColumns bool
-		_Columns := make([]*ColumnDefinition, len(n.Columns))
-		for x, el := range n.Columns {
-			this, changed := c.copyOnRewriteRefOfColumnDefinition(el, n)
-			_Columns[x] = this.(*ColumnDefinition)
-			if changed {
-				changedColumns = true
-			}
-		}
-		var changedIndexes bool
-		_Indexes := make([]*IndexDefinition, len(n.Indexes))
-		for x, el := range n.Indexes {
-			this, changed := c.copyOnRewriteRefOfIndexDefinition(el, n)
-			_Indexes[x] = this.(*IndexDefinition)
-			if changed {
-				changedIndexes = true
-			}
-		}
-		var changedConstraints bool
-		_Constraints := make([]*ConstraintDefinition, len(n.Constraints))
-		for x, el := range n.Constraints {
-			this, changed := c.copyOnRewriteRefOfConstraintDefinition(el, n)
-			_Constraints[x] = this.(*ConstraintDefinition)
-			if changed {
-				changedConstraints = true
-			}
-		}
-		_Options, changedOptions := c.copyOnRewriteTableOptions(n.Options, n)
-		_PartitionOption, changedPartitionOption := c.copyOnRewriteRefOfPartitionOption(n.PartitionOption, n)
-		if changedColumns || changedIndexes || changedConstraints || changedOptions || changedPartitionOption {
-			res := *n
-			res.Columns = _Columns
-			res.Indexes = _Indexes
-			res.Constraints = _Constraints
-			res.Options, _ = _Options.(TableOptions)
-			res.PartitionOption, _ = _PartitionOption.(*PartitionOption)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfTablespaceOperation(n *TablespaceOperation, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfTimestampDiffExpr(n *TimestampDiffExpr, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -6678,28 +4564,6 @@ func (c *cow) copyOnRewriteRefOfTrimFuncExpr(n *TrimFuncExpr, parent SQLNode) (o
 			res := *n
 			res.TrimArg, _ = _TrimArg.(Expr)
 			res.StringArg, _ = _StringArg.(Expr)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfTruncateTable(n *TruncateTable, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Table, changedTable := c.copyOnRewriteTableName(n.Table, n)
-		if changedTable {
-			res := *n
-			res.Table, _ = _Table.(TableName)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -6766,107 +4630,6 @@ func (c *cow) copyOnRewriteRefOfUnion(n *Union, parent SQLNode) (out SQLNode, ch
 	}
 	return
 }
-func (c *cow) copyOnRewriteRefOfUnlockTables(n *UnlockTables, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfUpdate(n *Update, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_With, changedWith := c.copyOnRewriteRefOfWith(n.With, n)
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		var changedTableExprs bool
-		_TableExprs := make([]TableExpr, len(n.TableExprs))
-		for x, el := range n.TableExprs {
-			this, changed := c.copyOnRewriteTableExpr(el, n)
-			_TableExprs[x] = this.(TableExpr)
-			if changed {
-				changedTableExprs = true
-			}
-		}
-		_Exprs, changedExprs := c.copyOnRewriteUpdateExprs(n.Exprs, n)
-		_Where, changedWhere := c.copyOnRewriteRefOfWhere(n.Where, n)
-		_OrderBy, changedOrderBy := c.copyOnRewriteOrderBy(n.OrderBy, n)
-		_Limit, changedLimit := c.copyOnRewriteRefOfLimit(n.Limit, n)
-		if changedWith || changedComments || changedTableExprs || changedExprs || changedWhere || changedOrderBy || changedLimit {
-			res := *n
-			res.With, _ = _With.(*With)
-			res.Comments, _ = _Comments.(*ParsedComments)
-			res.TableExprs = _TableExprs
-			res.Exprs, _ = _Exprs.(UpdateExprs)
-			res.Where, _ = _Where.(*Where)
-			res.OrderBy, _ = _OrderBy.(OrderBy)
-			res.Limit, _ = _Limit.(*Limit)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfUpdateExpr(n *UpdateExpr, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteRefOfColName(n.Name, n)
-		_Expr, changedExpr := c.copyOnRewriteExpr(n.Expr, n)
-		if changedName || changedExpr {
-			res := *n
-			res.Name, _ = _Name.(*ColName)
-			res.Expr, _ = _Expr.(Expr)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteUpdateExprs(n UpdateExprs, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		res := make(UpdateExprs, len(n))
-		for x, el := range n {
-			this, change := c.copyOnRewriteRefOfUpdateExpr(el, n)
-			res[x] = this.(*UpdateExpr)
-			if change {
-				changed = true
-			}
-		}
-		if changed {
-			out = res
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfUpdateXMLExpr(n *UpdateXMLExpr, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -6881,82 +4644,6 @@ func (c *cow) copyOnRewriteRefOfUpdateXMLExpr(n *UpdateXMLExpr, parent SQLNode) 
 			res.Target, _ = _Target.(Expr)
 			res.XPathExpr, _ = _XPathExpr.(Expr)
 			res.NewXML, _ = _NewXML.(Expr)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfUse(n *Use, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_DBName, changedDBName := c.copyOnRewriteIdentifierCS(n.DBName, n)
-		if changedDBName {
-			res := *n
-			res.DBName, _ = _DBName.(IdentifierCS)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfVExplainStmt(n *VExplainStmt, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Statement, changedStatement := c.copyOnRewriteStatement(n.Statement, n)
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		if changedStatement || changedComments {
-			res := *n
-			res.Statement, _ = _Statement.(Statement)
-			res.Comments, _ = _Comments.(*ParsedComments)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfVStream(n *VStream, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Comments, changedComments := c.copyOnRewriteRefOfParsedComments(n.Comments, n)
-		_SelectExpr, changedSelectExpr := c.copyOnRewriteSelectExpr(n.SelectExpr, n)
-		_Table, changedTable := c.copyOnRewriteTableName(n.Table, n)
-		_Where, changedWhere := c.copyOnRewriteRefOfWhere(n.Where, n)
-		_Limit, changedLimit := c.copyOnRewriteRefOfLimit(n.Limit, n)
-		if changedComments || changedSelectExpr || changedTable || changedWhere || changedLimit {
-			res := *n
-			res.Comments, _ = _Comments.(*ParsedComments)
-			res.SelectExpr, _ = _SelectExpr.(SelectExpr)
-			res.Table, _ = _Table.(TableName)
-			res.Where, _ = _Where.(*Where)
-			res.Limit, _ = _Limit.(*Limit)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -6986,18 +4673,6 @@ func (c *cow) copyOnRewriteValTuple(n ValTuple, parent SQLNode) (out SQLNode, ch
 		if changed {
 			out = res
 		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfValidation(n *Validation, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
 	}
 	if c.post != nil {
 		out, changed = c.postVisit(out, parent, changed)
@@ -7175,59 +4850,6 @@ func (c *cow) copyOnRewriteRefOfVariance(n *Variance, parent SQLNode) (out SQLNo
 	}
 	return
 }
-func (c *cow) copyOnRewriteVindexParam(n VindexParam, parent SQLNode) (out SQLNode, changed bool) {
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Key, changedKey := c.copyOnRewriteIdentifierCI(n.Key, n)
-		if changedKey {
-			res := n
-			res.Key, _ = _Key.(IdentifierCI)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfVindexSpec(n *VindexSpec, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
-		_Type, changedType := c.copyOnRewriteIdentifierCI(n.Type, n)
-		var changedParams bool
-		_Params := make([]VindexParam, len(n.Params))
-		for x, el := range n.Params {
-			this, changed := c.copyOnRewriteVindexParam(el, n)
-			_Params[x] = this.(VindexParam)
-			if changed {
-				changedParams = true
-			}
-		}
-		if changedName || changedType || changedParams {
-			res := *n
-			res.Name, _ = _Name.(IdentifierCI)
-			res.Type, _ = _Type.(IdentifierCI)
-			res.Params = _Params
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
 func (c *cow) copyOnRewriteRefOfWeightStringFuncExpr(n *WeightStringFuncExpr, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -7286,6 +4908,30 @@ func (c *cow) copyOnRewriteRefOfWhere(n *Where, parent SQLNode) (out SQLNode, ch
 		if changedExpr {
 			res := *n
 			res.Expr, _ = _Expr.(Expr)
+			out = &res
+			if c.cloned != nil {
+				c.cloned(n, out)
+			}
+			changed = true
+		}
+	}
+	if c.post != nil {
+		out, changed = c.postVisit(out, parent, changed)
+	}
+	return
+}
+func (c *cow) copyOnRewriteRefOfWhileStatement(n *WhileStatement, parent SQLNode) (out SQLNode, changed bool) {
+	if n == nil || c.cursor.stop {
+		return n, false
+	}
+	out = n
+	if c.pre == nil || c.pre(n, parent) {
+		_SearchCondition, changedSearchCondition := c.copyOnRewriteExpr(n.SearchCondition, n)
+		_Statements, changedStatements := c.copyOnRewriteRefOfCompoundStatements(n.Statements, n)
+		if changedSearchCondition || changedStatements {
+			res := *n
+			res.SearchCondition, _ = _SearchCondition.(Expr)
+			res.Statements, _ = _Statements.(*CompoundStatements)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -7480,62 +5126,6 @@ func (c *cow) copyOnRewriteAggrFunc(n AggrFunc, parent SQLNode) (out SQLNode, ch
 		return c.copyOnRewriteRefOfVarSamp(n, parent)
 	case *Variance:
 		return c.copyOnRewriteRefOfVariance(n, parent)
-	case Visitable:
-		return c.copyOnRewriteVisitable(n, parent)
-	default:
-		// this should never happen
-		return nil, false
-	}
-}
-func (c *cow) copyOnRewriteAlterOption(n AlterOption, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	switch n := n.(type) {
-	case *AddColumns:
-		return c.copyOnRewriteRefOfAddColumns(n, parent)
-	case *AddConstraintDefinition:
-		return c.copyOnRewriteRefOfAddConstraintDefinition(n, parent)
-	case *AddIndexDefinition:
-		return c.copyOnRewriteRefOfAddIndexDefinition(n, parent)
-	case AlgorithmValue:
-		return c.copyOnRewriteAlgorithmValue(n, parent)
-	case *AlterCharset:
-		return c.copyOnRewriteRefOfAlterCharset(n, parent)
-	case *AlterCheck:
-		return c.copyOnRewriteRefOfAlterCheck(n, parent)
-	case *AlterColumn:
-		return c.copyOnRewriteRefOfAlterColumn(n, parent)
-	case *AlterIndex:
-		return c.copyOnRewriteRefOfAlterIndex(n, parent)
-	case *ChangeColumn:
-		return c.copyOnRewriteRefOfChangeColumn(n, parent)
-	case *DropColumn:
-		return c.copyOnRewriteRefOfDropColumn(n, parent)
-	case *DropKey:
-		return c.copyOnRewriteRefOfDropKey(n, parent)
-	case *Force:
-		return c.copyOnRewriteRefOfForce(n, parent)
-	case *KeyState:
-		return c.copyOnRewriteRefOfKeyState(n, parent)
-	case *LockOption:
-		return c.copyOnRewriteRefOfLockOption(n, parent)
-	case *ModifyColumn:
-		return c.copyOnRewriteRefOfModifyColumn(n, parent)
-	case *OrderByOption:
-		return c.copyOnRewriteRefOfOrderByOption(n, parent)
-	case *RenameColumn:
-		return c.copyOnRewriteRefOfRenameColumn(n, parent)
-	case *RenameIndex:
-		return c.copyOnRewriteRefOfRenameIndex(n, parent)
-	case *RenameTableName:
-		return c.copyOnRewriteRefOfRenameTableName(n, parent)
-	case TableOptions:
-		return c.copyOnRewriteTableOptions(n, parent)
-	case *TablespaceOperation:
-		return c.copyOnRewriteRefOfTablespaceOperation(n, parent)
-	case *Validation:
-		return c.copyOnRewriteRefOfValidation(n, parent)
 	case Visitable:
 		return c.copyOnRewriteVisitable(n, parent)
 	default:
@@ -7744,92 +5334,18 @@ func (c *cow) copyOnRewriteCompoundStatement(n CompoundStatement, parent SQLNode
 		return c.copyOnRewriteRefOfDeclareVar(n, parent)
 	case *IfStatement:
 		return c.copyOnRewriteRefOfIfStatement(n, parent)
+	case *RepeatStatement:
+		return c.copyOnRewriteRefOfRepeatStatement(n, parent)
+	case *ReturnStatement:
+		return c.copyOnRewriteRefOfReturnStatement(n, parent)
+	case *SetVarStatement:
+		return c.copyOnRewriteRefOfSetVarStatement(n, parent)
 	case *Signal:
 		return c.copyOnRewriteRefOfSignal(n, parent)
 	case *SingleStatement:
 		return c.copyOnRewriteRefOfSingleStatement(n, parent)
-	case Visitable:
-		return c.copyOnRewriteVisitable(n, parent)
-	default:
-		// this should never happen
-		return nil, false
-	}
-}
-func (c *cow) copyOnRewriteConstraintInfo(n ConstraintInfo, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	switch n := n.(type) {
-	case *CheckConstraintDefinition:
-		return c.copyOnRewriteRefOfCheckConstraintDefinition(n, parent)
-	case *ForeignKeyDefinition:
-		return c.copyOnRewriteRefOfForeignKeyDefinition(n, parent)
-	case Visitable:
-		return c.copyOnRewriteVisitable(n, parent)
-	default:
-		// this should never happen
-		return nil, false
-	}
-}
-func (c *cow) copyOnRewriteDBDDLStatement(n DBDDLStatement, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	switch n := n.(type) {
-	case *AlterDatabase:
-		return c.copyOnRewriteRefOfAlterDatabase(n, parent)
-	case *CreateDatabase:
-		return c.copyOnRewriteRefOfCreateDatabase(n, parent)
-	case *DropDatabase:
-		return c.copyOnRewriteRefOfDropDatabase(n, parent)
-	case Visitable:
-		return c.copyOnRewriteVisitable(n, parent)
-	default:
-		// this should never happen
-		return nil, false
-	}
-}
-func (c *cow) copyOnRewriteDDLStatement(n DDLStatement, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	switch n := n.(type) {
-	case *AlterTable:
-		return c.copyOnRewriteRefOfAlterTable(n, parent)
-	case *AlterView:
-		return c.copyOnRewriteRefOfAlterView(n, parent)
-	case *CreateProcedure:
-		return c.copyOnRewriteRefOfCreateProcedure(n, parent)
-	case *CreateTable:
-		return c.copyOnRewriteRefOfCreateTable(n, parent)
-	case *CreateView:
-		return c.copyOnRewriteRefOfCreateView(n, parent)
-	case *DropProcedure:
-		return c.copyOnRewriteRefOfDropProcedure(n, parent)
-	case *DropTable:
-		return c.copyOnRewriteRefOfDropTable(n, parent)
-	case *DropView:
-		return c.copyOnRewriteRefOfDropView(n, parent)
-	case *RenameTable:
-		return c.copyOnRewriteRefOfRenameTable(n, parent)
-	case *TruncateTable:
-		return c.copyOnRewriteRefOfTruncateTable(n, parent)
-	case Visitable:
-		return c.copyOnRewriteVisitable(n, parent)
-	default:
-		// this should never happen
-		return nil, false
-	}
-}
-func (c *cow) copyOnRewriteExplain(n Explain, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	switch n := n.(type) {
-	case *ExplainStmt:
-		return c.copyOnRewriteRefOfExplainStmt(n, parent)
-	case *ExplainTab:
-		return c.copyOnRewriteRefOfExplainTab(n, parent)
+	case *WhileStatement:
+		return c.copyOnRewriteRefOfWhileStatement(n, parent)
 	case Visitable:
 		return c.copyOnRewriteVisitable(n, parent)
 	default:
@@ -8107,26 +5623,6 @@ func (c *cow) copyOnRewriteHandlerCondition(n HandlerCondition, parent SQLNode) 
 		return nil, false
 	}
 }
-func (c *cow) copyOnRewriteInsertRows(n InsertRows, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	switch n := n.(type) {
-	case *Select:
-		return c.copyOnRewriteRefOfSelect(n, parent)
-	case *Union:
-		return c.copyOnRewriteRefOfUnion(n, parent)
-	case Values:
-		return c.copyOnRewriteValues(n, parent)
-	case *ValuesStatement:
-		return c.copyOnRewriteRefOfValuesStatement(n, parent)
-	case Visitable:
-		return c.copyOnRewriteVisitable(n, parent)
-	default:
-		// this should never happen
-		return nil, false
-	}
-}
 func (c *cow) copyOnRewriteSelectExpr(n SelectExpr, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -8134,8 +5630,6 @@ func (c *cow) copyOnRewriteSelectExpr(n SelectExpr, parent SQLNode) (out SQLNode
 	switch n := n.(type) {
 	case *AliasedExpr:
 		return c.copyOnRewriteRefOfAliasedExpr(n, parent)
-	case *Nextval:
-		return c.copyOnRewriteRefOfNextval(n, parent)
 	case *StarExpr:
 		return c.copyOnRewriteRefOfStarExpr(n, parent)
 	case Visitable:
@@ -8154,26 +5648,6 @@ func (c *cow) copyOnRewriteSelectStatement(n SelectStatement, parent SQLNode) (o
 		return c.copyOnRewriteRefOfSelect(n, parent)
 	case *Union:
 		return c.copyOnRewriteRefOfUnion(n, parent)
-	case Visitable:
-		return c.copyOnRewriteVisitable(n, parent)
-	default:
-		// this should never happen
-		return nil, false
-	}
-}
-func (c *cow) copyOnRewriteShowInternal(n ShowInternal, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	switch n := n.(type) {
-	case *ShowBasic:
-		return c.copyOnRewriteRefOfShowBasic(n, parent)
-	case *ShowCreate:
-		return c.copyOnRewriteRefOfShowCreate(n, parent)
-	case *ShowOther:
-		return c.copyOnRewriteRefOfShowOther(n, parent)
-	case *ShowTransactionStatus:
-		return c.copyOnRewriteRefOfShowTransactionStatus(n, parent)
 	case Visitable:
 		return c.copyOnRewriteVisitable(n, parent)
 	default:
@@ -8202,108 +5676,14 @@ func (c *cow) copyOnRewriteStatement(n Statement, parent SQLNode) (out SQLNode, 
 		return n, false
 	}
 	switch n := n.(type) {
-	case *AlterDatabase:
-		return c.copyOnRewriteRefOfAlterDatabase(n, parent)
-	case *AlterMigration:
-		return c.copyOnRewriteRefOfAlterMigration(n, parent)
-	case *AlterTable:
-		return c.copyOnRewriteRefOfAlterTable(n, parent)
-	case *AlterView:
-		return c.copyOnRewriteRefOfAlterView(n, parent)
-	case *AlterVschema:
-		return c.copyOnRewriteRefOfAlterVschema(n, parent)
-	case *Analyze:
-		return c.copyOnRewriteRefOfAnalyze(n, parent)
-	case *Begin:
-		return c.copyOnRewriteRefOfBegin(n, parent)
-	case *CallProc:
-		return c.copyOnRewriteRefOfCallProc(n, parent)
 	case *CommentOnly:
 		return c.copyOnRewriteRefOfCommentOnly(n, parent)
-	case *Commit:
-		return c.copyOnRewriteRefOfCommit(n, parent)
-	case *CreateDatabase:
-		return c.copyOnRewriteRefOfCreateDatabase(n, parent)
-	case *CreateProcedure:
-		return c.copyOnRewriteRefOfCreateProcedure(n, parent)
-	case *CreateTable:
-		return c.copyOnRewriteRefOfCreateTable(n, parent)
-	case *CreateView:
-		return c.copyOnRewriteRefOfCreateView(n, parent)
-	case *DeallocateStmt:
-		return c.copyOnRewriteRefOfDeallocateStmt(n, parent)
-	case *Delete:
-		return c.copyOnRewriteRefOfDelete(n, parent)
-	case *DropDatabase:
-		return c.copyOnRewriteRefOfDropDatabase(n, parent)
-	case *DropProcedure:
-		return c.copyOnRewriteRefOfDropProcedure(n, parent)
-	case *DropTable:
-		return c.copyOnRewriteRefOfDropTable(n, parent)
-	case *DropView:
-		return c.copyOnRewriteRefOfDropView(n, parent)
-	case *ExecuteStmt:
-		return c.copyOnRewriteRefOfExecuteStmt(n, parent)
-	case *ExplainStmt:
-		return c.copyOnRewriteRefOfExplainStmt(n, parent)
-	case *ExplainTab:
-		return c.copyOnRewriteRefOfExplainTab(n, parent)
-	case *Flush:
-		return c.copyOnRewriteRefOfFlush(n, parent)
-	case *Insert:
-		return c.copyOnRewriteRefOfInsert(n, parent)
-	case *Kill:
-		return c.copyOnRewriteRefOfKill(n, parent)
-	case *Load:
-		return c.copyOnRewriteRefOfLoad(n, parent)
-	case *LockTables:
-		return c.copyOnRewriteRefOfLockTables(n, parent)
-	case *OtherAdmin:
-		return c.copyOnRewriteRefOfOtherAdmin(n, parent)
-	case *PrepareStmt:
-		return c.copyOnRewriteRefOfPrepareStmt(n, parent)
-	case *PurgeBinaryLogs:
-		return c.copyOnRewriteRefOfPurgeBinaryLogs(n, parent)
-	case *Release:
-		return c.copyOnRewriteRefOfRelease(n, parent)
-	case *RenameTable:
-		return c.copyOnRewriteRefOfRenameTable(n, parent)
-	case *RevertMigration:
-		return c.copyOnRewriteRefOfRevertMigration(n, parent)
-	case *Rollback:
-		return c.copyOnRewriteRefOfRollback(n, parent)
-	case *SRollback:
-		return c.copyOnRewriteRefOfSRollback(n, parent)
-	case *Savepoint:
-		return c.copyOnRewriteRefOfSavepoint(n, parent)
+	case *CreateFunction:
+		return c.copyOnRewriteRefOfCreateFunction(n, parent)
 	case *Select:
 		return c.copyOnRewriteRefOfSelect(n, parent)
-	case *Set:
-		return c.copyOnRewriteRefOfSet(n, parent)
-	case *Show:
-		return c.copyOnRewriteRefOfShow(n, parent)
-	case *ShowMigrationLogs:
-		return c.copyOnRewriteRefOfShowMigrationLogs(n, parent)
-	case *ShowThrottledApps:
-		return c.copyOnRewriteRefOfShowThrottledApps(n, parent)
-	case *ShowThrottlerStatus:
-		return c.copyOnRewriteRefOfShowThrottlerStatus(n, parent)
-	case *Stream:
-		return c.copyOnRewriteRefOfStream(n, parent)
-	case *TruncateTable:
-		return c.copyOnRewriteRefOfTruncateTable(n, parent)
 	case *Union:
 		return c.copyOnRewriteRefOfUnion(n, parent)
-	case *UnlockTables:
-		return c.copyOnRewriteRefOfUnlockTables(n, parent)
-	case *Update:
-		return c.copyOnRewriteRefOfUpdate(n, parent)
-	case *Use:
-		return c.copyOnRewriteRefOfUse(n, parent)
-	case *VExplainStmt:
-		return c.copyOnRewriteRefOfVExplainStmt(n, parent)
-	case *VStream:
-		return c.copyOnRewriteRefOfVStream(n, parent)
 	case *ValuesStatement:
 		return c.copyOnRewriteRefOfValuesStatement(n, parent)
 	case Visitable:
@@ -8350,20 +5730,6 @@ func (c *cow) copyOnRewriteTableStatement(n TableStatement, parent SQLNode) (out
 		// this should never happen
 		return nil, false
 	}
-}
-func (c *cow) copyOnRewriteAlgorithmValue(n AlgorithmValue, parent SQLNode) (out SQLNode, changed bool) {
-	if c.cursor.stop {
-		return n, false
-	}
-	if c.pre != nil {
-		c.pre(n, parent)
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(n, parent, changed)
-	} else {
-		out = n
-	}
-	return
 }
 func (c *cow) copyOnRewriteBoolVal(n BoolVal, parent SQLNode) (out SQLNode, changed bool) {
 	if c.cursor.stop {
@@ -8479,28 +5845,6 @@ func (c *cow) copyOnRewriteRefOfTableName(n *TableName, parent SQLNode) (out SQL
 			res := *n
 			res.Name, _ = _Name.(IdentifierCS)
 			res.Qualifier, _ = _Qualifier.(IdentifierCS)
-			out = &res
-			if c.cloned != nil {
-				c.cloned(n, out)
-			}
-			changed = true
-		}
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(out, parent, changed)
-	}
-	return
-}
-func (c *cow) copyOnRewriteRefOfVindexParam(n *VindexParam, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	out = n
-	if c.pre == nil || c.pre(n, parent) {
-		_Key, changedKey := c.copyOnRewriteIdentifierCI(n.Key, n)
-		if changedKey {
-			res := *n
-			res.Key, _ = _Key.(IdentifierCI)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)

@@ -31,101 +31,21 @@ type StatementType int
 // Changing this list will require reviewing all calls to Preview.
 const (
 	StmtSelect StatementType = iota
-	StmtStream
-	StmtInsert
-	StmtReplace
-	StmtUpdate
-	StmtDelete
-	StmtDDL
-	StmtBegin
-	StmtCommit
-	StmtRollback
-	StmtSet
-	StmtShow
-	StmtUse
-	StmtOther
-	StmtAnalyze
+	StmtCreateFunction
 	StmtUnknown
 	StmtComment
-	StmtPriv
-	StmtExplain
-	StmtSavepoint
-	StmtSRollback
-	StmtRelease
-	StmtVStream
-	StmtLockTables
-	StmtUnlockTables
-	StmtFlush
-	StmtCallProc
-	StmtMigration
 	StmtCommentOnly
-	StmtPrepare
-	StmtExecute
-	StmtDeallocate
-	StmtKill
 )
 
 // ASTToStatementType returns a StatementType from an AST stmt
 func ASTToStatementType(stmt Statement) StatementType {
 	switch stmt.(type) {
-	case *Select, *Union:
+	case *Select, *Union, *ValuesStatement:
 		return StmtSelect
-	case *Insert:
-		return StmtInsert
-	case *Update:
-		return StmtUpdate
-	case *Delete:
-		return StmtDelete
-	case *Set:
-		return StmtSet
-	case *Show:
-		return StmtShow
-	case DDLStatement, DBDDLStatement, *AlterVschema:
-		return StmtDDL
-	case *AlterMigration, *RevertMigration, *ShowMigrationLogs:
-		return StmtMigration
-	case *Use:
-		return StmtUse
-	case *OtherAdmin, *Load:
-		return StmtOther
-	case *Analyze:
-		return StmtAnalyze
-	case Explain, *VExplainStmt:
-		return StmtExplain
-	case *Begin:
-		return StmtBegin
-	case *Commit:
-		return StmtCommit
-	case *Rollback:
-		return StmtRollback
-	case *Savepoint:
-		return StmtSavepoint
-	case *SRollback:
-		return StmtSRollback
-	case *Release:
-		return StmtRelease
-	case *LockTables:
-		return StmtLockTables
-	case *UnlockTables:
-		return StmtUnlockTables
-	case *Flush:
-		return StmtFlush
-	case *CallProc:
-		return StmtCallProc
-	case *Stream:
-		return StmtStream
-	case *VStream:
-		return StmtVStream
+	case *CreateFunction:
+		return StmtCreateFunction
 	case *CommentOnly:
 		return StmtCommentOnly
-	case *PrepareStmt:
-		return StmtPrepare
-	case *ExecuteStmt:
-		return StmtExecute
-	case *DeallocateStmt:
-		return StmtDeallocate
-	case *Kill:
-		return StmtKill
 	default:
 		return StmtUnknown
 	}
@@ -134,7 +54,7 @@ func ASTToStatementType(stmt Statement) StatementType {
 // CanNormalize takes Statement and returns if the statement can be normalized.
 func CanNormalize(stmt Statement) bool {
 	switch stmt.(type) {
-	case *Select, *Union, *Insert, *Update, *Delete, *Set, *CallProc, *Stream, *VExplainStmt: // TODO: we could merge this logic into ASTrewriter
+	case *Select, *Union: // TODO: we could merge this logic into ASTrewriter
 		return true
 	}
 	return false
@@ -151,15 +71,7 @@ func CachePlan(stmt Statement) bool {
 
 // MustRewriteAST takes Statement and returns true if RewriteAST must run on it for correct execution irrespective of user flags.
 func MustRewriteAST(stmt Statement, hasSelectLimit bool) bool {
-	switch node := stmt.(type) {
-	case *Set:
-		return true
-	case *Show:
-		switch node.Internal.(type) {
-		case *ShowBasic:
-			return true
-		}
-		return false
+	switch stmt.(type) {
 	case SelectStatement:
 		return hasSelectLimit
 	}
@@ -167,7 +79,8 @@ func MustRewriteAST(stmt Statement, hasSelectLimit bool) bool {
 }
 
 // Preview analyzes the beginning of the query using a simpler and faster
-// textual comparison to identify the statement type.
+// textual comparison to identify the statement type. Only the statement
+// types this parser supports are recognized; anything else is StmtUnknown.
 func Preview(sql string) StatementType {
 	trimmed := StripLeadingComments(sql)
 
@@ -176,76 +89,22 @@ func Preview(sql string) StatementType {
 	}
 
 	isNotLetter := func(r rune) bool { return !unicode.IsLetter(r) }
-	firstWord := strings.TrimLeftFunc(trimmed, isNotLetter)
-
-	if end := strings.IndexFunc(firstWord, unicode.IsSpace); end != -1 {
-		firstWord = firstWord[:end]
+	words := strings.Fields(strings.ToLower(strings.TrimLeftFunc(trimmed, isNotLetter)))
+	if len(words) == 0 {
+		return StmtUnknown
 	}
-	// Comparison is done in order of priority.
-	loweredFirstWord := strings.ToLower(firstWord)
-	switch loweredFirstWord {
-	case "select":
+	switch words[0] {
+	case "select", "with", "values":
 		return StmtSelect
-	case "stream":
-		return StmtStream
-	case "vstream":
-		return StmtVStream
-	case "revert":
-		return StmtMigration
-	case "insert":
-		return StmtInsert
-	case "replace":
-		return StmtReplace
-	case "update":
-		return StmtUpdate
-	case "delete":
-		return StmtDelete
-	case "savepoint":
-		return StmtSavepoint
-	case "lock":
-		return StmtLockTables
-	case "unlock":
-		return StmtUnlockTables
-	}
-	// For the following statements it is not sufficient to rely
-	// on loweredFirstWord. This is because they are not statements
-	// in the grammar and we are relying on Preview to parse them.
-	// For instance, we don't want: "BEGIN JUNK" to be parsed
-	// as StmtBegin.
-	trimmedNoComments, _ := SplitMarginComments(trimmed)
-	switch strings.ToLower(trimmedNoComments) {
-	case "begin", "start transaction":
-		return StmtBegin
-	case "commit":
-		return StmtCommit
-	case "rollback":
-		return StmtRollback
-	}
-	switch loweredFirstWord {
-	case "create", "alter", "rename", "drop", "truncate":
-		return StmtDDL
-	case "flush":
-		return StmtFlush
-	case "set":
-		return StmtSet
-	case "show":
-		return StmtShow
-	case "use":
-		return StmtUse
-	case "describe", "desc", "explain":
-		return StmtExplain
-	case "repair", "optimize":
-		return StmtOther
-	case "analyze":
-		return StmtAnalyze
-	case "grant", "revoke":
-		return StmtPriv
-	case "release":
-		return StmtRelease
-	case "rollback":
-		return StmtSRollback
-	case "kill":
-		return StmtKill
+	case "create":
+		// CREATE [OR REPLACE] [DEFINER = user] FUNCTION ...
+		if len(words) > 1 && (words[1] == "function" || words[1] == "or" || strings.HasPrefix(words[1], "definer")) {
+			for _, w := range words[1:] {
+				if w == "function" {
+					return StmtCreateFunction
+				}
+			}
+		}
 	}
 	return StmtUnknown
 }
@@ -254,88 +113,15 @@ func (s StatementType) String() string {
 	switch s {
 	case StmtSelect:
 		return "SELECT"
-	case StmtStream:
-		return "STREAM"
-	case StmtVStream:
-		return "VSTREAM"
-	case StmtMigration:
-		return "MIGRATION"
-	case StmtInsert:
-		return "INSERT"
-	case StmtReplace:
-		return "REPLACE"
-	case StmtUpdate:
-		return "UPDATE"
-	case StmtDelete:
-		return "DELETE"
-	case StmtDDL:
-		return "DDL"
-	case StmtBegin:
-		return "BEGIN"
-	case StmtCommit:
-		return "COMMIT"
-	case StmtRollback:
-		return "ROLLBACK"
-	case StmtSet:
-		return "SET"
-	case StmtShow:
-		return "SHOW"
-	case StmtUse:
-		return "USE"
-	case StmtOther:
-		return "OTHER"
-	case StmtAnalyze:
-		return "ANALYZE"
-	case StmtPriv:
-		return "PRIV"
-	case StmtExplain:
-		return "EXPLAIN"
-	case StmtSavepoint:
-		return "SAVEPOINT"
-	case StmtSRollback:
-		return "SAVEPOINT_ROLLBACK"
-	case StmtRelease:
-		return "RELEASE"
-	case StmtLockTables:
-		return "LOCK_TABLES"
-	case StmtUnlockTables:
-		return "UNLOCK_TABLES"
-	case StmtFlush:
-		return "FLUSH"
-	case StmtCallProc:
-		return "CALL_PROC"
+	case StmtCreateFunction:
+		return "CREATE_FUNCTION"
+	case StmtComment:
+		return "COMMENT"
 	case StmtCommentOnly:
 		return "COMMENT_ONLY"
-	case StmtPrepare:
-		return "PREPARE"
-	case StmtExecute:
-		return "EXECUTE"
-	case StmtDeallocate:
-		return "DEALLOCATE_PREPARE"
-	case StmtKill:
-		return "KILL"
 	default:
 		return "UNKNOWN"
 	}
-}
-
-// IsDML returns true if the query is an INSERT, UPDATE or DELETE statement.
-func IsDML(sql string) bool {
-	switch Preview(sql) {
-	case StmtInsert, StmtReplace, StmtUpdate, StmtDelete:
-		return true
-	}
-	return false
-}
-
-// IsDMLStatement returns true if the query is an INSERT, UPDATE or DELETE statement.
-func IsDMLStatement(stmt Statement) bool {
-	switch stmt.(type) {
-	case *Insert, *Update, *Delete:
-		return true
-	}
-
-	return false
 }
 
 // TableFromStatement returns the qualified table name for the query.
@@ -422,10 +208,5 @@ func IsSimpleTuple(node Expr) bool {
 }
 
 func SupportsOptimizerHint(stmt StatementType) bool {
-	switch stmt {
-	case StmtSelect, StmtInsert, StmtUpdate, StmtDelete, StmtStream, StmtVStream:
-		return true
-	default:
-		return false
-	}
+	return stmt == StmtSelect
 }

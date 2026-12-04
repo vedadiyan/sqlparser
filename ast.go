@@ -71,7 +71,6 @@ type (
 	TableStatement interface {
 		iTableStatement()
 
-		InsertRows
 		Statement
 		OrderAndLimit
 		Commented
@@ -96,7 +95,6 @@ type (
 	// SelectStatement any SELECT statement.
 	SelectStatement interface {
 		Statement
-		InsertRows
 		OrderAndLimit
 		Commented
 		ColumnResults
@@ -106,78 +104,6 @@ type (
 		GetLock() Lock
 		SetLock(lock Lock)
 		SetInto(into *SelectInto)
-	}
-
-	// DDLStatement represents any DDL Statement
-	DDLStatement interface {
-		iDDLStatement()
-		IsFullyParsed() bool
-		IsTemporary() bool
-		GetTable() TableName
-		GetAction() DDLAction
-		GetOptLike() *OptLike
-		GetIfExists() bool
-		GetIfNotExists() bool
-		GetIsReplace() bool
-		GetTableSpec() *TableSpec
-		GetFromTables() TableNames
-		GetToTables() TableNames
-		AffectedTables() TableNames
-		SetTable(qualifier string, name string)
-		SetFromTables(tables TableNames)
-		SetFullyParsed(fullyParsed bool)
-		Commented
-		Statement
-	}
-
-	// DBDDLStatement represents any DBDDL Statement
-	DBDDLStatement interface {
-		iDBDDLStatement()
-		IsFullyParsed() bool
-		GetDatabaseName() string
-		SetFullyParsed(bool)
-		Statement
-	}
-
-	// AlterOption is an interface that represents the various options in ALTER TABLE statements
-	AlterOption interface {
-		iAlterOption()
-		SQLNode
-	}
-
-	// Explain is an interface that represents the Explain statements
-	Explain interface {
-		Statement
-		iExplain()
-	}
-
-	// AddConstraintDefinition represents a ADD CONSTRAINT alter option
-	AddConstraintDefinition struct {
-		ConstraintDefinition *ConstraintDefinition
-	}
-
-	// AddIndexDefinition represents a ADD INDEX alter option
-	AddIndexDefinition struct {
-		IndexDefinition *IndexDefinition
-	}
-
-	// AddColumns represents a ADD COLUMN alter option
-	AddColumns struct {
-		Columns []*ColumnDefinition
-		First   bool
-		After   *ColName
-	}
-
-	// AlgorithmValue is the algorithm specified in the alter table command
-	AlgorithmValue string
-
-	// AlterColumn is used to add or drop defaults & visibility to columns in alter table command
-	AlterColumn struct {
-		Column         *ColName
-		DropDefault    bool
-		DefaultVal     Expr
-		DefaultLiteral bool
-		Invisible      *bool
 	}
 
 	// With contains the lists of common table expression and specifies if it is recursive or not
@@ -191,100 +117,6 @@ type (
 		ID       IdentifierCS
 		Columns  Columns
 		Subquery TableStatement
-	}
-	// ChangeColumn is used to change the column definition, can also rename the column in alter table command
-	ChangeColumn struct {
-		OldColumn        *ColName
-		NewColDefinition *ColumnDefinition
-		First            bool
-		After            *ColName
-	}
-
-	// ModifyColumn is used to change the column definition in alter table command
-	ModifyColumn struct {
-		NewColDefinition *ColumnDefinition
-		First            bool
-		After            *ColName
-	}
-
-	// RenameColumn is used to change the column definition in alter table command
-	RenameColumn struct {
-		OldName *ColName
-		NewName *ColName
-	}
-
-	// AlterCharset is used to set the default or change the character set and collation in alter table command
-	AlterCharset struct {
-		CharacterSet string
-		Collate      string
-	}
-
-	// AlterCheck represents the `ALTER CHECK` part in an `ALTER TABLE ALTER CHECK` command.
-	AlterCheck struct {
-		Name     IdentifierCI
-		Enforced bool
-	}
-
-	// AlterIndex represents the `ALTER INDEX` part in an `ALTER TABLE ALTER INDEX` command.
-	AlterIndex struct {
-		Name      IdentifierCI
-		Invisible bool
-	}
-
-	// KeyState is used to disable or enable the keys in an alter table statement
-	KeyState struct {
-		Enable bool
-	}
-
-	// TablespaceOperation is used to discard or import the tablespace in an alter table statement
-	TablespaceOperation struct {
-		Import bool
-	}
-
-	// DropColumn is used to drop a column in an alter table statement
-	DropColumn struct {
-		Name *ColName
-	}
-
-	// DropKeyType is an enum that represents the type of key being dropped in an alter table statement
-	DropKeyType int8
-
-	// DropKey is used to drop a key in an alter table statement
-	DropKey struct {
-		Type DropKeyType
-		Name IdentifierCI
-	}
-
-	// Force is used to specify force alter option in an alter table statement
-	Force struct{}
-
-	// LockOptionType is an enum for LockOption.Type
-	LockOptionType int8
-
-	// LockOption is used to specify the type of lock to use in an alter table statement
-	LockOption struct {
-		Type LockOptionType
-	}
-
-	// OrderByOption clause is used to specify the order by in an alter table statement
-	OrderByOption struct {
-		Cols Columns
-	}
-
-	// RenameTableName clause is used to rename the table in an alter table statement
-	RenameTableName struct {
-		Table TableName
-	}
-
-	// RenameIndex clause is used to rename indexes in an alter table statement
-	RenameIndex struct {
-		OldName IdentifierCI
-		NewName IdentifierCI
-	}
-
-	// Validation clause is used to specify whether to use validation or not
-	Validation struct {
-		With bool
 	}
 
 	// Select represents a SELECT statement.
@@ -342,270 +174,29 @@ type (
 		Into     *SelectInto
 	}
 
-	// VStream represents a VSTREAM statement.
-	VStream struct {
-		Comments   *ParsedComments
-		SelectExpr SelectExpr
-		Table      TableName
-		Where      *Where
-		Limit      *Limit
-	}
-
-	// Stream represents a SELECT statement.
-	Stream struct {
-		Comments   *ParsedComments
-		SelectExpr SelectExpr
-		Table      TableName
-	}
-
-	// Insert represents an INSERT or REPLACE statement.
-	// Per the MySQL docs, http://dev.mysql.com/doc/refman/5.7/en/replace.html
-	// Replace is the counterpart to `INSERT IGNORE`, and works exactly like a
-	// normal INSERT except if the row exists. In that case it first deletes
-	// the row and re-inserts with new values. For that reason we keep it as an Insert struct.
-	// Replaces are currently disallowed in sharded schemas because
-	// of the implications the deletion part may have on vindexes.
-	// If you add fields here, consider adding them to calls to validateUnshardedRoute.
-	Insert struct {
-		Action   InsertAction
+	// CreateFunction represents a CREATE FUNCTION statement. Both the MySQL and
+	// the PostgreSQL parser produce this node; a field that a dialect has no
+	// syntax for stays at its zero value.
+	CreateFunction struct {
 		Comments *ParsedComments
-		Ignore   Ignore
-		// The Insert as syntax still take TableName.
-		// The change is made for semantic analyzer as it takes AliasedTableExpr to provide TableInfo
-		Table      *AliasedTableExpr
-		Partitions Partitions
-		Columns    Columns
-		Rows       InsertRows
-		RowAlias   *RowAlias
-		OnDup      OnDup
-	}
-
-	// Ignore represents whether ignore was specified or not
-	Ignore bool
-
-	// InsertAction is the action for insert.
-	InsertAction int8
-
-	// Update represents an UPDATE statement.
-	// If you add fields here, consider adding them to calls to validateUnshardedRoute.
-	Update struct {
-		With       *With
-		Comments   *ParsedComments
-		Ignore     Ignore
-		TableExprs []TableExpr
-		Exprs      UpdateExprs
-		Where      *Where
-		OrderBy    OrderBy
-		Limit      *Limit
-	}
-
-	// Delete represents a DELETE statement.
-	// If you add fields here, consider adding them to calls to validateUnshardedRoute.
-	Delete struct {
-		With       *With
-		Ignore     Ignore
-		Comments   *ParsedComments
-		TableExprs []TableExpr
-		Targets    TableNames
-		Partitions Partitions
-		Where      *Where
-		OrderBy    OrderBy
-		Limit      *Limit
-	}
-
-	// Set represents a SET statement.
-	Set struct {
-		Comments *ParsedComments
-		Exprs    SetExprs
-	}
-
-	// DropDatabase represents a DROP database statement.
-	DropDatabase struct {
-		Comments *ParsedComments
-		DBName   IdentifierCS
-		IfExists bool
-	}
-
-	// DatabaseOptionType is an enum for create database options
-	DatabaseOptionType int8
-
-	// DatabaseOption is a struct that stores Collation or Character Set value
-	DatabaseOption struct {
-		Type      DatabaseOptionType
-		IsDefault bool
-		Value     string
-	}
-
-	// CreateDatabase represents a CREATE database statement.
-	CreateDatabase struct {
-		Comments      *ParsedComments
-		DBName        IdentifierCS
-		IfNotExists   bool
-		CreateOptions []DatabaseOption
-		FullyParsed   bool
-	}
-
-	// AlterDatabase represents a ALTER database statement.
-	AlterDatabase struct {
-		Comments            *ParsedComments
-		DBName              IdentifierCS
-		UpdateDataDirectory bool
-		AlterOptions        []DatabaseOption
-		FullyParsed         bool
-	}
-
-	// Flush represents a FLUSH statement.
-	Flush struct {
-		IsLocal      bool
-		FlushOptions []string
-		TableNames   TableNames
-		WithLock     bool
-		ForExport    bool
-	}
-
-	// RenameTablePair represents the name of the original table and what it is going to be set in a RENAME TABLE statement.
-	RenameTablePair struct {
-		FromTable TableName
-		ToTable   TableName
-	}
-
-	// RenameTable represents a RENAME TABLE statement.
-	RenameTable struct {
-		TablePairs []*RenameTablePair
-	}
-
-	// TruncateTable represents a TRUNCATE TABLE statement.
-	TruncateTable struct {
-		Table TableName
-	}
-
-	// AlterVschema represents a ALTER VSCHEMA statement.
-	AlterVschema struct {
-		Action DDLAction
-		Table  TableName
-
-		// VindexSpec is set for CreateVindexDDLAction, DropVindexDDLAction, AddColVindexDDLAction, DropColVindexDDLAction.
-		VindexSpec *VindexSpec
-
-		// VindexCols is set for AddColVindexDDLAction.
-		VindexCols []IdentifierCI
-
-		// AutoIncSpec is set for AddAutoIncDDLAction.
-		AutoIncSpec *AutoIncSpec
-	}
-
-	// ShowMigrationLogs represents a SHOW VITESS_MIGRATION '<uuid>' LOGS statement
-	ShowMigrationLogs struct {
-		UUID     string
-		Comments *ParsedComments
-	}
-
-	// ShowThrottledApps represents a SHOW VITESS_THROTTLED_APPS statement
-	ShowThrottledApps struct {
-		Comments Comments
-	}
-
-	// ShowThrottlerStatus represents a SHOW VITESS_THROTTLED_APPS statement
-	ShowThrottlerStatus struct {
-		Comments Comments
-	}
-
-	// RevertMigration represents a REVERT VITESS_MIGRATION statement
-	RevertMigration struct {
-		UUID     string
-		Comments *ParsedComments
-	}
-
-	// AlterMigrationType represents the type of operation in an ALTER VITESS_MIGRATION statement
-	AlterMigrationType int8
-
-	// AlterMigration represents a ALTER VITESS_MIGRATION statement
-	AlterMigration struct {
-		Type      AlterMigrationType
-		UUID      string
-		Expire    string
-		Ratio     *Literal
-		Threshold string
-		Shards    string
-	}
-
-	// CreateProcedure represents a CREATE PROCEDURE statement.
-	CreateProcedure struct {
-		Name        TableName
-		Comments    *ParsedComments
+		// OrReplace is PostgreSQL's CREATE OR REPLACE FUNCTION.
+		OrReplace bool
+		// IfNotExists is MySQL's CREATE FUNCTION IF NOT EXISTS.
 		IfNotExists bool
-		Definer     *Definer
-		Params      []*ProcParameter
-		Body        CompoundStatement
-	}
-
-	// AlterTable represents a ALTER TABLE statement.
-	AlterTable struct {
-		Table           TableName
-		AlterOptions    []AlterOption
-		PartitionSpec   *PartitionSpec
-		PartitionOption *PartitionOption
-		Comments        *ParsedComments
-		FullyParsed     bool
-	}
-
-	// DropTable represents a DROP TABLE statement.
-	DropTable struct {
-		Temp       bool
-		FromTables TableNames
-		// The following fields are set if a DDL was fully analyzed.
-		IfExists bool
-		Comments *ParsedComments
-	}
-
-	// DropView represents a DROP VIEW statement.
-	DropView struct {
-		FromTables TableNames
-		IfExists   bool
-		Comments   *ParsedComments
-	}
-
-	// DropProcedure represents a DROP procedure statement.
-	DropProcedure struct {
-		Comments *ParsedComments
-		Name     TableName
-		IfExists bool
-	}
-
-	// CreateTable represents a CREATE TABLE statement.
-	CreateTable struct {
-		Temp        bool
-		Table       TableName
-		IfNotExists bool
-		TableSpec   *TableSpec
-		OptLike     *OptLike
-		Comments    *ParsedComments
-		FullyParsed bool
-	}
-
-	// CreateView represents a CREATE VIEW query
-	CreateView struct {
-		ViewName    TableName
-		Algorithm   string
-		Definer     *Definer
-		Security    string
-		Columns     Columns
-		Select      TableStatement
-		CheckOption string
-		IsReplace   bool
-		Comments    *ParsedComments
-	}
-
-	// AlterView represents a ALTER VIEW query
-	AlterView struct {
-		ViewName    TableName
-		Algorithm   string
-		Definer     *Definer
-		Security    string
-		Columns     Columns
-		Select      TableStatement
-		CheckOption string
-		Comments    *ParsedComments
+		// Definer is MySQL's DEFINER = user clause.
+		Definer *Definer
+		Name    TableName
+		Params  []*FuncParameter
+		Returns *FuncReturns
+		// Options holds the routine characteristics (MySQL) or attributes
+		// (PostgreSQL) in source order, e.g. DETERMINISTIC or LANGUAGE plpgsql.
+		Options []*FuncOption
+		// Body is a routine body written in SQL: MySQL routine statements, or
+		// PostgreSQL's SQL-standard RETURN expr / BEGIN ATOMIC ... END.
+		Body CompoundStatement
+		// Definition holds PostgreSQL's AS '...' body verbatim (one string, or
+		// two for AS 'obj_file', 'link_symbol'). It is not parsed.
+		Definition []string
 	}
 
 	// Definer stores the user for AlterView and CreateView definers
@@ -614,161 +205,10 @@ type (
 		Address string
 	}
 
-	// DDLAction is an enum for DDL.Action
-	DDLAction int8
-
-	// Load represents a LOAD statement
-	Load struct {
-	}
-
-	// PurgeBinaryLogs represents a PURGE BINARY LOGS statement
-	PurgeBinaryLogs struct {
-		To     string
-		Before string
-	}
-
-	// Show represents a show statement.
-	Show struct {
-		Internal ShowInternal
-	}
-
-	// Use represents a use statement.
-	Use struct {
-		DBName IdentifierCS
-	}
-
-	// TxAccessMode is an enum for Transaction Access Mode
-	TxAccessMode int8
-
-	// Begin represents a Begin statement.
-	Begin struct {
-		TxAccessModes []TxAccessMode
-	}
-
-	// Commit represents a Commit statement.
-	Commit struct{}
-
-	// Rollback represents a Rollback statement.
-	Rollback struct{}
-
-	// SRollback represents a rollback to savepoint statement.
-	SRollback struct {
-		Name IdentifierCI
-	}
-
-	// Savepoint represents a savepoint statement.
-	Savepoint struct {
-		Name IdentifierCI
-	}
-
-	// Release represents a release savepoint statement.
-	Release struct {
-		Name IdentifierCI
-	}
-
-	// CallProc represents a CALL statement
-	CallProc struct {
-		Name   TableName
-		Params []Expr
-	}
-
-	// LockType is an enum for Lock Types
-	LockType int8
-
-	// TableAndLockType contains table and lock association
-	TableAndLockType struct {
-		Table TableExpr
-		Lock  LockType
-	}
-
-	// TableAndLockTypes is a slice of TableAndLockType
-	TableAndLockTypes []*TableAndLockType
-
-	// LockTables represents the lock statement
-	LockTables struct {
-		Tables TableAndLockTypes
-	}
-
-	// UnlockTables represents the unlock statement
-	UnlockTables struct{}
-
-	// ExplainType is an enum for ExplainStmt.Type
-	ExplainType int8
-
-	// ExplainStmt represents an Explain statement
-	ExplainStmt struct {
-		Type      ExplainType
-		Statement Statement
-		Comments  *ParsedComments
-	}
-
-	// VExplainType is an enum for VExplainStmt.Type
-	VExplainType int8
-
-	// VExplainStmt represents an VtExplain statement
-	VExplainStmt struct {
-		Type      VExplainType
-		Statement Statement
-		Comments  *ParsedComments
-	}
-
-	// ExplainTab represents the Explain table
-	ExplainTab struct {
-		Table TableName
-		Wild  string
-	}
-
-	// PrepareStmt represents a Prepare Statement
-	// More info available on https://dev.mysql.com/doc/refman/8.0/en/sql-prepared-statements.html
-	PrepareStmt struct {
-		Name      IdentifierCI
-		Statement Expr
-		Comments  *ParsedComments
-	}
-
-	// ExecuteStmt represents an Execute Statement
-	// More info available on https://dev.mysql.com/doc/refman/8.0/en/execute.html
-	ExecuteStmt struct {
-		Name      IdentifierCI
-		Comments  *ParsedComments
-		Arguments []*Variable
-	}
-
-	// DeallocateStmt represents a Deallocate Statement
-	// More info available on https://dev.mysql.com/doc/refman/8.0/en/deallocate-prepare.html
-	DeallocateStmt struct {
-		Comments *ParsedComments
-		Name     IdentifierCI
-	}
-
-	// Analyze represents the Analyze statement.
-	Analyze struct {
-		IsLocal bool
-		Table   TableName
-	}
-
-	// OtherAdmin represents a misc statement that relies on ADMIN privileges,
-	// such as REPAIR, OPTIMIZE, or TRUNCATE statement.
-	// It should be used only as an indicator. It does not contain
-	// the full AST for the statement.
-	OtherAdmin struct{}
-
 	// CommentOnly represents a query which only has comments
 	CommentOnly struct {
 		Comments []string
 	}
-
-	// KillType is an enum for Kill.Type
-	KillType int8
-
-	// Kill represents a kill statement
-	Kill struct {
-		Type          KillType
-		ProcesslistID uint64
-	}
-
-	// IndexType is the type of index in a DDL statement
-	IndexType int8
 
 	// HandlerAction is the type of action for the DeclareHandler statement
 	HandlerAction int8
@@ -786,9 +226,33 @@ type (
 		Statement Statement
 	}
 
-	// BeginEndStatement represents a BEGIN ... END block.
+	// BeginEndStatement represents a BEGIN ... END block, or PostgreSQL's
+	// BEGIN ATOMIC ... END function body when Atomic is set.
 	BeginEndStatement struct {
+		Atomic     bool
 		Statements *CompoundStatements
+	}
+
+	// ReturnStatement represents a RETURN expr routine statement.
+	ReturnStatement struct {
+		Expr Expr
+	}
+
+	// SetVarStatement represents a SET var = expr routine statement.
+	SetVarStatement struct {
+		Exprs SetExprs
+	}
+
+	// WhileStatement represents a WHILE ... DO ... END WHILE loop.
+	WhileStatement struct {
+		SearchCondition Expr
+		Statements      *CompoundStatements
+	}
+
+	// RepeatStatement represents a REPEAT ... UNTIL ... END REPEAT loop.
+	RepeatStatement struct {
+		Statements      *CompoundStatements
+		SearchCondition Expr
 	}
 
 	// IfStatement represents a IF ... ELSEIF ... ELSE ... END IF block.
@@ -838,6 +302,10 @@ func (*DeclareVar) iCompoundStatement()        {}
 func (*DeclareHandler) iCompoundStatement()    {}
 func (*DeclareCondition) iCompoundStatement()  {}
 func (*Signal) iCompoundStatement()            {}
+func (*ReturnStatement) iCompoundStatement()   {}
+func (*SetVarStatement) iCompoundStatement()   {}
+func (*WhileStatement) iCompoundStatement()    {}
+func (*RepeatStatement) iCompoundStatement()   {}
 
 // SignalConditionName is an enum for the name of the condition variable being set in SIGNAL statement
 type SignalConditionName int8
@@ -888,1275 +356,58 @@ func (*HandlerConditionSQLWarning) iHandlerCondition()   {}
 func (*HandlerConditionNotFound) iHandlerCondition()     {}
 
 var _ OrderAndLimit = (*Select)(nil)
-var _ OrderAndLimit = (*Update)(nil)
-var _ OrderAndLimit = (*Delete)(nil)
 var _ OrderAndLimit = (*ValuesStatement)(nil)
 
-func (*Union) iStatement()                 {}
-func (*Select) iStatement()                {}
-func (*ValuesStatement) iStatement()       {}
-func (*Stream) iStatement()                {}
-func (*VStream) iStatement()               {}
-func (*Insert) iStatement()                {}
-func (*Update) iStatement()                {}
-func (*Delete) iStatement()                {}
-func (*Set) iStatement()                   {}
-func (*DropDatabase) iStatement()          {}
-func (*Flush) iStatement()                 {}
-func (*Show) iStatement()                  {}
-func (*Use) iStatement()                   {}
-func (*Begin) iStatement()                 {}
-func (*Commit) iStatement()                {}
-func (*Rollback) iStatement()              {}
-func (*SRollback) iStatement()             {}
-func (*Savepoint) iStatement()             {}
-func (*Release) iStatement()               {}
-func (*Analyze) iStatement()               {}
-func (*OtherAdmin) iStatement()            {}
+func (*Union) iStatement()           {}
+func (*Select) iStatement()          {}
+func (*ValuesStatement) iStatement() {}
+
 func (*CommentOnly) iStatement()           {}
 func (*Select) iSelectStatement()          {}
 func (*Select) iTableStatement()           {}
 func (*ValuesStatement) iSelectStatement() {}
 func (*Union) iSelectStatement()           {}
 func (*Union) iTableStatement()            {}
-func (*Load) iStatement()                  {}
-func (*CreateDatabase) iStatement()        {}
-func (*AlterDatabase) iStatement()         {}
-func (*CreateTable) iStatement()           {}
-func (*CreateView) iStatement()            {}
-func (*AlterView) iStatement()             {}
-func (*LockTables) iStatement()            {}
-func (*UnlockTables) iStatement()          {}
-func (*AlterTable) iStatement()            {}
-func (*AlterVschema) iStatement()          {}
-func (*AlterMigration) iStatement()        {}
-func (*CreateProcedure) iStatement()       {}
-func (*RevertMigration) iStatement()       {}
-func (*ShowMigrationLogs) iStatement()     {}
-func (*ShowThrottledApps) iStatement()     {}
-func (*ShowThrottlerStatus) iStatement()   {}
-func (*DropTable) iStatement()             {}
-func (*DropView) iStatement()              {}
-func (*TruncateTable) iStatement()         {}
-func (*RenameTable) iStatement()           {}
-func (*CallProc) iStatement()              {}
-func (*ExplainStmt) iStatement()           {}
-func (*VExplainStmt) iStatement()          {}
-func (*ExplainTab) iStatement()            {}
-func (*PrepareStmt) iStatement()           {}
-func (*ExecuteStmt) iStatement()           {}
-func (*DeallocateStmt) iStatement()        {}
-func (*PurgeBinaryLogs) iStatement()       {}
-func (*Kill) iStatement()                  {}
-func (*DropProcedure) iStatement()         {}
 
-func (*CreateView) iDDLStatement()      {}
-func (*AlterView) iDDLStatement()       {}
-func (*CreateTable) iDDLStatement()     {}
-func (*DropTable) iDDLStatement()       {}
-func (*DropView) iDDLStatement()        {}
-func (*AlterTable) iDDLStatement()      {}
-func (*TruncateTable) iDDLStatement()   {}
-func (*RenameTable) iDDLStatement()     {}
-func (*CreateProcedure) iDDLStatement() {}
-func (*DropProcedure) iDDLStatement()   {}
+func (*CreateFunction) iStatement() {}
 
-func (*AddConstraintDefinition) iAlterOption() {}
-func (*AddIndexDefinition) iAlterOption()      {}
-func (*AddColumns) iAlterOption()              {}
-func (AlgorithmValue) iAlterOption()           {}
-func (*AlterColumn) iAlterOption()             {}
-func (*AlterCheck) iAlterOption()              {}
-func (*AlterIndex) iAlterOption()              {}
-func (*ChangeColumn) iAlterOption()            {}
-func (*ModifyColumn) iAlterOption()            {}
-func (*RenameColumn) iAlterOption()            {}
-func (*AlterCharset) iAlterOption()            {}
-func (*KeyState) iAlterOption()                {}
-func (*TablespaceOperation) iAlterOption()     {}
-func (*DropColumn) iAlterOption()              {}
-func (*DropKey) iAlterOption()                 {}
-func (*Force) iAlterOption()                   {}
-func (*LockOption) iAlterOption()              {}
-func (*OrderByOption) iAlterOption()           {}
-func (*RenameTableName) iAlterOption()         {}
-func (*RenameIndex) iAlterOption()             {}
-func (*Validation) iAlterOption()              {}
-func (TableOptions) iAlterOption()             {}
-
-func (*ExplainStmt) iExplain() {}
-func (*ExplainTab) iExplain()  {}
-
-func (*Delete) iSupportOptimizerHint()  {}
-func (*Insert) iSupportOptimizerHint()  {}
-func (*Stream) iSupportOptimizerHint()  {}
-func (*Update) iSupportOptimizerHint()  {}
-func (*VStream) iSupportOptimizerHint() {}
-func (*Select) iSupportOptimizerHint()  {}
-func (*Union) iSupportOptimizerHint()   {}
-
-// IsFullyParsed implements the DDLStatement interface
-func (*TruncateTable) IsFullyParsed() bool {
-	return true
-}
-
-// SetFullyParsed implements the DDLStatement interface
-func (*TruncateTable) SetFullyParsed(bool) {}
-
-// IsFullyParsed implements the DDLStatement interface
-func (*RenameTable) IsFullyParsed() bool {
-	return true
-}
-
-// IsFullyParsed implements the DDLStatement interface
-func (node *CreateProcedure) IsFullyParsed() bool { return true }
-
-// IsFullyParsed implements the DDLStatement interface
-func (node *DropProcedure) IsFullyParsed() bool { return true }
-
-// SetFullyParsed implements the DDL interface
-func (node *DropProcedure) SetFullyParsed(fullyParsed bool) {}
-
-// SetFullyParsed implements the DDLStatement interface
-func (node *CreateProcedure) SetFullyParsed(bool) {}
-
-// SetFullyParsed implements the DDLStatement interface
-func (node *RenameTable) SetFullyParsed(fullyParsed bool) {}
-
-// IsFullyParsed implements the DDLStatement interface
-func (node *CreateTable) IsFullyParsed() bool {
-	return node.FullyParsed
-}
-
-// SetFullyParsed implements the DDLStatement interface
-func (node *CreateTable) SetFullyParsed(fullyParsed bool) {
-	node.FullyParsed = fullyParsed
-}
-
-// IsFullyParsed implements the DDLStatement interface
-func (node *AlterTable) IsFullyParsed() bool {
-	return node.FullyParsed
-}
-
-// SetFullyParsed implements the DDLStatement interface
-func (node *AlterTable) SetFullyParsed(fullyParsed bool) {
-	node.FullyParsed = fullyParsed
-}
-
-// IsFullyParsed implements the DDLStatement interface
-func (node *CreateView) IsFullyParsed() bool {
-	return true
-}
-
-// SetFullyParsed implements the DDLStatement interface
-func (node *CreateView) SetFullyParsed(fullyParsed bool) {}
-
-// IsFullyParsed implements the DDLStatement interface
-func (node *DropView) IsFullyParsed() bool {
-	return true
-}
-
-// SetFullyParsed implements the DDLStatement interface
-func (node *DropView) SetFullyParsed(fullyParsed bool) {}
-
-// IsFullyParsed implements the DDLStatement interface
-func (node *DropTable) IsFullyParsed() bool {
-	return true
-}
-
-// SetFullyParsed implements the DDLStatement interface
-func (node *DropTable) SetFullyParsed(fullyParsed bool) {}
-
-// IsFullyParsed implements the DDLStatement interface
-func (node *AlterView) IsFullyParsed() bool {
-	return true
-}
-
-// SetFullyParsed implements the DDLStatement interface
-func (node *AlterView) SetFullyParsed(fullyParsed bool) {}
-
-// IsTemporary implements the DDLStatement interface
-func (*TruncateTable) IsTemporary() bool {
-	return false
-}
-
-// IsTemporary implements the DDLStatement interface
-func (node *CreateProcedure) IsTemporary() bool { return false }
-
-// IsTemporary implements the DDL interface
-func (node *DropProcedure) IsTemporary() bool {
-	return false
-}
-
-// IsTemporary implements the DDLStatement interface
-func (*RenameTable) IsTemporary() bool {
-	return false
-}
-
-// IsTemporary implements the DDLStatement interface
-func (node *CreateTable) IsTemporary() bool {
-	return node.Temp
-}
-
-// IsTemporary implements the DDLStatement interface
-func (node *AlterTable) IsTemporary() bool {
-	return false
-}
-
-// IsTemporary implements the DDLStatement interface
-func (node *CreateView) IsTemporary() bool {
-	return false
-}
-
-// IsTemporary implements the DDLStatement interface
-func (node *DropView) IsTemporary() bool {
-	return false
-}
-
-// IsTemporary implements the DDLStatement interface
-func (node *DropTable) IsTemporary() bool {
-	return node.Temp
-}
-
-// IsTemporary implements the DDLStatement interface
-func (node *AlterView) IsTemporary() bool {
-	return false
-}
-
-// GetTable implements the DDLStatement interface
-func (node *TruncateTable) GetTable() TableName {
-	return node.Table
-}
-
-// GetTable implements the DDLStatement interface
-func (node *CreateTable) GetTable() TableName {
-	return node.Table
-}
-
-// GetTable implements the DDLStatement interface
-func (node *AlterTable) GetTable() TableName {
-	return node.Table
-}
-
-// GetTable implements the DDLStatement interface
-func (node *CreateView) GetTable() TableName {
-	return node.ViewName
-}
-
-// GetTable implements the DDLStatement interface
-func (node *AlterView) GetTable() TableName {
-	return node.ViewName
-}
-
-// GetTable implements the DDLStatement interface
-func (node *DropView) GetTable() TableName {
-	return TableName{}
-}
-
-// GetTable implements the DDLStatement interface
-func (node *DropTable) GetTable() TableName {
-	return TableName{}
-}
-
-// GetTable implements the DDLStatement interface
-func (node *RenameTable) GetTable() TableName {
-	return TableName{}
-}
-
-// GetTable implements the DDLStatement interface
-func (node *CreateProcedure) GetTable() TableName { return node.Name }
-
-// GetTable implements the DDL interface
-func (node *DropProcedure) GetTable() TableName {
-	return node.Name
-}
-
-// GetAction implements the DDLStatement interface
-func (node *TruncateTable) GetAction() DDLAction {
-	return TruncateDDLAction
-}
-
-// GetAction implements the DDLStatement interface
-func (node *AlterTable) GetAction() DDLAction {
-	return AlterDDLAction
-}
-
-// GetAction implements the DDLStatement interface
-func (node *CreateTable) GetAction() DDLAction {
-	return CreateDDLAction
-}
-
-// GetAction implements the DDLStatement interface
-func (node *CreateView) GetAction() DDLAction {
-	return CreateDDLAction
-}
-
-// GetAction implements the DDLStatement interface
-func (node *AlterView) GetAction() DDLAction {
-	return AlterDDLAction
-}
-
-// GetAction implements the DDLStatement interface
-func (node *RenameTable) GetAction() DDLAction {
-	return RenameDDLAction
-}
-
-// GetAction implements the DDLStatement interface
-func (node *DropTable) GetAction() DDLAction {
-	return DropDDLAction
-}
-
-// GetAction implements the DDLStatement interface
-func (node *DropView) GetAction() DDLAction {
-	return DropDDLAction
-}
-
-// GetAction implements the DDL interface
-func (node *DropProcedure) GetAction() DDLAction {
-	return DropDDLAction
-}
-
-// GetAction implements the DDLStatement interface
-func (node *CreateProcedure) GetAction() DDLAction {
-	return CreateProcedureAction
-}
-
-// GetOptLike implements the DDLStatement interface
-func (node *CreateTable) GetOptLike() *OptLike {
-	return node.OptLike
-}
-
-// GetOptLike implements the DDLStatement interface
-func (node *TruncateTable) GetOptLike() *OptLike {
-	return nil
-}
-
-// GetOptLike implements the DDLStatement interface
-func (node *RenameTable) GetOptLike() *OptLike {
-	return nil
-}
-
-// GetOptLike implements the DDLStatement interface
-func (node *AlterTable) GetOptLike() *OptLike {
-	return nil
-}
-
-// GetOptLike implements the DDLStatement interface
-func (node *CreateView) GetOptLike() *OptLike {
-	return nil
-}
-
-// GetOptLike implements the DDLStatement interface
-func (node *AlterView) GetOptLike() *OptLike {
-	return nil
-}
-
-// GetOptLike implements the DDLStatement interface
-func (node *DropTable) GetOptLike() *OptLike {
-	return nil
-}
-
-// GetOptLike implements the DDLStatement interface
-func (node *DropView) GetOptLike() *OptLike {
-	return nil
-}
-
-// GetOptLike implements the DDLStatement interface
-func (node *CreateProcedure) GetOptLike() *OptLike {
-	return nil
-}
-
-// GetOptLike implements the DDL interface
-func (node *DropProcedure) GetOptLike() *OptLike {
-	return nil
-}
-
-// GetIfExists implements the DDLStatement interface
-func (node *RenameTable) GetIfExists() bool {
-	return false
-}
-
-// GetIfExists implements the DDLStatement interface
-func (node *CreateTable) GetIfExists() bool {
-	return false
-}
-
-// GetIfExists implements the DDLStatement interface
-func (node *TruncateTable) GetIfExists() bool {
-	return false
-}
-
-// GetIfExists implements the DDLStatement interface
-func (node *AlterTable) GetIfExists() bool {
-	return false
-}
-
-// GetIfExists implements the DDLStatement interface
-func (node *CreateView) GetIfExists() bool {
-	return false
-}
-
-// GetIfExists implements the DDLStatement interface
-func (node *AlterView) GetIfExists() bool {
-	return false
-}
-
-// GetIfExists implements the DDLStatement interface
-func (node *DropTable) GetIfExists() bool {
-	return node.IfExists
-}
-
-// GetIfExists implements the DDLStatement interface
-func (node *DropView) GetIfExists() bool {
-	return node.IfExists
-}
-
-// GetIfExists implements the DDL interface
-func (node *DropProcedure) GetIfExists() bool {
-	return node.IfExists
-}
-
-// GetIfExists implements the DDLStatement interface
-func (node *CreateProcedure) GetIfExists() bool {
-	return false
-}
-
-// GetIfNotExists implements the DDLStatement interface
-func (node *RenameTable) GetIfNotExists() bool {
-	return false
-}
-
-// GetIfNotExists implements the DDLStatement interface
-func (node *CreateTable) GetIfNotExists() bool {
-	return node.IfNotExists
-}
-
-// GetIfNotExists implements the DDLStatement interface
-func (node *TruncateTable) GetIfNotExists() bool {
-	return false
-}
-
-// GetIfNotExists implements the DDLStatement interface
-func (node *AlterTable) GetIfNotExists() bool {
-	return false
-}
-
-// GetIfNotExists implements the DDLStatement interface
-func (node *CreateView) GetIfNotExists() bool {
-	return false
-}
-
-// GetIfNotExists implements the DDLStatement interface
-func (node *AlterView) GetIfNotExists() bool {
-	return false
-}
-
-// GetIfNotExists implements the DDLStatement interface
-func (node *DropTable) GetIfNotExists() bool {
-	return false
-}
-
-// GetIfNotExists implements the DDLStatement interface
-func (node *DropView) GetIfNotExists() bool {
-	return false
-}
-
-// GetIfNotExists implements the DDLStatement interface
-func (node *CreateProcedure) GetIfNotExists() bool {
-	return node.IfNotExists
-}
-
-// GetIfNotExists implements the DDL interface
-func (node *DropProcedure) GetIfNotExists() bool {
-	return false
-}
-
-// GetIsReplace implements the DDLStatement interface
-func (node *RenameTable) GetIsReplace() bool {
-	return false
-}
-
-// GetIsReplace implements the DDLStatement interface
-func (node *CreateTable) GetIsReplace() bool {
-	return false
-}
-
-// GetIsReplace implements the DDLStatement interface
-func (node *TruncateTable) GetIsReplace() bool {
-	return false
-}
-
-// GetIsReplace implements the DDLStatement interface
-func (node *AlterTable) GetIsReplace() bool {
-	return false
-}
-
-// GetIsReplace implements the DDLStatement interface
-func (node *CreateView) GetIsReplace() bool {
-	return node.IsReplace
-}
-
-// GetIsReplace implements the DDLStatement interface
-func (node *AlterView) GetIsReplace() bool {
-	return false
-}
-
-// GetIsReplace implements the DDLStatement interface
-func (node *DropTable) GetIsReplace() bool {
-	return false
-}
-
-// GetIsReplace implements the DDLStatement interface
-func (node *DropView) GetIsReplace() bool {
-	return false
-}
-
-// GetIsReplace implements the DDLStatement interface
-func (node *CreateProcedure) GetIsReplace() bool {
-	return false
-}
-
-// GetIsReplace implements the DDL interface
-func (node *DropProcedure) GetIsReplace() bool {
-	return false
-}
-
-// GetTableSpec implements the DDLStatement interface
-func (node *CreateTable) GetTableSpec() *TableSpec {
-	return node.TableSpec
-}
-
-// GetTableSpec implements the DDLStatement interface
-func (node *RenameTable) GetTableSpec() *TableSpec {
-	return nil
-}
-
-// GetTableSpec implements the DDLStatement interface
-func (node *TruncateTable) GetTableSpec() *TableSpec {
-	return nil
-}
-
-// GetTableSpec implements the DDLStatement interface
-func (node *AlterTable) GetTableSpec() *TableSpec {
-	return nil
-}
-
-// GetTableSpec implements the DDLStatement interface
-func (node *CreateView) GetTableSpec() *TableSpec {
-	return nil
-}
-
-// GetTableSpec implements the DDLStatement interface
-func (node *AlterView) GetTableSpec() *TableSpec {
-	return nil
-}
-
-// GetTableSpec implements the DDLStatement interface
-func (node *DropTable) GetTableSpec() *TableSpec {
-	return nil
-}
-
-// GetTableSpec implements the DDLStatement interface
-func (node *DropView) GetTableSpec() *TableSpec {
-	return nil
-}
-
-// GetTableSpec implements the DDLStatement interface
-func (node *CreateProcedure) GetTableSpec() *TableSpec {
-	return nil
-}
-
-// GetTableSpec implements the DDL interface
-func (node *DropProcedure) GetTableSpec() *TableSpec {
-	return nil
-}
-
-// GetFromTables implements the DDLStatement interface
-func (node *RenameTable) GetFromTables() TableNames {
-	var fromTables TableNames
-	for _, pair := range node.TablePairs {
-		fromTables = append(fromTables, pair.FromTable)
-	}
-	return fromTables
-}
-
-// GetFromTables implements the DDLStatement interface
-func (node *TruncateTable) GetFromTables() TableNames {
-	return nil
-}
-
-// GetFromTables implements the DDLStatement interface
-func (node *AlterTable) GetFromTables() TableNames {
-	return nil
-}
-
-// GetFromTables implements the DDLStatement interface
-func (node *CreateTable) GetFromTables() TableNames {
-	return nil
-}
-
-// GetFromTables implements the DDLStatement interface
-func (node *CreateView) GetFromTables() TableNames {
-	return nil
-}
-
-// GetFromTables implements the DDLStatement interface
-func (node *DropTable) GetFromTables() TableNames {
-	return node.FromTables
-}
-
-// GetFromTables implements the DDLStatement interface
-func (node *DropView) GetFromTables() TableNames {
-	return node.FromTables
-}
-
-// GetFromTables implements the DDLStatement interface
-func (node *AlterView) GetFromTables() TableNames {
-	return nil
-}
-
-// GetFromTables implements the DDLStatement interface
-func (node *CreateProcedure) GetFromTables() TableNames {
-	return nil
-}
-
-// GetFromTables implements the DDL interface
-func (node *DropProcedure) GetFromTables() TableNames {
-	return nil
-}
-
-// SetFromTables implements DDLStatement.
-func (node *RenameTable) SetFromTables(tables TableNames) {
-	if len(node.TablePairs) != len(tables) {
-		return
-	}
-	for i := range node.TablePairs {
-		node.TablePairs[i].FromTable = tables[i]
-	}
-}
-
-// SetFromTables implements DDLStatement.
-func (node *TruncateTable) SetFromTables(tables TableNames) {
-	// irrelevant
-}
-
-// SetFromTables implements DDLStatement.
-func (node *AlterTable) SetFromTables(tables TableNames) {
-	// irrelevant
-}
-
-// SetFromTables implements DDLStatement.
-func (node *CreateTable) SetFromTables(tables TableNames) {
-	// irrelevant
-}
-
-// SetFromTables implements DDLStatement.
-func (node *CreateView) SetFromTables(tables TableNames) {
-	// irrelevant
-}
-
-// SetFromTables implements DDLStatement.
-func (node *DropTable) SetFromTables(tables TableNames) {
-	node.FromTables = tables
-}
-
-// SetFromTables implements DDLStatement.
-func (node *DropView) SetFromTables(tables TableNames) {
-	node.FromTables = tables
-}
-
-// SetFromTables implements DDLStatement.
-func (node *AlterView) SetFromTables(tables TableNames) {
-	// irrelevant
-}
-
-// SetFromTables implements the DDLStatement interface
-func (node *CreateProcedure) SetFromTables(tables TableNames) {
-	// irrelevant
-}
-
-// SetFromTables implements the DDL interface
-func (node *DropProcedure) SetFromTables(tables TableNames) {}
-
-// SetComments implements Commented interface.
-func (node *RenameTable) SetComments(comments Comments) {
-	// irrelevant
-}
-
-// SetComments implements Commented interface.
-func (node *TruncateTable) SetComments(comments Comments) {
-	// irrelevant
-}
-
-// SetComments implements Commented interface.
-func (node *AlterTable) SetComments(comments Comments) {
-	node.Comments = comments.Parsed()
-}
-
-// SetComments implements Commented interface.
-func (node *ExplainStmt) SetComments(comments Comments) {
-	node.Comments = comments.Parsed()
-}
-
-// SetComments implements Commented interface.
-func (node *VExplainStmt) SetComments(comments Comments) {
-	node.Comments = comments.Parsed()
-}
-
-// SetComments implements Commented interface.
-func (node *CreateTable) SetComments(comments Comments) {
-	node.Comments = comments.Parsed()
-}
-
-// SetComments implements Commented interface.
-func (node *CreateView) SetComments(comments Comments) {
-	node.Comments = comments.Parsed()
-}
-
-// SetComments implements Commented interface.
-func (node *DropTable) SetComments(comments Comments) {
-	node.Comments = comments.Parsed()
-}
-
-// SetComments implements Commented interface.
-func (node *DropView) SetComments(comments Comments) {
-	node.Comments = comments.Parsed()
-}
-
-// SetComments implements Commented interface.
-func (node *AlterView) SetComments(comments Comments) {
-	node.Comments = comments.Parsed()
-}
-
-// SetComments for RevertMigration, does not implement DDLStatement
-func (node *RevertMigration) SetComments(comments Comments) {
-	node.Comments = comments.Parsed()
-}
-
-// SetComments for Delete
-func (node *Delete) SetComments(comments Comments) {
-	node.Comments = comments.Parsed()
-}
-
-// SetComments for Insert
-func (node *Insert) SetComments(comments Comments) {
-	node.Comments = comments.Parsed()
-}
-
-// SetComments for Stream
-func (node *Stream) SetComments(comments Comments) {
-	node.Comments = comments.Parsed()
-}
-
-// SetComments for Update
-func (node *Update) SetComments(comments Comments) {
-	node.Comments = comments.Parsed()
-}
-
-// SetComments for VStream
-func (node *VStream) SetComments(comments Comments) {
-	node.Comments = comments.Parsed()
-}
-
-// SetComments for CreateProcedure
-func (node *CreateProcedure) SetComments(comments Comments) {
-	node.Comments = comments.Parsed()
-}
-
-// SetComments implements the DDL interface
-func (node *DropProcedure) SetComments(comments Comments) {
-	node.Comments = comments.Parsed()
-}
-
-// GetParsedComments implements Commented interface.
-func (node *RenameTable) GetParsedComments() *ParsedComments {
-	// irrelevant
-	return nil
-}
-
-// GetParsedComments implements Commented interface.
-func (node *TruncateTable) GetParsedComments() *ParsedComments {
-	// irrelevant
-	return nil
-}
-
-// GetParsedComments implements Commented interface.
-func (node *AlterTable) GetParsedComments() *ParsedComments {
-	return node.Comments
-}
-
-// GetParsedComments implements Commented interface.
-func (node *ExplainStmt) GetParsedComments() *ParsedComments {
-	return node.Comments
-}
-
-// GetParsedComments implements Commented interface.
-func (node *VExplainStmt) GetParsedComments() *ParsedComments {
-	if node.Comments == nil {
-		cmt, ok := node.Statement.(Commented)
-		if !ok {
-			return nil
-		}
-		return cmt.GetParsedComments()
-	}
-
-	return node.Comments
-}
-
-// GetParsedComments implements Commented interface.
-func (node *CreateTable) GetParsedComments() *ParsedComments {
-	return node.Comments
-}
-
-// GetParsedComments implements Commented interface.
-func (node *CreateView) GetParsedComments() *ParsedComments {
-	return node.Comments
-}
-
-// GetParsedComments implements Commented interface.
-func (node *DropTable) GetParsedComments() *ParsedComments {
-	return node.Comments
-}
-
-// GetParsedComments implements Commented interface.
-func (node *DropView) GetParsedComments() *ParsedComments {
-	return node.Comments
-}
-
-// GetParsedComments implements Commented interface.
-func (node *AlterView) GetParsedComments() *ParsedComments {
-	return node.Comments
-}
-
-// GetParsedComments implements SupportOptimizerHint.
-func (node *Delete) GetParsedComments() *ParsedComments {
-	return node.Comments
-}
-
-// GetParsedComments implements Insert.
-func (node *Insert) GetParsedComments() *ParsedComments {
-	return node.Comments
-}
-
-// GetParsedComments implements Stream.
-func (node *Stream) GetParsedComments() *ParsedComments {
-	return node.Comments
-}
-
-// GetParsedComments implements Update.
-func (node *Update) GetParsedComments() *ParsedComments {
-	return node.Comments
-}
-
-// GetParsedComments implements VStream.
-func (node *VStream) GetParsedComments() *ParsedComments {
-	return node.Comments
-}
-
-// GetParsedComments implements Commented interface.
-func (node *CreateProcedure) GetParsedComments() *ParsedComments { return node.Comments }
-
-// GetParsedComments implements the DDL interface
-func (node *DropProcedure) GetParsedComments() *ParsedComments {
-	return node.Comments
-}
-
-// GetToTables implements the DDLStatement interface
-func (node *RenameTable) GetToTables() TableNames {
-	var toTables TableNames
-	for _, pair := range node.TablePairs {
-		toTables = append(toTables, pair.ToTable)
-	}
-	return toTables
-}
-
-// GetToTables implements the DDLStatement interface
-func (node *TruncateTable) GetToTables() TableNames {
-	return nil
-}
-
-// GetToTables implements the DDLStatement interface
-func (node *AlterTable) GetToTables() TableNames {
-	for _, option := range node.AlterOptions {
-		switch altOption := option.(type) {
-		case *RenameTableName:
-			return TableNames{altOption.Table}
-		}
-	}
-	return nil
-}
-
-// GetToTables implements the DDLStatement interface
-func (node *CreateView) GetToTables() TableNames {
-	return nil
-}
-
-// GetToTables implements the DDLStatement interface
-func (node *AlterView) GetToTables() TableNames {
-	return nil
-}
-
-// GetToTables implements the DDLStatement interface
-func (node *CreateTable) GetToTables() TableNames {
-	return nil
-}
-
-// GetToTables implements the DDLStatement interface
-func (node *DropTable) GetToTables() TableNames {
-	return nil
-}
-
-// GetToTables implements the DDLStatement interface
-func (node *DropView) GetToTables() TableNames {
-	return nil
-}
-
-// GetToTables implements the DDLStatement interface
-func (node *CreateProcedure) GetToTables() TableNames {
-	return nil
-}
-
-// GetToTables implements the DDL interface
-func (node *DropProcedure) GetToTables() TableNames {
-	return nil
-}
-
-// AffectedTables returns the list table names affected by the DDLStatement.
-func (node *RenameTable) AffectedTables() TableNames {
-	list := make(TableNames, 0, 2*len(node.TablePairs))
-	for _, pair := range node.TablePairs {
-		list = append(list, pair.FromTable)
-		list = append(list, pair.ToTable)
-	}
-	return list
-}
-
-// AffectedTables returns the list table names affected by the DDLStatement.
-func (node *AlterTable) AffectedTables() TableNames {
-	affectedTables := TableNames{node.Table}
-	for _, option := range node.AlterOptions {
-		switch altOption := option.(type) {
-		case *RenameTableName:
-			affectedTables = append(affectedTables, altOption.Table)
-		}
-	}
-	return affectedTables
-}
-
-// AffectedTables implements DDLStatement.
-func (node *TruncateTable) AffectedTables() TableNames {
-	return TableNames{node.Table}
-}
-
-// AffectedTables implements DDLStatement.
-func (node *CreateTable) AffectedTables() TableNames {
-	return TableNames{node.Table}
-}
-
-// AffectedTables implements DDLStatement.
-func (node *CreateView) AffectedTables() TableNames {
-	return TableNames{node.ViewName}
-}
-
-// AffectedTables implements DDLStatement.
-func (node *AlterView) AffectedTables() TableNames {
-	return TableNames{node.ViewName}
-}
-
-// AffectedTables returns the list table names affected by the DDLStatement.
-func (node *DropTable) AffectedTables() TableNames {
-	return node.FromTables
-}
-
-// AffectedTables returns the list table names affected by the DDLStatement.
-func (node *DropView) AffectedTables() TableNames {
-	return node.FromTables
-}
-
-// AffectedTables implements the DDLStatement interface
-func (node *CreateProcedure) AffectedTables() TableNames {
-	return TableNames{node.GetTable()}
-}
-
-// AffectedTables implements the DDL interface
-func (node *DropProcedure) AffectedTables() TableNames {
-	return TableNames{node.GetTable()}
-}
-
-// SetTable implements DDLStatement.
-func (node *TruncateTable) SetTable(qualifier string, name string) {
-	node.Table.Qualifier = NewIdentifierCS(qualifier)
-	node.Table.Name = NewIdentifierCS(name)
-}
-
-// SetTable implements DDLStatement.
-func (node *AlterTable) SetTable(qualifier string, name string) {
-	node.Table.Qualifier = NewIdentifierCS(qualifier)
-	node.Table.Name = NewIdentifierCS(name)
-}
-
-// SetTable implements DDLStatement.
-func (node *CreateTable) SetTable(qualifier string, name string) {
-	node.Table.Qualifier = NewIdentifierCS(qualifier)
-	node.Table.Name = NewIdentifierCS(name)
-}
-
-// SetTable implements DDLStatement.
-func (node *CreateView) SetTable(qualifier string, name string) {
-	node.ViewName.Qualifier = NewIdentifierCS(qualifier)
-	node.ViewName.Name = NewIdentifierCS(name)
-}
-
-// SetTable implements DDLStatement.
-func (node *AlterView) SetTable(qualifier string, name string) {
-	node.ViewName.Qualifier = NewIdentifierCS(qualifier)
-	node.ViewName.Name = NewIdentifierCS(name)
-}
-
-// SetTable implements DDLStatement.
-func (node *RenameTable) SetTable(qualifier string, name string) {}
-
-// SetTable implements DDLStatement.
-func (node *DropTable) SetTable(qualifier string, name string) {}
-
-// SetTable implements DDLStatement.
-func (node *DropView) SetTable(qualifier string, name string) {}
-
-// SetTable implements the DDLStatement interface
-func (node *CreateProcedure) SetTable(qualifier string, name string) {
-	node.Name.Qualifier = NewIdentifierCS(qualifier)
-	node.Name.Name = NewIdentifierCS(name)
-}
-
-// SetTable implements the DDL interface
-func (node *DropProcedure) SetTable(qualifier string, name string) {
-	node.Name.Qualifier = NewIdentifierCS(qualifier)
-	node.Name.Name = NewIdentifierCS(name)
-}
-
-func (*DropDatabase) iDBDDLStatement()   {}
-func (*CreateDatabase) iDBDDLStatement() {}
-func (*AlterDatabase) iDBDDLStatement()  {}
-
-// IsFullyParsed implements the DBDDLStatement interface
-func (node *DropDatabase) IsFullyParsed() bool {
-	return true
-}
-
-// SetFullyParsed implements the DBDDLStatement interface
-func (node *DropDatabase) SetFullyParsed(fullyParsed bool) {}
-
-// IsFullyParsed implements the DBDDLStatement interface
-func (node *CreateDatabase) IsFullyParsed() bool {
-	return node.FullyParsed
-}
-
-// SetFullyParsed implements the DBDDLStatement interface
-func (node *CreateDatabase) SetFullyParsed(fullyParsed bool) {
-	node.FullyParsed = fullyParsed
-}
-
-// IsFullyParsed implements the DBDDLStatement interface
-func (node *AlterDatabase) IsFullyParsed() bool {
-	return node.FullyParsed
-}
-
-// SetFullyParsed implements the DBDDLStatement interface
-func (node *AlterDatabase) SetFullyParsed(fullyParsed bool) {
-	node.FullyParsed = fullyParsed
-}
-
-// GetDatabaseName implements the DBDDLStatement interface
-func (node *DropDatabase) GetDatabaseName() string {
-	return node.DBName.String()
-}
-
-// GetDatabaseName implements the DBDDLStatement interface
-func (node *CreateDatabase) GetDatabaseName() string {
-	return node.DBName.String()
-}
-
-// GetDatabaseName implements the DBDDLStatement interface
-func (node *AlterDatabase) GetDatabaseName() string {
-	return node.DBName.String()
-}
-
-type (
-
-	// ShowInternal will represent all the show statement types.
-	ShowInternal interface {
-		isShowInternal()
-		SQLNode
-	}
-
-	// ShowCommandType represents the show statement type.
-	ShowCommandType int8
-
-	// ShowBasic is of ShowInternal type, holds Simple SHOW queries with a filter.
-	ShowBasic struct {
-		Command ShowCommandType
-		Full    bool
-		Tbl     TableName
-		DbName  IdentifierCS
-		Filter  *ShowFilter
-	}
-
-	// ShowTransactionStatus is used to see the status of a distributed transaction in progress.
-	ShowTransactionStatus struct {
-		Keyspace      string
-		TransactionID string
-	}
-
-	// ShowCreate is of ShowInternal type, holds SHOW CREATE queries.
-	ShowCreate struct {
-		Command ShowCommandType
-		Op      TableName
-	}
-
-	// ShowOther is of ShowInternal type, holds show queries that is not handled specially.
-	ShowOther struct {
-		Command string
-	}
-)
-
-func (*ShowBasic) isShowInternal()             {}
-func (*ShowCreate) isShowInternal()            {}
-func (*ShowOther) isShowInternal()             {}
-func (*ShowTransactionStatus) isShowInternal() {}
-
-// InsertRows represents the rows for an INSERT statement.
-type InsertRows interface {
-	iInsertRows()
-	SQLNode
-}
+func (*Select) iSupportOptimizerHint() {}
+func (*Union) iSupportOptimizerHint()  {}
 
 func (*Select) iInsertRows()          {}
 func (*Union) iInsertRows()           {}
 func (Values) iInsertRows()           {}
 func (*ValuesStatement) iInsertRows() {}
 
-// OptLike works for create table xxx like xxx
-type OptLike struct {
-	LikeTable TableName
-}
-
-// ProcParameter represents a procedure parameter
-type ProcParameter struct {
-	Mode ProcParameterMode
-	Name IdentifierCI
-	Type *ColumnType
-}
-
-// ProcParameterMode is an enum for ProcParameter.Mode
-type ProcParameterMode int8
-
-// PartitionSpec describe partition actions (for alter statements)
-type PartitionSpec struct {
-	Action            PartitionSpecAction
-	Names             Partitions
-	Number            *Literal
-	IsAll             bool
-	TableName         TableName
-	WithoutValidation bool
-	Definitions       []*PartitionDefinition
-}
-
-// PartitionSpecAction is an enum for PartitionSpec.Action
-type PartitionSpecAction int8
-
-// PartitionDefinition describes a very minimal partition definition
-type PartitionDefinition struct {
+// FuncParameter represents a parameter of a CREATE FUNCTION statement, or a
+// column of a PostgreSQL RETURNS TABLE (...) clause.
+type FuncParameter struct {
+	Mode FuncParamMode
+	// Name is empty for an unnamed PostgreSQL parameter.
 	Name    IdentifierCI
-	Options *PartitionDefinitionOptions
+	Type    *ColumnType
+	Default Expr
 }
 
-type PartitionDefinitionOptions struct {
-	ValueRange              *PartitionValueRange
-	Comment                 *Literal
-	Engine                  *PartitionEngine
-	DataDirectory           *Literal
-	IndexDirectory          *Literal
-	MaxRows                 *int
-	MinRows                 *int
-	TableSpace              string
-	SubPartitionDefinitions SubPartitionDefinitions
-}
+// FuncParamMode is an enum for FuncParameter.Mode
+type FuncParamMode int8
 
-// Subpartition Definition Corresponds to the subpartition_definition option of partition_definition
-type SubPartitionDefinition struct {
-	Name    IdentifierCI
-	Options *SubPartitionDefinitionOptions
-}
-
-// This is a list of SubPartitionDefinition
-type SubPartitionDefinitions []*SubPartitionDefinition
-
-// Different options/attributes that can be provided to a subpartition_definition.
-type SubPartitionDefinitionOptions struct {
-	Comment        *Literal
-	Engine         *PartitionEngine
-	DataDirectory  *Literal
-	IndexDirectory *Literal
-	MaxRows        *int
-	MinRows        *int
-	TableSpace     string
-}
-
-// PartitionValueRangeType is an enum for PartitionValueRange.Type
-type PartitionValueRangeType int8
-
-type PartitionValueRange struct {
-	Type     PartitionValueRangeType
-	Range    ValTuple
-	Maxvalue bool
-}
-
-type PartitionEngine struct {
-	Storage bool
-	Name    string
-}
-
-// PartitionByType is an enum storing how we are partitioning a table
-type PartitionByType int8
-
-// PartitionOption describes partitioning control (for create table statements)
-type PartitionOption struct {
-	Type         PartitionByType
-	IsLinear     bool
-	KeyAlgorithm int
-	ColList      Columns
-	Expr         Expr
-	Partitions   int
-	SubPartition *SubPartition
-	Definitions  []*PartitionDefinition
-}
-
-// SubPartition describes subpartitions control
-type SubPartition struct {
-	Type          PartitionByType
-	IsLinear      bool
-	KeyAlgorithm  int
-	ColList       Columns
-	Expr          Expr
-	SubPartitions int
-}
-
-// TableOptions specifies a list of table options
-type TableOptions []*TableOption
-
-// TableSpec describes the structure of a table from a CREATE TABLE statement
-type TableSpec struct {
-	Columns         []*ColumnDefinition
-	Indexes         []*IndexDefinition
-	Constraints     []*ConstraintDefinition
-	Options         TableOptions
-	PartitionOption *PartitionOption
-}
-
-// ColumnDefinition describes a column in a CREATE TABLE statement
-type ColumnDefinition struct {
-	Name IdentifierCI
+// FuncReturns represents the RETURNS clause of a CREATE FUNCTION statement.
+// Exactly one of Type and Table is set.
+type FuncReturns struct {
 	Type *ColumnType
+	// SetOf is PostgreSQL's RETURNS SETOF type.
+	SetOf bool
+	// Table is PostgreSQL's RETURNS TABLE (column type, ...).
+	Table []*FuncParameter
+}
+
+// FuncOption is a routine characteristic or attribute, such as
+// DETERMINISTIC, SQL SECURITY INVOKER, LANGUAGE plpgsql or COST 100.
+// Name holds the keyword(s) in lower case; Value holds the argument, if any.
+type FuncOption struct {
+	Name  string
+	Value string
 }
 
 // ColumnType represents a sql type in a CREATE TABLE statement
@@ -2196,142 +447,11 @@ type ColumnCharset struct {
 	Binary bool
 }
 
-// ColumnStorage is an enum that defines the type of storage.
-type ColumnStorage int
-
-// ColumnFormat is an enum that defines the type of storage.
-type ColumnFormat int
-
 // ColumnTypeOptions are generic field options for a column type
 type ColumnTypeOptions struct {
-	/* We need Null to be *bool to distinguish 3 cases -
-	1. When Not Null is specified (Null = false)
-	2. When Null is specified (Null = true)
-	3. When nothing is specified (Null = nil)
-	The complexity arises from the fact that we do not know whether the column will be nullable or not if nothing is specified.
-	Therefore we do not know whether the column is nullable or not in case 3.
-	*/
-	Null           *bool
-	Autoincrement  bool
 	Default        Expr
 	DefaultLiteral bool
-	OnUpdate       Expr
-	As             Expr
-	Comment        *Literal
-	Storage        ColumnStorage
 	Collate        string
-	// Reference stores a foreign key constraint for the given column
-	Reference *ReferenceDefinition
-
-	// Key specification
-	KeyOpt ColumnKeyOption
-
-	// Stores the tri state of having either VISIBLE, INVISIBLE or nothing specified
-	// on the column. In case of nothing, this is nil, when VISIBLE is set it's false
-	// and only when INVISIBLE is set does the pointer value return true.
-	Invisible *bool
-
-	// Storage format for this specific column. This is NDB specific, but the parser
-	// still allows for it and ignores it for other storage engines. So we also should
-	// parse it but it's then not used anywhere.
-	Format ColumnFormat
-
-	// EngineAttribute is a new attribute not used for anything yet, but accepted
-	// since 8.0.23 in the MySQL parser.
-	EngineAttribute *Literal
-
-	// SecondaryEngineAttribute is a new attribute not used for anything yet, but accepted
-	// since 8.0.23 in the MySQL parser.
-	SecondaryEngineAttribute *Literal
-
-	// SRID is an attribute that indiciates the spatial reference system.
-	//
-	// https://dev.mysql.com/doc/refman/8.0/en/spatial-type-overview.html
-	SRID *Literal
-}
-
-// IndexDefinition describes an index in a CREATE TABLE statement
-type IndexDefinition struct {
-	Info    *IndexInfo
-	Columns []*IndexColumn
-	Options []*IndexOption
-}
-
-// IndexInfo describes the name and type of an index in a CREATE TABLE statement
-type IndexInfo struct {
-	Type           IndexType
-	Name           IdentifierCI
-	ConstraintName IdentifierCI
-}
-
-func (ii *IndexInfo) IsUnique() bool {
-	switch ii.Type {
-	case IndexTypePrimary, IndexTypeUnique:
-		return true
-	default:
-		return false
-	}
-}
-
-// VindexSpec defines a vindex for a CREATE VINDEX or DROP VINDEX statement
-type VindexSpec struct {
-	Name   IdentifierCI
-	Type   IdentifierCI
-	Params []VindexParam
-}
-
-// AutoIncSpec defines and autoincrement value for a ADD AUTO_INCREMENT statement
-type AutoIncSpec struct {
-	Column   IdentifierCI
-	Sequence TableName
-}
-
-// VindexParam defines a key/value parameter for a CREATE VINDEX statement
-type VindexParam struct {
-	Key IdentifierCI
-	Val string
-}
-
-// ConstraintDefinition describes a constraint in a CREATE TABLE statement
-type ConstraintDefinition struct {
-	Name    IdentifierCI
-	Details ConstraintInfo
-}
-
-type (
-	// ConstraintInfo details a constraint in a CREATE TABLE statement
-	ConstraintInfo interface {
-		SQLNode
-		iConstraintInfo()
-	}
-
-	// ForeignKeyDefinition describes a foreign key in a CREATE TABLE statement
-	ForeignKeyDefinition struct {
-		Source              Columns
-		IndexName           IdentifierCI
-		ReferenceDefinition *ReferenceDefinition
-	}
-
-	// ReferenceDefinition describes the referenced tables and columns that the foreign key references
-	ReferenceDefinition struct {
-		ReferencedTable   TableName
-		ReferencedColumns Columns
-		Match             MatchAction
-		OnDelete          ReferenceAction
-		OnUpdate          ReferenceAction
-	}
-
-	// CheckConstraintDefinition describes a check constraint in a CREATE TABLE statement
-	CheckConstraintDefinition struct {
-		Expr     Expr
-		Enforced bool
-	}
-)
-
-// ShowFilter is show tables filter
-type ShowFilter struct {
-	Like   string
-	Filter Expr
 }
 
 // Comments represents a list of comments.
@@ -2370,16 +490,10 @@ type (
 		Expr Expr
 		As   IdentifierCI
 	}
-
-	// Nextval defines the NEXT VALUE expression.
-	Nextval struct {
-		Expr Expr
-	}
 )
 
 func (*StarExpr) iSelectExpr()    {}
 func (*AliasedExpr) iSelectExpr() {}
-func (*Nextval) iSelectExpr()     {}
 
 // Columns represents an insert column list.
 type Columns []IdentifierCI
@@ -2462,9 +576,6 @@ type (
 func (TableName) iSimpleTableExpr()     {}
 func (*DerivedTable) iSimpleTableExpr() {}
 
-// TableNames is a list of TableName.
-type TableNames []TableName
-
 // JoinCondition represents the join conditions (either a ON or USING clause)
 // of a JoinTableExpr.
 type JoinCondition struct {
@@ -2516,7 +627,6 @@ type TrimType int8
 
 // Types for window functions
 type (
-
 	// WindowSpecification represents window_spec
 	// More information available here: https://dev.mysql.com/doc/refman/8.0/en/window-functions-usage.html
 	WindowSpecification struct {
@@ -3932,15 +2042,6 @@ type ValuesStatement struct {
 	Limit    *Limit
 }
 
-// UpdateExprs represents a list of update expressions.
-type UpdateExprs []*UpdateExpr
-
-// UpdateExpr represents an update expression.
-type UpdateExpr struct {
-	Name *ColName
-	Expr Expr
-}
-
 // SetExprs represents a list of set expressions.
 type SetExprs []*SetExpr
 
@@ -3948,14 +2049,6 @@ type SetExprs []*SetExpr
 type SetExpr struct {
 	Var  *Variable
 	Expr Expr
-}
-
-// OnDup represents an ON DUPLICATE KEY clause.
-type OnDup UpdateExprs
-
-type RowAlias struct {
-	TableName IdentifierCS
-	Columns   Columns
 }
 
 // IdentifierCI is a case insensitive SQL identifier. It will be escaped with

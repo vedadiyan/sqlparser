@@ -41,7 +41,6 @@ type Tokenizer struct {
 	lastTokenType  int
 	lastToken      string
 	posVarIndex    int
-	partialDDL     Statement
 	multi          bool
 	specialComment *Tokenizer
 
@@ -81,13 +80,6 @@ func (tkn *Tokenizer) Lex(lval *yySymType) int {
 			break
 		}
 		typ, val = tkn.Scan()
-	}
-	if typ == 0 || typ == ';' || typ == LEX_ERROR {
-		// If encounter end of statement or invalid token,
-		// we should not accept partially parsed DDLs. They
-		// should instead result in parser errors. See the
-		// Parse function to see how this is handled.
-		tkn.partialDDL = nil
 	}
 	lval.str = val
 	tkn.lastTokenType = typ

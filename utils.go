@@ -78,10 +78,7 @@ func (p *Parser) NormalizeAlphabetically(query string) (normalized string, err e
 	}
 	var where *Where
 	switch stmt := stmt.(type) {
-	case *Update:
-		where = stmt.Where
-	case *Delete:
-		where = stmt.Where
+
 	case *Select:
 		where = stmt.Where
 	}
@@ -105,10 +102,7 @@ func (p *Parser) NormalizeAlphabetically(query string) (normalized string, err e
 			}
 		}
 		switch stmt := stmt.(type) {
-		case *Update:
-			stmt.Where = newWhere
-		case *Delete:
-			stmt.Where = newWhere
+
 		case *Select:
 			stmt.Where = newWhere
 		}
@@ -143,13 +137,8 @@ func (p *Parser) ReplaceTableQualifiers(query, olddb, newdb string) (string, err
 				cursor.Replace(node)
 				modified = true
 			}
-		case *ShowBasic: // for things like 'show tables from _vt'
-			if node.DbName.NotEmpty() &&
-				node.DbName.String() == oldQualifier.String() {
-				node.DbName = newQualifier
-				cursor.Replace(node)
-				modified = true
-			}
+			// for things like 'show tables from _vt'
+
 		}
 		return true
 	}, nil)
