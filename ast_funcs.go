@@ -1063,6 +1063,10 @@ func containEscapableChars(s string, at AtCount) bool {
 }
 
 func formatID(buf *TrackedBuffer, original string, at AtCount) {
+	if buf.dialect == PostgreSQL && at == NoAt {
+		formatPostgresID(buf, original)
+		return
+	}
 	if buf.escape == escapeNoIdentifiers {
 		buf.WriteString(original)
 		return
@@ -1335,12 +1339,31 @@ func (node *Union) GetParsedComments() *ParsedComments {
 func requiresParen(stmt TableStatement) bool {
 	switch node := stmt.(type) {
 	case *Union:
-		return len(node.OrderBy) != 0 || node.Lock != 0 || node.Into != nil || node.Limit != nil
+		return len(node.OrderBy) != 0 || node.Lock != 0 || node.Into != nil || node.Limit != nil || node.With != nil
 	case *Select:
-		return len(node.OrderBy) != 0 || node.Lock != 0 || node.Into != nil || node.Limit != nil
+		return len(node.OrderBy) != 0 || node.Lock != 0 || node.Into != nil || node.Limit != nil || node.With != nil
+	case *ValuesStatement:
+		return len(node.Order) != 0 || node.Limit != nil || node.With != nil
 	}
 
 	return false
+}
+
+// setOperandRequiresParen reports whether an operand of a set operation
+// (UNION, INTERSECT, EXCEPT) must be parenthesized. Set operations associate
+// to the left and INTERSECT binds tighter than UNION and EXCEPT.
+func setOperandRequiresParen(parent *Union, operand TableStatement, right bool) bool {
+	if requiresParen(operand) {
+		return true
+	}
+	child, ok := operand.(*Union)
+	if !ok {
+		return false
+	}
+	if right {
+		return true
+	}
+	return parent.Type == IntersectType && child.Type != IntersectType
 }
 
 // ToString returns the string associated with the FuncParamMode Enum
@@ -1498,6 +1521,10 @@ func (joinType JoinType) ToString() string {
 		return ParallelLeftHashJoinStr
 	case ParallelRightHashJoinType:
 		return ParallelRightHashJoinStr
+	case FullJoinType:
+		return FullJoinStr
+	case NaturalFullJoinType:
+		return NaturalFullJoinStr
 	default:
 		return "Unknown join type"
 	}
@@ -1532,6 +1559,24 @@ func (op ComparisonExprOperator) ToString() string {
 		return RegexpStr
 	case NotRegexpOp:
 		return NotRegexpStr
+	case ILikeOp:
+		return ILikeStr
+	case NotILikeOp:
+		return NotILikeStr
+	case SimilarToOp:
+		return SimilarToStr
+	case NotSimilarToOp:
+		return NotSimilarToStr
+	case RegexpMatchOp:
+		return RegexpMatchStr
+	case RegexpIMatchOp:
+		return RegexpIMatchStr
+	case NotRegexpMatchOp:
+		return NotRegexpMatch
+	case NotRegexpIMatchOp:
+		return NotRegexpIMatch
+	case IsDistinctFromOp:
+		return IsDistinctStr
 	default:
 		return "Unknown ComparisonExpOperator"
 	}
@@ -1641,6 +1686,30 @@ func (op BinaryExprOperator) ToString() string {
 		return ShiftLeftStr
 	case ShiftRightOp:
 		return ShiftRightStr
+	case ConcatOp:
+		return ConcatStr
+	case PowerOp:
+		return PowerStr
+	case JSONExtractOp:
+		return JSONExtractStr
+	case JSONExtractTextOp:
+		return JSONExtractTextStr
+	case JSONPathExtractOp:
+		return JSONPathExtractStr
+	case JSONPathExtractTextOp:
+		return JSONPathExtractTxtStr
+	case ContainsOp:
+		return ContainsStr
+	case ContainedByOp:
+		return ContainedByStr
+	case KeyExistsOp:
+		return KeyExistsStr
+	case AnyKeyExistsOp:
+		return AnyKeyExistsStr
+	case AllKeysExistOp:
+		return AllKeysExistStr
+	case OverlapsOp:
+		return OverlapsStr
 	default:
 		return "Unknown BinaryExprOperator"
 	}
@@ -1775,6 +1844,8 @@ func (ty FrameUnitType) ToString() string {
 		return FrameRowsStr
 	case FrameRangeType:
 		return FrameRangeStr
+	case FrameGroupsType:
+		return "groups"
 	default:
 		return "Unknown FrameUnitType"
 	}

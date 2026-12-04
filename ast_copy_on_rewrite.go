@@ -34,8 +34,12 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfArgument(n, parent)
 	case *ArgumentLessWindowExpr:
 		return c.copyOnRewriteRefOfArgumentLessWindowExpr(n, parent)
+	case *ArrayExpr:
+		return c.copyOnRewriteRefOfArrayExpr(n, parent)
 	case *AssignmentExpr:
 		return c.copyOnRewriteRefOfAssignmentExpr(n, parent)
+	case *AtTimeZoneExpr:
+		return c.copyOnRewriteRefOfAtTimeZoneExpr(n, parent)
 	case *Avg:
 		return c.copyOnRewriteRefOfAvg(n, parent)
 	case *BeginEndStatement:
@@ -106,10 +110,14 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfExistsExpr(n, parent)
 	case *Exprs:
 		return c.copyOnRewriteRefOfExprs(n, parent)
+	case *ExtractFieldExpr:
+		return c.copyOnRewriteRefOfExtractFieldExpr(n, parent)
 	case *ExtractFuncExpr:
 		return c.copyOnRewriteRefOfExtractFuncExpr(n, parent)
 	case *ExtractValueExpr:
 		return c.copyOnRewriteRefOfExtractValueExpr(n, parent)
+	case *FieldSelectExpr:
+		return c.copyOnRewriteRefOfFieldSelectExpr(n, parent)
 	case *FirstOrLastValueExpr:
 		return c.copyOnRewriteRefOfFirstOrLastValueExpr(n, parent)
 	case *FrameClause:
@@ -152,6 +160,8 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfGroupBy(n, parent)
 	case *GroupConcatExpr:
 		return c.copyOnRewriteRefOfGroupConcatExpr(n, parent)
+	case *GroupingSetExpr:
+		return c.copyOnRewriteRefOfGroupingSetExpr(n, parent)
 	case *HandlerConditionErrorCode:
 		return c.copyOnRewriteRefOfHandlerConditionErrorCode(n, parent)
 	case *HandlerConditionNamed:
@@ -274,6 +284,8 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfMultiPolygonExpr(n, parent)
 	case *NTHValueExpr:
 		return c.copyOnRewriteRefOfNTHValueExpr(n, parent)
+	case *NamedArgExpr:
+		return c.copyOnRewriteRefOfNamedArgExpr(n, parent)
 	case *NamedWindow:
 		return c.copyOnRewriteRefOfNamedWindow(n, parent)
 	case NamedWindows:
@@ -288,6 +300,8 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfNullVal(n, parent)
 	case *Offset:
 		return c.copyOnRewriteRefOfOffset(n, parent)
+	case *OperatorExpr:
+		return c.copyOnRewriteRefOfOperatorExpr(n, parent)
 	case *OrExpr:
 		return c.copyOnRewriteRefOfOrExpr(n, parent)
 	case *Order:
@@ -328,6 +342,8 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfReturnStatement(n, parent)
 	case RootNode:
 		return c.copyOnRewriteRootNode(n, parent)
+	case *SQLValueFuncExpr:
+		return c.copyOnRewriteRefOfSQLValueFuncExpr(n, parent)
 	case *Select:
 		return c.copyOnRewriteRefOfSelect(n, parent)
 	case *SelectExprs:
@@ -358,12 +374,16 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfStdSamp(n, parent)
 	case *Subquery:
 		return c.copyOnRewriteRefOfSubquery(n, parent)
+	case *SubscriptExpr:
+		return c.copyOnRewriteRefOfSubscriptExpr(n, parent)
 	case *SubstrExpr:
 		return c.copyOnRewriteRefOfSubstrExpr(n, parent)
 	case *Sum:
 		return c.copyOnRewriteRefOfSum(n, parent)
 	case TableExprs:
 		return c.copyOnRewriteTableExprs(n, parent)
+	case *TableFuncExpr:
+		return c.copyOnRewriteRefOfTableFuncExpr(n, parent)
 	case TableName:
 		return c.copyOnRewriteTableName(n, parent)
 	case *TimestampDiffExpr:
@@ -551,6 +571,38 @@ func (c *cow) copyOnRewriteRefOfArgumentLessWindowExpr(n *ArgumentLessWindowExpr
 	}
 	return
 }
+func (c *cow) copyOnRewriteRefOfArrayExpr(n *ArrayExpr, parent SQLNode) (out SQLNode, changed bool) {
+	if n == nil || c.cursor.stop {
+		return n, false
+	}
+	out = n
+	if c.pre == nil || c.pre(n, parent) {
+		var changedElements bool
+		_Elements := make([]Expr, len(n.Elements))
+		for x, el := range n.Elements {
+			this, changed := c.copyOnRewriteExpr(el, n)
+			_Elements[x] = this.(Expr)
+			if changed {
+				changedElements = true
+			}
+		}
+		_Subquery, changedSubquery := c.copyOnRewriteRefOfSubquery(n.Subquery, n)
+		if changedElements || changedSubquery {
+			res := *n
+			res.Elements = _Elements
+			res.Subquery, _ = _Subquery.(*Subquery)
+			out = &res
+			if c.cloned != nil {
+				c.cloned(n, out)
+			}
+			changed = true
+		}
+	}
+	if c.post != nil {
+		out, changed = c.postVisit(out, parent, changed)
+	}
+	return
+}
 func (c *cow) copyOnRewriteRefOfAssignmentExpr(n *AssignmentExpr, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -563,6 +615,30 @@ func (c *cow) copyOnRewriteRefOfAssignmentExpr(n *AssignmentExpr, parent SQLNode
 			res := *n
 			res.Left, _ = _Left.(Expr)
 			res.Right, _ = _Right.(Expr)
+			out = &res
+			if c.cloned != nil {
+				c.cloned(n, out)
+			}
+			changed = true
+		}
+	}
+	if c.post != nil {
+		out, changed = c.postVisit(out, parent, changed)
+	}
+	return
+}
+func (c *cow) copyOnRewriteRefOfAtTimeZoneExpr(n *AtTimeZoneExpr, parent SQLNode) (out SQLNode, changed bool) {
+	if n == nil || c.cursor.stop {
+		return n, false
+	}
+	out = n
+	if c.pre == nil || c.pre(n, parent) {
+		_Expr, changedExpr := c.copyOnRewriteExpr(n.Expr, n)
+		_Zone, changedZone := c.copyOnRewriteExpr(n.Zone, n)
+		if changedExpr || changedZone {
+			res := *n
+			res.Expr, _ = _Expr.(Expr)
+			res.Zone, _ = _Zone.(Expr)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -1400,6 +1476,28 @@ func (c *cow) copyOnRewriteRefOfExprs(n *Exprs, parent SQLNode) (out SQLNode, ch
 	}
 	return
 }
+func (c *cow) copyOnRewriteRefOfExtractFieldExpr(n *ExtractFieldExpr, parent SQLNode) (out SQLNode, changed bool) {
+	if n == nil || c.cursor.stop {
+		return n, false
+	}
+	out = n
+	if c.pre == nil || c.pre(n, parent) {
+		_Expr, changedExpr := c.copyOnRewriteExpr(n.Expr, n)
+		if changedExpr {
+			res := *n
+			res.Expr, _ = _Expr.(Expr)
+			out = &res
+			if c.cloned != nil {
+				c.cloned(n, out)
+			}
+			changed = true
+		}
+	}
+	if c.post != nil {
+		out, changed = c.postVisit(out, parent, changed)
+	}
+	return
+}
 func (c *cow) copyOnRewriteRefOfExtractFuncExpr(n *ExtractFuncExpr, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -1434,6 +1532,30 @@ func (c *cow) copyOnRewriteRefOfExtractValueExpr(n *ExtractValueExpr, parent SQL
 			res := *n
 			res.Fragment, _ = _Fragment.(Expr)
 			res.XPathExpr, _ = _XPathExpr.(Expr)
+			out = &res
+			if c.cloned != nil {
+				c.cloned(n, out)
+			}
+			changed = true
+		}
+	}
+	if c.post != nil {
+		out, changed = c.postVisit(out, parent, changed)
+	}
+	return
+}
+func (c *cow) copyOnRewriteRefOfFieldSelectExpr(n *FieldSelectExpr, parent SQLNode) (out SQLNode, changed bool) {
+	if n == nil || c.cursor.stop {
+		return n, false
+	}
+	out = n
+	if c.pre == nil || c.pre(n, parent) {
+		_Expr, changedExpr := c.copyOnRewriteExpr(n.Expr, n)
+		_Field, changedField := c.copyOnRewriteIdentifierCI(n.Field, n)
+		if changedExpr || changedField {
+			res := *n
+			res.Expr, _ = _Expr.(Expr)
+			res.Field, _ = _Field.(IdentifierCI)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -1547,11 +1669,19 @@ func (c *cow) copyOnRewriteRefOfFuncExpr(n *FuncExpr, parent SQLNode) (out SQLNo
 				changedExprs = true
 			}
 		}
-		if changedQualifier || changedName || changedExprs {
+		_OrderBy, changedOrderBy := c.copyOnRewriteOrderBy(n.OrderBy, n)
+		_WithinGroup, changedWithinGroup := c.copyOnRewriteOrderBy(n.WithinGroup, n)
+		_Filter, changedFilter := c.copyOnRewriteExpr(n.Filter, n)
+		_Over, changedOver := c.copyOnRewriteRefOfOverClause(n.Over, n)
+		if changedQualifier || changedName || changedExprs || changedOrderBy || changedWithinGroup || changedFilter || changedOver {
 			res := *n
 			res.Qualifier, _ = _Qualifier.(IdentifierCS)
 			res.Name, _ = _Name.(IdentifierCI)
 			res.Exprs = _Exprs
+			res.OrderBy, _ = _OrderBy.(OrderBy)
+			res.WithinGroup, _ = _WithinGroup.(OrderBy)
+			res.Filter, _ = _Filter.(Expr)
+			res.Over, _ = _Over.(*OverClause)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -1962,6 +2092,36 @@ func (c *cow) copyOnRewriteRefOfGroupConcatExpr(n *GroupConcatExpr, parent SQLNo
 			res.Exprs = _Exprs
 			res.OrderBy, _ = _OrderBy.(OrderBy)
 			res.Limit, _ = _Limit.(*Limit)
+			out = &res
+			if c.cloned != nil {
+				c.cloned(n, out)
+			}
+			changed = true
+		}
+	}
+	if c.post != nil {
+		out, changed = c.postVisit(out, parent, changed)
+	}
+	return
+}
+func (c *cow) copyOnRewriteRefOfGroupingSetExpr(n *GroupingSetExpr, parent SQLNode) (out SQLNode, changed bool) {
+	if n == nil || c.cursor.stop {
+		return n, false
+	}
+	out = n
+	if c.pre == nil || c.pre(n, parent) {
+		var changedExprs bool
+		_Exprs := make([]Expr, len(n.Exprs))
+		for x, el := range n.Exprs {
+			this, changed := c.copyOnRewriteExpr(el, n)
+			_Exprs[x] = this.(Expr)
+			if changed {
+				changedExprs = true
+			}
+		}
+		if changedExprs {
+			res := *n
+			res.Exprs = _Exprs
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -3443,6 +3603,30 @@ func (c *cow) copyOnRewriteRefOfNTHValueExpr(n *NTHValueExpr, parent SQLNode) (o
 	}
 	return
 }
+func (c *cow) copyOnRewriteRefOfNamedArgExpr(n *NamedArgExpr, parent SQLNode) (out SQLNode, changed bool) {
+	if n == nil || c.cursor.stop {
+		return n, false
+	}
+	out = n
+	if c.pre == nil || c.pre(n, parent) {
+		_Name, changedName := c.copyOnRewriteIdentifierCI(n.Name, n)
+		_Value, changedValue := c.copyOnRewriteExpr(n.Value, n)
+		if changedName || changedValue {
+			res := *n
+			res.Name, _ = _Name.(IdentifierCI)
+			res.Value, _ = _Value.(Expr)
+			out = &res
+			if c.cloned != nil {
+				c.cloned(n, out)
+			}
+			changed = true
+		}
+	}
+	if c.post != nil {
+		out, changed = c.postVisit(out, parent, changed)
+	}
+	return
+}
 func (c *cow) copyOnRewriteRefOfNamedWindow(n *NamedWindow, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -3568,6 +3752,30 @@ func (c *cow) copyOnRewriteRefOfOffset(n *Offset, parent SQLNode) (out SQLNode, 
 		if changedOriginal {
 			res := *n
 			res.Original, _ = _Original.(Expr)
+			out = &res
+			if c.cloned != nil {
+				c.cloned(n, out)
+			}
+			changed = true
+		}
+	}
+	if c.post != nil {
+		out, changed = c.postVisit(out, parent, changed)
+	}
+	return
+}
+func (c *cow) copyOnRewriteRefOfOperatorExpr(n *OperatorExpr, parent SQLNode) (out SQLNode, changed bool) {
+	if n == nil || c.cursor.stop {
+		return n, false
+	}
+	out = n
+	if c.pre == nil || c.pre(n, parent) {
+		_Left, changedLeft := c.copyOnRewriteExpr(n.Left, n)
+		_Right, changedRight := c.copyOnRewriteExpr(n.Right, n)
+		if changedLeft || changedRight {
+			res := *n
+			res.Left, _ = _Left.(Expr)
+			res.Right, _ = _Right.(Expr)
 			out = &res
 			if c.cloned != nil {
 				c.cloned(n, out)
@@ -4039,12 +4247,33 @@ func (c *cow) copyOnRewriteRootNode(n RootNode, parent SQLNode) (out SQLNode, ch
 	}
 	return
 }
+func (c *cow) copyOnRewriteRefOfSQLValueFuncExpr(n *SQLValueFuncExpr, parent SQLNode) (out SQLNode, changed bool) {
+	if n == nil || c.cursor.stop {
+		return n, false
+	}
+	out = n
+	if c.pre == nil || c.pre(n, parent) {
+	}
+	if c.post != nil {
+		out, changed = c.postVisit(out, parent, changed)
+	}
+	return
+}
 func (c *cow) copyOnRewriteRefOfSelect(n *Select, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
 	}
 	out = n
 	if c.pre == nil || c.pre(n, parent) {
+		var changedDistinctOn bool
+		_DistinctOn := make([]Expr, len(n.DistinctOn))
+		for x, el := range n.DistinctOn {
+			this, changed := c.copyOnRewriteExpr(el, n)
+			_DistinctOn[x] = this.(Expr)
+			if changed {
+				changedDistinctOn = true
+			}
+		}
 		_With, changedWith := c.copyOnRewriteRefOfWith(n.With, n)
 		var changedFrom bool
 		_From := make([]TableExpr, len(n.From))
@@ -4064,8 +4293,9 @@ func (c *cow) copyOnRewriteRefOfSelect(n *Select, parent SQLNode) (out SQLNode, 
 		_OrderBy, changedOrderBy := c.copyOnRewriteOrderBy(n.OrderBy, n)
 		_Limit, changedLimit := c.copyOnRewriteRefOfLimit(n.Limit, n)
 		_Into, changedInto := c.copyOnRewriteRefOfSelectInto(n.Into, n)
-		if changedWith || changedFrom || changedComments || changedSelectExprs || changedWhere || changedGroupBy || changedHaving || changedWindows || changedOrderBy || changedLimit || changedInto {
+		if changedDistinctOn || changedWith || changedFrom || changedComments || changedSelectExprs || changedWhere || changedGroupBy || changedHaving || changedWindows || changedOrderBy || changedLimit || changedInto {
 			res := *n
+			res.DistinctOn = _DistinctOn
 			res.With, _ = _With.(*With)
 			res.From = _From
 			res.Comments, _ = _Comments.(*ParsedComments)
@@ -4434,6 +4664,32 @@ func (c *cow) copyOnRewriteRefOfSubquery(n *Subquery, parent SQLNode) (out SQLNo
 	}
 	return
 }
+func (c *cow) copyOnRewriteRefOfSubscriptExpr(n *SubscriptExpr, parent SQLNode) (out SQLNode, changed bool) {
+	if n == nil || c.cursor.stop {
+		return n, false
+	}
+	out = n
+	if c.pre == nil || c.pre(n, parent) {
+		_Expr, changedExpr := c.copyOnRewriteExpr(n.Expr, n)
+		_Index, changedIndex := c.copyOnRewriteExpr(n.Index, n)
+		_Upper, changedUpper := c.copyOnRewriteExpr(n.Upper, n)
+		if changedExpr || changedIndex || changedUpper {
+			res := *n
+			res.Expr, _ = _Expr.(Expr)
+			res.Index, _ = _Index.(Expr)
+			res.Upper, _ = _Upper.(Expr)
+			out = &res
+			if c.cloned != nil {
+				c.cloned(n, out)
+			}
+			changed = true
+		}
+	}
+	if c.post != nil {
+		out, changed = c.postVisit(out, parent, changed)
+	}
+	return
+}
 func (c *cow) copyOnRewriteRefOfSubstrExpr(n *SubstrExpr, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -4500,6 +4756,38 @@ func (c *cow) copyOnRewriteTableExprs(n TableExprs, parent SQLNode) (out SQLNode
 		}
 		if changed {
 			out = res
+		}
+	}
+	if c.post != nil {
+		out, changed = c.postVisit(out, parent, changed)
+	}
+	return
+}
+func (c *cow) copyOnRewriteRefOfTableFuncExpr(n *TableFuncExpr, parent SQLNode) (out SQLNode, changed bool) {
+	if n == nil || c.cursor.stop {
+		return n, false
+	}
+	out = n
+	if c.pre == nil || c.pre(n, parent) {
+		_Func, changedFunc := c.copyOnRewriteExpr(n.Func, n)
+		var changedColumnDefinitions bool
+		_ColumnDefinitions := make([]*FuncParameter, len(n.ColumnDefinitions))
+		for x, el := range n.ColumnDefinitions {
+			this, changed := c.copyOnRewriteRefOfFuncParameter(el, n)
+			_ColumnDefinitions[x] = this.(*FuncParameter)
+			if changed {
+				changedColumnDefinitions = true
+			}
+		}
+		if changedFunc || changedColumnDefinitions {
+			res := *n
+			res.Func, _ = _Func.(Expr)
+			res.ColumnDefinitions = _ColumnDefinitions
+			out = &res
+			if c.cloned != nil {
+				c.cloned(n, out)
+			}
+			changed = true
 		}
 	}
 	if c.post != nil {
@@ -5156,6 +5444,8 @@ func (c *cow) copyOnRewriteCallable(n Callable, parent SQLNode) (out SQLNode, ch
 		return c.copyOnRewriteRefOfCountStar(n, parent)
 	case *CurTimeFuncExpr:
 		return c.copyOnRewriteRefOfCurTimeFuncExpr(n, parent)
+	case *ExtractFieldExpr:
+		return c.copyOnRewriteRefOfExtractFieldExpr(n, parent)
 	case *ExtractFuncExpr:
 		return c.copyOnRewriteRefOfExtractFuncExpr(n, parent)
 	case *ExtractValueExpr:
@@ -5280,6 +5570,8 @@ func (c *cow) copyOnRewriteCallable(n Callable, parent SQLNode) (out SQLNode, ch
 		return c.copyOnRewriteRefOfRegexpReplaceExpr(n, parent)
 	case *RegexpSubstrExpr:
 		return c.copyOnRewriteRefOfRegexpSubstrExpr(n, parent)
+	case *SQLValueFuncExpr:
+		return c.copyOnRewriteRefOfSQLValueFuncExpr(n, parent)
 	case *SubstrExpr:
 		return c.copyOnRewriteRefOfSubstrExpr(n, parent)
 	case *Sum:
@@ -5366,8 +5658,12 @@ func (c *cow) copyOnRewriteExpr(n Expr, parent SQLNode) (out SQLNode, changed bo
 		return c.copyOnRewriteRefOfArgument(n, parent)
 	case *ArgumentLessWindowExpr:
 		return c.copyOnRewriteRefOfArgumentLessWindowExpr(n, parent)
+	case *ArrayExpr:
+		return c.copyOnRewriteRefOfArrayExpr(n, parent)
 	case *AssignmentExpr:
 		return c.copyOnRewriteRefOfAssignmentExpr(n, parent)
+	case *AtTimeZoneExpr:
+		return c.copyOnRewriteRefOfAtTimeZoneExpr(n, parent)
 	case *Avg:
 		return c.copyOnRewriteRefOfAvg(n, parent)
 	case *BetweenExpr:
@@ -5408,10 +5704,14 @@ func (c *cow) copyOnRewriteExpr(n Expr, parent SQLNode) (out SQLNode, changed bo
 		return c.copyOnRewriteRefOfDefault(n, parent)
 	case *ExistsExpr:
 		return c.copyOnRewriteRefOfExistsExpr(n, parent)
+	case *ExtractFieldExpr:
+		return c.copyOnRewriteRefOfExtractFieldExpr(n, parent)
 	case *ExtractFuncExpr:
 		return c.copyOnRewriteRefOfExtractFuncExpr(n, parent)
 	case *ExtractValueExpr:
 		return c.copyOnRewriteRefOfExtractValueExpr(n, parent)
+	case *FieldSelectExpr:
+		return c.copyOnRewriteRefOfFieldSelectExpr(n, parent)
 	case *FirstOrLastValueExpr:
 		return c.copyOnRewriteRefOfFirstOrLastValueExpr(n, parent)
 	case *FuncExpr:
@@ -5440,6 +5740,8 @@ func (c *cow) copyOnRewriteExpr(n Expr, parent SQLNode) (out SQLNode, changed bo
 		return c.copyOnRewriteRefOfGeomPropertyFuncExpr(n, parent)
 	case *GroupConcatExpr:
 		return c.copyOnRewriteRefOfGroupConcatExpr(n, parent)
+	case *GroupingSetExpr:
+		return c.copyOnRewriteRefOfGroupingSetExpr(n, parent)
 	case *InsertExpr:
 		return c.copyOnRewriteRefOfInsertExpr(n, parent)
 	case *IntervalDateExpr:
@@ -5524,6 +5826,8 @@ func (c *cow) copyOnRewriteExpr(n Expr, parent SQLNode) (out SQLNode, changed bo
 		return c.copyOnRewriteRefOfMultiPolygonExpr(n, parent)
 	case *NTHValueExpr:
 		return c.copyOnRewriteRefOfNTHValueExpr(n, parent)
+	case *NamedArgExpr:
+		return c.copyOnRewriteRefOfNamedArgExpr(n, parent)
 	case *NamedWindow:
 		return c.copyOnRewriteRefOfNamedWindow(n, parent)
 	case *NotExpr:
@@ -5534,6 +5838,8 @@ func (c *cow) copyOnRewriteExpr(n Expr, parent SQLNode) (out SQLNode, changed bo
 		return c.copyOnRewriteRefOfNullVal(n, parent)
 	case *Offset:
 		return c.copyOnRewriteRefOfOffset(n, parent)
+	case *OperatorExpr:
+		return c.copyOnRewriteRefOfOperatorExpr(n, parent)
 	case *OrExpr:
 		return c.copyOnRewriteRefOfOrExpr(n, parent)
 	case *PerformanceSchemaFuncExpr:
@@ -5554,6 +5860,8 @@ func (c *cow) copyOnRewriteExpr(n Expr, parent SQLNode) (out SQLNode, changed bo
 		return c.copyOnRewriteRefOfRegexpReplaceExpr(n, parent)
 	case *RegexpSubstrExpr:
 		return c.copyOnRewriteRefOfRegexpSubstrExpr(n, parent)
+	case *SQLValueFuncExpr:
+		return c.copyOnRewriteRefOfSQLValueFuncExpr(n, parent)
 	case *Std:
 		return c.copyOnRewriteRefOfStd(n, parent)
 	case *StdDev:
@@ -5564,6 +5872,8 @@ func (c *cow) copyOnRewriteExpr(n Expr, parent SQLNode) (out SQLNode, changed bo
 		return c.copyOnRewriteRefOfStdSamp(n, parent)
 	case *Subquery:
 		return c.copyOnRewriteRefOfSubquery(n, parent)
+	case *SubscriptExpr:
+		return c.copyOnRewriteRefOfSubscriptExpr(n, parent)
 	case *SubstrExpr:
 		return c.copyOnRewriteRefOfSubstrExpr(n, parent)
 	case *Sum:
@@ -5662,6 +5972,8 @@ func (c *cow) copyOnRewriteSimpleTableExpr(n SimpleTableExpr, parent SQLNode) (o
 	switch n := n.(type) {
 	case *DerivedTable:
 		return c.copyOnRewriteRefOfDerivedTable(n, parent)
+	case *TableFuncExpr:
+		return c.copyOnRewriteRefOfTableFuncExpr(n, parent)
 	case TableName:
 		return c.copyOnRewriteTableName(n, parent)
 	case Visitable:

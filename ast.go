@@ -117,12 +117,16 @@ type (
 		ID       IdentifierCS
 		Columns  Columns
 		Subquery TableStatement
+		// Materialized is PostgreSQL's [NOT] MATERIALIZED.
+		Materialized CTEMaterialization
 	}
 
 	// Select represents a SELECT statement.
 	Select struct {
-		Cache            *bool // a reference here so it can be nil
-		Distinct         bool
+		Cache    *bool // a reference here so it can be nil
+		Distinct bool
+		// DistinctOn holds PostgreSQL's DISTINCT ON (expr, ...) expressions.
+		DistinctOn       []Expr
 		HighPriority     bool
 		StraightJoinHint bool
 		SQLSmallResult   bool
@@ -164,9 +168,11 @@ type (
 
 	// Union represents a UNION statement.
 	Union struct {
-		With     *With
-		Left     TableStatement
-		Right    TableStatement
+		With  *With
+		Left  TableStatement
+		Right TableStatement
+		// Type is the set operation; the zero value is UNION.
+		Type     SetOpType
 		Distinct bool
 		OrderBy  OrderBy
 		Limit    *Limit
@@ -655,7 +661,12 @@ type (
 		Unit  FrameUnitType
 		Start *FramePoint
 		End   *FramePoint
+		// Exclude is PostgreSQL's frame exclusion (EXCLUDE CURRENT ROW, ...).
+		Exclude FrameExclusion
 	}
+
+	// FrameExclusion is an enum for FrameClause.Exclude
+	FrameExclusion int8
 
 	// FramePoint refers to frame_start/frame_end
 	// More information available here: https://dev.mysql.com/doc/refman/8.0/en/window-functions-frames.html
@@ -878,6 +889,21 @@ type (
 		Qualifier IdentifierCS
 		Name      IdentifierCI
 		Exprs     []Expr
+		// The fields below are only set by the PostgreSQL parser.
+		// Star is f(*), such as count(*) FILTER (WHERE ...).
+		Star bool
+		// Variadic marks the last argument as f(..., VARIADIC array).
+		Variadic bool
+		// Distinct is an aggregate's f(DISTINCT ...).
+		Distinct bool
+		// OrderBy is an aggregate's f(... ORDER BY ...).
+		OrderBy OrderBy
+		// WithinGroup is an ordered-set aggregate's WITHIN GROUP (ORDER BY ...).
+		WithinGroup OrderBy
+		// Filter is an aggregate's FILTER (WHERE ...).
+		Filter Expr
+		// Over is the window of a window function call: f(...) OVER (...).
+		Over *OverClause
 	}
 
 	// ValuesFuncExpr represents a function call.
@@ -1651,6 +1677,105 @@ type (
 	}
 )
 
+// Expressions and table expressions produced by the PostgreSQL parser.
+type (
+	// ArrayExpr represents PostgreSQL's ARRAY[...] constructor, a nested
+	// [...] element of one (Nested), or ARRAY(subquery).
+	ArrayExpr struct {
+		Elements []Expr
+		Subquery *Subquery
+		Nested   bool
+	}
+
+	// SubscriptExpr represents expr[index] or the slice expr[lower:upper].
+	SubscriptExpr struct {
+		Expr  Expr
+		Index Expr
+		// Upper is set for slices; Index and Upper may each be nil in a slice.
+		Upper Expr
+		Slice bool
+	}
+
+	// AtTimeZoneExpr represents expr AT TIME ZONE zone.
+	AtTimeZoneExpr struct {
+		Expr Expr
+		Zone Expr
+	}
+
+	// OperatorExpr is an operator that has no dedicated node, such as
+	// PostgreSQL's <-> or user-defined operators. Left is nil for a
+	// prefix operator.
+	OperatorExpr struct {
+		Left     Expr
+		Operator string
+		Right    Expr
+	}
+
+	// ExtractFieldExpr represents EXTRACT(field FROM expr) with a field that
+	// may not be a MySQL interval unit, such as epoch or dow.
+	ExtractFieldExpr struct {
+		Field string
+		Expr  Expr
+	}
+
+	// SQLValueFuncExpr is a function written without parentheses, such as
+	// CURRENT_USER or CURRENT_SCHEMA.
+	SQLValueFuncExpr struct {
+		Name string
+	}
+
+	// GroupingSetExpr represents ROLLUP (...), CUBE (...) or
+	// GROUPING SETS (...) in a GROUP BY clause. A parenthesized group of
+	// columns is a ValTuple element.
+	GroupingSetExpr struct {
+		Type  GroupingSetType
+		Exprs []Expr
+	}
+
+	// TableFuncExpr is a function call used as a table in FROM, such as
+	// generate_series(1, 10) or unnest(arr) WITH ORDINALITY.
+	TableFuncExpr struct {
+		Lateral        bool
+		Func           Expr
+		WithOrdinality bool
+		// ColumnDefinitions is the column definition list of a function
+		// returning record: AS t(a int, b text). It is printed after the
+		// alias of the AliasedTableExpr that holds this function.
+		ColumnDefinitions []*FuncParameter
+	}
+
+	// NamedArgExpr is a named function argument: name => value (or the
+	// older name := value).
+	NamedArgExpr struct {
+		Name  IdentifierCI
+		Value Expr
+	}
+
+	// FieldSelectExpr selects a field of a composite value: (expr).field,
+	// or all fields with (expr).* when Star is set.
+	FieldSelectExpr struct {
+		Expr  Expr
+		Field IdentifierCI
+		Star  bool
+	}
+)
+
+func (*NamedArgExpr) IsExpr()    {}
+func (*FieldSelectExpr) IsExpr() {}
+
+func (*ArrayExpr) IsExpr()        {}
+func (*SubscriptExpr) IsExpr()    {}
+func (*AtTimeZoneExpr) IsExpr()   {}
+func (*OperatorExpr) IsExpr()     {}
+func (*ExtractFieldExpr) IsExpr() {}
+func (*SQLValueFuncExpr) IsExpr() {}
+func (*GroupingSetExpr) IsExpr()  {}
+
+func (*ExtractFieldExpr) iCallable() {}
+func (*SQLValueFuncExpr) iCallable() {}
+
+func (*TableFuncExpr) iSimpleTableExpr() {}
+
 // IsExpr ensures that only expressions nodes can be assigned to a Expr
 func (*AndExpr) IsExpr()                            {}
 func (*OrExpr) IsExpr()                             {}
@@ -2017,7 +2142,21 @@ type OrderBy []*Order
 type Order struct {
 	Expr      Expr
 	Direction OrderDirection
+	// Nulls is PostgreSQL's NULLS FIRST / NULLS LAST.
+	Nulls NullsOrder
 }
+
+// NullsOrder is an enum for Order.Nulls
+type NullsOrder int8
+
+// SetOpType is an enum for Union.Type
+type SetOpType int8
+
+// CTEMaterialization is an enum for CommonTableExpr.Materialized
+type CTEMaterialization int8
+
+// GroupingSetType is an enum for GroupingSetExpr.Type
+type GroupingSetType int8
 
 // OrderDirection is an enum for the direction in which to order - asc or desc.
 type OrderDirection int8
@@ -2025,6 +2164,8 @@ type OrderDirection int8
 // Limit represents a LIMIT clause.
 type Limit struct {
 	Offset, Rowcount Expr
+	// WithTies is PostgreSQL's FETCH FIRST n ROWS WITH TIES.
+	WithTies bool
 }
 
 // Values represents a VALUES clause.

@@ -43,7 +43,8 @@ type TrackedBuffer struct {
 	literal       func(string) (int, error)
 	fast          bool
 
-	escape escapeType
+	escape  escapeType
+	dialect Dialect
 }
 
 type escapeType int
@@ -111,6 +112,16 @@ func (buf *TrackedBuffer) SetEscapeNoIdentifier() {
 	buf.escape = escapeNoIdentifiers
 }
 
+// SetDialect sets the SQL dialect the buffer formats in. The default is MySQL.
+func (buf *TrackedBuffer) SetDialect(d Dialect) {
+	buf.dialect = d
+}
+
+// Dialect returns the SQL dialect the buffer formats in.
+func (buf *TrackedBuffer) Dialect() Dialect {
+	return buf.dialect
+}
+
 // WriteNode function, initiates the writing of a single SQLNode tree by passing
 // through to Myprintf with a default format string
 func (buf *TrackedBuffer) WriteNode(node SQLNode) *TrackedBuffer {
@@ -133,10 +144,10 @@ func (buf *TrackedBuffer) Myprintf(format string, values ...any) {
 }
 
 func (buf *TrackedBuffer) printExpr(currentExpr Expr, expr Expr, left bool) {
-	if precedenceFor(currentExpr) == Syntactic {
+	if precedenceForDialect(buf.dialect, currentExpr) == Syntactic {
 		expr.FormatFast(buf)
 	} else {
-		needParens := needParens(currentExpr, expr, left)
+		needParens := needParensDialect(buf.dialect, currentExpr, expr, left)
 		if needParens {
 			buf.WriteByte('(')
 		}
@@ -152,7 +163,7 @@ func (buf *TrackedBuffer) astPrintf(currentNode SQLNode, format string, values .
 	currentExpr, checkParens := currentNode.(Expr)
 	if checkParens {
 		// expressions that have Precedence Syntactic will never need parens
-		checkParens = precedenceFor(currentExpr) != Syntactic
+		checkParens = precedenceForDialect(buf.dialect, currentExpr) != Syntactic
 	}
 
 	end := len(format)
@@ -196,7 +207,7 @@ func (buf *TrackedBuffer) astPrintf(currentNode SQLNode, format string, values .
 			if expr == nil {
 				buf.formatter(value.(SQLNode))
 			} else {
-				needParens := needParens(currentExpr, expr, left)
+				needParens := needParensDialect(buf.dialect, currentExpr, expr, left)
 				if needParens {
 					buf.WriteByte('(')
 				}
@@ -315,6 +326,10 @@ func (buf *TrackedBuffer) formatter(node SQLNode) {
 // val is the value we are checking if we need parens around or not
 // left let's us know if the value is on the lhs or rhs of the operator
 func needParens(op, val Expr, left bool) bool {
+	return needParensDialect(MySQL, op, val, left)
+}
+
+func needParensDialect(d Dialect, op, val Expr, left bool) bool {
 	// Values are atomic and never need parens
 	if IsValue(val) {
 		return false
@@ -324,8 +339,14 @@ func needParens(op, val Expr, left bool) bool {
 		return true
 	}
 
-	opBinding := precedenceFor(op)
-	valBinding := precedenceFor(val)
+	if d == PostgreSQL && isPostgresNonAssocComparison(op) && isPostgresNonAssocComparison(val) {
+		// PostgreSQL's comparison and IS operators do not associate:
+		// a = b = c is a syntax error.
+		return true
+	}
+
+	opBinding := precedenceForDialect(d, op)
+	valBinding := precedenceForDialect(d, val)
 
 	if opBinding == Syntactic || valBinding == Syntactic {
 		return false

@@ -31,8 +31,12 @@ const (
 	RefOfAndExprRight
 	RefOfAnyValueArg
 	RefOfArgumentLessWindowExprOverClause
+	RefOfArrayExprElementsOffset
+	RefOfArrayExprSubquery
 	RefOfAssignmentExprLeft
 	RefOfAssignmentExprRight
+	RefOfAtTimeZoneExprExpr
+	RefOfAtTimeZoneExprZone
 	RefOfAvgArg
 	RefOfAvgOverClause
 	RefOfBeginEndStatementStatements
@@ -89,9 +93,12 @@ const (
 	RefOfElseIfBlockThenStatements
 	RefOfExistsExprSubquery
 	RefOfExprsExprsOffset
+	RefOfExtractFieldExprExpr
 	RefOfExtractFuncExprExpr
 	RefOfExtractValueExprFragment
 	RefOfExtractValueExprXPathExpr
+	RefOfFieldSelectExprExpr
+	RefOfFieldSelectExprField
 	RefOfFirstOrLastValueExprExpr
 	RefOfFirstOrLastValueExprNullTreatmentClause
 	RefOfFirstOrLastValueExprOverClause
@@ -101,6 +108,10 @@ const (
 	RefOfFuncExprQualifier
 	RefOfFuncExprName
 	RefOfFuncExprExprsOffset
+	RefOfFuncExprOrderBy
+	RefOfFuncExprWithinGroup
+	RefOfFuncExprFilter
+	RefOfFuncExprOver
 	RefOfFuncParameterName
 	RefOfFuncParameterType
 	RefOfFuncParameterDefault
@@ -138,6 +149,7 @@ const (
 	RefOfGroupConcatExprExprsOffset
 	RefOfGroupConcatExprOrderBy
 	RefOfGroupConcatExprLimit
+	RefOfGroupingSetExprExprsOffset
 	RefOfHandlerConditionNamedName
 	RefOfHandlerConditionSQLStateSQLStateValue
 	RefOfIfStatementSearchCondition
@@ -245,12 +257,16 @@ const (
 	RefOfNTHValueExprOverClause
 	RefOfNTHValueExprFromFirstLastClause
 	RefOfNTHValueExprNullTreatmentClause
+	RefOfNamedArgExprName
+	RefOfNamedArgExprValue
 	RefOfNamedWindowWindows
 	NamedWindowsOffset
 	RefOfNotExprExpr
 	RefOfNtileExprN
 	RefOfNtileExprOverClause
 	RefOfOffsetOriginal
+	RefOfOperatorExprLeft
+	RefOfOperatorExprRight
 	RefOfOrExprLeft
 	RefOfOrExprRight
 	RefOfOrderExpr
@@ -291,6 +307,7 @@ const (
 	RefOfRepeatStatementSearchCondition
 	RefOfReturnStatementExpr
 	RootNodeSQLNode
+	RefOfSelectDistinctOnOffset
 	RefOfSelectWith
 	RefOfSelectFromOffset
 	RefOfSelectComments
@@ -322,12 +339,17 @@ const (
 	RefOfStdSampArg
 	RefOfStdSampOverClause
 	RefOfSubquerySelect
+	RefOfSubscriptExprExpr
+	RefOfSubscriptExprIndex
+	RefOfSubscriptExprUpper
 	RefOfSubstrExprName
 	RefOfSubstrExprFrom
 	RefOfSubstrExprTo
 	RefOfSumArg
 	RefOfSumOverClause
 	TableExprsOffset
+	RefOfTableFuncExprFunc
+	RefOfTableFuncExprColumnDefinitionsOffset
 	TableNameName
 	TableNameQualifier
 	RefOfTimestampDiffExprExpr1
@@ -377,8 +399,8 @@ const (
 	RefOfWithCTEsOffset
 	RefOfXorExprLeft
 	RefOfXorExprRight
-	SliceOfRefOfWhenOffset
 	SliceOfExprOffset
+	SliceOfRefOfWhenOffset
 	RefOfColumnTypeOptionsDefault
 	SliceOfCompoundStatementOffset
 	SliceOfRefOfFuncParameterOffset
@@ -432,10 +454,18 @@ func (s ASTStep) DebugString() string {
 		return "(*AnyValue).Arg"
 	case RefOfArgumentLessWindowExprOverClause:
 		return "(*ArgumentLessWindowExpr).OverClause"
+	case RefOfArrayExprElementsOffset:
+		return "(*ArrayExpr).ElementsOffset"
+	case RefOfArrayExprSubquery:
+		return "(*ArrayExpr).Subquery"
 	case RefOfAssignmentExprLeft:
 		return "(*AssignmentExpr).Left"
 	case RefOfAssignmentExprRight:
 		return "(*AssignmentExpr).Right"
+	case RefOfAtTimeZoneExprExpr:
+		return "(*AtTimeZoneExpr).Expr"
+	case RefOfAtTimeZoneExprZone:
+		return "(*AtTimeZoneExpr).Zone"
 	case RefOfAvgArg:
 		return "(*Avg).Arg"
 	case RefOfAvgOverClause:
@@ -548,12 +578,18 @@ func (s ASTStep) DebugString() string {
 		return "(*ExistsExpr).Subquery"
 	case RefOfExprsExprsOffset:
 		return "(*Exprs).ExprsOffset"
+	case RefOfExtractFieldExprExpr:
+		return "(*ExtractFieldExpr).Expr"
 	case RefOfExtractFuncExprExpr:
 		return "(*ExtractFuncExpr).Expr"
 	case RefOfExtractValueExprFragment:
 		return "(*ExtractValueExpr).Fragment"
 	case RefOfExtractValueExprXPathExpr:
 		return "(*ExtractValueExpr).XPathExpr"
+	case RefOfFieldSelectExprExpr:
+		return "(*FieldSelectExpr).Expr"
+	case RefOfFieldSelectExprField:
+		return "(*FieldSelectExpr).Field"
 	case RefOfFirstOrLastValueExprExpr:
 		return "(*FirstOrLastValueExpr).Expr"
 	case RefOfFirstOrLastValueExprNullTreatmentClause:
@@ -572,6 +608,14 @@ func (s ASTStep) DebugString() string {
 		return "(*FuncExpr).Name"
 	case RefOfFuncExprExprsOffset:
 		return "(*FuncExpr).ExprsOffset"
+	case RefOfFuncExprOrderBy:
+		return "(*FuncExpr).OrderBy"
+	case RefOfFuncExprWithinGroup:
+		return "(*FuncExpr).WithinGroup"
+	case RefOfFuncExprFilter:
+		return "(*FuncExpr).Filter"
+	case RefOfFuncExprOver:
+		return "(*FuncExpr).Over"
 	case RefOfFuncParameterName:
 		return "(*FuncParameter).Name"
 	case RefOfFuncParameterType:
@@ -646,6 +690,8 @@ func (s ASTStep) DebugString() string {
 		return "(*GroupConcatExpr).OrderBy"
 	case RefOfGroupConcatExprLimit:
 		return "(*GroupConcatExpr).Limit"
+	case RefOfGroupingSetExprExprsOffset:
+		return "(*GroupingSetExpr).ExprsOffset"
 	case RefOfHandlerConditionNamedName:
 		return "(*HandlerConditionNamed).Name"
 	case RefOfHandlerConditionSQLStateSQLStateValue:
@@ -860,6 +906,10 @@ func (s ASTStep) DebugString() string {
 		return "(*NTHValueExpr).FromFirstLastClause"
 	case RefOfNTHValueExprNullTreatmentClause:
 		return "(*NTHValueExpr).NullTreatmentClause"
+	case RefOfNamedArgExprName:
+		return "(*NamedArgExpr).Name"
+	case RefOfNamedArgExprValue:
+		return "(*NamedArgExpr).Value"
 	case RefOfNamedWindowWindows:
 		return "(*NamedWindow).Windows"
 	case NamedWindowsOffset:
@@ -872,6 +922,10 @@ func (s ASTStep) DebugString() string {
 		return "(*NtileExpr).OverClause"
 	case RefOfOffsetOriginal:
 		return "(*Offset).Original"
+	case RefOfOperatorExprLeft:
+		return "(*OperatorExpr).Left"
+	case RefOfOperatorExprRight:
+		return "(*OperatorExpr).Right"
 	case RefOfOrExprLeft:
 		return "(*OrExpr).Left"
 	case RefOfOrExprRight:
@@ -952,6 +1006,8 @@ func (s ASTStep) DebugString() string {
 		return "(*ReturnStatement).Expr"
 	case RootNodeSQLNode:
 		return "(RootNode).SQLNode"
+	case RefOfSelectDistinctOnOffset:
+		return "(*Select).DistinctOnOffset"
 	case RefOfSelectWith:
 		return "(*Select).With"
 	case RefOfSelectFromOffset:
@@ -1014,6 +1070,12 @@ func (s ASTStep) DebugString() string {
 		return "(*StdSamp).OverClause"
 	case RefOfSubquerySelect:
 		return "(*Subquery).Select"
+	case RefOfSubscriptExprExpr:
+		return "(*SubscriptExpr).Expr"
+	case RefOfSubscriptExprIndex:
+		return "(*SubscriptExpr).Index"
+	case RefOfSubscriptExprUpper:
+		return "(*SubscriptExpr).Upper"
 	case RefOfSubstrExprName:
 		return "(*SubstrExpr).Name"
 	case RefOfSubstrExprFrom:
@@ -1026,6 +1088,10 @@ func (s ASTStep) DebugString() string {
 		return "(*Sum).OverClause"
 	case TableExprsOffset:
 		return "(TableExprs)[]Offset"
+	case RefOfTableFuncExprFunc:
+		return "(*TableFuncExpr).Func"
+	case RefOfTableFuncExprColumnDefinitionsOffset:
+		return "(*TableFuncExpr).ColumnDefinitionsOffset"
 	case TableNameName:
 		return "(TableName).Name"
 	case TableNameQualifier:
@@ -1124,10 +1190,10 @@ func (s ASTStep) DebugString() string {
 		return "(*XorExpr).Left"
 	case RefOfXorExprRight:
 		return "(*XorExpr).Right"
-	case SliceOfRefOfWhenOffset:
-		return "([]*When)[]Offset"
 	case SliceOfExprOffset:
 		return "([]Expr)[]Offset"
+	case SliceOfRefOfWhenOffset:
+		return "([]*When)[]Offset"
 	case RefOfColumnTypeOptionsDefault:
 		return "(*ColumnTypeOptions).Default"
 	case SliceOfCompoundStatementOffset:
@@ -1212,10 +1278,20 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*AnyValue).Arg
 		case RefOfArgumentLessWindowExprOverClause:
 			node = node.(*ArgumentLessWindowExpr).OverClause
+		case RefOfArrayExprElementsOffset:
+			idx, bytesRead := path.nextPathOffset()
+			path = path[bytesRead:]
+			node = node.(*ArrayExpr).Elements[idx]
+		case RefOfArrayExprSubquery:
+			node = node.(*ArrayExpr).Subquery
 		case RefOfAssignmentExprLeft:
 			node = node.(*AssignmentExpr).Left
 		case RefOfAssignmentExprRight:
 			node = node.(*AssignmentExpr).Right
+		case RefOfAtTimeZoneExprExpr:
+			node = node.(*AtTimeZoneExpr).Expr
+		case RefOfAtTimeZoneExprZone:
+			node = node.(*AtTimeZoneExpr).Zone
 		case RefOfAvgArg:
 			node = node.(*Avg).Arg
 		case RefOfAvgOverClause:
@@ -1348,12 +1424,18 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
 			node = node.(*Exprs).Exprs[idx]
+		case RefOfExtractFieldExprExpr:
+			node = node.(*ExtractFieldExpr).Expr
 		case RefOfExtractFuncExprExpr:
 			node = node.(*ExtractFuncExpr).Expr
 		case RefOfExtractValueExprFragment:
 			node = node.(*ExtractValueExpr).Fragment
 		case RefOfExtractValueExprXPathExpr:
 			node = node.(*ExtractValueExpr).XPathExpr
+		case RefOfFieldSelectExprExpr:
+			node = node.(*FieldSelectExpr).Expr
+		case RefOfFieldSelectExprField:
+			node = node.(*FieldSelectExpr).Field
 		case RefOfFirstOrLastValueExprExpr:
 			node = node.(*FirstOrLastValueExpr).Expr
 		case RefOfFirstOrLastValueExprNullTreatmentClause:
@@ -1374,6 +1456,14 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
 			node = node.(*FuncExpr).Exprs[idx]
+		case RefOfFuncExprOrderBy:
+			node = node.(*FuncExpr).OrderBy
+		case RefOfFuncExprWithinGroup:
+			node = node.(*FuncExpr).WithinGroup
+		case RefOfFuncExprFilter:
+			node = node.(*FuncExpr).Filter
+		case RefOfFuncExprOver:
+			node = node.(*FuncExpr).Over
 		case RefOfFuncParameterName:
 			node = node.(*FuncParameter).Name
 		case RefOfFuncParameterType:
@@ -1454,6 +1544,10 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*GroupConcatExpr).OrderBy
 		case RefOfGroupConcatExprLimit:
 			node = node.(*GroupConcatExpr).Limit
+		case RefOfGroupingSetExprExprsOffset:
+			idx, bytesRead := path.nextPathOffset()
+			path = path[bytesRead:]
+			node = node.(*GroupingSetExpr).Exprs[idx]
 		case RefOfHandlerConditionNamedName:
 			node = node.(*HandlerConditionNamed).Name
 		case RefOfHandlerConditionSQLStateSQLStateValue:
@@ -1706,6 +1800,10 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*NTHValueExpr).FromFirstLastClause
 		case RefOfNTHValueExprNullTreatmentClause:
 			node = node.(*NTHValueExpr).NullTreatmentClause
+		case RefOfNamedArgExprName:
+			node = node.(*NamedArgExpr).Name
+		case RefOfNamedArgExprValue:
+			node = node.(*NamedArgExpr).Value
 		case RefOfNamedWindowWindows:
 			node = node.(*NamedWindow).Windows
 		case NamedWindowsOffset:
@@ -1720,6 +1818,10 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*NtileExpr).OverClause
 		case RefOfOffsetOriginal:
 			node = node.(*Offset).Original
+		case RefOfOperatorExprLeft:
+			node = node.(*OperatorExpr).Left
+		case RefOfOperatorExprRight:
+			node = node.(*OperatorExpr).Right
 		case RefOfOrExprLeft:
 			node = node.(*OrExpr).Left
 		case RefOfOrExprRight:
@@ -1806,6 +1908,10 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*ReturnStatement).Expr
 		case RootNodeSQLNode:
 			node = node.(RootNode).SQLNode
+		case RefOfSelectDistinctOnOffset:
+			idx, bytesRead := path.nextPathOffset()
+			path = path[bytesRead:]
+			node = node.(*Select).DistinctOn[idx]
 		case RefOfSelectWith:
 			node = node.(*Select).With
 		case RefOfSelectFromOffset:
@@ -1878,6 +1984,12 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			node = node.(*StdSamp).OverClause
 		case RefOfSubquerySelect:
 			node = node.(*Subquery).Select
+		case RefOfSubscriptExprExpr:
+			node = node.(*SubscriptExpr).Expr
+		case RefOfSubscriptExprIndex:
+			node = node.(*SubscriptExpr).Index
+		case RefOfSubscriptExprUpper:
+			node = node.(*SubscriptExpr).Upper
 		case RefOfSubstrExprName:
 			node = node.(*SubstrExpr).Name
 		case RefOfSubstrExprFrom:
@@ -1892,6 +2004,12 @@ func GetNodeFromPath(node SQLNode, path ASTPath) SQLNode {
 			idx, bytesRead := path.nextPathOffset()
 			path = path[bytesRead:]
 			node = node.(TableExprs)[idx]
+		case RefOfTableFuncExprFunc:
+			node = node.(*TableFuncExpr).Func
+		case RefOfTableFuncExprColumnDefinitionsOffset:
+			idx, bytesRead := path.nextPathOffset()
+			path = path[bytesRead:]
+			node = node.(*TableFuncExpr).ColumnDefinitions[idx]
 		case TableNameName:
 			node = node.(TableName).Name
 		case TableNameQualifier:

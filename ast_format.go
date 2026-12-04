@@ -17,6 +17,8 @@ limitations under the License.
 package sqlparser
 
 import (
+	"strings"
+
 	"github.com/vedadiyan/sqlparser/v2/sqltypes"
 )
 
@@ -29,6 +31,9 @@ func (node *Select) Format(buf *TrackedBuffer) {
 
 	if node.Distinct {
 		buf.literal(DistinctStr)
+	}
+	if len(node.DistinctOn) > 0 {
+		buf.astPrintf(node, "distinct on (%n) ", node.DistinctOn)
 	}
 	if node.Cache != nil {
 		if *node.Cache {
@@ -56,9 +61,10 @@ func (node *Select) Format(buf *TrackedBuffer) {
 		buf.literal(SQLCalcFoundRowsStr)
 	}
 
-	buf.astPrintf(node, "%v from ", node.SelectExprs)
+	buf.astPrintf(node, "%v", node.SelectExprs)
 
-	prefix := ""
+	// A PostgreSQL query may have no FROM clause; MySQL ones always do (dual).
+	prefix := " from "
 	for _, expr := range node.From {
 		buf.astPrintf(node, "%s%v", prefix, expr)
 		prefix = ", "
@@ -91,21 +97,27 @@ func (node *Union) Format(buf *TrackedBuffer) {
 		buf.astPrintf(node, "%v", node.With)
 	}
 
-	if requiresParen(node.Left) {
+	if setOperandRequiresParen(node, node.Left, false) {
 		buf.astPrintf(node, "(%v)", node.Left)
 	} else {
 		buf.astPrintf(node, "%v", node.Left)
 	}
 
 	buf.WriteByte(' ')
-	if node.Distinct {
+	switch node.Type {
+	case IntersectType:
+		buf.literal("intersect")
+	case ExceptType:
+		buf.literal("except")
+	default:
 		buf.literal(UnionStr)
-	} else {
-		buf.literal(UnionAllStr)
+	}
+	if !node.Distinct {
+		buf.literal(" all")
 	}
 	buf.WriteByte(' ')
 
-	if requiresParen(node.Right) {
+	if setOperandRequiresParen(node, node.Right, true) {
 		buf.astPrintf(node, "(%v)", node.Right)
 	} else {
 		buf.astPrintf(node, "%v", node.Right)
@@ -124,7 +136,13 @@ func (node *ValuesStatement) Format(buf *TrackedBuffer) {
 		buf.astPrintf(node, "%v", node.ListArg)
 	} else {
 		for i, row := range node.Rows {
-			buf.astPrintf(node, "row%v", row)
+			if buf.dialect == PostgreSQL {
+				buf.WriteByte('(')
+				buf.astPrintf(node, "%n", []Expr(row))
+				buf.WriteByte(')')
+			} else {
+				buf.astPrintf(node, "row%v", row)
+			}
 			if i < len(node.Rows)-1 {
 				buf.WriteString(", ")
 			}
@@ -153,7 +171,14 @@ func (node *With) Format(buf *TrackedBuffer) {
 
 // Format formats the node.
 func (node *CommonTableExpr) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "%v%v as (%v) ", node.ID, node.Columns, node.Subquery)
+	buf.astPrintf(node, "%v%v as ", node.ID, node.Columns)
+	switch node.Materialized {
+	case CTEMaterialized:
+		buf.literal("materialized ")
+	case CTENotMaterialized:
+		buf.literal("not materialized ")
+	}
+	buf.astPrintf(node, "(%v) ", node.Subquery)
 }
 
 // Format formats the node.
@@ -234,7 +259,11 @@ func (node *FuncOption) Format(buf *TrackedBuffer) {
 	switch {
 	case node.Name == "comment":
 		buf.WriteByte(' ')
-		sqltypes.MakeTrusted(sqltypes.VarChar, []byte(node.Value)).EncodeSQL(buf)
+		if buf.dialect == PostgreSQL {
+			writePostgresString(buf, node.Value)
+		} else {
+			sqltypes.MakeTrusted(sqltypes.VarChar, []byte(node.Value)).EncodeSQL(buf)
+		}
 	case node.Value != "":
 		buf.astPrintf(node, " %s", node.Value)
 	}
@@ -272,6 +301,105 @@ func (ws *WhileStatement) Format(buf *TrackedBuffer) {
 // Format formats the node.
 func (rs *RepeatStatement) Format(buf *TrackedBuffer) {
 	buf.astPrintf(rs, "repeat%v until %v end repeat;", rs.Statements, rs.SearchCondition)
+}
+
+// Format formats the node.
+func (node *ArrayExpr) Format(buf *TrackedBuffer) {
+	if node.Subquery != nil {
+		buf.astPrintf(node, "array%v", node.Subquery)
+		return
+	}
+	if !node.Nested {
+		buf.literal("array")
+	}
+	buf.astPrintf(node, "[%n]", node.Elements)
+}
+
+// Format formats the node.
+func (node *SubscriptExpr) Format(buf *TrackedBuffer) {
+	switch node.Expr.(type) {
+	case *ColName, *FuncExpr, *SubscriptExpr, *Argument, *ArrayExpr, *Subquery:
+		buf.astPrintf(node, "%v", node.Expr)
+	default:
+		buf.astPrintf(node, "(%v)", node.Expr)
+	}
+	buf.WriteByte('[')
+	if node.Index != nil {
+		buf.astPrintf(node, "%v", node.Index)
+	}
+	if node.Slice {
+		buf.WriteByte(':')
+		if node.Upper != nil {
+			buf.astPrintf(node, "%v", node.Upper)
+		}
+	}
+	buf.WriteByte(']')
+}
+
+// Format formats the node.
+func (node *AtTimeZoneExpr) Format(buf *TrackedBuffer) {
+	buf.astPrintf(node, "%l at time zone %r", node.Expr, node.Zone)
+}
+
+// Format formats the node.
+func (node *OperatorExpr) Format(buf *TrackedBuffer) {
+	if node.Left == nil {
+		buf.astPrintf(node, "%s %r", node.Operator, node.Right)
+		return
+	}
+	buf.astPrintf(node, "%l %s %r", node.Left, node.Operator, node.Right)
+}
+
+// Format formats the node.
+func (node *ExtractFieldExpr) Format(buf *TrackedBuffer) {
+	buf.astPrintf(node, "extract(%#s from %v)", node.Field, node.Expr)
+}
+
+// Format formats the node.
+func (node *SQLValueFuncExpr) Format(buf *TrackedBuffer) {
+	buf.astPrintf(node, "%#s", node.Name)
+}
+
+// Format formats the node.
+func (node *GroupingSetExpr) Format(buf *TrackedBuffer) {
+	switch node.Type {
+	case EmptyGroupingSetType:
+		buf.literal("()")
+		return
+	case CubeType:
+		buf.literal("cube")
+	case GroupingSetsType:
+		buf.literal("grouping sets ")
+	default:
+		buf.literal("rollup")
+	}
+	buf.astPrintf(node, "(%n)", node.Exprs)
+}
+
+// Format formats the node.
+func (node *NamedArgExpr) Format(buf *TrackedBuffer) {
+	buf.astPrintf(node, "%v => %v", node.Name, node.Value)
+}
+
+// Format formats the node.
+func (node *FieldSelectExpr) Format(buf *TrackedBuffer) {
+	buf.astPrintf(node, "(%v).", node.Expr)
+	if node.Star {
+		buf.WriteByte('*')
+		return
+	}
+	buf.astPrintf(node, "%v", node.Field)
+}
+
+// Format formats the node.
+func (node *TableFuncExpr) Format(buf *TrackedBuffer) {
+	if node.Lateral {
+		buf.literal("lateral ")
+	}
+	buf.astPrintf(node, "%v", node.Func)
+	if node.WithOrdinality {
+		buf.literal(" with ordinality")
+	}
 }
 
 // Format formats the node.
@@ -532,6 +660,19 @@ func (node *AliasedTableExpr) Format(buf *TrackedBuffer) {
 			buf.astPrintf(node, "%v", node.Columns)
 		}
 	}
+	if fn, ok := node.Expr.(*TableFuncExpr); ok && len(fn.ColumnDefinitions) > 0 {
+		if node.As.IsEmpty() {
+			buf.literal(" as ")
+		}
+		buf.WriteByte('(')
+		for i, col := range fn.ColumnDefinitions {
+			if i > 0 {
+				buf.WriteString(", ")
+			}
+			buf.astPrintf(node, "%v", col)
+		}
+		buf.WriteByte(')')
+	}
 	if node.Hints != nil {
 		// Hint node provides the space padding.
 		buf.astPrintf(node, "%v", node.Hints)
@@ -569,7 +710,11 @@ func (node *JoinCondition) Format(buf *TrackedBuffer) {
 
 // Format formats the node.
 func (node *JoinTableExpr) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "%v %s %v%v", node.LeftExpr, node.Join.ToString(), node.RightExpr, node.Condition)
+	join := node.Join.ToString()
+	if buf.dialect == PostgreSQL && node.Join == NormalJoinType && (node.Condition == nil || (node.Condition.On == nil && node.Condition.Using == nil)) {
+		join = CrossJoinStr
+	}
+	buf.astPrintf(node, "%v %s %v%v", node.LeftExpr, join, node.RightExpr, node.Condition)
 	if node.Into != "" {
 		buf.astPrintf(node, " into %s", node.Into)
 	}
@@ -639,14 +784,29 @@ func (node *NotExpr) Format(buf *TrackedBuffer) {
 
 // Format formats the node.
 func (node *ComparisonExpr) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "%l %s", node.Left, node.Operator.ToString())
+	op := node.Operator.ToString()
+	if node.Operator == NullSafeEqualOp && buf.dialect == PostgreSQL {
+		op = IsNotDistinctStr
+	}
+	buf.astPrintf(node, "%l %s", node.Left, op)
 	switch node.Modifier {
 	case All:
 		buf.literal(" all")
 	case Any:
 		buf.literal(" any")
 	}
-	buf.astPrintf(node, " %r", node.Right)
+	tuple, isTuple := node.Right.(ValTuple)
+	if _, isSubquery := node.Right.(*Subquery); node.Modifier != Missing && !isSubquery {
+		// PostgreSQL's expr = ANY (array).
+		buf.astPrintf(node, " (%v)", node.Right)
+	} else if isTuple && buf.dialect == PostgreSQL && (node.Operator == InOp || node.Operator == NotInOp) {
+		// An IN list, not a row value.
+		buf.WriteString(" (")
+		buf.astPrintf(node, "%n", []Expr(tuple))
+		buf.WriteByte(')')
+	} else {
+		buf.astPrintf(node, " %r", node.Right)
+	}
 	if node.Escape != nil {
 		buf.astPrintf(node, " escape %v", node.Escape)
 	}
@@ -680,6 +840,10 @@ func (node *AssignmentExpr) Format(buf *TrackedBuffer) {
 func (node *Literal) Format(buf *TrackedBuffer) {
 	switch node.Type {
 	case StrVal:
+		if buf.dialect == PostgreSQL {
+			writePostgresString(buf, node.Val)
+			return
+		}
 		sqltypes.MakeTrusted(sqltypes.VarChar, node.Bytes()).EncodeSQL(buf)
 	case IntVal, FloatVal, DecimalVal, HexNum, BitNum:
 		buf.astPrintf(node, "%#s", node.Val)
@@ -703,6 +867,11 @@ func (node *Argument) Format(buf *TrackedBuffer) {
 	// decimal type with 0 scale, we don't want it to be interpreted
 	// as an integer after interpolation as that would the default
 	// literal interpretation in MySQL.
+	if strings.HasPrefix(node.Name, "$") {
+		// PostgreSQL positional parameter ($1, $2, ...).
+		buf.WriteArg("", node.Name)
+		return
+	}
 	switch {
 	case node.Type == sqltypes.Unknown:
 		// Ensure we handle unknown first as we don't want to treat
@@ -798,6 +967,10 @@ func (node *ColName) Format(buf *TrackedBuffer) {
 // Format formats the node.
 func (node ValTuple) Format(buf *TrackedBuffer) {
 	var prefix string
+	if buf.dialect == PostgreSQL && len(node) <= 1 {
+		// (x) is just x in PostgreSQL; rows of one or no columns need ROW.
+		buf.literal("row")
+	}
 	buf.WriteString("(")
 	for _, n := range node {
 		buf.astPrintf(node, "%s%v", prefix, n)
@@ -826,7 +999,11 @@ func (node ListArg) Format(buf *TrackedBuffer) {
 
 // Format formats the node.
 func (node *BinaryExpr) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "%l %s %r", node.Left, node.Operator.ToString(), node.Right)
+	op := node.Operator.ToString()
+	if node.Operator == BitXorOp && buf.dialect == PostgreSQL {
+		op = PgBitXorStr
+	}
+	buf.astPrintf(node, "%l %s %r", node.Left, op, node.Right)
 }
 
 // Format formats the node.
@@ -968,6 +1145,9 @@ func (node *WeightStringFuncExpr) Format(buf *TrackedBuffer) {
 func (node *CurTimeFuncExpr) Format(buf *TrackedBuffer) {
 	if node.Fsp > 0 {
 		buf.astPrintf(node, "%#s(%d)", node.Name.String(), node.Fsp)
+	} else if buf.dialect == PostgreSQL && node.Name.Lowered() != "now" {
+		// current_date, current_timestamp, localtime, ... take no parentheses.
+		buf.astPrintf(node, "%#s", node.Name.String())
 	} else {
 		buf.astPrintf(node, "%#s()", node.Name.String())
 	}
@@ -975,7 +1155,7 @@ func (node *CurTimeFuncExpr) Format(buf *TrackedBuffer) {
 
 // Format formats the node.
 func (node *CollateExpr) Format(buf *TrackedBuffer) {
-	buf.astPrintf(node, "%v collate %#s", node.Expr, node.Collation)
+	buf.astPrintf(node, "%l collate %#s", node.Expr, node.Collation)
 }
 
 // Format formats the node.
@@ -987,12 +1167,56 @@ func (node *FuncExpr) Format(buf *TrackedBuffer) {
 	// if they match a reserved word, only if they contain illegal characters
 	funcName := node.Name.String()
 
-	if containEscapableChars(funcName, NoAt) {
+	switch {
+	case buf.dialect == PostgreSQL:
+		// Keywords such as coalesce or left are fine as function names.
+		if postgresIDHasSpecialChars(funcName) {
+			formatPostgresID(buf, funcName)
+		} else {
+			buf.WriteString(funcName)
+		}
+	case containEscapableChars(funcName, NoAt):
 		writeEscapedString(buf, funcName)
-	} else {
+	default:
 		buf.WriteString(funcName)
 	}
-	buf.astPrintf(node, "(%n)", node.Exprs)
+	buf.WriteByte('(')
+	if node.Distinct {
+		buf.literal(DistinctStr)
+	}
+	if node.Star {
+		buf.WriteByte('*')
+	}
+	for i, expr := range node.Exprs {
+		if i > 0 {
+			buf.WriteString(", ")
+		}
+		if node.Variadic && i == len(node.Exprs)-1 {
+			buf.literal("variadic ")
+		}
+		buf.astPrintf(node, "%v", expr)
+	}
+	if len(node.OrderBy) > 0 {
+		buf.astPrintf(node, "%v", node.OrderBy)
+	}
+	buf.WriteByte(')')
+	if len(node.WithinGroup) > 0 {
+		// OrderBy formats with a leading space.
+		buf.literal(" within group (order by ")
+		for i, order := range node.WithinGroup {
+			if i > 0 {
+				buf.WriteString(", ")
+			}
+			buf.astPrintf(node, "%v", order)
+		}
+		buf.WriteByte(')')
+	}
+	if node.Filter != nil {
+		buf.astPrintf(node, " filter (where %v)", node.Filter)
+	}
+	if node.Over != nil {
+		buf.astPrintf(node, " %v", node.Over)
+	}
 }
 
 // Format formats the node
@@ -1065,6 +1289,16 @@ func (node *FrameClause) Format(buf *TrackedBuffer) {
 		buf.astPrintf(node, " between%v and%v", node.Start, node.End)
 	} else {
 		buf.astPrintf(node, "%v", node.Start)
+	}
+	switch node.Exclude {
+	case ExcludeCurrentRow:
+		buf.literal(" exclude current row")
+	case ExcludeGroup:
+		buf.literal(" exclude group")
+	case ExcludeTies:
+		buf.literal(" exclude ties")
+	case ExcludeNoOthers:
+		buf.literal(" exclude no others")
 	}
 }
 
@@ -1209,6 +1443,8 @@ func (node *IntervalFuncExpr) Format(buf *TrackedBuffer) {
 func (node *LocateExpr) Format(buf *TrackedBuffer) {
 	if node.Pos != nil {
 		buf.astPrintf(node, "locate(%v, %v, %v)", node.SubStr, node.Str, node.Pos)
+	} else if buf.dialect == PostgreSQL {
+		buf.astPrintf(node, "position(%v in %v)", node.SubStr, node.Str)
 	} else {
 		buf.astPrintf(node, "locate(%v, %v)", node.SubStr, node.Str)
 	}
@@ -1369,11 +1605,34 @@ func (node *Order) Format(buf *TrackedBuffer) {
 	}
 
 	buf.astPrintf(node, "%v %s", node.Expr, node.Direction.ToString())
+	switch node.Nulls {
+	case NullsFirst:
+		buf.literal(" nulls first")
+	case NullsLast:
+		buf.literal(" nulls last")
+	}
 }
 
 // Format formats the node.
 func (node *Limit) Format(buf *TrackedBuffer) {
 	if node == nil {
+		return
+	}
+	if buf.dialect == PostgreSQL || node.WithTies || node.Rowcount == nil {
+		switch {
+		case node.WithTies:
+			if node.Offset != nil {
+				buf.astPrintf(node, " offset %v rows", node.Offset)
+			}
+			buf.astPrintf(node, " fetch first %v rows with ties", node.Rowcount)
+		default:
+			if node.Rowcount != nil {
+				buf.astPrintf(node, " limit %v", node.Rowcount)
+			}
+			if node.Offset != nil {
+				buf.astPrintf(node, " offset %v", node.Offset)
+			}
+		}
 		return
 	}
 	buf.astPrintf(node, " limit ")

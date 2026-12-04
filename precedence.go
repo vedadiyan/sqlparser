@@ -45,6 +45,25 @@ const (
 //   - NOTE: If you change anything here, update sql.y to keep them consistent.
 //     Also make sure to add the new constructs to random_expr.go so we have test coverage for the new expressions *
 func precedenceFor(in Expr) Precendence {
+	return precedenceForDialect(MySQL, in)
+}
+
+// precedenceForDialect returns the precedence of an expression in a dialect.
+// PostgreSQL differs from MySQL in a few places: all operators other than
+// the arithmetic and comparison ones (&, |, #, <<, >>, ||, ...) share one
+// level, and COLLATE binds tighter than any binary operator.
+func precedenceForDialect(d Dialect, in Expr) Precendence {
+	if d == PostgreSQL {
+		switch node := in.(type) {
+		case *BinaryExpr:
+			switch node.Operator {
+			case BitAndOp, BitOrOp, BitXorOp, ShiftLeftOp, ShiftRightOp:
+				return P10
+			}
+		case *CollateExpr:
+			return P2
+		}
+	}
 	switch node := in.(type) {
 	case *OrExpr:
 		return P16
@@ -70,9 +89,20 @@ func precedenceFor(in Expr) Precendence {
 			return P7
 		case DivOp, MultOp, ModOp, IntDivOp:
 			return P6
-		case BitXorOp:
+		case BitXorOp, PowerOp:
 			return P5
+		default:
+			// PostgreSQL operators (||, ->, @>, ...) bind like "any other
+			// operator": tighter than comparisons, looser than + and -.
+			return P10
 		}
+	case *OperatorExpr:
+		if node.Left == nil {
+			return P3
+		}
+		return P10
+	case *AtTimeZoneExpr:
+		return P5
 	case *UnaryExpr:
 		switch node.Operator {
 		case UPlusOp, UMinusOp:
@@ -83,4 +113,14 @@ func precedenceFor(in Expr) Precendence {
 	}
 
 	return Syntactic
+}
+
+// isPostgresNonAssocComparison reports whether e is a PostgreSQL comparison
+// or IS test, which cannot be chained without parentheses.
+func isPostgresNonAssocComparison(e Expr) bool {
+	switch e.(type) {
+	case *ComparisonExpr, *IsExpr:
+		return true
+	}
+	return false
 }

@@ -34,8 +34,12 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfArgument(in, f)
 	case *ArgumentLessWindowExpr:
 		return VisitRefOfArgumentLessWindowExpr(in, f)
+	case *ArrayExpr:
+		return VisitRefOfArrayExpr(in, f)
 	case *AssignmentExpr:
 		return VisitRefOfAssignmentExpr(in, f)
+	case *AtTimeZoneExpr:
+		return VisitRefOfAtTimeZoneExpr(in, f)
 	case *Avg:
 		return VisitRefOfAvg(in, f)
 	case *BeginEndStatement:
@@ -106,10 +110,14 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfExistsExpr(in, f)
 	case *Exprs:
 		return VisitRefOfExprs(in, f)
+	case *ExtractFieldExpr:
+		return VisitRefOfExtractFieldExpr(in, f)
 	case *ExtractFuncExpr:
 		return VisitRefOfExtractFuncExpr(in, f)
 	case *ExtractValueExpr:
 		return VisitRefOfExtractValueExpr(in, f)
+	case *FieldSelectExpr:
+		return VisitRefOfFieldSelectExpr(in, f)
 	case *FirstOrLastValueExpr:
 		return VisitRefOfFirstOrLastValueExpr(in, f)
 	case *FrameClause:
@@ -152,6 +160,8 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfGroupBy(in, f)
 	case *GroupConcatExpr:
 		return VisitRefOfGroupConcatExpr(in, f)
+	case *GroupingSetExpr:
+		return VisitRefOfGroupingSetExpr(in, f)
 	case *HandlerConditionErrorCode:
 		return VisitRefOfHandlerConditionErrorCode(in, f)
 	case *HandlerConditionNamed:
@@ -274,6 +284,8 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfMultiPolygonExpr(in, f)
 	case *NTHValueExpr:
 		return VisitRefOfNTHValueExpr(in, f)
+	case *NamedArgExpr:
+		return VisitRefOfNamedArgExpr(in, f)
 	case *NamedWindow:
 		return VisitRefOfNamedWindow(in, f)
 	case NamedWindows:
@@ -288,6 +300,8 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfNullVal(in, f)
 	case *Offset:
 		return VisitRefOfOffset(in, f)
+	case *OperatorExpr:
+		return VisitRefOfOperatorExpr(in, f)
 	case *OrExpr:
 		return VisitRefOfOrExpr(in, f)
 	case *Order:
@@ -328,6 +342,8 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfReturnStatement(in, f)
 	case RootNode:
 		return VisitRootNode(in, f)
+	case *SQLValueFuncExpr:
+		return VisitRefOfSQLValueFuncExpr(in, f)
 	case *Select:
 		return VisitRefOfSelect(in, f)
 	case *SelectExprs:
@@ -358,12 +374,16 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfStdSamp(in, f)
 	case *Subquery:
 		return VisitRefOfSubquery(in, f)
+	case *SubscriptExpr:
+		return VisitRefOfSubscriptExpr(in, f)
 	case *SubstrExpr:
 		return VisitRefOfSubstrExpr(in, f)
 	case *Sum:
 		return VisitRefOfSum(in, f)
 	case TableExprs:
 		return VisitTableExprs(in, f)
+	case *TableFuncExpr:
+		return VisitRefOfTableFuncExpr(in, f)
 	case TableName:
 		return VisitTableName(in, f)
 	case *TimestampDiffExpr:
@@ -504,6 +524,23 @@ func VisitRefOfArgumentLessWindowExpr(in *ArgumentLessWindowExpr, f Visit) error
 	}
 	return nil
 }
+func VisitRefOfArrayExpr(in *ArrayExpr, f Visit) error {
+	if in == nil {
+		return nil
+	}
+	if cont, err := f(in); err != nil || !cont {
+		return err
+	}
+	for _, el := range in.Elements {
+		if err := VisitExpr(el, f); err != nil {
+			return err
+		}
+	}
+	if err := VisitRefOfSubquery(in.Subquery, f); err != nil {
+		return err
+	}
+	return nil
+}
 func VisitRefOfAssignmentExpr(in *AssignmentExpr, f Visit) error {
 	if in == nil {
 		return nil
@@ -515,6 +552,21 @@ func VisitRefOfAssignmentExpr(in *AssignmentExpr, f Visit) error {
 		return err
 	}
 	if err := VisitExpr(in.Right, f); err != nil {
+		return err
+	}
+	return nil
+}
+func VisitRefOfAtTimeZoneExpr(in *AtTimeZoneExpr, f Visit) error {
+	if in == nil {
+		return nil
+	}
+	if cont, err := f(in); err != nil || !cont {
+		return err
+	}
+	if err := VisitExpr(in.Expr, f); err != nil {
+		return err
+	}
+	if err := VisitExpr(in.Zone, f); err != nil {
 		return err
 	}
 	return nil
@@ -1013,6 +1065,18 @@ func VisitRefOfExprs(in *Exprs, f Visit) error {
 	}
 	return nil
 }
+func VisitRefOfExtractFieldExpr(in *ExtractFieldExpr, f Visit) error {
+	if in == nil {
+		return nil
+	}
+	if cont, err := f(in); err != nil || !cont {
+		return err
+	}
+	if err := VisitExpr(in.Expr, f); err != nil {
+		return err
+	}
+	return nil
+}
 func VisitRefOfExtractFuncExpr(in *ExtractFuncExpr, f Visit) error {
 	if in == nil {
 		return nil
@@ -1036,6 +1100,21 @@ func VisitRefOfExtractValueExpr(in *ExtractValueExpr, f Visit) error {
 		return err
 	}
 	if err := VisitExpr(in.XPathExpr, f); err != nil {
+		return err
+	}
+	return nil
+}
+func VisitRefOfFieldSelectExpr(in *FieldSelectExpr, f Visit) error {
+	if in == nil {
+		return nil
+	}
+	if cont, err := f(in); err != nil || !cont {
+		return err
+	}
+	if err := VisitExpr(in.Expr, f); err != nil {
+		return err
+	}
+	if err := VisitIdentifierCI(in.Field, f); err != nil {
 		return err
 	}
 	return nil
@@ -1111,6 +1190,18 @@ func VisitRefOfFuncExpr(in *FuncExpr, f Visit) error {
 		if err := VisitExpr(el, f); err != nil {
 			return err
 		}
+	}
+	if err := VisitOrderBy(in.OrderBy, f); err != nil {
+		return err
+	}
+	if err := VisitOrderBy(in.WithinGroup, f); err != nil {
+		return err
+	}
+	if err := VisitExpr(in.Filter, f); err != nil {
+		return err
+	}
+	if err := VisitRefOfOverClause(in.Over, f); err != nil {
+		return err
 	}
 	return nil
 }
@@ -1372,6 +1463,20 @@ func VisitRefOfGroupConcatExpr(in *GroupConcatExpr, f Visit) error {
 	}
 	if err := VisitRefOfLimit(in.Limit, f); err != nil {
 		return err
+	}
+	return nil
+}
+func VisitRefOfGroupingSetExpr(in *GroupingSetExpr, f Visit) error {
+	if in == nil {
+		return nil
+	}
+	if cont, err := f(in); err != nil || !cont {
+		return err
+	}
+	for _, el := range in.Exprs {
+		if err := VisitExpr(el, f); err != nil {
+			return err
+		}
 	}
 	return nil
 }
@@ -2259,6 +2364,21 @@ func VisitRefOfNTHValueExpr(in *NTHValueExpr, f Visit) error {
 	}
 	return nil
 }
+func VisitRefOfNamedArgExpr(in *NamedArgExpr, f Visit) error {
+	if in == nil {
+		return nil
+	}
+	if cont, err := f(in); err != nil || !cont {
+		return err
+	}
+	if err := VisitIdentifierCI(in.Name, f); err != nil {
+		return err
+	}
+	if err := VisitExpr(in.Value, f); err != nil {
+		return err
+	}
+	return nil
+}
 func VisitRefOfNamedWindow(in *NamedWindow, f Visit) error {
 	if in == nil {
 		return nil
@@ -2338,6 +2458,21 @@ func VisitRefOfOffset(in *Offset, f Visit) error {
 		return err
 	}
 	if err := VisitExpr(in.Original, f); err != nil {
+		return err
+	}
+	return nil
+}
+func VisitRefOfOperatorExpr(in *OperatorExpr, f Visit) error {
+	if in == nil {
+		return nil
+	}
+	if cont, err := f(in); err != nil || !cont {
+		return err
+	}
+	if err := VisitExpr(in.Left, f); err != nil {
+		return err
+	}
+	if err := VisitExpr(in.Right, f); err != nil {
 		return err
 	}
 	return nil
@@ -2636,12 +2771,26 @@ func VisitRootNode(in RootNode, f Visit) error {
 	}
 	return nil
 }
+func VisitRefOfSQLValueFuncExpr(in *SQLValueFuncExpr, f Visit) error {
+	if in == nil {
+		return nil
+	}
+	if cont, err := f(in); err != nil || !cont {
+		return err
+	}
+	return nil
+}
 func VisitRefOfSelect(in *Select, f Visit) error {
 	if in == nil {
 		return nil
 	}
 	if cont, err := f(in); err != nil || !cont {
 		return err
+	}
+	for _, el := range in.DistinctOn {
+		if err := VisitExpr(el, f); err != nil {
+			return err
+		}
 	}
 	if err := VisitRefOfWith(in.With, f); err != nil {
 		return err
@@ -2874,6 +3023,24 @@ func VisitRefOfSubquery(in *Subquery, f Visit) error {
 	}
 	return nil
 }
+func VisitRefOfSubscriptExpr(in *SubscriptExpr, f Visit) error {
+	if in == nil {
+		return nil
+	}
+	if cont, err := f(in); err != nil || !cont {
+		return err
+	}
+	if err := VisitExpr(in.Expr, f); err != nil {
+		return err
+	}
+	if err := VisitExpr(in.Index, f); err != nil {
+		return err
+	}
+	if err := VisitExpr(in.Upper, f); err != nil {
+		return err
+	}
+	return nil
+}
 func VisitRefOfSubstrExpr(in *SubstrExpr, f Visit) error {
 	if in == nil {
 		return nil
@@ -2916,6 +3083,23 @@ func VisitTableExprs(in TableExprs, f Visit) error {
 	}
 	for _, el := range in {
 		if err := VisitTableExpr(el, f); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+func VisitRefOfTableFuncExpr(in *TableFuncExpr, f Visit) error {
+	if in == nil {
+		return nil
+	}
+	if cont, err := f(in); err != nil || !cont {
+		return err
+	}
+	if err := VisitExpr(in.Func, f); err != nil {
+		return err
+	}
+	for _, el := range in.ColumnDefinitions {
+		if err := VisitRefOfFuncParameter(el, f); err != nil {
 			return err
 		}
 	}
@@ -3357,6 +3541,8 @@ func VisitCallable(in Callable, f Visit) error {
 		return VisitRefOfCountStar(in, f)
 	case *CurTimeFuncExpr:
 		return VisitRefOfCurTimeFuncExpr(in, f)
+	case *ExtractFieldExpr:
+		return VisitRefOfExtractFieldExpr(in, f)
 	case *ExtractFuncExpr:
 		return VisitRefOfExtractFuncExpr(in, f)
 	case *ExtractValueExpr:
@@ -3481,6 +3667,8 @@ func VisitCallable(in Callable, f Visit) error {
 		return VisitRefOfRegexpReplaceExpr(in, f)
 	case *RegexpSubstrExpr:
 		return VisitRefOfRegexpSubstrExpr(in, f)
+	case *SQLValueFuncExpr:
+		return VisitRefOfSQLValueFuncExpr(in, f)
 	case *SubstrExpr:
 		return VisitRefOfSubstrExpr(in, f)
 	case *Sum:
@@ -3567,8 +3755,12 @@ func VisitExpr(in Expr, f Visit) error {
 		return VisitRefOfArgument(in, f)
 	case *ArgumentLessWindowExpr:
 		return VisitRefOfArgumentLessWindowExpr(in, f)
+	case *ArrayExpr:
+		return VisitRefOfArrayExpr(in, f)
 	case *AssignmentExpr:
 		return VisitRefOfAssignmentExpr(in, f)
+	case *AtTimeZoneExpr:
+		return VisitRefOfAtTimeZoneExpr(in, f)
 	case *Avg:
 		return VisitRefOfAvg(in, f)
 	case *BetweenExpr:
@@ -3609,10 +3801,14 @@ func VisitExpr(in Expr, f Visit) error {
 		return VisitRefOfDefault(in, f)
 	case *ExistsExpr:
 		return VisitRefOfExistsExpr(in, f)
+	case *ExtractFieldExpr:
+		return VisitRefOfExtractFieldExpr(in, f)
 	case *ExtractFuncExpr:
 		return VisitRefOfExtractFuncExpr(in, f)
 	case *ExtractValueExpr:
 		return VisitRefOfExtractValueExpr(in, f)
+	case *FieldSelectExpr:
+		return VisitRefOfFieldSelectExpr(in, f)
 	case *FirstOrLastValueExpr:
 		return VisitRefOfFirstOrLastValueExpr(in, f)
 	case *FuncExpr:
@@ -3641,6 +3837,8 @@ func VisitExpr(in Expr, f Visit) error {
 		return VisitRefOfGeomPropertyFuncExpr(in, f)
 	case *GroupConcatExpr:
 		return VisitRefOfGroupConcatExpr(in, f)
+	case *GroupingSetExpr:
+		return VisitRefOfGroupingSetExpr(in, f)
 	case *InsertExpr:
 		return VisitRefOfInsertExpr(in, f)
 	case *IntervalDateExpr:
@@ -3725,6 +3923,8 @@ func VisitExpr(in Expr, f Visit) error {
 		return VisitRefOfMultiPolygonExpr(in, f)
 	case *NTHValueExpr:
 		return VisitRefOfNTHValueExpr(in, f)
+	case *NamedArgExpr:
+		return VisitRefOfNamedArgExpr(in, f)
 	case *NamedWindow:
 		return VisitRefOfNamedWindow(in, f)
 	case *NotExpr:
@@ -3735,6 +3935,8 @@ func VisitExpr(in Expr, f Visit) error {
 		return VisitRefOfNullVal(in, f)
 	case *Offset:
 		return VisitRefOfOffset(in, f)
+	case *OperatorExpr:
+		return VisitRefOfOperatorExpr(in, f)
 	case *OrExpr:
 		return VisitRefOfOrExpr(in, f)
 	case *PerformanceSchemaFuncExpr:
@@ -3755,6 +3957,8 @@ func VisitExpr(in Expr, f Visit) error {
 		return VisitRefOfRegexpReplaceExpr(in, f)
 	case *RegexpSubstrExpr:
 		return VisitRefOfRegexpSubstrExpr(in, f)
+	case *SQLValueFuncExpr:
+		return VisitRefOfSQLValueFuncExpr(in, f)
 	case *Std:
 		return VisitRefOfStd(in, f)
 	case *StdDev:
@@ -3765,6 +3969,8 @@ func VisitExpr(in Expr, f Visit) error {
 		return VisitRefOfStdSamp(in, f)
 	case *Subquery:
 		return VisitRefOfSubquery(in, f)
+	case *SubscriptExpr:
+		return VisitRefOfSubscriptExpr(in, f)
 	case *SubstrExpr:
 		return VisitRefOfSubstrExpr(in, f)
 	case *Sum:
@@ -3863,6 +4069,8 @@ func VisitSimpleTableExpr(in SimpleTableExpr, f Visit) error {
 	switch in := in.(type) {
 	case *DerivedTable:
 		return VisitRefOfDerivedTable(in, f)
+	case *TableFuncExpr:
+		return VisitRefOfTableFuncExpr(in, f)
 	case TableName:
 		return VisitTableName(in, f)
 	case Visitable:

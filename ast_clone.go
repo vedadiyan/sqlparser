@@ -35,8 +35,12 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfArgument(in)
 	case *ArgumentLessWindowExpr:
 		return CloneRefOfArgumentLessWindowExpr(in)
+	case *ArrayExpr:
+		return CloneRefOfArrayExpr(in)
 	case *AssignmentExpr:
 		return CloneRefOfAssignmentExpr(in)
+	case *AtTimeZoneExpr:
+		return CloneRefOfAtTimeZoneExpr(in)
 	case *Avg:
 		return CloneRefOfAvg(in)
 	case *BeginEndStatement:
@@ -107,10 +111,14 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfExistsExpr(in)
 	case *Exprs:
 		return CloneRefOfExprs(in)
+	case *ExtractFieldExpr:
+		return CloneRefOfExtractFieldExpr(in)
 	case *ExtractFuncExpr:
 		return CloneRefOfExtractFuncExpr(in)
 	case *ExtractValueExpr:
 		return CloneRefOfExtractValueExpr(in)
+	case *FieldSelectExpr:
+		return CloneRefOfFieldSelectExpr(in)
 	case *FirstOrLastValueExpr:
 		return CloneRefOfFirstOrLastValueExpr(in)
 	case *FrameClause:
@@ -153,6 +161,8 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfGroupBy(in)
 	case *GroupConcatExpr:
 		return CloneRefOfGroupConcatExpr(in)
+	case *GroupingSetExpr:
+		return CloneRefOfGroupingSetExpr(in)
 	case *HandlerConditionErrorCode:
 		return CloneRefOfHandlerConditionErrorCode(in)
 	case *HandlerConditionNamed:
@@ -275,6 +285,8 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfMultiPolygonExpr(in)
 	case *NTHValueExpr:
 		return CloneRefOfNTHValueExpr(in)
+	case *NamedArgExpr:
+		return CloneRefOfNamedArgExpr(in)
 	case *NamedWindow:
 		return CloneRefOfNamedWindow(in)
 	case NamedWindows:
@@ -289,6 +301,8 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfNullVal(in)
 	case *Offset:
 		return CloneRefOfOffset(in)
+	case *OperatorExpr:
+		return CloneRefOfOperatorExpr(in)
 	case *OrExpr:
 		return CloneRefOfOrExpr(in)
 	case *Order:
@@ -329,6 +343,8 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfReturnStatement(in)
 	case RootNode:
 		return CloneRootNode(in)
+	case *SQLValueFuncExpr:
+		return CloneRefOfSQLValueFuncExpr(in)
 	case *Select:
 		return CloneRefOfSelect(in)
 	case *SelectExprs:
@@ -359,12 +375,16 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfStdSamp(in)
 	case *Subquery:
 		return CloneRefOfSubquery(in)
+	case *SubscriptExpr:
+		return CloneRefOfSubscriptExpr(in)
 	case *SubstrExpr:
 		return CloneRefOfSubstrExpr(in)
 	case *Sum:
 		return CloneRefOfSum(in)
 	case TableExprs:
 		return CloneTableExprs(in)
+	case *TableFuncExpr:
+		return CloneRefOfTableFuncExpr(in)
 	case TableName:
 		return CloneTableName(in)
 	case *TimestampDiffExpr:
@@ -482,6 +502,17 @@ func CloneRefOfArgumentLessWindowExpr(n *ArgumentLessWindowExpr) *ArgumentLessWi
 	return &out
 }
 
+// CloneRefOfArrayExpr creates a deep clone of the input.
+func CloneRefOfArrayExpr(n *ArrayExpr) *ArrayExpr {
+	if n == nil {
+		return nil
+	}
+	out := *n
+	out.Elements = CloneSliceOfExpr(n.Elements)
+	out.Subquery = CloneRefOfSubquery(n.Subquery)
+	return &out
+}
+
 // CloneRefOfAssignmentExpr creates a deep clone of the input.
 func CloneRefOfAssignmentExpr(n *AssignmentExpr) *AssignmentExpr {
 	if n == nil {
@@ -490,6 +521,17 @@ func CloneRefOfAssignmentExpr(n *AssignmentExpr) *AssignmentExpr {
 	out := *n
 	out.Left = CloneExpr(n.Left)
 	out.Right = CloneExpr(n.Right)
+	return &out
+}
+
+// CloneRefOfAtTimeZoneExpr creates a deep clone of the input.
+func CloneRefOfAtTimeZoneExpr(n *AtTimeZoneExpr) *AtTimeZoneExpr {
+	if n == nil {
+		return nil
+	}
+	out := *n
+	out.Expr = CloneExpr(n.Expr)
+	out.Zone = CloneExpr(n.Zone)
 	return &out
 }
 
@@ -861,6 +903,16 @@ func CloneRefOfExprs(n *Exprs) *Exprs {
 	return &out
 }
 
+// CloneRefOfExtractFieldExpr creates a deep clone of the input.
+func CloneRefOfExtractFieldExpr(n *ExtractFieldExpr) *ExtractFieldExpr {
+	if n == nil {
+		return nil
+	}
+	out := *n
+	out.Expr = CloneExpr(n.Expr)
+	return &out
+}
+
 // CloneRefOfExtractFuncExpr creates a deep clone of the input.
 func CloneRefOfExtractFuncExpr(n *ExtractFuncExpr) *ExtractFuncExpr {
 	if n == nil {
@@ -879,6 +931,17 @@ func CloneRefOfExtractValueExpr(n *ExtractValueExpr) *ExtractValueExpr {
 	out := *n
 	out.Fragment = CloneExpr(n.Fragment)
 	out.XPathExpr = CloneExpr(n.XPathExpr)
+	return &out
+}
+
+// CloneRefOfFieldSelectExpr creates a deep clone of the input.
+func CloneRefOfFieldSelectExpr(n *FieldSelectExpr) *FieldSelectExpr {
+	if n == nil {
+		return nil
+	}
+	out := *n
+	out.Expr = CloneExpr(n.Expr)
+	out.Field = CloneIdentifierCI(n.Field)
 	return &out
 }
 
@@ -933,6 +996,10 @@ func CloneRefOfFuncExpr(n *FuncExpr) *FuncExpr {
 	out.Qualifier = CloneIdentifierCS(n.Qualifier)
 	out.Name = CloneIdentifierCI(n.Name)
 	out.Exprs = CloneSliceOfExpr(n.Exprs)
+	out.OrderBy = CloneOrderBy(n.OrderBy)
+	out.WithinGroup = CloneOrderBy(n.WithinGroup)
+	out.Filter = CloneExpr(n.Filter)
+	out.Over = CloneRefOfOverClause(n.Over)
 	return &out
 }
 
@@ -1114,6 +1181,16 @@ func CloneRefOfGroupConcatExpr(n *GroupConcatExpr) *GroupConcatExpr {
 	out.Exprs = CloneSliceOfExpr(n.Exprs)
 	out.OrderBy = CloneOrderBy(n.OrderBy)
 	out.Limit = CloneRefOfLimit(n.Limit)
+	return &out
+}
+
+// CloneRefOfGroupingSetExpr creates a deep clone of the input.
+func CloneRefOfGroupingSetExpr(n *GroupingSetExpr) *GroupingSetExpr {
+	if n == nil {
+		return nil
+	}
+	out := *n
+	out.Exprs = CloneSliceOfExpr(n.Exprs)
 	return &out
 }
 
@@ -1752,6 +1829,17 @@ func CloneRefOfNTHValueExpr(n *NTHValueExpr) *NTHValueExpr {
 	return &out
 }
 
+// CloneRefOfNamedArgExpr creates a deep clone of the input.
+func CloneRefOfNamedArgExpr(n *NamedArgExpr) *NamedArgExpr {
+	if n == nil {
+		return nil
+	}
+	out := *n
+	out.Name = CloneIdentifierCI(n.Name)
+	out.Value = CloneExpr(n.Value)
+	return &out
+}
+
 // CloneRefOfNamedWindow creates a deep clone of the input.
 func CloneRefOfNamedWindow(n *NamedWindow) *NamedWindow {
 	if n == nil {
@@ -1820,6 +1908,17 @@ func CloneRefOfOffset(n *Offset) *Offset {
 	}
 	out := *n
 	out.Original = CloneExpr(n.Original)
+	return &out
+}
+
+// CloneRefOfOperatorExpr creates a deep clone of the input.
+func CloneRefOfOperatorExpr(n *OperatorExpr) *OperatorExpr {
+	if n == nil {
+		return nil
+	}
+	out := *n
+	out.Left = CloneExpr(n.Left)
+	out.Right = CloneExpr(n.Right)
 	return &out
 }
 
@@ -2034,6 +2133,15 @@ func CloneRootNode(n RootNode) RootNode {
 	return *CloneRefOfRootNode(&n)
 }
 
+// CloneRefOfSQLValueFuncExpr creates a deep clone of the input.
+func CloneRefOfSQLValueFuncExpr(n *SQLValueFuncExpr) *SQLValueFuncExpr {
+	if n == nil {
+		return nil
+	}
+	out := *n
+	return &out
+}
+
 // CloneRefOfSelect creates a deep clone of the input.
 func CloneRefOfSelect(n *Select) *Select {
 	if n == nil {
@@ -2041,6 +2149,7 @@ func CloneRefOfSelect(n *Select) *Select {
 	}
 	out := *n
 	out.Cache = CloneRefOfBool(n.Cache)
+	out.DistinctOn = CloneSliceOfExpr(n.DistinctOn)
 	out.With = CloneRefOfWith(n.With)
 	out.From = CloneSliceOfTableExpr(n.From)
 	out.Comments = CloneRefOfParsedComments(n.Comments)
@@ -2204,6 +2313,18 @@ func CloneRefOfSubquery(n *Subquery) *Subquery {
 	return &out
 }
 
+// CloneRefOfSubscriptExpr creates a deep clone of the input.
+func CloneRefOfSubscriptExpr(n *SubscriptExpr) *SubscriptExpr {
+	if n == nil {
+		return nil
+	}
+	out := *n
+	out.Expr = CloneExpr(n.Expr)
+	out.Index = CloneExpr(n.Index)
+	out.Upper = CloneExpr(n.Upper)
+	return &out
+}
+
 // CloneRefOfSubstrExpr creates a deep clone of the input.
 func CloneRefOfSubstrExpr(n *SubstrExpr) *SubstrExpr {
 	if n == nil {
@@ -2237,6 +2358,17 @@ func CloneTableExprs(n TableExprs) TableExprs {
 		res[i] = CloneTableExpr(x)
 	}
 	return res
+}
+
+// CloneRefOfTableFuncExpr creates a deep clone of the input.
+func CloneRefOfTableFuncExpr(n *TableFuncExpr) *TableFuncExpr {
+	if n == nil {
+		return nil
+	}
+	out := *n
+	out.Func = CloneExpr(n.Func)
+	out.ColumnDefinitions = CloneSliceOfRefOfFuncParameter(n.ColumnDefinitions)
+	return &out
 }
 
 // CloneTableName creates a deep clone of the input.
@@ -2570,6 +2702,8 @@ func CloneCallable(in Callable) Callable {
 		return CloneRefOfCountStar(in)
 	case *CurTimeFuncExpr:
 		return CloneRefOfCurTimeFuncExpr(in)
+	case *ExtractFieldExpr:
+		return CloneRefOfExtractFieldExpr(in)
 	case *ExtractFuncExpr:
 		return CloneRefOfExtractFuncExpr(in)
 	case *ExtractValueExpr:
@@ -2694,6 +2828,8 @@ func CloneCallable(in Callable) Callable {
 		return CloneRefOfRegexpReplaceExpr(in)
 	case *RegexpSubstrExpr:
 		return CloneRefOfRegexpSubstrExpr(in)
+	case *SQLValueFuncExpr:
+		return CloneRefOfSQLValueFuncExpr(in)
 	case *SubstrExpr:
 		return CloneRefOfSubstrExpr(in)
 	case *Sum:
@@ -2780,8 +2916,12 @@ func CloneExpr(in Expr) Expr {
 		return CloneRefOfArgument(in)
 	case *ArgumentLessWindowExpr:
 		return CloneRefOfArgumentLessWindowExpr(in)
+	case *ArrayExpr:
+		return CloneRefOfArrayExpr(in)
 	case *AssignmentExpr:
 		return CloneRefOfAssignmentExpr(in)
+	case *AtTimeZoneExpr:
+		return CloneRefOfAtTimeZoneExpr(in)
 	case *Avg:
 		return CloneRefOfAvg(in)
 	case *BetweenExpr:
@@ -2822,10 +2962,14 @@ func CloneExpr(in Expr) Expr {
 		return CloneRefOfDefault(in)
 	case *ExistsExpr:
 		return CloneRefOfExistsExpr(in)
+	case *ExtractFieldExpr:
+		return CloneRefOfExtractFieldExpr(in)
 	case *ExtractFuncExpr:
 		return CloneRefOfExtractFuncExpr(in)
 	case *ExtractValueExpr:
 		return CloneRefOfExtractValueExpr(in)
+	case *FieldSelectExpr:
+		return CloneRefOfFieldSelectExpr(in)
 	case *FirstOrLastValueExpr:
 		return CloneRefOfFirstOrLastValueExpr(in)
 	case *FuncExpr:
@@ -2854,6 +2998,8 @@ func CloneExpr(in Expr) Expr {
 		return CloneRefOfGeomPropertyFuncExpr(in)
 	case *GroupConcatExpr:
 		return CloneRefOfGroupConcatExpr(in)
+	case *GroupingSetExpr:
+		return CloneRefOfGroupingSetExpr(in)
 	case *InsertExpr:
 		return CloneRefOfInsertExpr(in)
 	case *IntervalDateExpr:
@@ -2938,6 +3084,8 @@ func CloneExpr(in Expr) Expr {
 		return CloneRefOfMultiPolygonExpr(in)
 	case *NTHValueExpr:
 		return CloneRefOfNTHValueExpr(in)
+	case *NamedArgExpr:
+		return CloneRefOfNamedArgExpr(in)
 	case *NamedWindow:
 		return CloneRefOfNamedWindow(in)
 	case *NotExpr:
@@ -2948,6 +3096,8 @@ func CloneExpr(in Expr) Expr {
 		return CloneRefOfNullVal(in)
 	case *Offset:
 		return CloneRefOfOffset(in)
+	case *OperatorExpr:
+		return CloneRefOfOperatorExpr(in)
 	case *OrExpr:
 		return CloneRefOfOrExpr(in)
 	case *PerformanceSchemaFuncExpr:
@@ -2968,6 +3118,8 @@ func CloneExpr(in Expr) Expr {
 		return CloneRefOfRegexpReplaceExpr(in)
 	case *RegexpSubstrExpr:
 		return CloneRefOfRegexpSubstrExpr(in)
+	case *SQLValueFuncExpr:
+		return CloneRefOfSQLValueFuncExpr(in)
 	case *Std:
 		return CloneRefOfStd(in)
 	case *StdDev:
@@ -2978,6 +3130,8 @@ func CloneExpr(in Expr) Expr {
 		return CloneRefOfStdSamp(in)
 	case *Subquery:
 		return CloneRefOfSubquery(in)
+	case *SubscriptExpr:
+		return CloneRefOfSubscriptExpr(in)
 	case *SubstrExpr:
 		return CloneRefOfSubstrExpr(in)
 	case *Sum:
@@ -3076,6 +3230,8 @@ func CloneSimpleTableExpr(in SimpleTableExpr) SimpleTableExpr {
 	switch in := in.(type) {
 	case *DerivedTable:
 		return CloneRefOfDerivedTable(in)
+	case *TableFuncExpr:
+		return CloneRefOfTableFuncExpr(in)
 	case TableName:
 		return CloneTableName(in)
 	default:
@@ -3144,18 +3300,6 @@ func CloneTableStatement(in TableStatement) TableStatement {
 	}
 }
 
-// CloneSliceOfRefOfWhen creates a deep clone of the input.
-func CloneSliceOfRefOfWhen(n []*When) []*When {
-	if n == nil {
-		return nil
-	}
-	res := make([]*When, len(n))
-	for i, x := range n {
-		res[i] = CloneRefOfWhen(x)
-	}
-	return res
-}
-
 // CloneSliceOfExpr creates a deep clone of the input.
 func CloneSliceOfExpr(n []Expr) []Expr {
 	if n == nil {
@@ -3164,6 +3308,18 @@ func CloneSliceOfExpr(n []Expr) []Expr {
 	res := make([]Expr, len(n))
 	for i, x := range n {
 		res[i] = CloneExpr(x)
+	}
+	return res
+}
+
+// CloneSliceOfRefOfWhen creates a deep clone of the input.
+func CloneSliceOfRefOfWhen(n []*When) []*When {
+	if n == nil {
+		return nil
+	}
+	res := make([]*When, len(n))
+	for i, x := range n {
+		res[i] = CloneRefOfWhen(x)
 	}
 	return res
 }

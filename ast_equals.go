@@ -62,12 +62,24 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfArgumentLessWindowExpr(a, b)
+	case *ArrayExpr:
+		b, ok := inB.(*ArrayExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfArrayExpr(a, b)
 	case *AssignmentExpr:
 		b, ok := inB.(*AssignmentExpr)
 		if !ok {
 			return false
 		}
 		return cmp.RefOfAssignmentExpr(a, b)
+	case *AtTimeZoneExpr:
+		b, ok := inB.(*AtTimeZoneExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfAtTimeZoneExpr(a, b)
 	case *Avg:
 		b, ok := inB.(*Avg)
 		if !ok {
@@ -278,6 +290,12 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfExprs(a, b)
+	case *ExtractFieldExpr:
+		b, ok := inB.(*ExtractFieldExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfExtractFieldExpr(a, b)
 	case *ExtractFuncExpr:
 		b, ok := inB.(*ExtractFuncExpr)
 		if !ok {
@@ -290,6 +308,12 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfExtractValueExpr(a, b)
+	case *FieldSelectExpr:
+		b, ok := inB.(*FieldSelectExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfFieldSelectExpr(a, b)
 	case *FirstOrLastValueExpr:
 		b, ok := inB.(*FirstOrLastValueExpr)
 		if !ok {
@@ -416,6 +440,12 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfGroupConcatExpr(a, b)
+	case *GroupingSetExpr:
+		b, ok := inB.(*GroupingSetExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfGroupingSetExpr(a, b)
 	case *HandlerConditionErrorCode:
 		b, ok := inB.(*HandlerConditionErrorCode)
 		if !ok {
@@ -782,6 +812,12 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfNTHValueExpr(a, b)
+	case *NamedArgExpr:
+		b, ok := inB.(*NamedArgExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfNamedArgExpr(a, b)
 	case *NamedWindow:
 		b, ok := inB.(*NamedWindow)
 		if !ok {
@@ -824,6 +860,12 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfOffset(a, b)
+	case *OperatorExpr:
+		b, ok := inB.(*OperatorExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfOperatorExpr(a, b)
 	case *OrExpr:
 		b, ok := inB.(*OrExpr)
 		if !ok {
@@ -944,6 +986,12 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RootNode(a, b)
+	case *SQLValueFuncExpr:
+		b, ok := inB.(*SQLValueFuncExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfSQLValueFuncExpr(a, b)
 	case *Select:
 		b, ok := inB.(*Select)
 		if !ok {
@@ -1034,6 +1082,12 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.RefOfSubquery(a, b)
+	case *SubscriptExpr:
+		b, ok := inB.(*SubscriptExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfSubscriptExpr(a, b)
 	case *SubstrExpr:
 		b, ok := inB.(*SubstrExpr)
 		if !ok {
@@ -1052,6 +1106,12 @@ func (cmp *Comparator) SQLNode(inA, inB SQLNode) bool {
 			return false
 		}
 		return cmp.TableExprs(a, b)
+	case *TableFuncExpr:
+		b, ok := inB.(*TableFuncExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfTableFuncExpr(a, b)
 	case TableName:
 		b, ok := inB.(TableName)
 		if !ok {
@@ -1272,6 +1332,19 @@ func (cmp *Comparator) RefOfArgumentLessWindowExpr(a, b *ArgumentLessWindowExpr)
 		cmp.RefOfOverClause(a.OverClause, b.OverClause)
 }
 
+// RefOfArrayExpr does deep equals between the two objects.
+func (cmp *Comparator) RefOfArrayExpr(a, b *ArrayExpr) bool {
+	if a == b {
+		return true
+	}
+	if a == nil || b == nil {
+		return false
+	}
+	return a.Nested == b.Nested &&
+		cmp.SliceOfExpr(a.Elements, b.Elements) &&
+		cmp.RefOfSubquery(a.Subquery, b.Subquery)
+}
+
 // RefOfAssignmentExpr does deep equals between the two objects.
 func (cmp *Comparator) RefOfAssignmentExpr(a, b *AssignmentExpr) bool {
 	if a == b {
@@ -1282,6 +1355,18 @@ func (cmp *Comparator) RefOfAssignmentExpr(a, b *AssignmentExpr) bool {
 	}
 	return cmp.Expr(a.Left, b.Left) &&
 		cmp.Expr(a.Right, b.Right)
+}
+
+// RefOfAtTimeZoneExpr does deep equals between the two objects.
+func (cmp *Comparator) RefOfAtTimeZoneExpr(a, b *AtTimeZoneExpr) bool {
+	if a == b {
+		return true
+	}
+	if a == nil || b == nil {
+		return false
+	}
+	return cmp.Expr(a.Expr, b.Expr) &&
+		cmp.Expr(a.Zone, b.Zone)
 }
 
 // RefOfAvg does deep equals between the two objects.
@@ -1487,7 +1572,8 @@ func (cmp *Comparator) RefOfCommonTableExpr(a, b *CommonTableExpr) bool {
 	if a == nil || b == nil {
 		return false
 	}
-	return cmp.IdentifierCS(a.ID, b.ID) &&
+	return a.Materialized == b.Materialized &&
+		cmp.IdentifierCS(a.ID, b.ID) &&
 		cmp.Columns(a.Columns, b.Columns) &&
 		cmp.TableStatement(a.Subquery, b.Subquery)
 }
@@ -1718,6 +1804,18 @@ func (cmp *Comparator) RefOfExprs(a, b *Exprs) bool {
 	return cmp.SliceOfExpr(a.Exprs, b.Exprs)
 }
 
+// RefOfExtractFieldExpr does deep equals between the two objects.
+func (cmp *Comparator) RefOfExtractFieldExpr(a, b *ExtractFieldExpr) bool {
+	if a == b {
+		return true
+	}
+	if a == nil || b == nil {
+		return false
+	}
+	return a.Field == b.Field &&
+		cmp.Expr(a.Expr, b.Expr)
+}
+
 // RefOfExtractFuncExpr does deep equals between the two objects.
 func (cmp *Comparator) RefOfExtractFuncExpr(a, b *ExtractFuncExpr) bool {
 	if a == b {
@@ -1740,6 +1838,19 @@ func (cmp *Comparator) RefOfExtractValueExpr(a, b *ExtractValueExpr) bool {
 	}
 	return cmp.Expr(a.Fragment, b.Fragment) &&
 		cmp.Expr(a.XPathExpr, b.XPathExpr)
+}
+
+// RefOfFieldSelectExpr does deep equals between the two objects.
+func (cmp *Comparator) RefOfFieldSelectExpr(a, b *FieldSelectExpr) bool {
+	if a == b {
+		return true
+	}
+	if a == nil || b == nil {
+		return false
+	}
+	return a.Star == b.Star &&
+		cmp.Expr(a.Expr, b.Expr) &&
+		cmp.IdentifierCI(a.Field, b.Field)
 }
 
 // RefOfFirstOrLastValueExpr does deep equals between the two objects.
@@ -1765,6 +1876,7 @@ func (cmp *Comparator) RefOfFrameClause(a, b *FrameClause) bool {
 		return false
 	}
 	return a.Unit == b.Unit &&
+		a.Exclude == b.Exclude &&
 		cmp.RefOfFramePoint(a.Start, b.Start) &&
 		cmp.RefOfFramePoint(a.End, b.End)
 }
@@ -1801,9 +1913,16 @@ func (cmp *Comparator) RefOfFuncExpr(a, b *FuncExpr) bool {
 	if a == nil || b == nil {
 		return false
 	}
-	return cmp.IdentifierCS(a.Qualifier, b.Qualifier) &&
+	return a.Star == b.Star &&
+		a.Variadic == b.Variadic &&
+		a.Distinct == b.Distinct &&
+		cmp.IdentifierCS(a.Qualifier, b.Qualifier) &&
 		cmp.IdentifierCI(a.Name, b.Name) &&
-		cmp.SliceOfExpr(a.Exprs, b.Exprs)
+		cmp.SliceOfExpr(a.Exprs, b.Exprs) &&
+		cmp.OrderBy(a.OrderBy, b.OrderBy) &&
+		cmp.OrderBy(a.WithinGroup, b.WithinGroup) &&
+		cmp.Expr(a.Filter, b.Filter) &&
+		cmp.RefOfOverClause(a.Over, b.Over)
 }
 
 // RefOfFuncOption does deep equals between the two objects.
@@ -2015,6 +2134,18 @@ func (cmp *Comparator) RefOfGroupConcatExpr(a, b *GroupConcatExpr) bool {
 		cmp.SliceOfExpr(a.Exprs, b.Exprs) &&
 		cmp.OrderBy(a.OrderBy, b.OrderBy) &&
 		cmp.RefOfLimit(a.Limit, b.Limit)
+}
+
+// RefOfGroupingSetExpr does deep equals between the two objects.
+func (cmp *Comparator) RefOfGroupingSetExpr(a, b *GroupingSetExpr) bool {
+	if a == b {
+		return true
+	}
+	if a == nil || b == nil {
+		return false
+	}
+	return a.Type == b.Type &&
+		cmp.SliceOfExpr(a.Exprs, b.Exprs)
 }
 
 // RefOfHandlerConditionErrorCode does deep equals between the two objects.
@@ -2569,7 +2700,8 @@ func (cmp *Comparator) RefOfLimit(a, b *Limit) bool {
 	if a == nil || b == nil {
 		return false
 	}
-	return cmp.Expr(a.Offset, b.Offset) &&
+	return a.WithTies == b.WithTies &&
+		cmp.Expr(a.Offset, b.Offset) &&
 		cmp.Expr(a.Rowcount, b.Rowcount)
 }
 
@@ -2734,6 +2866,18 @@ func (cmp *Comparator) RefOfNTHValueExpr(a, b *NTHValueExpr) bool {
 		cmp.RefOfNullTreatmentClause(a.NullTreatmentClause, b.NullTreatmentClause)
 }
 
+// RefOfNamedArgExpr does deep equals between the two objects.
+func (cmp *Comparator) RefOfNamedArgExpr(a, b *NamedArgExpr) bool {
+	if a == b {
+		return true
+	}
+	if a == nil || b == nil {
+		return false
+	}
+	return cmp.IdentifierCI(a.Name, b.Name) &&
+		cmp.Expr(a.Value, b.Value)
+}
+
 // RefOfNamedWindow does deep equals between the two objects.
 func (cmp *Comparator) RefOfNamedWindow(a, b *NamedWindow) bool {
 	if a == b {
@@ -2815,6 +2959,19 @@ func (cmp *Comparator) RefOfOffset(a, b *Offset) bool {
 		cmp.Expr(a.Original, b.Original)
 }
 
+// RefOfOperatorExpr does deep equals between the two objects.
+func (cmp *Comparator) RefOfOperatorExpr(a, b *OperatorExpr) bool {
+	if a == b {
+		return true
+	}
+	if a == nil || b == nil {
+		return false
+	}
+	return a.Operator == b.Operator &&
+		cmp.Expr(a.Left, b.Left) &&
+		cmp.Expr(a.Right, b.Right)
+}
+
 // RefOfOrExpr does deep equals between the two objects.
 func (cmp *Comparator) RefOfOrExpr(a, b *OrExpr) bool {
 	if a == b {
@@ -2836,6 +2993,7 @@ func (cmp *Comparator) RefOfOrder(a, b *Order) bool {
 		return false
 	}
 	return a.Direction == b.Direction &&
+		a.Nulls == b.Nulls &&
 		cmp.Expr(a.Expr, b.Expr)
 }
 
@@ -3048,6 +3206,17 @@ func (cmp *Comparator) RootNode(a, b RootNode) bool {
 	return cmp.SQLNode(a.SQLNode, b.SQLNode)
 }
 
+// RefOfSQLValueFuncExpr does deep equals between the two objects.
+func (cmp *Comparator) RefOfSQLValueFuncExpr(a, b *SQLValueFuncExpr) bool {
+	if a == b {
+		return true
+	}
+	if a == nil || b == nil {
+		return false
+	}
+	return a.Name == b.Name
+}
+
 // RefOfSelect does deep equals between the two objects.
 func (cmp *Comparator) RefOfSelect(a, b *Select) bool {
 	if a == b {
@@ -3065,6 +3234,7 @@ func (cmp *Comparator) RefOfSelect(a, b *Select) bool {
 		a.SQLCalcFoundRows == b.SQLCalcFoundRows &&
 		a.Lock == b.Lock &&
 		cmp.RefOfBool(a.Cache, b.Cache) &&
+		cmp.SliceOfExpr(a.DistinctOn, b.DistinctOn) &&
 		cmp.RefOfWith(a.With, b.With) &&
 		cmp.SliceOfTableExpr(a.From, b.From) &&
 		cmp.RefOfParsedComments(a.Comments, b.Comments) &&
@@ -3248,6 +3418,20 @@ func (cmp *Comparator) RefOfSubquery(a, b *Subquery) bool {
 	return cmp.TableStatement(a.Select, b.Select)
 }
 
+// RefOfSubscriptExpr does deep equals between the two objects.
+func (cmp *Comparator) RefOfSubscriptExpr(a, b *SubscriptExpr) bool {
+	if a == b {
+		return true
+	}
+	if a == nil || b == nil {
+		return false
+	}
+	return a.Slice == b.Slice &&
+		cmp.Expr(a.Expr, b.Expr) &&
+		cmp.Expr(a.Index, b.Index) &&
+		cmp.Expr(a.Upper, b.Upper)
+}
+
 // RefOfSubstrExpr does deep equals between the two objects.
 func (cmp *Comparator) RefOfSubstrExpr(a, b *SubstrExpr) bool {
 	if a == b {
@@ -3285,6 +3469,20 @@ func (cmp *Comparator) TableExprs(a, b TableExprs) bool {
 		}
 	}
 	return true
+}
+
+// RefOfTableFuncExpr does deep equals between the two objects.
+func (cmp *Comparator) RefOfTableFuncExpr(a, b *TableFuncExpr) bool {
+	if a == b {
+		return true
+	}
+	if a == nil || b == nil {
+		return false
+	}
+	return a.Lateral == b.Lateral &&
+		a.WithOrdinality == b.WithOrdinality &&
+		cmp.Expr(a.Func, b.Func) &&
+		cmp.SliceOfRefOfFuncParameter(a.ColumnDefinitions, b.ColumnDefinitions)
 }
 
 // TableName does deep equals between the two objects.
@@ -3340,7 +3538,8 @@ func (cmp *Comparator) RefOfUnion(a, b *Union) bool {
 	if a == nil || b == nil {
 		return false
 	}
-	return a.Distinct == b.Distinct &&
+	return a.Type == b.Type &&
+		a.Distinct == b.Distinct &&
 		a.Lock == b.Lock &&
 		cmp.RefOfWith(a.With, b.With) &&
 		cmp.TableStatement(a.Left, b.Left) &&
@@ -3773,6 +3972,12 @@ func (cmp *Comparator) Callable(inA, inB Callable) bool {
 			return false
 		}
 		return cmp.RefOfCurTimeFuncExpr(a, b)
+	case *ExtractFieldExpr:
+		b, ok := inB.(*ExtractFieldExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfExtractFieldExpr(a, b)
 	case *ExtractFuncExpr:
 		b, ok := inB.(*ExtractFuncExpr)
 		if !ok {
@@ -4145,6 +4350,12 @@ func (cmp *Comparator) Callable(inA, inB Callable) bool {
 			return false
 		}
 		return cmp.RefOfRegexpSubstrExpr(a, b)
+	case *SQLValueFuncExpr:
+		b, ok := inB.(*SQLValueFuncExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfSQLValueFuncExpr(a, b)
 	case *SubstrExpr:
 		b, ok := inB.(*SubstrExpr)
 		if !ok {
@@ -4340,12 +4551,24 @@ func (cmp *Comparator) Expr(inA, inB Expr) bool {
 			return false
 		}
 		return cmp.RefOfArgumentLessWindowExpr(a, b)
+	case *ArrayExpr:
+		b, ok := inB.(*ArrayExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfArrayExpr(a, b)
 	case *AssignmentExpr:
 		b, ok := inB.(*AssignmentExpr)
 		if !ok {
 			return false
 		}
 		return cmp.RefOfAssignmentExpr(a, b)
+	case *AtTimeZoneExpr:
+		b, ok := inB.(*AtTimeZoneExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfAtTimeZoneExpr(a, b)
 	case *Avg:
 		b, ok := inB.(*Avg)
 		if !ok {
@@ -4466,6 +4689,12 @@ func (cmp *Comparator) Expr(inA, inB Expr) bool {
 			return false
 		}
 		return cmp.RefOfExistsExpr(a, b)
+	case *ExtractFieldExpr:
+		b, ok := inB.(*ExtractFieldExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfExtractFieldExpr(a, b)
 	case *ExtractFuncExpr:
 		b, ok := inB.(*ExtractFuncExpr)
 		if !ok {
@@ -4478,6 +4707,12 @@ func (cmp *Comparator) Expr(inA, inB Expr) bool {
 			return false
 		}
 		return cmp.RefOfExtractValueExpr(a, b)
+	case *FieldSelectExpr:
+		b, ok := inB.(*FieldSelectExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfFieldSelectExpr(a, b)
 	case *FirstOrLastValueExpr:
 		b, ok := inB.(*FirstOrLastValueExpr)
 		if !ok {
@@ -4562,6 +4797,12 @@ func (cmp *Comparator) Expr(inA, inB Expr) bool {
 			return false
 		}
 		return cmp.RefOfGroupConcatExpr(a, b)
+	case *GroupingSetExpr:
+		b, ok := inB.(*GroupingSetExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfGroupingSetExpr(a, b)
 	case *InsertExpr:
 		b, ok := inB.(*InsertExpr)
 		if !ok {
@@ -4814,6 +5055,12 @@ func (cmp *Comparator) Expr(inA, inB Expr) bool {
 			return false
 		}
 		return cmp.RefOfNTHValueExpr(a, b)
+	case *NamedArgExpr:
+		b, ok := inB.(*NamedArgExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfNamedArgExpr(a, b)
 	case *NamedWindow:
 		b, ok := inB.(*NamedWindow)
 		if !ok {
@@ -4844,6 +5091,12 @@ func (cmp *Comparator) Expr(inA, inB Expr) bool {
 			return false
 		}
 		return cmp.RefOfOffset(a, b)
+	case *OperatorExpr:
+		b, ok := inB.(*OperatorExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfOperatorExpr(a, b)
 	case *OrExpr:
 		b, ok := inB.(*OrExpr)
 		if !ok {
@@ -4904,6 +5157,12 @@ func (cmp *Comparator) Expr(inA, inB Expr) bool {
 			return false
 		}
 		return cmp.RefOfRegexpSubstrExpr(a, b)
+	case *SQLValueFuncExpr:
+		b, ok := inB.(*SQLValueFuncExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfSQLValueFuncExpr(a, b)
 	case *Std:
 		b, ok := inB.(*Std)
 		if !ok {
@@ -4934,6 +5193,12 @@ func (cmp *Comparator) Expr(inA, inB Expr) bool {
 			return false
 		}
 		return cmp.RefOfSubquery(a, b)
+	case *SubscriptExpr:
+		b, ok := inB.(*SubscriptExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfSubscriptExpr(a, b)
 	case *SubstrExpr:
 		b, ok := inB.(*SubstrExpr)
 		if !ok {
@@ -5144,6 +5409,12 @@ func (cmp *Comparator) SimpleTableExpr(inA, inB SimpleTableExpr) bool {
 			return false
 		}
 		return cmp.RefOfDerivedTable(a, b)
+	case *TableFuncExpr:
+		b, ok := inB.(*TableFuncExpr)
+		if !ok {
+			return false
+		}
+		return cmp.RefOfTableFuncExpr(a, b)
 	case TableName:
 		b, ok := inB.(TableName)
 		if !ok {
@@ -5273,19 +5544,6 @@ func (cmp *Comparator) TableStatement(inA, inB TableStatement) bool {
 	}
 }
 
-// SliceOfRefOfWhen does deep equals between the two objects.
-func (cmp *Comparator) SliceOfRefOfWhen(a, b []*When) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		if !cmp.RefOfWhen(a[i], b[i]) {
-			return false
-		}
-	}
-	return true
-}
-
 // SliceOfExpr does deep equals between the two objects.
 func (cmp *Comparator) SliceOfExpr(a, b []Expr) bool {
 	if len(a) != len(b) {
@@ -5293,6 +5551,19 @@ func (cmp *Comparator) SliceOfExpr(a, b []Expr) bool {
 	}
 	for i := 0; i < len(a); i++ {
 		if !cmp.Expr(a[i], b[i]) {
+			return false
+		}
+	}
+	return true
+}
+
+// SliceOfRefOfWhen does deep equals between the two objects.
+func (cmp *Comparator) SliceOfRefOfWhen(a, b []*When) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := 0; i < len(a); i++ {
+		if !cmp.RefOfWhen(a[i], b[i]) {
 			return false
 		}
 	}

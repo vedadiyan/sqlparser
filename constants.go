@@ -78,6 +78,9 @@ const (
 	ParallelHashJoinStr      = "parallel hash_join"
 	ParallelLeftHashJoinStr  = "parallel left hash_join"
 	ParallelRightHashJoinStr = "parallel right hash_join"
+	FullJoinStr              = "full join"
+	NaturalFullJoinStr       = "natural full join"
+	CrossJoinStr             = "cross join"
 
 	// IgnoreStr string.
 	IgnoreStr = "ignore "
@@ -112,6 +115,16 @@ const (
 	NotLikeStr       = "not like"
 	RegexpStr        = "regexp"
 	NotRegexpStr     = "not regexp"
+	ILikeStr         = "ilike"
+	NotILikeStr      = "not ilike"
+	SimilarToStr     = "similar to"
+	NotSimilarToStr  = "not similar to"
+	RegexpMatchStr   = "~"
+	RegexpIMatchStr  = "~*"
+	NotRegexpMatch   = "!~"
+	NotRegexpIMatch  = "!~*"
+	IsDistinctStr    = "is distinct from"
+	IsNotDistinctStr = "is not distinct from"
 
 	// FuncParamMode
 	OutStr      = "out"
@@ -157,6 +170,21 @@ const (
 	ModStr        = "%"
 	ShiftLeftStr  = "<<"
 	ShiftRightStr = ">>"
+
+	// PostgreSQL BinaryExpr.Operator
+	PgBitXorStr           = "#"
+	ConcatStr             = "||"
+	PowerStr              = "^"
+	JSONExtractStr        = "->"
+	JSONExtractTextStr    = "->>"
+	JSONPathExtractStr    = "#>"
+	JSONPathExtractTxtStr = "#>>"
+	ContainsStr           = "@>"
+	ContainedByStr        = "<@"
+	KeyExistsStr          = "?"
+	AnyKeyExistsStr       = "?|"
+	AllKeysExistStr       = "?&"
+	OverlapsStr           = "&&"
 
 	// UnaryExpr.Operator
 	UPlusStr    = "+"
@@ -431,6 +459,16 @@ const (
 const (
 	FrameRowsType FrameUnitType = iota
 	FrameRangeType
+	FrameGroupsType
+)
+
+// Constants for Enum Type - FrameExclusion
+const (
+	NoFrameExclusion FrameExclusion = iota
+	ExcludeCurrentRow
+	ExcludeGroup
+	ExcludeTies
+	ExcludeNoOthers
 )
 
 // Constants for Enum Type - FramePointType
@@ -549,6 +587,8 @@ const (
 	ParallelLeftHashJoinType
 	ParallelRightJoinType
 	ParallelRightHashJoinType
+	FullJoinType
+	NaturalFullJoinType
 )
 
 // Constants for Enum Type - ComparisonExprOperator
@@ -566,6 +606,15 @@ const (
 	NotLikeOp
 	RegexpOp
 	NotRegexpOp
+	ILikeOp
+	NotILikeOp
+	SimilarToOp
+	NotSimilarToOp
+	RegexpMatchOp
+	RegexpIMatchOp
+	NotRegexpMatchOp
+	NotRegexpIMatchOp
+	IsDistinctFromOp
 )
 
 const (
@@ -597,6 +646,19 @@ const (
 	ModOp
 	ShiftLeftOp
 	ShiftRightOp
+	// PostgreSQL operators.
+	ConcatOp
+	PowerOp
+	JSONExtractOp
+	JSONExtractTextOp
+	JSONPathExtractOp
+	JSONPathExtractTextOp
+	ContainsOp
+	ContainedByOp
+	KeyExistsOp
+	AnyKeyExistsOp
+	AllKeysExistOp
+	OverlapsOp
 )
 
 // Constant for Enum Type - UnaryExprOperator
@@ -621,6 +683,36 @@ const (
 const (
 	AscOrder OrderDirection = iota
 	DescOrder
+)
+
+// Constant for Enum Type - NullsOrder
+const (
+	NullsDefault NullsOrder = iota
+	NullsFirst
+	NullsLast
+)
+
+// Constant for Enum Type - SetOpType
+const (
+	UnionType SetOpType = iota
+	IntersectType
+	ExceptType
+)
+
+// Constant for Enum Type - CTEMaterialization
+const (
+	CTEDefault CTEMaterialization = iota
+	CTEMaterialized
+	CTENotMaterialized
+)
+
+// Constant for Enum Type - GroupingSetType
+const (
+	RollupType GroupingSetType = iota
+	CubeType
+	GroupingSetsType
+	// EmptyGroupingSetType is the empty grouping set ().
+	EmptyGroupingSetType
 )
 
 // Constant for Enum Type - IndexHintType

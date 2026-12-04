@@ -19,6 +19,7 @@ package sqlparser
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/vedadiyan/sqlparser/v2/sqltypes"
 )
@@ -33,6 +34,11 @@ func (node *Select) FormatFast(buf *TrackedBuffer) {
 
 	if node.Distinct {
 		buf.WriteString(DistinctStr)
+	}
+	if len(node.DistinctOn) > 0 {
+		buf.WriteString("distinct on (")
+		buf.formatExprs(node.DistinctOn)
+		buf.WriteString(") ")
 	}
 	if node.Cache != nil {
 		if *node.Cache {
@@ -61,9 +67,9 @@ func (node *Select) FormatFast(buf *TrackedBuffer) {
 	}
 
 	node.SelectExprs.FormatFast(buf)
-	buf.WriteString(" from ")
 
-	prefix := ""
+	// A PostgreSQL query may have no FROM clause; MySQL ones always do (dual).
+	prefix := " from "
 	for _, expr := range node.From {
 		buf.WriteString(prefix)
 		expr.FormatFast(buf)
@@ -102,7 +108,7 @@ func (node *Union) FormatFast(buf *TrackedBuffer) {
 		node.With.FormatFast(buf)
 	}
 
-	if requiresParen(node.Left) {
+	if setOperandRequiresParen(node, node.Left, false) {
 		buf.WriteByte('(')
 		node.Left.FormatFast(buf)
 		buf.WriteByte(')')
@@ -111,14 +117,20 @@ func (node *Union) FormatFast(buf *TrackedBuffer) {
 	}
 
 	buf.WriteByte(' ')
-	if node.Distinct {
+	switch node.Type {
+	case IntersectType:
+		buf.WriteString("intersect")
+	case ExceptType:
+		buf.WriteString("except")
+	default:
 		buf.WriteString(UnionStr)
-	} else {
-		buf.WriteString(UnionAllStr)
+	}
+	if !node.Distinct {
+		buf.WriteString(" all")
 	}
 	buf.WriteByte(' ')
 
-	if requiresParen(node.Right) {
+	if setOperandRequiresParen(node, node.Right, true) {
 		buf.WriteByte('(')
 		node.Right.FormatFast(buf)
 		buf.WriteByte(')')
@@ -131,8 +143,6 @@ func (node *Union) FormatFast(buf *TrackedBuffer) {
 	buf.WriteString(node.Lock.ToString())
 }
 
-// Format formats the node.
-
 // FormatFast formats the node.
 func (node *ValuesStatement) FormatFast(buf *TrackedBuffer) {
 	if node.With != nil {
@@ -144,8 +154,14 @@ func (node *ValuesStatement) FormatFast(buf *TrackedBuffer) {
 		node.ListArg.FormatFast(buf)
 	} else {
 		for i, row := range node.Rows {
-			buf.WriteString("row")
-			row.FormatFast(buf)
+			if buf.dialect == PostgreSQL {
+				buf.WriteByte('(')
+				buf.formatExprs([]Expr(row))
+				buf.WriteByte(')')
+			} else {
+				buf.WriteString("row")
+				row.FormatFast(buf)
+			}
 			if i < len(node.Rows)-1 {
 				buf.WriteString(", ")
 			}
@@ -156,10 +172,6 @@ func (node *ValuesStatement) FormatFast(buf *TrackedBuffer) {
 	node.Limit.FormatFast(buf)
 
 }
-
-// Format formats the node.
-
-// Format formats the node.
 
 // FormatFast formats the node.
 func (node *With) FormatFast(buf *TrackedBuffer) {
@@ -183,24 +195,17 @@ func (node *With) FormatFast(buf *TrackedBuffer) {
 func (node *CommonTableExpr) FormatFast(buf *TrackedBuffer) {
 	node.ID.FormatFast(buf)
 	node.Columns.FormatFast(buf)
-	buf.WriteString(" as (")
+	buf.WriteString(" as ")
+	switch node.Materialized {
+	case CTEMaterialized:
+		buf.WriteString("materialized ")
+	case CTENotMaterialized:
+		buf.WriteString("not materialized ")
+	}
+	buf.WriteByte('(')
 	node.Subquery.FormatFast(buf)
 	buf.WriteString(") ")
 }
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
 
 // FormatFast formats the node.
 func (node *CreateFunction) FormatFast(buf *TrackedBuffer) {
@@ -292,7 +297,11 @@ func (node *FuncOption) FormatFast(buf *TrackedBuffer) {
 	switch {
 	case node.Name == "comment":
 		buf.WriteByte(' ')
-		sqltypes.MakeTrusted(sqltypes.VarChar, []byte(node.Value)).EncodeSQL(buf)
+		if buf.dialect == PostgreSQL {
+			writePostgresString(buf, node.Value)
+		} else {
+			sqltypes.MakeTrusted(sqltypes.VarChar, []byte(node.Value)).EncodeSQL(buf)
+		}
 	case node.Value != "":
 		buf.WriteByte(' ')
 		buf.WriteString(node.Value)
@@ -348,6 +357,128 @@ func (rs *RepeatStatement) FormatFast(buf *TrackedBuffer) {
 	buf.WriteString(" until ")
 	rs.SearchCondition.FormatFast(buf)
 	buf.WriteString(" end repeat;")
+}
+
+// FormatFast formats the node.
+func (node *ArrayExpr) FormatFast(buf *TrackedBuffer) {
+	if node.Subquery != nil {
+		buf.WriteString("array")
+		buf.printExpr(node, node.Subquery, true)
+		return
+	}
+	if !node.Nested {
+		buf.WriteString("array")
+	}
+	buf.WriteByte('[')
+	buf.formatExprs(node.Elements)
+	buf.WriteByte(']')
+}
+
+// FormatFast formats the node.
+func (node *SubscriptExpr) FormatFast(buf *TrackedBuffer) {
+	switch node.Expr.(type) {
+	case *ColName, *FuncExpr, *SubscriptExpr, *Argument, *ArrayExpr, *Subquery:
+		buf.printExpr(node, node.Expr, true)
+	default:
+		buf.WriteByte('(')
+		buf.printExpr(node, node.Expr, true)
+		buf.WriteByte(')')
+	}
+	buf.WriteByte('[')
+	if node.Index != nil {
+		buf.printExpr(node, node.Index, true)
+	}
+	if node.Slice {
+		buf.WriteByte(':')
+		if node.Upper != nil {
+			buf.printExpr(node, node.Upper, true)
+		}
+	}
+	buf.WriteByte(']')
+}
+
+// FormatFast formats the node.
+func (node *AtTimeZoneExpr) FormatFast(buf *TrackedBuffer) {
+	buf.printExpr(node, node.Expr, true)
+	buf.WriteString(" at time zone ")
+	buf.printExpr(node, node.Zone, false)
+}
+
+// FormatFast formats the node.
+func (node *OperatorExpr) FormatFast(buf *TrackedBuffer) {
+	if node.Left == nil {
+		buf.WriteString(node.Operator)
+		buf.WriteByte(' ')
+		buf.printExpr(node, node.Right, false)
+		return
+	}
+	buf.printExpr(node, node.Left, true)
+	buf.WriteByte(' ')
+	buf.WriteString(node.Operator)
+	buf.WriteByte(' ')
+	buf.printExpr(node, node.Right, false)
+}
+
+// FormatFast formats the node.
+func (node *ExtractFieldExpr) FormatFast(buf *TrackedBuffer) {
+	buf.WriteString("extract(")
+	buf.WriteString(node.Field)
+	buf.WriteString(" from ")
+	buf.printExpr(node, node.Expr, true)
+	buf.WriteByte(')')
+}
+
+// FormatFast formats the node.
+func (node *SQLValueFuncExpr) FormatFast(buf *TrackedBuffer) {
+	buf.WriteString(node.Name)
+}
+
+// FormatFast formats the node.
+func (node *GroupingSetExpr) FormatFast(buf *TrackedBuffer) {
+	switch node.Type {
+	case EmptyGroupingSetType:
+		buf.WriteString("()")
+		return
+	case CubeType:
+		buf.WriteString("cube")
+	case GroupingSetsType:
+		buf.WriteString("grouping sets ")
+	default:
+		buf.WriteString("rollup")
+	}
+	buf.WriteByte('(')
+	buf.formatExprs(node.Exprs)
+	buf.WriteByte(')')
+}
+
+// FormatFast formats the node.
+func (node *NamedArgExpr) FormatFast(buf *TrackedBuffer) {
+	node.Name.FormatFast(buf)
+	buf.WriteString(" => ")
+	buf.printExpr(node, node.Value, true)
+}
+
+// FormatFast formats the node.
+func (node *FieldSelectExpr) FormatFast(buf *TrackedBuffer) {
+	buf.WriteByte('(')
+	buf.printExpr(node, node.Expr, true)
+	buf.WriteString(").")
+	if node.Star {
+		buf.WriteByte('*')
+		return
+	}
+	node.Field.FormatFast(buf)
+}
+
+// FormatFast formats the node.
+func (node *TableFuncExpr) FormatFast(buf *TrackedBuffer) {
+	if node.Lateral {
+		buf.WriteString("lateral ")
+	}
+	node.Func.FormatFast(buf)
+	if node.WithOrdinality {
+		buf.WriteString(" with ordinality")
+	}
 }
 
 // FormatFast formats the node.
@@ -476,40 +607,6 @@ func (hcnf *HandlerConditionNotFound) FormatFast(buf *TrackedBuffer) {
 	buf.WriteString("not found")
 }
 
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
 // FormatFast returns a canonical string representation of the type and all relevant options
 func (ct *ColumnType) FormatFast(buf *TrackedBuffer) {
 	buf.WriteString(ct.Type)
@@ -580,20 +677,6 @@ func (ct *ColumnType) FormatFast(buf *TrackedBuffer) {
 	}
 }
 
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node. The "CREATE VINDEX" preamble was formatted in
-// the containing DDL node Format, so this just prints the type, any
-// parameters, and optionally the owner
-
-// Format formats the node.
-
-// Format formats the node.
-
 // FormatFast formats the node.
 func (a ReferenceAction) FormatFast(buf *TrackedBuffer) {
 	switch a {
@@ -621,48 +704,6 @@ func (a MatchAction) FormatFast(buf *TrackedBuffer) {
 		buf.WriteString("partial")
 	}
 }
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
 
 // FormatFast formats the node.
 func (node *ParsedComments) FormatFast(buf *TrackedBuffer) {
@@ -702,8 +743,6 @@ func (node *AliasedExpr) FormatFast(buf *TrackedBuffer) {
 		node.As.FormatFast(buf)
 	}
 }
-
-// Format formats the node.
 
 // FormatFast formats the node.
 func (node Columns) FormatFast(buf *TrackedBuffer) {
@@ -755,13 +794,24 @@ func (node *AliasedTableExpr) FormatFast(buf *TrackedBuffer) {
 			node.Columns.FormatFast(buf)
 		}
 	}
+	if fn, ok := node.Expr.(*TableFuncExpr); ok && len(fn.ColumnDefinitions) > 0 {
+		if node.As.IsEmpty() {
+			buf.WriteString(" as ")
+		}
+		buf.WriteByte('(')
+		for i, col := range fn.ColumnDefinitions {
+			if i > 0 {
+				buf.WriteString(", ")
+			}
+			col.FormatFast(buf)
+		}
+		buf.WriteByte(')')
+	}
 	if node.Hints != nil {
 		// Hint node provides the space padding.
 		node.Hints.FormatFast(buf)
 	}
 }
-
-// Format formats the node.
 
 // FormatFast formats the node.
 func (node TableName) FormatFast(buf *TrackedBuffer) {
@@ -799,9 +849,13 @@ func (node *JoinCondition) FormatFast(buf *TrackedBuffer) {
 
 // FormatFast formats the node.
 func (node *JoinTableExpr) FormatFast(buf *TrackedBuffer) {
+	join := node.Join.ToString()
+	if buf.dialect == PostgreSQL && node.Join == NormalJoinType && (node.Condition == nil || (node.Condition.On == nil && node.Condition.Using == nil)) {
+		join = CrossJoinStr
+	}
 	node.LeftExpr.FormatFast(buf)
 	buf.WriteByte(' ')
-	buf.WriteString(node.Join.ToString())
+	buf.WriteString(join)
 	buf.WriteByte(' ')
 	node.RightExpr.FormatFast(buf)
 	node.Condition.FormatFast(buf)
@@ -891,17 +945,34 @@ func (node *NotExpr) FormatFast(buf *TrackedBuffer) {
 
 // FormatFast formats the node.
 func (node *ComparisonExpr) FormatFast(buf *TrackedBuffer) {
+	op := node.Operator.ToString()
+	if node.Operator == NullSafeEqualOp && buf.dialect == PostgreSQL {
+		op = IsNotDistinctStr
+	}
 	buf.printExpr(node, node.Left, true)
 	buf.WriteByte(' ')
-	buf.WriteString(node.Operator.ToString())
+	buf.WriteString(op)
 	switch node.Modifier {
 	case All:
 		buf.WriteString(" all")
 	case Any:
 		buf.WriteString(" any")
 	}
-	buf.WriteByte(' ')
-	buf.printExpr(node, node.Right, false)
+	tuple, isTuple := node.Right.(ValTuple)
+	if _, isSubquery := node.Right.(*Subquery); node.Modifier != Missing && !isSubquery {
+		// PostgreSQL's expr = ANY (array).
+		buf.WriteString(" (")
+		buf.printExpr(node, node.Right, true)
+		buf.WriteByte(')')
+	} else if isTuple && buf.dialect == PostgreSQL && (node.Operator == InOp || node.Operator == NotInOp) {
+		// An IN list, not a row value.
+		buf.WriteString(" (")
+		buf.formatExprs([]Expr(tuple))
+		buf.WriteByte(')')
+	} else {
+		buf.WriteByte(' ')
+		buf.printExpr(node, node.Right, false)
+	}
 	if node.Escape != nil {
 		buf.WriteString(" escape ")
 		buf.printExpr(node, node.Escape, true)
@@ -949,6 +1020,10 @@ func (node *AssignmentExpr) FormatFast(buf *TrackedBuffer) {
 func (node *Literal) FormatFast(buf *TrackedBuffer) {
 	switch node.Type {
 	case StrVal:
+		if buf.dialect == PostgreSQL {
+			writePostgresString(buf, node.Val)
+			return
+		}
 		sqltypes.MakeTrusted(sqltypes.VarChar, node.Bytes()).EncodeSQL(buf)
 	case IntVal, FloatVal, DecimalVal, HexNum, BitNum:
 		buf.WriteString(node.Val)
@@ -980,6 +1055,11 @@ func (node *Argument) FormatFast(buf *TrackedBuffer) {
 	// decimal type with 0 scale, we don't want it to be interpreted
 	// as an integer after interpolation as that would the default
 	// literal interpretation in MySQL.
+	if strings.HasPrefix(node.Name, "$") {
+		// PostgreSQL positional parameter ($1, $2, ...).
+		buf.WriteArg("", node.Name)
+		return
+	}
 	switch {
 	case node.Type == sqltypes.Unknown:
 		// Ensure we handle unknown first as we don't want to treat
@@ -1087,6 +1167,10 @@ func (node *ColName) FormatFast(buf *TrackedBuffer) {
 // FormatFast formats the node.
 func (node ValTuple) FormatFast(buf *TrackedBuffer) {
 	var prefix string
+	if buf.dialect == PostgreSQL && len(node) <= 1 {
+		// (x) is just x in PostgreSQL; rows of one or no columns need ROW.
+		buf.WriteString("row")
+	}
 	buf.WriteString("(")
 	for _, n := range node {
 		buf.WriteString(prefix)
@@ -1120,9 +1204,13 @@ func (node ListArg) FormatFast(buf *TrackedBuffer) {
 
 // FormatFast formats the node.
 func (node *BinaryExpr) FormatFast(buf *TrackedBuffer) {
+	op := node.Operator.ToString()
+	if node.Operator == BitXorOp && buf.dialect == PostgreSQL {
+		op = PgBitXorStr
+	}
 	buf.printExpr(node, node.Left, true)
 	buf.WriteByte(' ')
-	buf.WriteString(node.Operator.ToString())
+	buf.WriteString(op)
 	buf.WriteByte(' ')
 	buf.printExpr(node, node.Right, false)
 }
@@ -1349,6 +1437,9 @@ func (node *CurTimeFuncExpr) FormatFast(buf *TrackedBuffer) {
 		buf.WriteByte('(')
 		buf.WriteString(fmt.Sprintf("%d", node.Fsp))
 		buf.WriteByte(')')
+	} else if buf.dialect == PostgreSQL && node.Name.Lowered() != "now" {
+		// current_date, current_timestamp, localtime, ... take no parentheses.
+		buf.WriteString(node.Name.String())
 	} else {
 		buf.WriteString(node.Name.String())
 		buf.WriteString("()")
@@ -1372,14 +1463,59 @@ func (node *FuncExpr) FormatFast(buf *TrackedBuffer) {
 	// if they match a reserved word, only if they contain illegal characters
 	funcName := node.Name.String()
 
-	if containEscapableChars(funcName, NoAt) {
+	switch {
+	case buf.dialect == PostgreSQL:
+		// Keywords such as coalesce or left are fine as function names.
+		if postgresIDHasSpecialChars(funcName) {
+			formatPostgresID(buf, funcName)
+		} else {
+			buf.WriteString(funcName)
+		}
+	case containEscapableChars(funcName, NoAt):
 		writeEscapedString(buf, funcName)
-	} else {
+	default:
 		buf.WriteString(funcName)
 	}
 	buf.WriteByte('(')
-	buf.formatExprs(node.Exprs)
+	if node.Distinct {
+		buf.WriteString(DistinctStr)
+	}
+	if node.Star {
+		buf.WriteByte('*')
+	}
+	for i, expr := range node.Exprs {
+		if i > 0 {
+			buf.WriteString(", ")
+		}
+		if node.Variadic && i == len(node.Exprs)-1 {
+			buf.WriteString("variadic ")
+		}
+		buf.printExpr(node, expr, true)
+	}
+	if len(node.OrderBy) > 0 {
+		node.OrderBy.FormatFast(buf)
+	}
 	buf.WriteByte(')')
+	if len(node.WithinGroup) > 0 {
+		// OrderBy formats with a leading space.
+		buf.WriteString(" within group (order by ")
+		for i, order := range node.WithinGroup {
+			if i > 0 {
+				buf.WriteString(", ")
+			}
+			order.FormatFast(buf)
+		}
+		buf.WriteByte(')')
+	}
+	if node.Filter != nil {
+		buf.WriteString(" filter (where ")
+		buf.printExpr(node, node.Filter, true)
+		buf.WriteByte(')')
+	}
+	if node.Over != nil {
+		buf.WriteByte(' ')
+		node.Over.FormatFast(buf)
+	}
 }
 
 // FormatFast formats the node
@@ -1478,6 +1614,16 @@ func (node *FrameClause) FormatFast(buf *TrackedBuffer) {
 		node.End.FormatFast(buf)
 	} else {
 		node.Start.FormatFast(buf)
+	}
+	switch node.Exclude {
+	case ExcludeCurrentRow:
+		buf.WriteString(" exclude current row")
+	case ExcludeGroup:
+		buf.WriteString(" exclude group")
+	case ExcludeTies:
+		buf.WriteString(" exclude ties")
+	case ExcludeNoOthers:
+		buf.WriteString(" exclude no others")
 	}
 }
 
@@ -1688,6 +1834,12 @@ func (node *LocateExpr) FormatFast(buf *TrackedBuffer) {
 		buf.WriteString(", ")
 		buf.printExpr(node, node.Pos, true)
 		buf.WriteByte(')')
+	} else if buf.dialect == PostgreSQL {
+		buf.WriteString("position(")
+		buf.printExpr(node, node.SubStr, true)
+		buf.WriteString(" in ")
+		buf.printExpr(node, node.Str, true)
+		buf.WriteByte(')')
 	} else {
 		buf.WriteString("locate(")
 		buf.printExpr(node, node.SubStr, true)
@@ -1891,11 +2043,40 @@ func (node *Order) FormatFast(buf *TrackedBuffer) {
 	node.Expr.FormatFast(buf)
 	buf.WriteByte(' ')
 	buf.WriteString(node.Direction.ToString())
+	switch node.Nulls {
+	case NullsFirst:
+		buf.WriteString(" nulls first")
+	case NullsLast:
+		buf.WriteString(" nulls last")
+	}
 }
 
 // FormatFast formats the node.
 func (node *Limit) FormatFast(buf *TrackedBuffer) {
 	if node == nil {
+		return
+	}
+	if buf.dialect == PostgreSQL || node.WithTies || node.Rowcount == nil {
+		switch {
+		case node.WithTies:
+			if node.Offset != nil {
+				buf.WriteString(" offset ")
+				node.Offset.FormatFast(buf)
+				buf.WriteString(" rows")
+			}
+			buf.WriteString(" fetch first ")
+			node.Rowcount.FormatFast(buf)
+			buf.WriteString(" rows with ties")
+		default:
+			if node.Rowcount != nil {
+				buf.WriteString(" limit ")
+				node.Rowcount.FormatFast(buf)
+			}
+			if node.Offset != nil {
+				buf.WriteString(" offset ")
+				node.Offset.FormatFast(buf)
+			}
+		}
 		return
 	}
 	buf.WriteString(" limit ")
@@ -1915,10 +2096,6 @@ func (node Values) FormatFast(buf *TrackedBuffer) {
 		prefix = ", "
 	}
 }
-
-// Format formats the node.
-
-// Format formats the node.
 
 // FormatFast formats the node.
 func (node SetExprs) FormatFast(buf *TrackedBuffer) {
@@ -1945,8 +2122,6 @@ func (node *SetExpr) FormatFast(buf *TrackedBuffer) {
 	}
 }
 
-// Format formats the node.
-
 // FormatFast formats the node.
 func (node IdentifierCI) FormatFast(buf *TrackedBuffer) {
 	if node.IsEmpty() {
@@ -1959,14 +2134,6 @@ func (node IdentifierCI) FormatFast(buf *TrackedBuffer) {
 func (node IdentifierCS) FormatFast(buf *TrackedBuffer) {
 	formatID(buf, node.v, NoAt)
 }
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
 
 // FormatFast formats the node.
 func (node *SelectInto) FormatFast(buf *TrackedBuffer) {
@@ -1995,20 +2162,6 @@ func (node *SelectInto) FormatFast(buf *TrackedBuffer) {
 	buf.WriteString(node.Overwrite)
 }
 
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the LockTables node.
-
-// Format formats the UnlockTables node.
-
-// Format formats the node.
-
 func (definer *Definer) FormatFast(buf *TrackedBuffer) {
 	buf.WriteString(definer.Name)
 	if definer.Address != "" {
@@ -2016,58 +2169,6 @@ func (definer *Definer) FormatFast(buf *TrackedBuffer) {
 		buf.WriteString(definer.Address)
 	}
 }
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the AlterTable node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node.
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node
-
-// Format formats the node.
 
 func (node *JSONTableExpr) FormatFast(buf *TrackedBuffer) {
 	buf.WriteString("json_table(")
@@ -2667,8 +2768,6 @@ func (node *PolygonExpr) FormatFast(buf *TrackedBuffer) {
 	buf.WriteByte(')')
 }
 
-// Format formats the node.
-
 func (node *MultiPolygonExpr) FormatFast(buf *TrackedBuffer) {
 	buf.WriteString("multipolygon(")
 	buf.formatExprs(node.PolygonParams)
@@ -2850,5 +2949,3 @@ func (node *GeomFromGeoJSONExpr) FormatFast(buf *TrackedBuffer) {
 	}
 	buf.WriteByte(')')
 }
-
-// Format formats the kill statement

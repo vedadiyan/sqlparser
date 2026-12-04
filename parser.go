@@ -73,6 +73,9 @@ func yyParsePooled(yylex yyLexer) int {
 // is the AST representation of the query, and a set of BindVars, which are all the
 // bind variables that were found in the original SQL query.
 func (p *Parser) Parse2(sql string) (Statement, BindVars, error) {
+	if p.dialect == PostgreSQL {
+		return parsePostgres2(sql)
+	}
 	tokenizer := p.NewStringTokenizer(sql)
 	if yyParsePooled(tokenizer) != 0 || tokenizer.LastError != nil {
 		return nil, nil, vterrors.New(vtrpcpb.Code_INVALID_ARGUMENT, tokenizer.LastError.Error())
@@ -91,6 +94,9 @@ func (p *Parser) Parse2(sql string) (Statement, BindVars, error) {
 // are the AST representation of the query. This command is meant to parse more than
 // one SQL statement at a time.
 func (p *Parser) ParseMultiple(sql string) ([]Statement, error) {
+	if p.dialect == PostgreSQL {
+		return parsePostgresMultiple(sql)
+	}
 	tokenizer := p.NewStringTokenizer(sql)
 	if yyParsePooled(tokenizer) != 0 {
 		return nil, tokenizer.LastError
@@ -204,6 +210,9 @@ var ErrMultipleStatements = vterrors.NewErrorf(vtrpcpb.Code_INVALID_ARGUMENT, vt
 // SplitStatement returns the first sql statement up to either a ';' or EOF
 // and the remainder from the given buffer
 func (p *Parser) SplitStatement(blob string) (string, string, error) {
+	if p.dialect == PostgreSQL {
+		return splitPostgresStatement(blob)
+	}
 	tokenizer := p.NewStringTokenizer(blob)
 	tkn := 0
 	for {
@@ -259,6 +268,9 @@ func (p *Parser) SplitStatementToPieces(blob string) (pieces []string, err error
 	// fast path: the vast majority of SQL statements do not have semicolons in them
 	if blob == "" {
 		return nil, nil
+	}
+	if p.dialect == PostgreSQL {
+		return splitPostgresStatementToPieces(blob)
 	}
 	switch strings.IndexByte(blob, ';') {
 	case -1: // if there is no semicolon, return blob as a whole
@@ -324,6 +336,9 @@ loop:
 
 // IsStatementIncomplete returns true if the statement is incomplete.
 func (p *Parser) IsStatementIncomplete(stmt string) bool {
+	if p.dialect == PostgreSQL {
+		return isPostgresStatementIncomplete(stmt)
+	}
 	tkn := p.NewStringTokenizer(stmt)
 	yyParsePooled(tkn)
 	if tkn.LastError != nil {
@@ -345,13 +360,20 @@ func (p *Parser) SetTruncateErrLen(l int) {
 	p.truncateErrLen = l
 }
 
+// Options configures a Parser.
 type Options struct {
+	// Dialect is the SQL dialect to parse. The default is MySQL.
+	Dialect Dialect
+	// MySQLServerVersion is the MySQL version used for versioned comments.
+	// It only applies to the MySQL dialect.
 	MySQLServerVersion string
 	TruncateUILen      int
 	TruncateErrLen     int
 }
 
+// Parser parses SQL in one dialect. The zero value parses MySQL.
 type Parser struct {
+	dialect        Dialect
 	version        string
 	truncateUILen  int
 	truncateErrLen int
@@ -365,11 +387,20 @@ func New(opts Options) (*Parser, error) {
 	if err != nil {
 		return nil, err
 	}
+	if opts.Dialect != MySQL && opts.Dialect != PostgreSQL {
+		return nil, vterrors.Errorf(vtrpcpb.Code_INVALID_ARGUMENT, "unknown SQL dialect %v", opts.Dialect)
+	}
 	return &Parser{
+		dialect:        opts.Dialect,
 		version:        convVersion,
 		truncateUILen:  opts.TruncateUILen,
 		truncateErrLen: opts.TruncateErrLen,
 	}, nil
+}
+
+// Dialect returns the SQL dialect the parser reads.
+func (p *Parser) Dialect() Dialect {
+	return p.dialect
 }
 
 func NewTestParser() *Parser {
@@ -384,7 +415,26 @@ func NewTestParser() *Parser {
 	}
 }
 
+// Parse parses a single MySQL statement. It is the same as ParseMySQL.
 func Parse(sql string) (Statement, error) {
 	parser := Parser{}
+	return parser.Parse(sql)
+}
+
+// ParseMySQL parses a single MySQL statement: a query or CREATE FUNCTION.
+func ParseMySQL(sql string) (Statement, error) {
+	return ParseDialect(MySQL, sql)
+}
+
+// ParsePostgres parses a single PostgreSQL statement: a query or CREATE
+// FUNCTION. The result uses the same AST as ParseMySQL; format it back to
+// PostgreSQL with StringWithDialect(stmt, PostgreSQL).
+func ParsePostgres(sql string) (Statement, error) {
+	return ParseDialect(PostgreSQL, sql)
+}
+
+// ParseDialect parses a single statement in the given dialect.
+func ParseDialect(d Dialect, sql string) (Statement, error) {
+	parser := Parser{dialect: d}
 	return parser.Parse(sql)
 }
