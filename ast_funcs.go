@@ -17,20 +17,11 @@ limitations under the License.
 package sqlparser
 
 import (
-	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
-	"io"
 	"strconv"
 	"strings"
-
-	"github.com/vedadiyan/sqlparser/v2/log"
-	"github.com/vedadiyan/sqlparser/v2/mysql/datetime"
-	"github.com/vedadiyan/sqlparser/v2/mysql/decimal"
-	querypb "github.com/vedadiyan/sqlparser/v2/query"
-	"github.com/vedadiyan/sqlparser/v2/sqltypes"
-	"github.com/vedadiyan/sqlparser/v2/vterrors"
-	vtrpcpb "github.com/vedadiyan/sqlparser/v2/vtrpc"
 )
 
 // Walk calls postVisit on every node.
@@ -57,49 +48,12 @@ func Walk(visit Visit, first SQLNode, nodes ...SQLNode) error {
 // returning an error will abort the visitation and return the error
 type Visit func(node SQLNode) (kontinue bool, err error)
 
-// Append appends the SQLNode to the buffer.
-func Append(buf *strings.Builder, node SQLNode) {
-	tbuf := &TrackedBuffer{
-		Builder: buf,
-		fast:    true,
-	}
-	node.FormatFast(tbuf)
-}
-
 // LengthScaleOption is used for types that have an optional length
 // and scale
 type LengthScaleOption struct {
 	Length *int
 	Scale  *int
 }
-
-// ReferenceAction indicates the action takes by a referential constraint e.g.
-// the `CASCADE` in a `FOREIGN KEY .. ON DELETE CASCADE` table definition.
-type ReferenceAction int
-
-// These map to the SQL-defined reference actions.
-// See https://dev.mysql.com/doc/refman/8.0/en/create-table-foreign-keys.html#foreign-keys-referential-actions
-const (
-	// DefaultAction indicates no action was explicitly specified.
-	DefaultAction ReferenceAction = iota
-	Restrict
-	Cascade
-	NoAction
-	SetNull
-	SetDefault
-)
-
-// MatchAction indicates the type of match for a referential constraint, so
-// a `MATCH FULL`, `MATCH SIMPLE` or `MATCH PARTIAL`.
-type MatchAction int
-
-const (
-	// DefaultMatch indicates no action was explicitly specified.
-	DefaultMatch MatchAction = iota
-	Full
-	Partial
-	Simple
-)
 
 // ValType specifies the type for Literal.
 type ValType int
@@ -122,213 +76,6 @@ const (
 	TimestampVal
 )
 
-// queryOptimizerPrefix is the prefix of an optimizer hint comment.
-const queryOptimizerPrefix = "/*+"
-
-// DescribeType returns the abbreviated type information as required for
-// describe table
-func (ct *ColumnType) DescribeType() string {
-	buf := NewTrackedBuffer(nil)
-	buf.Myprintf("%s", ct.Type)
-	if ct.Length != nil && ct.Scale != nil {
-		buf.Myprintf("(%v,%v)", ct.Length, ct.Scale)
-	} else if ct.Length != nil {
-		buf.Myprintf("(%v)", ct.Length)
-	}
-
-	opts := make([]string, 0, 16)
-	if ct.Unsigned {
-		opts = append(opts, keywordStrings[UNSIGNED])
-	}
-	if ct.Zerofill {
-		opts = append(opts, keywordStrings[ZEROFILL])
-	}
-	if len(opts) != 0 {
-		buf.Myprintf(" %s", strings.Join(opts, " "))
-	}
-	return buf.String()
-}
-
-// SQLType returns the sqltypes type code for the given column
-func (ct *ColumnType) SQLType() querypb.Type {
-	return SQLTypeToQueryType(ct.Type, ct.Unsigned)
-}
-
-func SQLTypeToQueryType(typeName string, unsigned bool) querypb.Type {
-	switch keywordVals[strings.ToLower(typeName)] {
-	case TINYINT:
-		if unsigned {
-			return sqltypes.Uint8
-		}
-		return sqltypes.Int8
-	case SMALLINT:
-		if unsigned {
-			return sqltypes.Uint16
-		}
-		return sqltypes.Int16
-	case MEDIUMINT:
-		if unsigned {
-			return sqltypes.Uint24
-		}
-		return sqltypes.Int24
-	case INT, INTEGER:
-		if unsigned {
-			return sqltypes.Uint32
-		}
-		return sqltypes.Int32
-	case BIGINT:
-		if unsigned {
-			return sqltypes.Uint64
-		}
-		return sqltypes.Int64
-	case BOOL, BOOLEAN:
-		return sqltypes.Uint8
-	case TEXT:
-		return sqltypes.Text
-	case TINYTEXT:
-		return sqltypes.Text
-	case MEDIUMTEXT:
-		return sqltypes.Text
-	case LONGTEXT:
-		return sqltypes.Text
-	case BLOB:
-		return sqltypes.Blob
-	case TINYBLOB:
-		return sqltypes.Blob
-	case MEDIUMBLOB:
-		return sqltypes.Blob
-	case LONGBLOB:
-		return sqltypes.Blob
-	case CHAR:
-		return sqltypes.Char
-	case VARCHAR:
-		return sqltypes.VarChar
-	case BINARY:
-		return sqltypes.Binary
-	case VARBINARY:
-		return sqltypes.VarBinary
-	case DATE:
-		return sqltypes.Date
-	case TIME:
-		return sqltypes.Time
-	case DATETIME:
-		return sqltypes.Datetime
-	case TIMESTAMP:
-		return sqltypes.Timestamp
-	case YEAR:
-		return sqltypes.Year
-	case FLOAT_TYPE, FLOAT4_TYPE:
-		return sqltypes.Float32
-	case DOUBLE, FLOAT8_TYPE:
-		return sqltypes.Float64
-	case DECIMAL, DECIMAL_TYPE:
-		return sqltypes.Decimal
-	case BIT:
-		return sqltypes.Bit
-	case ENUM:
-		return sqltypes.Enum
-	case SET:
-		return sqltypes.Set
-	case JSON:
-		return sqltypes.TypeJSON
-	case VECTOR:
-		return sqltypes.Vector
-	case GEOMETRY:
-		return sqltypes.Geometry
-	case POINT:
-		return sqltypes.Geometry
-	case LINESTRING:
-		return sqltypes.Geometry
-	case POLYGON:
-		return sqltypes.Geometry
-	case GEOMETRYCOLLECTION:
-		return sqltypes.Geometry
-	case MULTIPOINT:
-		return sqltypes.Geometry
-	case MULTILINESTRING:
-		return sqltypes.Geometry
-	case MULTIPOLYGON:
-		return sqltypes.Geometry
-	}
-	return sqltypes.Null
-}
-
-// AddQueryHint adds the given string to list of comment.
-// If the list is empty, one will be created containing the query hint.
-// If the list already contains a query hint, the given string will be merged with the existing one.
-// This is done because only one query hint is allowed per query.
-func (node *ParsedComments) AddQueryHint(queryHint string) (Comments, error) {
-	if queryHint == "" {
-		if node == nil {
-			return nil, nil
-		}
-		return node.comments, nil
-	}
-
-	var newComments Comments
-	var hasQueryHint bool
-
-	if node != nil {
-		for _, comment := range node.comments {
-			if strings.HasPrefix(comment, queryOptimizerPrefix) {
-				if hasQueryHint {
-					return nil, vterrors.New(vtrpcpb.Code_INTERNAL, "Must have only one query hint")
-				}
-				hasQueryHint = true
-				idx := strings.Index(comment, "*/")
-				if idx == -1 {
-					return nil, vterrors.New(vtrpcpb.Code_INTERNAL, "Query hint comment is malformed")
-				}
-				if strings.Contains(comment, queryHint) {
-					newComments = append(Comments{comment}, newComments...)
-					continue
-				}
-				newComment := fmt.Sprintf("%s %s */", strings.TrimSpace(comment[:idx]), queryHint)
-				newComments = append(Comments{newComment}, newComments...)
-				continue
-			}
-			newComments = append(newComments, comment)
-		}
-	}
-	if !hasQueryHint {
-		queryHintCommentStr := fmt.Sprintf("%s %s */", queryOptimizerPrefix, queryHint)
-		newComments = append(Comments{queryHintCommentStr}, newComments...)
-	}
-	return newComments, nil
-}
-
-// FkChecksStateString prints the foreign key checks state.
-func FkChecksStateString(state *bool) string {
-	if state == nil {
-		return ""
-	}
-	switch *state {
-	case false:
-		return "Off"
-	case true:
-		return "On"
-	}
-	return ""
-}
-
-// FindColumn finds a column in the column list, returning
-// the index if it exists or -1 otherwise
-func (node Columns) FindColumn(col IdentifierCI) int {
-	for i, colName := range node {
-		if colName.Equal(col) {
-			return i
-		}
-	}
-	return -1
-}
-
-// RemoveHints returns a new AliasedTableExpr with the hints removed.
-func (node *AliasedTableExpr) RemoveHints() *AliasedTableExpr {
-	noHints := *node
-	noHints.Hints = nil
-	return &noHints
-}
-
 // TableName returns a TableName pointing to this table expr
 func (node *AliasedTableExpr) TableName() (TableName, error) {
 	if node.As.NotEmpty() {
@@ -337,24 +84,10 @@ func (node *AliasedTableExpr) TableName() (TableName, error) {
 
 	tableName, ok := node.Expr.(TableName)
 	if !ok {
-		return TableName{}, vterrors.Errorf(vtrpcpb.Code_INTERNAL, "BUG: the AST has changed. This should not be possible")
+		return TableName{}, errors.New("BUG: the AST has changed. This should not be possible")
 	}
 
 	return tableName, nil
-}
-
-// TableNameString returns a TableNameString pointing to this table expr
-func (node *AliasedTableExpr) TableNameString() string {
-	if node.As.NotEmpty() {
-		return node.As.String()
-	}
-
-	tableName, ok := node.Expr.(TableName)
-	if !ok {
-		panic(vterrors.VT13001("Derived table should have an alias. This should not be possible"))
-	}
-
-	return tableName.Name.String()
 }
 
 // IsEmpty returns true if TableName is nil or empty.
@@ -362,7 +95,6 @@ func (node TableName) IsEmpty() bool {
 	// If Name is empty, Qualifier is also empty.
 	return node.Name.IsEmpty()
 }
-func (node TableName) NonEmpty() bool { return !node.Name.IsEmpty() }
 
 // NewWhere creates a WHERE or HAVING clause out
 // of a Expr. If the expression is nil, it returns nil.
@@ -371,129 +103,6 @@ func NewWhere(typ WhereType, expr Expr) *Where {
 		return nil
 	}
 	return &Where{Type: typ, Expr: expr}
-}
-
-// ReplaceExpr finds the from expression from root
-// and replaces it with to. If from matches root,
-// then to is returned.
-func ReplaceExpr(root, from, to Expr) Expr {
-	tmp := SafeRewrite(root, stopWalking, replaceExpr(from, to))
-
-	expr, success := tmp.(Expr)
-	if !success {
-		log.Errorf("Failed to rewrite expression. Rewriter returned a non-expression:  %s", String(tmp))
-		return from
-	}
-
-	return expr
-}
-
-func stopWalking(e SQLNode, _ SQLNode) bool {
-	switch e.(type) {
-	case *ExistsExpr, *Literal, *Subquery, *ValuesFuncExpr, *Default:
-		return false
-	default:
-		return true
-	}
-}
-
-func replaceExpr(from, to Expr) func(cursor *Cursor) bool {
-	return func(cursor *Cursor) bool {
-		if cursor.Node() == from {
-			cursor.Replace(to)
-		}
-		return true
-	}
-}
-
-// IsImpossible returns true if the comparison in the expression can never evaluate to true.
-// Note that this is not currently exhaustive to ALL impossible comparisons.
-func (node *ComparisonExpr) IsImpossible() bool {
-	var left, right *Literal
-	var ok bool
-	if left, ok = node.Left.(*Literal); !ok {
-		return false
-	}
-	if right, ok = node.Right.(*Literal); !ok {
-		return false
-	}
-	if node.Operator == NotEqualOp && left.Type == right.Type {
-		if len(left.Val) != len(right.Val) {
-			return false
-		}
-
-		for i := range left.Val {
-			if left.Val[i] != right.Val[i] {
-				return false
-			}
-		}
-		return true
-	}
-	return false
-}
-
-func (op ComparisonExprOperator) Inverse() ComparisonExprOperator {
-	switch op {
-	case EqualOp:
-		return NotEqualOp
-	case LessThanOp:
-		return GreaterEqualOp
-	case GreaterThanOp:
-		return LessEqualOp
-	case LessEqualOp:
-		return GreaterThanOp
-	case GreaterEqualOp:
-		return LessThanOp
-	case NotEqualOp:
-		return EqualOp
-	case NullSafeEqualOp:
-		return NotEqualOp
-	case InOp:
-		return NotInOp
-	case NotInOp:
-		return InOp
-	case LikeOp:
-		return NotLikeOp
-	case NotLikeOp:
-		return LikeOp
-	case RegexpOp:
-		return NotRegexpOp
-	case NotRegexpOp:
-		return RegexpOp
-	}
-	panic("unreachable")
-}
-
-// SwitchSides returns the reversed comparison operator if applicable, along with a boolean indicating success.
-// For symmetric operators like '=', '!=', and '<=>', it returns the same operator and true.
-// For directional comparison operators ('<', '>', '<=', '>='), it returns the opposite operator and true.
-// For operators that imply directionality or cannot be logically reversed (such as 'IN', 'LIKE', 'REGEXP'),
-// it returns the original operator and false, indicating that switching sides is not valid.
-func (op ComparisonExprOperator) SwitchSides() (ComparisonExprOperator, bool) {
-	switch op {
-	case EqualOp, NotEqualOp, NullSafeEqualOp:
-		// These operators are symmetric, so switching sides has no effect
-		return op, true
-	case LessThanOp:
-		return GreaterThanOp, true
-	case GreaterThanOp:
-		return LessThanOp, true
-	case LessEqualOp:
-		return GreaterEqualOp, true
-	case GreaterEqualOp:
-		return LessEqualOp, true
-	default:
-		return op, false
-	}
-}
-
-func (op ComparisonExprOperator) IsCommutative() bool {
-	switch op {
-	case EqualOp, NotEqualOp, NullSafeEqualOp:
-		return true
-	default:
-		return false
-	}
 }
 
 // NewStrLiteral builds a new StrVal.
@@ -547,7 +156,7 @@ func NewTimestampLiteral(in string) *Literal {
 
 // NewArgument builds a new ValArg.
 func NewArgument(in string) *Argument {
-	return &Argument{Name: in, Type: sqltypes.Unknown}
+	return &Argument{Name: in}
 }
 
 func parseBindVariable(yylex yyLexer, bvar string) *Argument {
@@ -575,24 +184,6 @@ func setLockIfPossible(lexer yyLexer, tblSubquery TableStatement, lock Lock) {
 	selStmt.SetLock(lock)
 }
 
-func NewTypedArgument(in string, t sqltypes.Type) *Argument {
-	return &Argument{Name: in, Type: t}
-}
-
-func NewTypedArgumentFromLiteral(in string, lit *Literal) (*Argument, error) {
-	arg := &Argument{Name: in, Type: lit.SQLType()}
-	switch arg.Type {
-	case sqltypes.Decimal:
-		siz, scale := decimal.SizeAndScaleFromString(lit.Val)
-		arg.Scale = scale
-		arg.Size = siz
-	case sqltypes.Datetime, sqltypes.Time:
-		siz := datetime.SizeFromString(lit.Val)
-		arg.Size = siz
-	}
-	return arg, nil
-}
-
 // NewListArg builds a new ListArg.
 func NewListArg(in string) ListArg {
 	return ListArg(in)
@@ -601,43 +192,6 @@ func NewListArg(in string) ListArg {
 // String returns ListArg as a string.
 func (node ListArg) String() string {
 	return string(node)
-}
-
-// Bytes return the []byte
-func (node *Literal) Bytes() []byte {
-	return []byte(node.Val)
-}
-
-// HexDecode decodes the hexval into bytes.
-func (node *Literal) HexDecode() ([]byte, error) {
-	return hex.DecodeString(node.Val)
-}
-
-func (node *Literal) SQLType() sqltypes.Type {
-	switch node.Type {
-	case StrVal:
-		return sqltypes.VarChar
-	case IntVal:
-		return sqltypes.Int64
-	case FloatVal:
-		return sqltypes.Float64
-	case DecimalVal:
-		return sqltypes.Decimal
-	case HexNum:
-		return sqltypes.HexNum
-	case HexVal:
-		return sqltypes.HexVal
-	case BitNum:
-		return sqltypes.BitNum
-	case DateVal:
-		return sqltypes.Date
-	case TimeVal:
-		return sqltypes.Time
-	case TimestampVal:
-		return sqltypes.Datetime
-	default:
-		return -1
-	}
 }
 
 // Equal returns true if the column names match.
@@ -734,10 +288,6 @@ func NewAliasedExpr(expr Expr, alias string) *AliasedExpr {
 		Expr: expr,
 		As:   NewIdentifierCI(alias),
 	}
-}
-
-func (ae *AliasedExpr) SetAlias(alias string) {
-	ae.As = NewIdentifierCI(alias)
 }
 
 // NewOrder makes a new Order
@@ -860,14 +410,6 @@ func NewSelect(
 	}
 }
 
-// UpdateSetExprsScope updates the scope of the variables in SetExprs.
-func UpdateSetExprsScope(setExprs SetExprs, scope Scope) SetExprs {
-	for _, setExpr := range setExprs {
-		setExpr.Var.Scope = scope
-	}
-	return setExprs
-}
-
 // NewSetVariable returns a variable that can be used with SET.
 func NewSetVariable(str string, scope Scope) *Variable {
 	return &Variable{Name: createIdentifierCI(str), Scope: scope}
@@ -968,16 +510,6 @@ func (node IdentifierCI) Equal(in IdentifierCI) bool {
 // EqualString performs a case-insensitive compare with str.
 func (node IdentifierCI) EqualString(str string) bool {
 	return node.Lowered() == strings.ToLower(str)
-}
-
-// EqualsAnyString returns true if any of these strings match
-func (node IdentifierCI) EqualsAnyString(str []string) bool {
-	for _, s := range str {
-		if node.EqualString(s) {
-			return true
-		}
-	}
-	return false
 }
 
 // MarshalJSON marshals into JSON.
@@ -1090,46 +622,6 @@ func writeEscapedString(buf *TrackedBuffer, original string) {
 	buf.WriteByte('`')
 }
 
-func CompliantString(in SQLNode) string {
-	s := String(in)
-	return compliantName(s)
-}
-
-func compliantName(in string) string {
-	var buf strings.Builder
-	for i, c := range in {
-		if !isLetter(uint16(c)) {
-			if i == 0 || !isDigit(uint16(c)) {
-				buf.WriteByte('_')
-				continue
-			}
-		}
-		buf.WriteRune(c)
-	}
-	return buf.String()
-}
-
-func (node *Select) AddSelectExprs(selectExprs *SelectExprs) {
-	if node.SelectExprs == nil {
-		node.SelectExprs = &SelectExprs{}
-	}
-	node.SelectExprs.Exprs = append(node.SelectExprs.Exprs, selectExprs.Exprs...)
-}
-
-func (node *Select) AddSelectExpr(expr SelectExpr) {
-	if node.SelectExprs == nil {
-		node.SelectExprs = &SelectExprs{}
-	}
-	node.SelectExprs.Exprs = append(node.SelectExprs.Exprs, expr)
-}
-
-func (node *Select) SetSelectExprs(exprs ...SelectExpr) {
-	if node.SelectExprs == nil {
-		node.SelectExprs = &SelectExprs{}
-	}
-	node.SelectExprs.Exprs = exprs
-}
-
 // AddOrder adds an order by element
 func (node *Select) AddOrder(order *Order) {
 	node.OrderBy = append(node.OrderBy, order)
@@ -1180,11 +672,6 @@ func (node *Select) MakeDistinct() {
 	node.Distinct = true
 }
 
-// IsDistinct implements the SelectStatement interface
-func (node *Select) IsDistinct() bool {
-	return node.Distinct
-}
-
 // GetColumnCount return SelectExprs count.
 func (node *Select) GetColumnCount() int {
 	if node.SelectExprs == nil {
@@ -1209,56 +696,6 @@ func (node *Select) SetComments(comments Comments) {
 // GetParsedComments implements the Commented interface
 func (node *Select) GetParsedComments() *ParsedComments {
 	return node.Comments
-}
-
-// AddWhere adds the boolean expression to the
-// WHERE clause as an AND condition.
-func (node *Select) AddWhere(expr Expr) {
-	node.Where = addPredicate(node.Where, expr)
-}
-
-// AddHaving adds the boolean expression to the
-// HAVING clause as an AND condition.
-func (node *Select) AddHaving(expr Expr) {
-	node.Having = addPredicate(node.Having, expr)
-	node.Having.Type = HavingClause
-}
-
-// AddGroupBy adds a grouping expression, unless it's already present
-func (node *Select) AddGroupBy(expr Expr) {
-	if node.GroupBy == nil {
-		node.GroupBy = &GroupBy{Exprs: []Expr{expr}}
-		return
-	}
-	for _, gb := range node.GroupBy.Exprs {
-		if Equals.Expr(gb, expr) {
-			// group by columns are sets - duplicates don't add anything, so we can just skip these
-			return
-		}
-	}
-	node.GroupBy.Exprs = append(node.GroupBy.Exprs, expr)
-}
-
-// GroupByExprs returns the group by expressions
-func (node *Select) GroupByExprs() []Expr {
-	if node.GroupBy == nil {
-		return nil
-	}
-	return node.GroupBy.Exprs
-}
-
-func addPredicate(where *Where, pred Expr) *Where {
-	if where == nil {
-		return &Where{
-			Type: WhereClause,
-			Expr: pred,
-		}
-	}
-	where.Expr = &AndExpr{
-		Left:  where.Expr,
-		Right: pred,
-	}
-	return where
 }
 
 // AddOrder adds an order by element
@@ -1314,11 +751,6 @@ func (node *Union) SetWith(with *With) {
 // MakeDistinct implements the SelectStatement interface
 func (node *Union) MakeDistinct() {
 	node.Distinct = true
-}
-
-// IsDistinct implements the SelectStatement interface
-func (node *Union) IsDistinct() bool {
-	return node.Distinct
 }
 
 // GetColumnCount implements the SelectStatement interface
@@ -1582,65 +1014,6 @@ func (op ComparisonExprOperator) ToString() string {
 	}
 }
 
-func ComparisonExprOperatorFromJson(s string) (ComparisonExprOperator, error) {
-	switch s {
-	case EqualStr:
-		return EqualOp, nil
-	case JsonLessThanStr:
-		return LessThanOp, nil
-	case JsonGreaterThanStr:
-		return GreaterThanOp, nil
-	case JsonLessThanOrEqualStr:
-		return LessEqualOp, nil
-	case JsonGreaterThanOrEqualStr:
-		return GreaterEqualOp, nil
-	case NotEqualStr:
-		return NotEqualOp, nil
-	case NullSafeEqualStr:
-		return NullSafeEqualOp, nil
-	case InStr:
-		return InOp, nil
-	case NotInStr:
-		return NotInOp, nil
-	case LikeStr:
-		return LikeOp, nil
-	case NotLikeStr:
-		return NotLikeOp, nil
-	case RegexpStr:
-		return RegexpOp, nil
-	case NotRegexpStr:
-		return NotRegexpOp, nil
-	default:
-		return 0, fmt.Errorf("unknown ComparisonExpOperator: %s", s)
-	}
-}
-
-const (
-	JsonGreaterThanStr        = "gt"
-	JsonLessThanStr           = "lt"
-	JsonGreaterThanOrEqualStr = "ge"
-	JsonLessThanOrEqualStr    = "le"
-)
-
-// JSONString returns a string representation for this operator that does not need escaping in JSON
-func (op ComparisonExprOperator) JSONString() string {
-	switch op {
-	case EqualOp, NotEqualOp, NullSafeEqualOp, InOp, NotInOp, LikeOp, NotLikeOp, RegexpOp, NotRegexpOp:
-		// These operators are safe for JSON output, so we delegate to ToString
-		return op.ToString()
-	case LessThanOp:
-		return JsonLessThanStr
-	case GreaterThanOp:
-		return JsonGreaterThanStr
-	case LessEqualOp:
-		return JsonLessThanOrEqualStr
-	case GreaterEqualOp:
-		return JsonGreaterThanOrEqualStr
-	default:
-		panic("unreachable")
-	}
-}
-
 // ToString returns the operator as a string
 func (op IsExprOperator) ToString() string {
 	switch op {
@@ -1778,16 +1151,6 @@ func (ty IndexHintType) ToString() string {
 		return IgnoreVindexStr
 	default:
 		return "Unknown IndexHintType"
-	}
-}
-
-// IsVindexHint returns if the given hint is a Vindex hint or not.
-func (ty IndexHintType) IsVindexHint() bool {
-	switch ty {
-	case UseVindexOp, IgnoreVindexOp:
-		return true
-	default:
-		return false
 	}
 }
 
@@ -2123,23 +1486,6 @@ const (
 	DoubleAt
 )
 
-// encodeSQLString encodes the string as a SQL string.
-func encodeSQLString(val string) string {
-	return sqltypes.EncodeStringSQL(val)
-}
-
-// ToString prints the list of table expressions as a string
-// To be used as an alternate for String for []TableExpr
-func ToString(exprs []TableExpr) string {
-	buf := NewTrackedBuffer(nil)
-	prefix := ""
-	for _, expr := range exprs {
-		buf.astPrintf(nil, "%s%v", prefix, expr)
-		prefix = ", "
-	}
-	return buf.String()
-}
-
 func formatIdentifier(id string) string {
 	buf := NewTrackedBuffer(nil)
 	formatID(buf, id, NoAt)
@@ -2155,214 +1501,18 @@ func formatAddress(address string) string {
 	return buf.String()
 }
 
-// ContainsAggregation returns true if the expression contains aggregation
-func ContainsAggregation(e SQLNode) bool {
-	hasAggregates := false
-	_ = Walk(func(node SQLNode) (kontinue bool, err error) {
-		switch node.(type) {
-		case *Offset:
-			// offsets here indicate that a possible aggregation has already been handled by an input
-			// so we don't need to worry about aggregation in the original
-			return false, nil
-		case AggrFunc:
-			hasAggregates = true
-			return false, io.EOF
-		}
-
-		return true, nil
-	}, e)
-	return hasAggregates
-}
-
 // setFuncArgs sets the arguments for the aggregation function, while checking that there is only one argument
 func setFuncArgs(aggr AggrFunc, exprs []Expr, name string) error {
 	if len(exprs) != 1 {
-		return vterrors.VT03001(name)
+		return fmt.Errorf("aggregate function %s takes exactly one argument", name)
 	}
 	aggr.SetArg(exprs[0])
 	return nil
 }
 
-// GetFirstSelect gets the first select statement
-func GetFirstSelect(selStmt TableStatement) (*Select, error) {
-	if selStmt == nil {
-		return nil, nil
-	}
-	switch node := selStmt.(type) {
-	case *Select:
-		return node, nil
-	case *ValuesStatement:
-		return nil, vterrors.VT12001("first table_reference as VALUES")
-	case *Union:
-		return GetFirstSelect(node.Left)
-	}
-	return nil, vterrors.VT13001(fmt.Sprintf("unknown type for SelectStatement: %T", selStmt))
-}
-
-// GetAllSelects gets all the select statement s
-func GetAllSelects(selStmt TableStatement) []TableStatement {
-	switch node := selStmt.(type) {
-	case *Select:
-		return []TableStatement{node}
-	case *Union:
-		return append(GetAllSelects(node.Left), GetAllSelects(node.Right)...)
-	case *ValuesStatement:
-		return []TableStatement{node}
-	}
-	panic("[BUG]: unknown type for SelectStatement")
-}
-
-// ColumnName returns the alias if one was provided, otherwise prints the AST
-func (ae *AliasedExpr) ColumnName() string {
-	if ae.As.NotEmpty() {
-		return ae.As.String()
-	}
-
-	switch node := ae.Expr.(type) {
-	case *ColName:
-		return node.Name.String()
-	case *Literal:
-		if node.Type == StrVal {
-			return node.Val
-		}
-	}
-
-	return String(ae.Expr)
-}
-
-// AllAggregation returns true if all the expressions contain aggregation
-func (s *SelectExprs) AllAggregation() bool {
-	for _, k := range s.Exprs {
-		if !ContainsAggregation(k) {
-			return false
-		}
-	}
-	return true
-}
-
-// RemoveKeyspaceInCol removes the Qualifier.Qualifier on all ColNames in the AST
-func RemoveKeyspaceInCol(in SQLNode) {
-	// Walk will only return an error if we return an error from the inner func. safe to ignore here
-	_ = Walk(func(node SQLNode) (kontinue bool, err error) {
-		if col, ok := node.(*ColName); ok && col.Qualifier.Qualifier.NotEmpty() {
-			col.Qualifier.Qualifier = NewIdentifierCS("")
-		}
-
-		return true, nil
-	}, in)
-}
-
-// RemoveKeyspace removes the keyspace qualifier from all ColName and TableName
-func RemoveKeyspace(in SQLNode) {
-	removeKeyspace(in, func(_ string) bool {
-		return true // Always remove
-	})
-}
-
-// RemoveSpecificKeyspace removes the keyspace qualifier from all ColName and TableName
-// when it matches the keyspace provided
-func RemoveSpecificKeyspace(in SQLNode, keyspace string) {
-	removeKeyspace(in, func(qualifier string) bool {
-		return qualifier == keyspace // Remove only if it matches the provided keyspace
-	})
-}
-
-// RemoveKeyspaceIgnoreSysSchema removes the keyspace qualifier from all ColName and TableName
-// except for the system schema qualifier.
-func RemoveKeyspaceIgnoreSysSchema(in SQLNode) {
-	removeKeyspace(in, func(qualifier string) bool {
-		return qualifier != "" && !SystemSchema(qualifier) // Remove if it's not empty and not a system schema
-	})
-}
-
-func removeKeyspace(in SQLNode, shouldRemove func(qualifier string) bool) {
-	Rewrite(in, nil, func(cursor *Cursor) bool {
-		switch expr := cursor.Node().(type) {
-		case *ColName:
-			if shouldRemove(expr.Qualifier.Qualifier.String()) {
-				expr.Qualifier.Qualifier = NewIdentifierCS("")
-			}
-		case TableName:
-			if shouldRemove(expr.Qualifier.String()) {
-				expr.Qualifier = NewIdentifierCS("")
-				cursor.Replace(expr)
-			}
-		}
-		return true
-	})
-}
-
-// AddKeyspace adds the keyspace qualifier to TableName if it's not already present
-func AddKeyspace(in SQLNode, ks string) {
-	Rewrite(in, func(cursor *Cursor) bool {
-		switch expr := cursor.Node().(type) {
-		case *ColName:
-			// ignore it
-			return false
-		case TableName:
-			if expr.Qualifier.IsEmpty() {
-				expr.Qualifier = NewIdentifierCS(ks)
-				cursor.Replace(expr)
-			}
-		}
-		return true
-	}, nil)
-}
-
 func convertStringToInt(integer string) int {
 	val, _ := strconv.Atoi(integer)
 	return val
-}
-
-func convertStringToUInt64(integer string) uint64 {
-	val, _ := strconv.ParseUint(integer, 10, 64)
-	return val
-}
-
-// SplitAndExpression breaks up the Expr into AND-separated conditions
-// and appends them to filters. Outer parenthesis are removed. Precedence
-// should be taken into account if expressions are recombined.
-func SplitAndExpression(filters []Expr, node Expr) []Expr {
-	if node == nil {
-		return filters
-	}
-	switch node := node.(type) {
-	case *AndExpr:
-		filters = SplitAndExpression(filters, node.Left)
-		return SplitAndExpression(filters, node.Right)
-	}
-	return append(filters, node)
-}
-
-// AndExpressions ands together two or more expressions, minimising the expr when possible
-func AndExpressions(exprs ...Expr) Expr {
-	switch len(exprs) {
-	case 0:
-		return nil
-	case 1:
-		return exprs[0]
-	default:
-		result := (Expr)(nil)
-	outer:
-		// we'll loop and remove any duplicates
-		for i, expr := range exprs {
-			if expr == nil {
-				continue
-			}
-			if result == nil {
-				result = expr
-				continue outer
-			}
-
-			for j := 0; j < i; j++ {
-				if Equals.Expr(expr, exprs[j]) {
-					continue outer
-				}
-			}
-			result = &AndExpr{Left: result, Right: expr}
-		}
-		return result
-	}
 }
 
 // Equals is the default Comparator for AST expressions.
@@ -2526,33 +1676,6 @@ func (ty GeomFromWkbType) ToString() string {
 	}
 }
 
-func getAliasedTableExprFromTableName(tblName TableName) *AliasedTableExpr {
-	return &AliasedTableExpr{
-		Expr: tblName,
-	}
-}
-
-func (node *IntervalDateExpr) IsSubtraction() bool {
-	switch node.Syntax {
-	case IntervalDateExprDateAdd, IntervalDateExprAdddate, IntervalDateExprBinaryAdd, IntervalDateExprBinaryAddLeft, IntervalDateExprTimestampadd:
-		return false
-	case IntervalDateExprDateSub, IntervalDateExprSubdate, IntervalDateExprBinarySub:
-		return true
-	default:
-		panic("invalid IntervalDateExpr syntax")
-	}
-}
-
-func (node *IntervalDateExpr) NormalizedUnit() IntervalType {
-	if node.Unit == IntervalNone {
-		if node.Syntax == IntervalDateExprAdddate || node.Syntax == IntervalDateExprSubdate {
-			return IntervalDay
-		}
-		panic("IntervalDateExpr.Unit is not set")
-	}
-	return node.Unit
-}
-
 func (node *IntervalDateExpr) FnName() string {
 	switch node.Syntax {
 	case IntervalDateExprDateAdd:
@@ -2572,14 +1695,6 @@ func (node *IntervalDateExpr) FnName() string {
 	default:
 		return "<unknown>"
 	}
-}
-
-func IsDistinct(f AggrFunc) bool {
-	da, ok := f.(DistinctableAggr)
-	if !ok {
-		return false
-	}
-	return da.IsDistinct()
 }
 
 // Indexes returns true, if the list of columns contains all the elements in the other list.
@@ -2602,71 +1717,6 @@ func (cols Columns) Indexes(subSetCols Columns) (bool, []int) {
 	return true, indexes
 }
 
-// MakeColumns is used to make a list of columns from a list of strings.
-// This function is meant to be used in testing code.
-func MakeColumns(colNames ...string) Columns {
-	var cols Columns
-	for _, name := range colNames {
-		cols = append(cols, NewIdentifierCI(name))
-	}
-	return cols
-}
-
-func VisitAllSelects(in TableStatement, f func(p *Select, idx int) error) error {
-	v := visitor{}
-	return v.visitAllSelects(in, f)
-}
-
-type visitor struct {
-	idx int
-}
-
-func (v *visitor) visitAllSelects(in TableStatement, f func(p *Select, idx int) error) error {
-	switch sel := in.(type) {
-	case *Select:
-		err := f(sel, v.idx)
-		v.idx++
-		return err
-	case *Union:
-		err := v.visitAllSelects(sel.Left, f)
-		if err != nil {
-			return err
-		}
-		return v.visitAllSelects(sel.Right, f)
-	}
-	panic("switch should be exhaustive")
-}
-
-// IsRestrict returns true if the reference action is of restrict type.
-func (ra ReferenceAction) IsRestrict() bool {
-	switch ra {
-	case Restrict, NoAction, DefaultAction:
-		return true
-	default:
-		return false
-	}
-}
-
-// IsCascade returns true if the reference action is of cascade type.
-func (ra ReferenceAction) IsCascade() bool {
-	switch ra {
-	case Cascade:
-		return true
-	default:
-		return false
-	}
-}
-
-// IsLiteral returns true if the expression is of a literal type.
-func IsLiteral(expr Expr) bool {
-	switch expr.(type) {
-	case *Argument, *NullVal, BoolVal, *Literal:
-		return true
-	default:
-		return false
-	}
-}
-
 // AppendString appends a string to the expression provided.
 // This is intended to be used in the parser only for concatenating multiple strings together.
 func AppendString(expr Expr, in string) Expr {
@@ -2684,68 +1734,9 @@ func AppendString(expr Expr, in string) Expr {
 	return nil
 }
 
-func MultiTable(node []TableExpr) bool {
-	if len(node) > 1 {
-		return true
-	}
-	_, singleTbl := node[0].(*AliasedTableExpr)
-	return !singleTbl
-}
-
-func (node *Select) GetFrom() []TableExpr {
-	return node.From
-}
-
-func (node *Select) SetFrom(exprs []TableExpr) {
-	node.From = exprs
-}
-
-func (node *Select) GetWherePredicate() Expr {
-	if node.Where == nil {
-		return nil
-	}
-	return node.Where.Expr
-}
-
-func (node *Select) SetWherePredicate(expr Expr) {
-	node.Where = &Where{
-		Type: WhereClause,
-		Expr: expr,
-	}
-}
-
-// GetHighestOrderLock returns the higher level lock between the current lock and the new lock
-func (lock Lock) GetHighestOrderLock(newLock Lock) Lock {
-	if newLock > lock {
-		return newLock
-	}
-	return lock
-}
-
 // Clone returns a deep copy of the SQLNode, typed as the original type
 func Clone[K SQLNode](x K) K {
 	return CloneSQLNode(x).(K)
-}
-
-// ExtractAllTables returns all the table names in the SQLNode as slice of string
-func ExtractAllTables(stmt Statement) []string {
-	var tables []string
-	tableMap := make(map[string]any)
-	_ = Walk(func(node SQLNode) (kontinue bool, err error) {
-		switch node := node.(type) {
-		case *AliasedTableExpr:
-			if tblName, ok := node.Expr.(TableName); ok {
-				name := String(tblName)
-				if _, exists := tableMap[name]; !exists {
-					tableMap[name] = nil
-					tables = append(tables, name)
-				}
-				return false, nil
-			}
-		}
-		return true, nil
-	}, stmt)
-	return tables
 }
 
 var _ TableStatement = (*ValuesStatement)(nil)
@@ -2819,4 +1810,97 @@ func DollarQuote(s string) string {
 		}
 	}
 	return tag + s + tag
+}
+
+// IsValue returns true if the Expr is a string, integral or value arg.
+// NULL is not considered to be a value.
+func IsValue(node Expr) bool {
+	switch v := node.(type) {
+	case *Argument:
+		return true
+	case *Literal:
+		switch v.Type {
+		case StrVal, HexVal, IntVal:
+			return true
+		}
+	}
+	return false
+}
+
+func (grpConcat *GroupConcatExpr) IsDistinct() bool { return grpConcat.Distinct }
+
+// IsDistinct implements the SelectStatement interface
+func (node *Select) IsDistinct() bool {
+	return node.Distinct
+}
+
+// IsDistinct implements the SelectStatement interface
+func (node *Union) IsDistinct() bool {
+	return node.Distinct
+}
+
+func compliantName(in string) string {
+	var buf strings.Builder
+	for i, c := range in {
+		if !isLetter(uint16(c)) {
+			if i == 0 || !isDigit(uint16(c)) {
+				buf.WriteByte('_')
+				continue
+			}
+		}
+		buf.WriteRune(c)
+	}
+	return buf.String()
+}
+
+func ptrOf[T any](v T) *T {
+	return &v
+}
+
+// ToString returns the type as a string
+func (itv IntervalType) ToString() string {
+	switch itv {
+	case IntervalYear:
+		return "year"
+	case IntervalQuarter:
+		return "quarter"
+	case IntervalMonth:
+		return "month"
+	case IntervalWeek:
+		return "week"
+	case IntervalDay:
+		return "day"
+	case IntervalHour:
+		return "hour"
+	case IntervalMinute:
+		return "minute"
+	case IntervalSecond:
+		return "second"
+	case IntervalMicrosecond:
+		return "microsecond"
+	case IntervalYearMonth:
+		return "year_month"
+	case IntervalDayHour:
+		return "day_hour"
+	case IntervalDayMinute:
+		return "day_minute"
+	case IntervalDaySecond:
+		return "day_second"
+	case IntervalHourMinute:
+		return "hour_minute"
+	case IntervalHourSecond:
+		return "hour_second"
+	case IntervalMinuteSecond:
+		return "minute_second"
+	case IntervalDayMicrosecond:
+		return "day_microsecond"
+	case IntervalHourMicrosecond:
+		return "hour_microsecond"
+	case IntervalMinuteMicrosecond:
+		return "minute_microsecond"
+	case IntervalSecondMicrosecond:
+		return "second_microsecond"
+	default:
+		return "[unknown IntervalType]"
+	}
 }

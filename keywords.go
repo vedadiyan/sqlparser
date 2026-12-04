@@ -27,21 +27,6 @@ type keyword struct {
 	id   int
 }
 
-func (k *keyword) match(input []byte) bool {
-	if len(input) != len(k.name) {
-		return false
-	}
-	for i, c := range input {
-		if 'A' <= c && c <= 'Z' {
-			c += 'a' - 'A'
-		}
-		if k.name[i] != c {
-			return false
-		}
-	}
-	return true
-}
-
 func (k *keyword) matchStr(input string) bool {
 	return keywordASCIIMatch(input, k.name)
 }
@@ -869,15 +854,6 @@ func init() {
 	}
 
 	keywordLookupTable = buildCaseInsensitiveTable(keywords)
-}
-
-// KeywordString returns the string corresponding to the given keyword
-func KeywordString(id int) string {
-	str, ok := keywordStrings[id]
-	if !ok {
-		return ""
-	}
-	return str
 }
 
 const offset64 = uint64(14695981039346656037)

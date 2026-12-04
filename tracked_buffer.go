@@ -21,8 +21,6 @@ import (
 	"reflect"
 	"strconv"
 	"strings"
-
-	"github.com/vedadiyan/sqlparser/v2/slice"
 )
 
 // NodeFormatter defines the signature of a custom node formatter
@@ -30,15 +28,12 @@ import (
 type NodeFormatter func(buf *TrackedBuffer, node SQLNode)
 
 // TrackedBuffer is used to rebuild a query from the ast.
-// bindLocations keeps track of locations in the buffer that
-// use bind variables for efficient future substitutions.
 // nodeFormatter is the formatting function the buffer will
 // use to format a node. By default(nil), it's FormatNode.
 // But you can supply a different formatting function if you
 // want to generate a query that's different from the default.
 type TrackedBuffer struct {
 	*strings.Builder
-	bindLocations []BindLocation
 	nodeFormatter NodeFormatter
 	literal       func(string) (int, error)
 	fast          bool
@@ -321,14 +316,6 @@ func (buf *TrackedBuffer) formatter(node SQLNode) {
 	}
 }
 
-// needParens says if we need a parenthesis
-// op is the operator we are printing
-// val is the value we are checking if we need parens around or not
-// left let's us know if the value is on the lhs or rhs of the operator
-func needParens(op, val Expr, left bool) bool {
-	return needParensDialect(MySQL, op, val, left)
-}
-
 func needParensDialect(d Dialect, op, val Expr, left bool) bool {
 	// Values are atomic and never need parens
 	if IsValue(val) {
@@ -373,15 +360,9 @@ func areBothISExpr(op Expr, val Expr) bool {
 	return false
 }
 
-// WriteArg writes a value argument into the buffer along with
-// tracking information for future substitutions.
+// WriteArg writes a bind variable argument into the buffer.
 func (buf *TrackedBuffer) WriteArg(prefix, arg string) {
-	length := len(prefix) + len(arg)
-	buf.bindLocations = append(buf.bindLocations, BindLocation{
-		Offset: buf.Len(),
-		Length: length,
-	})
-	buf.Grow(length)
+	buf.Grow(len(prefix) + len(arg))
 	buf.WriteString(prefix)
 	buf.WriteString(arg)
 }
@@ -394,24 +375,6 @@ func (buf *TrackedBuffer) WriteInt(v int64) {
 // WriteUint writes an unsigned integer into the buffer.
 func (buf *TrackedBuffer) WriteUint(v uint64) {
 	buf.WriteString(strconv.FormatUint(v, 10))
-}
-
-// ParsedQuery returns a ParsedQuery that contains bind
-// locations for easy substitution.
-func (buf *TrackedBuffer) ParsedQuery() *ParsedQuery {
-	return &ParsedQuery{Query: buf.String(), bindLocations: buf.bindLocations}
-}
-
-// HasBindVars returns true if the parsed query uses bind vars.
-func (buf *TrackedBuffer) HasBindVars() bool {
-	return len(buf.bindLocations) != 0
-}
-
-// BuildParsedQuery builds a ParsedQuery from the input.
-func BuildParsedQuery(in string, vars ...any) *ParsedQuery {
-	buf := NewTrackedBuffer(nil)
-	buf.Myprintf(in, vars...)
-	return buf.ParsedQuery()
 }
 
 // String returns a string representation of an SQLNode.
@@ -449,15 +412,4 @@ func CanonicalString(node SQLNode) string {
 	buf.SetEscapeAllIdentifiers()
 	node.Format(buf)
 	return buf.String()
-}
-
-func SliceString[T SQLNode](valueExprs []T) string {
-	return SliceStringWithSep(valueExprs, ", ")
-}
-
-func SliceStringWithSep[T SQLNode](valueExprs []T, sep string) string {
-	exprs := slice.Map(valueExprs, func(expr T) string {
-		return String(expr)
-	})
-	return strings.Join(exprs, sep)
 }

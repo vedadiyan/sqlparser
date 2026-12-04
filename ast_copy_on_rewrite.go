@@ -266,8 +266,6 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfLocateExpr(n, parent)
 	case *LockingFunc:
 		return c.copyOnRewriteRefOfLockingFunc(n, parent)
-	case MatchAction:
-		return c.copyOnRewriteMatchAction(n, parent)
 	case *MatchExpr:
 		return c.copyOnRewriteRefOfMatchExpr(n, parent)
 	case *Max:
@@ -326,8 +324,6 @@ func (c *cow) copyOnRewriteSQLNode(n SQLNode, parent SQLNode) (out SQLNode, chan
 		return c.copyOnRewriteRefOfPolygonExpr(n, parent)
 	case *PolygonPropertyFuncExpr:
 		return c.copyOnRewriteRefOfPolygonPropertyFuncExpr(n, parent)
-	case ReferenceAction:
-		return c.copyOnRewriteReferenceAction(n, parent)
 	case *RegexpInstrExpr:
 		return c.copyOnRewriteRefOfRegexpInstrExpr(n, parent)
 	case *RegexpLikeExpr:
@@ -5421,178 +5417,6 @@ func (c *cow) copyOnRewriteAggrFunc(n AggrFunc, parent SQLNode) (out SQLNode, ch
 		return nil, false
 	}
 }
-func (c *cow) copyOnRewriteCallable(n Callable, parent SQLNode) (out SQLNode, changed bool) {
-	if n == nil || c.cursor.stop {
-		return n, false
-	}
-	switch n := n.(type) {
-	case *AnyValue:
-		return c.copyOnRewriteRefOfAnyValue(n, parent)
-	case *ArgumentLessWindowExpr:
-		return c.copyOnRewriteRefOfArgumentLessWindowExpr(n, parent)
-	case *Avg:
-		return c.copyOnRewriteRefOfAvg(n, parent)
-	case *CharExpr:
-		return c.copyOnRewriteRefOfCharExpr(n, parent)
-	case *ConvertExpr:
-		return c.copyOnRewriteRefOfConvertExpr(n, parent)
-	case *ConvertUsingExpr:
-		return c.copyOnRewriteRefOfConvertUsingExpr(n, parent)
-	case *Count:
-		return c.copyOnRewriteRefOfCount(n, parent)
-	case *CountStar:
-		return c.copyOnRewriteRefOfCountStar(n, parent)
-	case *CurTimeFuncExpr:
-		return c.copyOnRewriteRefOfCurTimeFuncExpr(n, parent)
-	case *ExtractFieldExpr:
-		return c.copyOnRewriteRefOfExtractFieldExpr(n, parent)
-	case *ExtractFuncExpr:
-		return c.copyOnRewriteRefOfExtractFuncExpr(n, parent)
-	case *ExtractValueExpr:
-		return c.copyOnRewriteRefOfExtractValueExpr(n, parent)
-	case *FirstOrLastValueExpr:
-		return c.copyOnRewriteRefOfFirstOrLastValueExpr(n, parent)
-	case *FuncExpr:
-		return c.copyOnRewriteRefOfFuncExpr(n, parent)
-	case *GTIDFuncExpr:
-		return c.copyOnRewriteRefOfGTIDFuncExpr(n, parent)
-	case *GeoHashFromLatLongExpr:
-		return c.copyOnRewriteRefOfGeoHashFromLatLongExpr(n, parent)
-	case *GeoHashFromPointExpr:
-		return c.copyOnRewriteRefOfGeoHashFromPointExpr(n, parent)
-	case *GeoJSONFromGeomExpr:
-		return c.copyOnRewriteRefOfGeoJSONFromGeomExpr(n, parent)
-	case *GeomCollPropertyFuncExpr:
-		return c.copyOnRewriteRefOfGeomCollPropertyFuncExpr(n, parent)
-	case *GeomFormatExpr:
-		return c.copyOnRewriteRefOfGeomFormatExpr(n, parent)
-	case *GeomFromGeoHashExpr:
-		return c.copyOnRewriteRefOfGeomFromGeoHashExpr(n, parent)
-	case *GeomFromGeoJSONExpr:
-		return c.copyOnRewriteRefOfGeomFromGeoJSONExpr(n, parent)
-	case *GeomFromTextExpr:
-		return c.copyOnRewriteRefOfGeomFromTextExpr(n, parent)
-	case *GeomFromWKBExpr:
-		return c.copyOnRewriteRefOfGeomFromWKBExpr(n, parent)
-	case *GeomPropertyFuncExpr:
-		return c.copyOnRewriteRefOfGeomPropertyFuncExpr(n, parent)
-	case *GroupConcatExpr:
-		return c.copyOnRewriteRefOfGroupConcatExpr(n, parent)
-	case *InsertExpr:
-		return c.copyOnRewriteRefOfInsertExpr(n, parent)
-	case *IntervalDateExpr:
-		return c.copyOnRewriteRefOfIntervalDateExpr(n, parent)
-	case *IntervalFuncExpr:
-		return c.copyOnRewriteRefOfIntervalFuncExpr(n, parent)
-	case *JSONArrayExpr:
-		return c.copyOnRewriteRefOfJSONArrayExpr(n, parent)
-	case *JSONAttributesExpr:
-		return c.copyOnRewriteRefOfJSONAttributesExpr(n, parent)
-	case *JSONContainsExpr:
-		return c.copyOnRewriteRefOfJSONContainsExpr(n, parent)
-	case *JSONContainsPathExpr:
-		return c.copyOnRewriteRefOfJSONContainsPathExpr(n, parent)
-	case *JSONExtractExpr:
-		return c.copyOnRewriteRefOfJSONExtractExpr(n, parent)
-	case *JSONKeysExpr:
-		return c.copyOnRewriteRefOfJSONKeysExpr(n, parent)
-	case *JSONObjectExpr:
-		return c.copyOnRewriteRefOfJSONObjectExpr(n, parent)
-	case *JSONOverlapsExpr:
-		return c.copyOnRewriteRefOfJSONOverlapsExpr(n, parent)
-	case *JSONPrettyExpr:
-		return c.copyOnRewriteRefOfJSONPrettyExpr(n, parent)
-	case *JSONQuoteExpr:
-		return c.copyOnRewriteRefOfJSONQuoteExpr(n, parent)
-	case *JSONRemoveExpr:
-		return c.copyOnRewriteRefOfJSONRemoveExpr(n, parent)
-	case *JSONSchemaValidFuncExpr:
-		return c.copyOnRewriteRefOfJSONSchemaValidFuncExpr(n, parent)
-	case *JSONSchemaValidationReportFuncExpr:
-		return c.copyOnRewriteRefOfJSONSchemaValidationReportFuncExpr(n, parent)
-	case *JSONSearchExpr:
-		return c.copyOnRewriteRefOfJSONSearchExpr(n, parent)
-	case *JSONStorageFreeExpr:
-		return c.copyOnRewriteRefOfJSONStorageFreeExpr(n, parent)
-	case *JSONStorageSizeExpr:
-		return c.copyOnRewriteRefOfJSONStorageSizeExpr(n, parent)
-	case *JSONUnquoteExpr:
-		return c.copyOnRewriteRefOfJSONUnquoteExpr(n, parent)
-	case *JSONValueExpr:
-		return c.copyOnRewriteRefOfJSONValueExpr(n, parent)
-	case *JSONValueMergeExpr:
-		return c.copyOnRewriteRefOfJSONValueMergeExpr(n, parent)
-	case *JSONValueModifierExpr:
-		return c.copyOnRewriteRefOfJSONValueModifierExpr(n, parent)
-	case *LagLeadExpr:
-		return c.copyOnRewriteRefOfLagLeadExpr(n, parent)
-	case *LineStringExpr:
-		return c.copyOnRewriteRefOfLineStringExpr(n, parent)
-	case *LinestrPropertyFuncExpr:
-		return c.copyOnRewriteRefOfLinestrPropertyFuncExpr(n, parent)
-	case *LocateExpr:
-		return c.copyOnRewriteRefOfLocateExpr(n, parent)
-	case *MatchExpr:
-		return c.copyOnRewriteRefOfMatchExpr(n, parent)
-	case *Max:
-		return c.copyOnRewriteRefOfMax(n, parent)
-	case *MemberOfExpr:
-		return c.copyOnRewriteRefOfMemberOfExpr(n, parent)
-	case *Min:
-		return c.copyOnRewriteRefOfMin(n, parent)
-	case *MultiLinestringExpr:
-		return c.copyOnRewriteRefOfMultiLinestringExpr(n, parent)
-	case *MultiPointExpr:
-		return c.copyOnRewriteRefOfMultiPointExpr(n, parent)
-	case *MultiPolygonExpr:
-		return c.copyOnRewriteRefOfMultiPolygonExpr(n, parent)
-	case *NTHValueExpr:
-		return c.copyOnRewriteRefOfNTHValueExpr(n, parent)
-	case *NamedWindow:
-		return c.copyOnRewriteRefOfNamedWindow(n, parent)
-	case *NtileExpr:
-		return c.copyOnRewriteRefOfNtileExpr(n, parent)
-	case *PerformanceSchemaFuncExpr:
-		return c.copyOnRewriteRefOfPerformanceSchemaFuncExpr(n, parent)
-	case *PointExpr:
-		return c.copyOnRewriteRefOfPointExpr(n, parent)
-	case *PointPropertyFuncExpr:
-		return c.copyOnRewriteRefOfPointPropertyFuncExpr(n, parent)
-	case *PolygonExpr:
-		return c.copyOnRewriteRefOfPolygonExpr(n, parent)
-	case *PolygonPropertyFuncExpr:
-		return c.copyOnRewriteRefOfPolygonPropertyFuncExpr(n, parent)
-	case *RegexpInstrExpr:
-		return c.copyOnRewriteRefOfRegexpInstrExpr(n, parent)
-	case *RegexpLikeExpr:
-		return c.copyOnRewriteRefOfRegexpLikeExpr(n, parent)
-	case *RegexpReplaceExpr:
-		return c.copyOnRewriteRefOfRegexpReplaceExpr(n, parent)
-	case *RegexpSubstrExpr:
-		return c.copyOnRewriteRefOfRegexpSubstrExpr(n, parent)
-	case *SQLValueFuncExpr:
-		return c.copyOnRewriteRefOfSQLValueFuncExpr(n, parent)
-	case *SubstrExpr:
-		return c.copyOnRewriteRefOfSubstrExpr(n, parent)
-	case *Sum:
-		return c.copyOnRewriteRefOfSum(n, parent)
-	case *TimestampDiffExpr:
-		return c.copyOnRewriteRefOfTimestampDiffExpr(n, parent)
-	case *TrimFuncExpr:
-		return c.copyOnRewriteRefOfTrimFuncExpr(n, parent)
-	case *UpdateXMLExpr:
-		return c.copyOnRewriteRefOfUpdateXMLExpr(n, parent)
-	case *ValuesFuncExpr:
-		return c.copyOnRewriteRefOfValuesFuncExpr(n, parent)
-	case *WeightStringFuncExpr:
-		return c.copyOnRewriteRefOfWeightStringFuncExpr(n, parent)
-	case Visitable:
-		return c.copyOnRewriteVisitable(n, parent)
-	default:
-		// this should never happen
-		return nil, false
-	}
-}
 func (c *cow) copyOnRewriteColTuple(n ColTuple, parent SQLNode) (out SQLNode, changed bool) {
 	if n == nil || c.cursor.stop {
 		return n, false
@@ -6058,34 +5882,6 @@ func (c *cow) copyOnRewriteBoolVal(n BoolVal, parent SQLNode) (out SQLNode, chan
 	return
 }
 func (c *cow) copyOnRewriteListArg(n ListArg, parent SQLNode) (out SQLNode, changed bool) {
-	if c.cursor.stop {
-		return n, false
-	}
-	if c.pre != nil {
-		c.pre(n, parent)
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(n, parent, changed)
-	} else {
-		out = n
-	}
-	return
-}
-func (c *cow) copyOnRewriteMatchAction(n MatchAction, parent SQLNode) (out SQLNode, changed bool) {
-	if c.cursor.stop {
-		return n, false
-	}
-	if c.pre != nil {
-		c.pre(n, parent)
-	}
-	if c.post != nil {
-		out, changed = c.postVisit(n, parent, changed)
-	} else {
-		out = n
-	}
-	return
-}
-func (c *cow) copyOnRewriteReferenceAction(n ReferenceAction, parent SQLNode) (out SQLNode, changed bool) {
 	if c.cursor.stop {
 		return n, false
 	}

@@ -20,8 +20,6 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
-
-	"github.com/vedadiyan/sqlparser/v2/sqltypes"
 )
 
 const (
@@ -609,7 +607,7 @@ func (tkn *Tokenizer) scanStringSlow(buffer *strings.Builder, delim uint16, typ 
 			if tkn.cur() == '%' || tkn.cur() == '_' {
 				buffer.WriteByte('\\')
 				ch = tkn.cur()
-			} else if decodedChar := sqltypes.SQLDecodeMap[byte(tkn.cur())]; decodedChar == sqltypes.DontEscape {
+			} else if decodedChar := mysqlDecodeMap[byte(tkn.cur())]; decodedChar == dontEscape {
 				ch = tkn.cur()
 			} else {
 				ch = uint16(decodedChar)

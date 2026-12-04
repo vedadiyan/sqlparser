@@ -19,20 +19,15 @@ package sqlparser
 import (
 	"errors"
 	"strings"
-
-	"github.com/vedadiyan/sqlparser/v2/vterrors"
-
-	vtrpcpb "github.com/vedadiyan/sqlparser/v2/vtrpc"
 )
 
 func runPostgresParser(sql string) (*pgTokenizer, error) {
 	tkn := newPgTokenizer(sql)
 	if pgParse(tkn) != 0 || tkn.LastError != nil {
-		err := tkn.LastError
-		if err == nil {
-			err = errors.New("syntax error")
+		if tkn.LastError != nil {
+			return nil, tkn.LastError
 		}
-		return nil, vterrors.New(vtrpcpb.Code_INVALID_ARGUMENT, err.Error())
+		return nil, errors.New("syntax error")
 	}
 	return tkn, nil
 }

@@ -7,8 +7,6 @@ import __yyfmt__ "fmt"
 
 //line sql.y:18
 
-import "github.com/vedadiyan/sqlparser/v2/ptr"
-
 func setParseTrees(yylex yyLexer, stmts []Statement) {
 	if len(stmts) > 1 && stmts[len(stmts)-1] == nil {
 		stmts = stmts[:len(stmts)-1]
@@ -28,7 +26,7 @@ func markBindVariable(yylex yyLexer, bvar string) {
 	yylex.(*Tokenizer).BindVars[bvar] = struct{}{}
 }
 
-//line sql.y:43
+//line sql.y:42
 type yySymType struct {
 	yys                int
 	statement          Statement
@@ -7183,27 +7181,27 @@ yydefault:
 
 	case 1:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:537
+//line sql.y:536
 		{
 			setParseTrees(yylex, yyDollar[1].statements)
 		}
 	case 2:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:543
+//line sql.y:542
 		{
 			yyVAL.statements = []Statement{yyDollar[1].statement}
 			resetTokenizer(yylex)
 		}
 	case 3:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:548
+//line sql.y:547
 		{
 			yyVAL.statements = append(yyDollar[1].statements, yyDollar[3].statement)
 			resetTokenizer(yylex)
 		}
 	case 4:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:555
+//line sql.y:554
 		{
 			yyVAL.statement = yyDollar[2].statement
 			// If the statement is empty and we have comments
@@ -7216,446 +7214,446 @@ yydefault:
 		}
 	case 5:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:568
+//line sql.y:567
 		{
 			yyVAL.statement = yyDollar[1].statement
 		}
 	case 6:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:572
+//line sql.y:571
 		{
 			yyVAL.statement = nil
 		}
 	case 7:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:578
+//line sql.y:577
 		{
 			yyVAL.statement = yyDollar[1].tableStmt
 		}
 	case 8:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:582
+//line sql.y:581
 		{
 			yyVAL.statement = yyDollar[1].createFunction
 		}
 	case 9:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:588
+//line sql.y:587
 		{
 			yyVAL.compoundStatement = &SingleStatement{Statement: yyDollar[1].tableStmt}
 		}
 	case 10:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:592
+//line sql.y:591
 		{
 			yyVAL.compoundStatement = &SingleStatement{Statement: yyDollar[1].tableStmt}
 		}
 	case 11:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:596
+//line sql.y:595
 		{
 			yyVAL.compoundStatement = &ReturnStatement{Expr: yyDollar[2].expr}
 		}
 	case 12:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:600
+//line sql.y:599
 		{
 			yyVAL.compoundStatement = &SetVarStatement{Exprs: yyDollar[2].setExprs}
 		}
 	case 13:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:604
+//line sql.y:603
 		{
 			yyVAL.compoundStatement = &WhileStatement{SearchCondition: yyDollar[2].expr, Statements: yyDollar[4].compoundStatements}
 		}
 	case 14:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:608
+//line sql.y:607
 		{
 			yyVAL.compoundStatement = &RepeatStatement{Statements: yyDollar[2].compoundStatements, SearchCondition: yyDollar[4].expr}
 		}
 	case 15:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:612
+//line sql.y:611
 		{
 			yyVAL.compoundStatement = &BeginEndStatement{Statements: yyDollar[2].compoundStatements}
 		}
 	case 16:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:616
+//line sql.y:615
 		{
 			yyVAL.compoundStatement = &IfStatement{SearchCondition: yyDollar[2].expr, ThenStatements: yyDollar[4].compoundStatements, ElseIfBlocks: yyDollar[5].elseIfs, ElseStatements: yyDollar[6].compoundStatements}
 		}
 	case 17:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:620
+//line sql.y:619
 		{
 			yyDollar[3].columnType.Options = yyDollar[4].columnTypeOptions
 			yyVAL.compoundStatement = &DeclareVar{VarNames: yyDollar[2].columns, Type: yyDollar[3].columnType}
 		}
 	case 18:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:625
+//line sql.y:624
 		{
 			yyVAL.compoundStatement = &DeclareHandler{Action: yyDollar[2].handlerAction, Conditions: yyDollar[5].handlerConditions, Statement: yyDollar[6].compoundStatement}
 		}
 	case 19:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:629
+//line sql.y:628
 		{
 			yyVAL.compoundStatement = &DeclareCondition{Name: yyDollar[2].identifierCI, Condition: yyDollar[5].handlerCondition}
 		}
 	case 20:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:633
+//line sql.y:632
 		{
 			yyVAL.compoundStatement = &Signal{Condition: yyDollar[2].handlerCondition, SetValues: yyDollar[3].signalSets}
 		}
 	case 21:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:638
+//line sql.y:637
 		{
 			yyVAL.signalSets = nil
 		}
 	case 23:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:645
+//line sql.y:644
 		{
 			yyVAL.signalSets = append(yyDollar[1].signalSets, yyDollar[2].signalSet)
 		}
 	case 24:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:649
+//line sql.y:648
 		{
 			yyVAL.signalSets = []*SignalSet{yyDollar[2].signalSet}
 		}
 	case 25:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:655
+//line sql.y:654
 		{
 			yyVAL.signalSet = &SignalSet{ConditionName: yyDollar[1].signalConditionName, Value: yyDollar[3].expr}
 		}
 	case 26:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:661
+//line sql.y:660
 		{
 			yyVAL.signalConditionName = ClassOriginType
 		}
 	case 27:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:665
+//line sql.y:664
 		{
 			yyVAL.signalConditionName = SubclassOriginType
 		}
 	case 28:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:669
+//line sql.y:668
 		{
 			yyVAL.signalConditionName = MessageTextType
 		}
 	case 29:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:673
+//line sql.y:672
 		{
 			yyVAL.signalConditionName = MySQLErrNoType
 		}
 	case 30:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:677
+//line sql.y:676
 		{
 			yyVAL.signalConditionName = ConstraintCatalogType
 		}
 	case 31:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:681
+//line sql.y:680
 		{
 			yyVAL.signalConditionName = ConstraintSchemaType
 		}
 	case 32:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:685
+//line sql.y:684
 		{
 			yyVAL.signalConditionName = ConstraintNameType
 		}
 	case 33:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:689
+//line sql.y:688
 		{
 			yyVAL.signalConditionName = CatalogNameType
 		}
 	case 34:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:693
+//line sql.y:692
 		{
 			yyVAL.signalConditionName = SchemaNameType
 		}
 	case 35:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:697
+//line sql.y:696
 		{
 			yyVAL.signalConditionName = TableNameType
 		}
 	case 36:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:701
+//line sql.y:700
 		{
 			yyVAL.signalConditionName = ColumnNameType
 		}
 	case 37:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:705
+//line sql.y:704
 		{
 			yyVAL.signalConditionName = CursorNameType
 		}
 	case 38:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:711
+//line sql.y:710
 		{
 			yyVAL.handlerAction = ContinueAction
 		}
 	case 39:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:715
+//line sql.y:714
 		{
 			yyVAL.handlerAction = ExitAction
 		}
 	case 40:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:719
+//line sql.y:718
 		{
 			yyVAL.handlerAction = UndoAction
 		}
 	case 41:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:725
+//line sql.y:724
 		{
 			yyVAL.handlerConditions = append(yyDollar[1].handlerConditions, yyDollar[3].handlerCondition)
 		}
 	case 42:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:729
+//line sql.y:728
 		{
 			yyVAL.handlerConditions = []HandlerCondition{yyDollar[1].handlerCondition}
 		}
 	case 43:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:735
+//line sql.y:734
 		{
 			yyVAL.handlerCondition = &HandlerConditionErrorCode{ErrorCode: convertStringToInt(yyDollar[1].str)}
 		}
 	case 44:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:739
+//line sql.y:738
 		{
 			yyVAL.handlerCondition = yyDollar[1].handlerCondition
 		}
 	case 47:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:749
+//line sql.y:748
 		{
 			yyVAL.handlerCondition = &HandlerConditionSQLState{SQLStateValue: NewStrLiteral(yyDollar[3].str)}
 		}
 	case 48:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:755
+//line sql.y:754
 		{
 			yyVAL.handlerCondition = &HandlerConditionNamed{Name: yyDollar[1].identifierCI}
 		}
 	case 49:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:761
+//line sql.y:760
 		{
 			yyVAL.handlerCondition = yyDollar[1].handlerCondition
 		}
 	case 50:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:765
+//line sql.y:764
 		{
 			yyVAL.handlerCondition = yyDollar[1].handlerCondition
 		}
 	case 51:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:769
+//line sql.y:768
 		{
 			yyVAL.handlerCondition = &HandlerConditionSQLWarning{}
 		}
 	case 52:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:773
+//line sql.y:772
 		{
 			yyVAL.handlerCondition = &HandlerConditionNotFound{}
 		}
 	case 53:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:777
+//line sql.y:776
 		{
 			yyVAL.handlerCondition = &HandlerConditionSQLException{}
 		}
 	case 54:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:782
+//line sql.y:781
 		{
 		}
 	case 56:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:786
+//line sql.y:785
 		{
 			yyVAL.columnTypeOptions = nil
 		}
 	case 57:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:790
+//line sql.y:789
 		{
 			yyVAL.columnTypeOptions = &ColumnTypeOptions{Default: yyDollar[3].expr}
 		}
 	case 58:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:794
+//line sql.y:793
 		{
 			yyVAL.columnTypeOptions = &ColumnTypeOptions{Default: yyDollar[2].expr, DefaultLiteral: true}
 		}
 	case 59:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:800
+//line sql.y:799
 		{
 			yyVAL.compoundStatement = yyDollar[1].compoundStatement
 		}
 	case 60:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:805
+//line sql.y:804
 		{
 			yyVAL.compoundStatements = nil
 		}
 	case 61:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:809
+//line sql.y:808
 		{
 			yyVAL.compoundStatements = yyDollar[1].compoundStatements
 		}
 	case 62:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:815
+//line sql.y:814
 		{
 			yyVAL.compoundStatements = &CompoundStatements{Statements: []CompoundStatement{yyDollar[1].compoundStatement}}
 		}
 	case 63:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:819
+//line sql.y:818
 		{
 			yyDollar[1].compoundStatements.Statements = append(yyDollar[1].compoundStatements.Statements, yyDollar[2].compoundStatement)
 			yyVAL.compoundStatements = yyDollar[1].compoundStatements
 		}
 	case 64:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:825
+//line sql.y:824
 		{
 			yyVAL.compoundStatements = nil
 		}
 	case 65:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:829
+//line sql.y:828
 		{
 			yyVAL.compoundStatements = yyDollar[2].compoundStatements
 		}
 	case 66:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:834
+//line sql.y:833
 		{
 			yyVAL.elseIfs = nil
 		}
 	case 67:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:838
+//line sql.y:837
 		{
 			yyVAL.elseIfs = yyDollar[1].elseIfs
 		}
 	case 68:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:844
+//line sql.y:843
 		{
 			yyVAL.elseIfs = append(yyDollar[1].elseIfs, yyDollar[2].elseIf)
 		}
 	case 69:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:848
+//line sql.y:847
 		{
 			yyVAL.elseIfs = []*ElseIfBlock{yyDollar[1].elseIf}
 		}
 	case 70:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:854
+//line sql.y:853
 		{
 			yyVAL.elseIf = &ElseIfBlock{SearchCondition: yyDollar[2].expr, ThenStatements: yyDollar[4].compoundStatements}
 		}
 	case 71:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:860
+//line sql.y:859
 		{
 			yyVAL.variable = NewVariableExpression(yyDollar[1].str, SingleAt)
 		}
 	case 72:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:866
+//line sql.y:865
 		{
 			yyVAL.identifierCI = NewIdentifierCI(string(yyDollar[1].str))
 		}
 	case 73:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:872
+//line sql.y:871
 		{
 			yyVAL.variable = NewVariableExpression(string(yyDollar[1].str), SingleAt)
 		}
 	case 74:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:876
+//line sql.y:875
 		{
 			yyVAL.variable = NewVariableExpression(string(yyDollar[1].str), DoubleAt)
 		}
 	case 75:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:882
+//line sql.y:881
 		{
 			yyVAL.with = &With{CTEs: yyDollar[2].ctes, Recursive: false}
 		}
 	case 76:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:886
+//line sql.y:885
 		{
 			yyVAL.with = &With{CTEs: yyDollar[3].ctes, Recursive: true}
 		}
 	case 77:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:892
+//line sql.y:891
 		{
 			yyVAL.ctes = append(yyDollar[1].ctes, yyDollar[3].cte)
 		}
 	case 78:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:896
+//line sql.y:895
 		{
 			yyVAL.ctes = []*CommonTableExpr{yyDollar[1].cte}
 		}
 	case 79:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:902
+//line sql.y:901
 		{
 			yyVAL.cte = &CommonTableExpr{ID: yyDollar[1].identifierCS, Columns: yyDollar[2].columns, Subquery: yyDollar[4].subquery.Select}
 		}
 	case 80:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:908
+//line sql.y:907
 		{
 			yyVAL.tableStmt = yyDollar[2].tableStmt
 		}
 	case 81:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:912
+//line sql.y:911
 		{
 			yyVAL.tableStmt = yyDollar[2].tableStmt
 		}
 	case 82:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:934
+//line sql.y:933
 		{
 			yyDollar[1].tableStmt.SetOrderBy(yyDollar[2].orderBy)
 			yyDollar[1].tableStmt.SetLimit(yyDollar[3].limit)
@@ -7663,14 +7661,14 @@ yydefault:
 		}
 	case 83:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:940
+//line sql.y:939
 		{
 			yyDollar[1].tableStmt.SetLimit(yyDollar[2].limit)
 			yyVAL.tableStmt = yyDollar[1].tableStmt
 		}
 	case 84:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:945
+//line sql.y:944
 		{
 			yyDollar[1].tableStmt.SetOrderBy(yyDollar[2].orderBy)
 			yyDollar[1].tableStmt.SetLimit(yyDollar[3].limit)
@@ -7678,7 +7676,7 @@ yydefault:
 		}
 	case 85:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:951
+//line sql.y:950
 		{
 			yyDollar[2].tableStmt.SetWith(yyDollar[1].with)
 			yyDollar[2].tableStmt.SetOrderBy(yyDollar[3].orderBy)
@@ -7687,7 +7685,7 @@ yydefault:
 		}
 	case 86:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:958
+//line sql.y:957
 		{
 			yyDollar[2].tableStmt.SetWith(yyDollar[1].with)
 			yyDollar[2].tableStmt.SetLimit(yyDollar[3].limit)
@@ -7695,7 +7693,7 @@ yydefault:
 		}
 	case 87:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:964
+//line sql.y:963
 		{
 			yyDollar[2].tableStmt.SetWith(yyDollar[1].with)
 			yyDollar[2].tableStmt.SetOrderBy(yyDollar[3].orderBy)
@@ -7704,68 +7702,68 @@ yydefault:
 		}
 	case 88:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:971
+//line sql.y:970
 		{
 			yyDollar[2].tableStmt.SetWith(yyDollar[1].with)
 		}
 	case 89:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:977
+//line sql.y:976
 		{
 			yyVAL.tableStmt = yyDollar[1].tableStmt
 		}
 	case 90:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:981
+//line sql.y:980
 		{
 			yyVAL.tableStmt = &Union{Left: yyDollar[1].tableStmt, Distinct: yyDollar[2].boolean, Right: yyDollar[3].tableStmt}
 		}
 	case 91:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:985
+//line sql.y:984
 		{
 			yyVAL.tableStmt = &Union{Left: yyDollar[1].tableStmt, Distinct: yyDollar[2].boolean, Right: yyDollar[3].tableStmt}
 		}
 	case 92:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:989
+//line sql.y:988
 		{
 			yyVAL.tableStmt = &Union{Left: yyDollar[1].tableStmt, Distinct: yyDollar[2].boolean, Right: yyDollar[3].tableStmt}
 		}
 	case 93:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:993
+//line sql.y:992
 		{
 			yyVAL.tableStmt = &Union{Left: yyDollar[1].tableStmt, Distinct: yyDollar[2].boolean, Right: yyDollar[3].tableStmt}
 		}
 	case 94:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:999
+//line sql.y:998
 		{
 			yyVAL.tableStmt = yyDollar[1].tableStmt
 		}
 	case 95:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1003
+//line sql.y:1002
 		{
 			yyVAL.tableStmt = yyDollar[1].tableStmt
 		}
 	case 96:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1009
+//line sql.y:1008
 		{
 			yyVAL.tableStmt = yyDollar[2].tableStmt
 		}
 	case 97:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1013
+//line sql.y:1012
 		{
 			setIntoIfPossible(yylex, yyDollar[1].tableStmt, yyDollar[2].selectInto)
 			yyVAL.tableStmt = yyDollar[1].tableStmt
 		}
 	case 98:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1018
+//line sql.y:1017
 		{
 			setIntoIfPossible(yylex, yyDollar[1].tableStmt, yyDollar[2].selectInto)
 			setLockIfPossible(yylex, yyDollar[1].tableStmt, yyDollar[3].lock)
@@ -7773,7 +7771,7 @@ yydefault:
 		}
 	case 99:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1024
+//line sql.y:1023
 		{
 			setLockIfPossible(yylex, yyDollar[1].tableStmt, yyDollar[2].lock)
 			setIntoIfPossible(yylex, yyDollar[1].tableStmt, yyDollar[3].selectInto)
@@ -7781,766 +7779,766 @@ yydefault:
 		}
 	case 100:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1030
+//line sql.y:1029
 		{
 			setIntoIfPossible(yylex, yyDollar[1].tableStmt, yyDollar[2].selectInto)
 			yyVAL.tableStmt = yyDollar[1].tableStmt
 		}
 	case 101:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1037
+//line sql.y:1036
 		{
 			yyVAL.tableStmt = &ValuesStatement{Comments: Comments(yyDollar[2].strs).Parsed(), ListArg: ListArg(yyDollar[3].str[2:])}
 		}
 	case 102:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1041
+//line sql.y:1040
 		{
 			yyVAL.tableStmt = &ValuesStatement{Comments: Comments(yyDollar[2].strs).Parsed(), Rows: yyDollar[3].values}
 		}
 	case 103:
 		yyDollar = yyS[yypt-10 : yypt+1]
-//line sql.y:1049
+//line sql.y:1048
 		{
 			// SELECT ... INTO is only accepted inside a CREATE FUNCTION body; see validateStatement.
 			yyVAL.tableStmt = NewSelect(Comments(yyDollar[2].strs), yyDollar[4].selectExprs /*SelectExprs*/, yyDollar[3].strs /*options*/, yyDollar[5].selectInto /*into*/, yyDollar[6].tableExprs /*from*/, NewWhere(WhereClause, yyDollar[7].expr), yyDollar[8].groupBy, NewWhere(HavingClause, yyDollar[9].expr), yyDollar[10].namedWindows)
 		}
 	case 104:
 		yyDollar = yyS[yypt-9 : yypt+1]
-//line sql.y:1054
+//line sql.y:1053
 		{
 			yyVAL.tableStmt = NewSelect(Comments(yyDollar[2].strs), yyDollar[4].selectExprs /*SelectExprs*/, yyDollar[3].strs /*options*/, nil, yyDollar[5].tableExprs /*from*/, NewWhere(WhereClause, yyDollar[6].expr), yyDollar[7].groupBy, NewWhere(HavingClause, yyDollar[8].expr), yyDollar[9].namedWindows)
 		}
 	case 105:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1058
+//line sql.y:1057
 		{
 			yyVAL.tableStmt = yyDollar[1].tableStmt
 		}
 	case 106:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1064
+//line sql.y:1063
 		{
 			yyVAL.setExprs = SetExprs{yyDollar[1].setExpr}
 		}
 	case 107:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1068
+//line sql.y:1067
 		{
 			yyVAL.setExprs = append(yyDollar[1].setExprs, yyDollar[3].setExpr)
 		}
 	case 108:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1074
+//line sql.y:1073
 		{
 			yyVAL.setExpr = &SetExpr{Var: yyDollar[1].variable, Expr: NewStrLiteral("on")}
 		}
 	case 109:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1078
+//line sql.y:1077
 		{
 			yyVAL.setExpr = &SetExpr{Var: yyDollar[1].variable, Expr: NewStrLiteral("off")}
 		}
 	case 110:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1082
+//line sql.y:1081
 		{
 			yyVAL.setExpr = &SetExpr{Var: yyDollar[1].variable, Expr: yyDollar[3].expr}
 		}
 	case 111:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1086
+//line sql.y:1085
 		{
 			yyVAL.setExpr = &SetExpr{Var: NewSetVariable(string(yyDollar[1].str), SessionScope), Expr: yyDollar[2].expr}
 		}
 	case 112:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1092
+//line sql.y:1091
 		{
 			yyVAL.variable = NewSetVariable(string(yyDollar[1].str), NoScope)
 		}
 	case 113:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1096
+//line sql.y:1095
 		{
 			yyVAL.variable = yyDollar[1].variable
 		}
 	case 114:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1100
+//line sql.y:1099
 		{
 			yyVAL.variable = NewSetVariable(string(yyDollar[2].str), yyDollar[1].scope)
 		}
 	case 115:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1106
+//line sql.y:1105
 		{
 			yyVAL.scope = SessionScope
 		}
 	case 116:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1110
+//line sql.y:1109
 		{
 			yyVAL.scope = SessionScope
 		}
 	case 117:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1114
+//line sql.y:1113
 		{
 			yyVAL.scope = GlobalScope
 		}
 	case 118:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:1119
+//line sql.y:1118
 		{
 			yyVAL.jsonObjectParams = nil
 		}
 	case 119:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1123
+//line sql.y:1122
 		{
 			yyVAL.jsonObjectParams = yyDollar[1].jsonObjectParams
 		}
 	case 120:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1129
+//line sql.y:1128
 		{
 			yyVAL.jsonObjectParams = []*JSONObjectParam{yyDollar[1].jsonObjectParam}
 		}
 	case 121:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1133
+//line sql.y:1132
 		{
 			yyVAL.jsonObjectParams = append(yyVAL.jsonObjectParams, yyDollar[3].jsonObjectParam)
 		}
 	case 122:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1139
+//line sql.y:1138
 		{
 			yyVAL.jsonObjectParam = &JSONObjectParam{Key: yyDollar[1].expr, Value: yyDollar[3].expr}
 		}
 	case 123:
 		yyDollar = yyS[yypt-13 : yypt+1]
-//line sql.y:1145
+//line sql.y:1144
 		{
 			yyVAL.createFunction = &CreateFunction{Comments: Comments(yyDollar[2].strs).Parsed(), Definer: yyDollar[3].definer, IfNotExists: yyDollar[5].boolean, Name: yyDollar[6].tableName, Params: yyDollar[8].funcParams, Returns: &FuncReturns{Type: yyDollar[11].columnType}, Options: yyDollar[12].funcOptions, Body: yyDollar[13].compoundStatement}
 		}
 	case 124:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1153
+//line sql.y:1152
 		{
 			yyVAL.compoundStatement = &ReturnStatement{Expr: yyDollar[2].expr}
 		}
 	case 125:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1157
+//line sql.y:1156
 		{
 			yyVAL.compoundStatement = &BeginEndStatement{Statements: yyDollar[2].compoundStatements}
 		}
 	case 126:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:1161
+//line sql.y:1160
 		{
 			yyVAL.compoundStatement = &IfStatement{SearchCondition: yyDollar[2].expr, ThenStatements: yyDollar[4].compoundStatements, ElseIfBlocks: yyDollar[5].elseIfs, ElseStatements: yyDollar[6].compoundStatements}
 		}
 	case 127:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:1165
+//line sql.y:1164
 		{
 			yyVAL.compoundStatement = &WhileStatement{SearchCondition: yyDollar[2].expr, Statements: yyDollar[4].compoundStatements}
 		}
 	case 128:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:1169
+//line sql.y:1168
 		{
 			yyVAL.compoundStatement = &RepeatStatement{Statements: yyDollar[2].compoundStatements, SearchCondition: yyDollar[4].expr}
 		}
 	case 129:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:1174
+//line sql.y:1173
 		{
 			yyVAL.funcParams = nil
 		}
 	case 130:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1178
+//line sql.y:1177
 		{
 			yyVAL.funcParams = yyDollar[1].funcParams
 		}
 	case 131:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1184
+//line sql.y:1183
 		{
 			yyVAL.funcParams = []*FuncParameter{yyDollar[1].funcParam}
 		}
 	case 132:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1188
+//line sql.y:1187
 		{
 			yyVAL.funcParams = append(yyDollar[1].funcParams, yyDollar[3].funcParam)
 		}
 	case 133:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1194
+//line sql.y:1193
 		{
 			yyVAL.funcParam = &FuncParameter{Name: yyDollar[1].identifierCI, Type: yyDollar[2].columnType}
 		}
 	case 134:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:1199
+//line sql.y:1198
 		{
 			yyVAL.funcOptions = nil
 		}
 	case 135:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1203
+//line sql.y:1202
 		{
 			yyVAL.funcOptions = yyDollar[1].funcOptions
 		}
 	case 136:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1209
+//line sql.y:1208
 		{
 			yyVAL.funcOptions = []*FuncOption{yyDollar[1].funcOption}
 		}
 	case 137:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1213
+//line sql.y:1212
 		{
 			yyVAL.funcOptions = append(yyDollar[1].funcOptions, yyDollar[2].funcOption)
 		}
 	case 138:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1219
+//line sql.y:1218
 		{
 			yyVAL.funcOption = &FuncOption{Name: "comment", Value: yyDollar[2].str}
 		}
 	case 139:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1223
+//line sql.y:1222
 		{
 			yyVAL.funcOption = &FuncOption{Name: "language", Value: "sql"}
 		}
 	case 140:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1227
+//line sql.y:1226
 		{
 			yyVAL.funcOption = &FuncOption{Name: "deterministic"}
 		}
 	case 141:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1231
+//line sql.y:1230
 		{
 			yyVAL.funcOption = &FuncOption{Name: "not deterministic"}
 		}
 	case 142:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1235
+//line sql.y:1234
 		{
 			yyVAL.funcOption = &FuncOption{Name: "contains sql"}
 		}
 	case 143:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1239
+//line sql.y:1238
 		{
 			yyVAL.funcOption = &FuncOption{Name: "no sql"}
 		}
 	case 144:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1243
+//line sql.y:1242
 		{
 			yyVAL.funcOption = &FuncOption{Name: "reads sql data"}
 		}
 	case 145:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1247
+//line sql.y:1246
 		{
 			yyVAL.funcOption = &FuncOption{Name: "modifies sql data"}
 		}
 	case 146:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1251
+//line sql.y:1250
 		{
 			yyVAL.funcOption = &FuncOption{Name: "sql security", Value: "definer"}
 		}
 	case 147:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1255
+//line sql.y:1254
 		{
 			yyVAL.funcOption = &FuncOption{Name: "sql security", Value: "invoker"}
 		}
 	case 148:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1261
+//line sql.y:1260
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 150:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1268
+//line sql.y:1267
 		{
 			yyVAL.expr = &CurTimeFuncExpr{Name: NewIdentifierCI("current_timestamp"), Fsp: yyDollar[2].integer}
 		}
 	case 151:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1272
+//line sql.y:1271
 		{
 			yyVAL.expr = &CurTimeFuncExpr{Name: NewIdentifierCI("localtime"), Fsp: yyDollar[2].integer}
 		}
 	case 152:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1276
+//line sql.y:1275
 		{
 			yyVAL.expr = &CurTimeFuncExpr{Name: NewIdentifierCI("localtimestamp"), Fsp: yyDollar[2].integer}
 		}
 	case 153:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1280
+//line sql.y:1279
 		{
 			yyVAL.expr = &CurTimeFuncExpr{Name: NewIdentifierCI("utc_timestamp"), Fsp: yyDollar[2].integer}
 		}
 	case 154:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1284
+//line sql.y:1283
 		{
 			yyVAL.expr = &CurTimeFuncExpr{Name: NewIdentifierCI("now"), Fsp: yyDollar[2].integer}
 		}
 	case 155:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1288
+//line sql.y:1287
 		{
 			yyVAL.expr = &CurTimeFuncExpr{Name: NewIdentifierCI("sysdate"), Fsp: yyDollar[2].integer}
 		}
 	case 158:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1298
+//line sql.y:1297
 		{
 			yyVAL.expr = &NullVal{}
 		}
 	case 160:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1305
+//line sql.y:1304
 		{
 			yyVAL.expr = yyDollar[2].expr
 		}
 	case 161:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1309
+//line sql.y:1308
 		{
 			yyVAL.expr = &UnaryExpr{Operator: UMinusOp, Expr: yyDollar[2].expr}
 		}
 	case 162:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1315
+//line sql.y:1314
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 163:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1319
+//line sql.y:1318
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 164:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1323
+//line sql.y:1322
 		{
 			yyVAL.expr = yyDollar[1].boolVal
 		}
 	case 165:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1327
+//line sql.y:1326
 		{
 			yyVAL.expr = NewHexLiteral(yyDollar[1].str)
 		}
 	case 166:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1331
+//line sql.y:1330
 		{
 			yyVAL.expr = NewHexNumLiteral(yyDollar[1].str)
 		}
 	case 167:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1335
+//line sql.y:1334
 		{
 			yyVAL.expr = NewBitLiteral(yyDollar[1].str)
 		}
 	case 168:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1339
+//line sql.y:1338
 		{
 			yyVAL.expr = NewBitLiteral("0b" + yyDollar[1].str)
 		}
 	case 169:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1343
+//line sql.y:1342
 		{
 			yyVAL.expr = parseBindVariable(yylex, yyDollar[1].str[1:])
 		}
 	case 170:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1347
+//line sql.y:1346
 		{
 			yyVAL.expr = &IntroducerExpr{CharacterSet: yyDollar[1].str, Expr: NewBitLiteral("0b" + yyDollar[2].str)}
 		}
 	case 171:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1351
+//line sql.y:1350
 		{
 			yyVAL.expr = &IntroducerExpr{CharacterSet: yyDollar[1].str, Expr: NewHexNumLiteral(yyDollar[2].str)}
 		}
 	case 172:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1355
+//line sql.y:1354
 		{
 			yyVAL.expr = &IntroducerExpr{CharacterSet: yyDollar[1].str, Expr: NewBitLiteral(yyDollar[2].str)}
 		}
 	case 173:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1359
+//line sql.y:1358
 		{
 			yyVAL.expr = &IntroducerExpr{CharacterSet: yyDollar[1].str, Expr: NewHexLiteral(yyDollar[2].str)}
 		}
 	case 174:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1363
+//line sql.y:1362
 		{
 			arg := parseBindVariable(yylex, yyDollar[2].str[1:])
 			yyVAL.expr = &IntroducerExpr{CharacterSet: yyDollar[1].str, Expr: arg}
 		}
 	case 175:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1368
+//line sql.y:1367
 		{
 			yyVAL.expr = NewDateLiteral(yyDollar[2].str)
 		}
 	case 176:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1372
+//line sql.y:1371
 		{
 			yyVAL.expr = NewTimeLiteral(yyDollar[2].str)
 		}
 	case 177:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1376
+//line sql.y:1375
 		{
 			yyVAL.expr = NewTimestampLiteral(yyDollar[2].str)
 		}
 	case 178:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1382
+//line sql.y:1381
 		{
 			yyVAL.str = Armscii8Str
 		}
 	case 179:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1386
+//line sql.y:1385
 		{
 			yyVAL.str = ASCIIStr
 		}
 	case 180:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1390
+//line sql.y:1389
 		{
 			yyVAL.str = Big5Str
 		}
 	case 181:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1394
+//line sql.y:1393
 		{
 			yyVAL.str = UBinaryStr
 		}
 	case 182:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1398
+//line sql.y:1397
 		{
 			yyVAL.str = Cp1250Str
 		}
 	case 183:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1402
+//line sql.y:1401
 		{
 			yyVAL.str = Cp1251Str
 		}
 	case 184:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1406
+//line sql.y:1405
 		{
 			yyVAL.str = Cp1256Str
 		}
 	case 185:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1410
+//line sql.y:1409
 		{
 			yyVAL.str = Cp1257Str
 		}
 	case 186:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1414
+//line sql.y:1413
 		{
 			yyVAL.str = Cp850Str
 		}
 	case 187:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1418
+//line sql.y:1417
 		{
 			yyVAL.str = Cp852Str
 		}
 	case 188:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1422
+//line sql.y:1421
 		{
 			yyVAL.str = Cp866Str
 		}
 	case 189:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1426
+//line sql.y:1425
 		{
 			yyVAL.str = Cp932Str
 		}
 	case 190:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1430
+//line sql.y:1429
 		{
 			yyVAL.str = Dec8Str
 		}
 	case 191:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1434
+//line sql.y:1433
 		{
 			yyVAL.str = EucjpmsStr
 		}
 	case 192:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1438
+//line sql.y:1437
 		{
 			yyVAL.str = EuckrStr
 		}
 	case 193:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1442
+//line sql.y:1441
 		{
 			yyVAL.str = Gb18030Str
 		}
 	case 194:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1446
+//line sql.y:1445
 		{
 			yyVAL.str = Gb2312Str
 		}
 	case 195:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1450
+//line sql.y:1449
 		{
 			yyVAL.str = GbkStr
 		}
 	case 196:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1454
+//line sql.y:1453
 		{
 			yyVAL.str = Geostd8Str
 		}
 	case 197:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1458
+//line sql.y:1457
 		{
 			yyVAL.str = GreekStr
 		}
 	case 198:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1462
+//line sql.y:1461
 		{
 			yyVAL.str = HebrewStr
 		}
 	case 199:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1466
+//line sql.y:1465
 		{
 			yyVAL.str = Hp8Str
 		}
 	case 200:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1470
+//line sql.y:1469
 		{
 			yyVAL.str = Keybcs2Str
 		}
 	case 201:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1474
+//line sql.y:1473
 		{
 			yyVAL.str = Koi8rStr
 		}
 	case 202:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1478
+//line sql.y:1477
 		{
 			yyVAL.str = Koi8uStr
 		}
 	case 203:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1482
+//line sql.y:1481
 		{
 			yyVAL.str = Latin1Str
 		}
 	case 204:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1486
+//line sql.y:1485
 		{
 			yyVAL.str = Latin2Str
 		}
 	case 205:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1490
+//line sql.y:1489
 		{
 			yyVAL.str = Latin5Str
 		}
 	case 206:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1494
+//line sql.y:1493
 		{
 			yyVAL.str = Latin7Str
 		}
 	case 207:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1498
+//line sql.y:1497
 		{
 			yyVAL.str = MacceStr
 		}
 	case 208:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1502
+//line sql.y:1501
 		{
 			yyVAL.str = MacromanStr
 		}
 	case 209:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1506
+//line sql.y:1505
 		{
 			yyVAL.str = SjisStr
 		}
 	case 210:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1510
+//line sql.y:1509
 		{
 			yyVAL.str = Swe7Str
 		}
 	case 211:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1514
+//line sql.y:1513
 		{
 			yyVAL.str = Tis620Str
 		}
 	case 212:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1518
+//line sql.y:1517
 		{
 			yyVAL.str = Ucs2Str
 		}
 	case 213:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1522
+//line sql.y:1521
 		{
 			yyVAL.str = UjisStr
 		}
 	case 214:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1526
+//line sql.y:1525
 		{
 			yyVAL.str = Utf16Str
 		}
 	case 215:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1530
+//line sql.y:1529
 		{
 			yyVAL.str = Utf16leStr
 		}
 	case 216:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1534
+//line sql.y:1533
 		{
 			yyVAL.str = Utf32Str
 		}
 	case 217:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1538
+//line sql.y:1537
 		{
 			yyVAL.str = Utf8mb3Str
 		}
 	case 218:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1542
+//line sql.y:1541
 		{
 			yyVAL.str = Utf8mb4Str
 		}
 	case 219:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1546
+//line sql.y:1545
 		{
 			yyVAL.str = Utf8mb3Str
 		}
 	case 222:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1556
+//line sql.y:1555
 		{
 			yyVAL.expr = NewIntLiteral(yyDollar[1].str)
 		}
 	case 223:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1560
+//line sql.y:1559
 		{
 			yyVAL.expr = NewFloatLiteral(yyDollar[1].str)
 		}
 	case 224:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1564
+//line sql.y:1563
 		{
 			yyVAL.expr = NewDecimalLiteral(yyDollar[1].str)
 		}
 	case 225:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1570
+//line sql.y:1569
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 226:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1574
+//line sql.y:1573
 		{
 			yyVAL.expr = AppendString(yyDollar[1].expr, yyDollar[2].str)
 		}
 	case 227:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1580
+//line sql.y:1579
 		{
 			yyVAL.expr = NewStrLiteral(yyDollar[1].str)
 		}
 	case 228:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1584
+//line sql.y:1583
 		{
 			yyVAL.expr = &UnaryExpr{Operator: NStringOp, Expr: NewStrLiteral(yyDollar[1].str)}
 		}
 	case 229:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1588
+//line sql.y:1587
 		{
 			yyVAL.expr = &IntroducerExpr{CharacterSet: yyDollar[1].str, Expr: NewStrLiteral(yyDollar[2].str)}
 		}
 	case 230:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1594
+//line sql.y:1593
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 231:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1598
+//line sql.y:1597
 		{
 			yyVAL.expr = parseBindVariable(yylex, yyDollar[1].str[1:])
 		}
 	case 232:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1604
+//line sql.y:1603
 		{
 			yyVAL.columnType = yyDollar[1].columnType
 			yyVAL.columnType.Unsigned = yyDollar[2].boolean
@@ -8548,74 +8546,74 @@ yydefault:
 		}
 	case 236:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1615
+//line sql.y:1614
 		{
 			yyVAL.columnType = yyDollar[1].columnType
 			yyVAL.columnType.Length = yyDollar[2].intPtr
 		}
 	case 237:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1620
+//line sql.y:1619
 		{
 			yyVAL.columnType = yyDollar[1].columnType
 		}
 	case 238:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1626
+//line sql.y:1625
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 239:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1630
+//line sql.y:1629
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 240:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1634
+//line sql.y:1633
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 241:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1638
+//line sql.y:1637
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 242:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1642
+//line sql.y:1641
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 243:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1646
+//line sql.y:1645
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 244:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1650
+//line sql.y:1649
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 245:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1654
+//line sql.y:1653
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 246:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1658
+//line sql.y:1657
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 247:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1664
+//line sql.y:1663
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 			yyVAL.columnType.Length = yyDollar[2].LengthScaleOption.Length
@@ -8623,7 +8621,7 @@ yydefault:
 		}
 	case 248:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1670
+//line sql.y:1669
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 			yyVAL.columnType.Length = yyDollar[2].LengthScaleOption.Length
@@ -8631,7 +8629,7 @@ yydefault:
 		}
 	case 249:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1676
+//line sql.y:1675
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 			yyVAL.columnType.Length = yyDollar[2].LengthScaleOption.Length
@@ -8639,7 +8637,7 @@ yydefault:
 		}
 	case 250:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1682
+//line sql.y:1681
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 			yyVAL.columnType.Length = yyDollar[2].LengthScaleOption.Length
@@ -8647,7 +8645,7 @@ yydefault:
 		}
 	case 251:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1688
+//line sql.y:1687
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 			yyVAL.columnType.Length = yyDollar[2].LengthScaleOption.Length
@@ -8655,7 +8653,7 @@ yydefault:
 		}
 	case 252:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1694
+//line sql.y:1693
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 			yyVAL.columnType.Length = yyDollar[2].LengthScaleOption.Length
@@ -8663,7 +8661,7 @@ yydefault:
 		}
 	case 253:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1700
+//line sql.y:1699
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 			yyVAL.columnType.Length = yyDollar[2].LengthScaleOption.Length
@@ -8671,43 +8669,43 @@ yydefault:
 		}
 	case 254:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1708
+//line sql.y:1707
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 255:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1712
+//line sql.y:1711
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str), Length: yyDollar[2].intPtr}
 		}
 	case 256:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1716
+//line sql.y:1715
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str), Length: yyDollar[2].intPtr}
 		}
 	case 257:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1720
+//line sql.y:1719
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str), Length: yyDollar[2].intPtr}
 		}
 	case 258:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1724
+//line sql.y:1723
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str), Length: yyDollar[2].intPtr}
 		}
 	case 259:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1730
+//line sql.y:1729
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str), Length: yyDollar[2].intPtr, Charset: yyDollar[3].columnCharset}
 		}
 	case 260:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1734
+//line sql.y:1733
 		{
 			// CHAR BYTE is an alias for binary. See also:
 			// https://dev.mysql.com/doc/refman/8.0/en/string-type-syntax.html
@@ -8715,383 +8713,383 @@ yydefault:
 		}
 	case 261:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1740
+//line sql.y:1739
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str), Length: yyDollar[2].intPtr, Charset: yyDollar[3].columnCharset}
 		}
 	case 262:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1744
+//line sql.y:1743
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str), Length: yyDollar[2].intPtr}
 		}
 	case 263:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1748
+//line sql.y:1747
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str), Length: yyDollar[2].intPtr}
 		}
 	case 264:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1752
+//line sql.y:1751
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str), Length: yyDollar[2].intPtr, Charset: yyDollar[3].columnCharset}
 		}
 	case 265:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1756
+//line sql.y:1755
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str), Charset: yyDollar[2].columnCharset}
 		}
 	case 266:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1760
+//line sql.y:1759
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str), Charset: yyDollar[2].columnCharset}
 		}
 	case 267:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1764
+//line sql.y:1763
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str), Charset: yyDollar[2].columnCharset}
 		}
 	case 268:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1768
+//line sql.y:1767
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str), Length: yyDollar[2].intPtr}
 		}
 	case 269:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1772
+//line sql.y:1771
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 270:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1776
+//line sql.y:1775
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 271:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1780
+//line sql.y:1779
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 272:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1784
+//line sql.y:1783
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 273:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:1788
+//line sql.y:1787
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str), EnumValues: yyDollar[3].strs, Charset: yyDollar[5].columnCharset}
 		}
 	case 274:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1792
+//line sql.y:1791
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str), Length: yyDollar[2].intPtr}
 		}
 	case 275:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:1797
+//line sql.y:1796
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str), EnumValues: yyDollar[3].strs, Charset: yyDollar[5].columnCharset}
 		}
 	case 276:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1803
+//line sql.y:1802
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 277:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1807
+//line sql.y:1806
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 278:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1811
+//line sql.y:1810
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 279:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1815
+//line sql.y:1814
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 280:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1819
+//line sql.y:1818
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 281:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1823
+//line sql.y:1822
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 282:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1827
+//line sql.y:1826
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 283:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1831
+//line sql.y:1830
 		{
 			yyVAL.columnType = &ColumnType{Type: string(yyDollar[1].str)}
 		}
 	case 284:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1837
+//line sql.y:1836
 		{
 			yyVAL.strs = make([]string, 0, 4)
 			yyVAL.strs = append(yyVAL.strs, encodeSQLString(yyDollar[1].str))
 		}
 	case 285:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1842
+//line sql.y:1841
 		{
 			yyVAL.strs = append(yyDollar[1].strs, encodeSQLString(yyDollar[3].str))
 		}
 	case 286:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:1847
+//line sql.y:1846
 		{
 			yyVAL.intPtr = nil
 		}
 	case 287:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1851
+//line sql.y:1850
 		{
-			yyVAL.intPtr = ptr.Of(convertStringToInt(yyDollar[2].str))
+			yyVAL.intPtr = ptrOf(convertStringToInt(yyDollar[2].str))
 		}
 	case 288:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:1856
+//line sql.y:1855
 		{
 			yyVAL.LengthScaleOption = LengthScaleOption{}
 		}
 	case 289:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:1860
+//line sql.y:1859
 		{
 			yyVAL.LengthScaleOption = LengthScaleOption{
-				Length: ptr.Of(convertStringToInt(yyDollar[2].str)),
-				Scale:  ptr.Of(convertStringToInt(yyDollar[4].str)),
+				Length: ptrOf(convertStringToInt(yyDollar[2].str)),
+				Scale:  ptrOf(convertStringToInt(yyDollar[4].str)),
 			}
 		}
 	case 290:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1869
+//line sql.y:1868
 		{
 			yyVAL.LengthScaleOption = yyDollar[1].LengthScaleOption
 		}
 	case 291:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1873
+//line sql.y:1872
 		{
 			yyVAL.LengthScaleOption = LengthScaleOption{
-				Length: ptr.Of(convertStringToInt(yyDollar[2].str)),
+				Length: ptrOf(convertStringToInt(yyDollar[2].str)),
 			}
 		}
 	case 292:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:1880
+//line sql.y:1879
 		{
 			yyVAL.LengthScaleOption = LengthScaleOption{}
 		}
 	case 293:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1884
+//line sql.y:1883
 		{
 			yyVAL.LengthScaleOption = LengthScaleOption{
-				Length: ptr.Of(convertStringToInt(yyDollar[2].str)),
+				Length: ptrOf(convertStringToInt(yyDollar[2].str)),
 			}
 		}
 	case 294:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:1890
+//line sql.y:1889
 		{
 			yyVAL.LengthScaleOption = LengthScaleOption{
-				Length: ptr.Of(convertStringToInt(yyDollar[2].str)),
-				Scale:  ptr.Of(convertStringToInt(yyDollar[4].str)),
+				Length: ptrOf(convertStringToInt(yyDollar[2].str)),
+				Scale:  ptrOf(convertStringToInt(yyDollar[4].str)),
 			}
 		}
 	case 295:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:1898
+//line sql.y:1897
 		{
 			yyVAL.boolean = false
 		}
 	case 296:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1902
+//line sql.y:1901
 		{
 			yyVAL.boolean = true
 		}
 	case 297:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1906
+//line sql.y:1905
 		{
 			yyVAL.boolean = false
 		}
 	case 298:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:1911
+//line sql.y:1910
 		{
 			yyVAL.boolean = false
 		}
 	case 299:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1915
+//line sql.y:1914
 		{
 			yyVAL.boolean = true
 		}
 	case 300:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:1920
+//line sql.y:1919
 		{
 			yyVAL.columnCharset = ColumnCharset{}
 		}
 	case 301:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1924
+//line sql.y:1923
 		{
 			yyVAL.columnCharset = ColumnCharset{Name: string(yyDollar[2].identifierCI.String()), Binary: yyDollar[3].boolean}
 		}
 	case 302:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:1928
+//line sql.y:1927
 		{
 			yyVAL.columnCharset = ColumnCharset{Name: encodeSQLString(yyDollar[2].str), Binary: yyDollar[3].boolean}
 		}
 	case 303:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1932
+//line sql.y:1931
 		{
 			yyVAL.columnCharset = ColumnCharset{Name: string(yyDollar[2].str)}
 		}
 	case 304:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1936
+//line sql.y:1935
 		{
 			// ASCII: Shorthand for CHARACTER SET latin1.
 			yyVAL.columnCharset = ColumnCharset{Name: "latin1", Binary: yyDollar[2].boolean}
 		}
 	case 305:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1941
+//line sql.y:1940
 		{
 			// UNICODE: Shorthand for CHARACTER SET ucs2.
 			yyVAL.columnCharset = ColumnCharset{Name: "ucs2", Binary: yyDollar[2].boolean}
 		}
 	case 306:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1946
+//line sql.y:1945
 		{
 			// BINARY: Shorthand for default CHARACTER SET but with binary collation
 			yyVAL.columnCharset = ColumnCharset{Name: "", Binary: true}
 		}
 	case 307:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1951
+//line sql.y:1950
 		{
 			// BINARY ASCII: Shorthand for CHARACTER SET latin1 with binary collation
 			yyVAL.columnCharset = ColumnCharset{Name: "latin1", Binary: true}
 		}
 	case 308:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1956
+//line sql.y:1955
 		{
 			// BINARY UNICODE: Shorthand for CHARACTER SET ucs2 with binary collation
 			yyVAL.columnCharset = ColumnCharset{Name: "ucs2", Binary: true}
 		}
 	case 309:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:1962
+//line sql.y:1961
 		{
 			yyVAL.boolean = false
 		}
 	case 310:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1966
+//line sql.y:1965
 		{
 			yyVAL.boolean = true
 		}
 	case 311:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:1971
+//line sql.y:1970
 		{
 			yyVAL.str = ""
 		}
 	case 312:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1975
+//line sql.y:1974
 		{
 			yyVAL.str = string(yyDollar[2].identifierCI.String())
 		}
 	case 313:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:1979
+//line sql.y:1978
 		{
 			yyVAL.str = encodeSQLString(yyDollar[2].str)
 		}
 	case 314:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1985
+//line sql.y:1984
 		{
 			yyVAL.str = string(yyDollar[1].str)
 		}
 	case 315:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:1989
+//line sql.y:1988
 		{
 			yyVAL.str = string(yyDollar[1].str)
 		}
 	case 316:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:1995
+//line sql.y:1994
 		{
 			yyVAL.tableExpr = &JSONTableExpr{Expr: yyDollar[3].expr, Filter: yyDollar[5].expr, Columns: yyDollar[6].jtColumnList, Alias: yyDollar[8].identifierCS}
 		}
 	case 317:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:2001
+//line sql.y:2000
 		{
 			yyVAL.jtColumnList = yyDollar[3].jtColumnList
 		}
 	case 318:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2007
+//line sql.y:2006
 		{
 			yyVAL.jtColumnList = []*JtColumnDefinition{yyDollar[1].jtColumnDefinition}
 		}
 	case 319:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2011
+//line sql.y:2010
 		{
 			yyVAL.jtColumnList = append(yyDollar[1].jtColumnList, yyDollar[3].jtColumnDefinition)
 		}
 	case 320:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2017
+//line sql.y:2016
 		{
 			yyVAL.jtColumnDefinition = &JtColumnDefinition{JtOrdinal: &JtOrdinalColDef{Name: yyDollar[1].identifierCI}}
 		}
 	case 321:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:2021
+//line sql.y:2020
 		{
 			yyDollar[2].columnType.Options = &ColumnTypeOptions{Collate: yyDollar[3].str}
 			jtPath := &JtPathColDef{Name: yyDollar[1].identifierCI, Type: yyDollar[2].columnType, JtColExists: yyDollar[4].boolean, Path: yyDollar[6].expr}
@@ -9099,7 +9097,7 @@ yydefault:
 		}
 	case 322:
 		yyDollar = yyS[yypt-7 : yypt+1]
-//line sql.y:2027
+//line sql.y:2026
 		{
 			yyDollar[2].columnType.Options = &ColumnTypeOptions{Collate: yyDollar[3].str}
 			jtPath := &JtPathColDef{Name: yyDollar[1].identifierCI, Type: yyDollar[2].columnType, JtColExists: yyDollar[4].boolean, Path: yyDollar[6].expr, EmptyOnResponse: yyDollar[7].jtOnResponse}
@@ -9107,7 +9105,7 @@ yydefault:
 		}
 	case 323:
 		yyDollar = yyS[yypt-7 : yypt+1]
-//line sql.y:2033
+//line sql.y:2032
 		{
 			yyDollar[2].columnType.Options = &ColumnTypeOptions{Collate: yyDollar[3].str}
 			jtPath := &JtPathColDef{Name: yyDollar[1].identifierCI, Type: yyDollar[2].columnType, JtColExists: yyDollar[4].boolean, Path: yyDollar[6].expr, ErrorOnResponse: yyDollar[7].jtOnResponse}
@@ -9115,7 +9113,7 @@ yydefault:
 		}
 	case 324:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:2039
+//line sql.y:2038
 		{
 			yyDollar[2].columnType.Options = &ColumnTypeOptions{Collate: yyDollar[3].str}
 			jtPath := &JtPathColDef{Name: yyDollar[1].identifierCI, Type: yyDollar[2].columnType, JtColExists: yyDollar[4].boolean, Path: yyDollar[6].expr, EmptyOnResponse: yyDollar[7].jtOnResponse, ErrorOnResponse: yyDollar[8].jtOnResponse}
@@ -9123,237 +9121,237 @@ yydefault:
 		}
 	case 325:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:2045
+//line sql.y:2044
 		{
 			jtNestedPath := &JtNestedPathColDef{Path: yyDollar[3].expr, Columns: yyDollar[4].jtColumnList}
 			yyVAL.jtColumnDefinition = &JtColumnDefinition{JtNestedPath: jtNestedPath}
 		}
 	case 326:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:2051
+//line sql.y:2050
 		{
 			yyVAL.boolean = false
 		}
 	case 327:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2055
+//line sql.y:2054
 		{
 			yyVAL.boolean = true
 		}
 	case 328:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:2059
+//line sql.y:2058
 		{
 			yyVAL.boolean = false
 		}
 	case 329:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2063
+//line sql.y:2062
 		{
 			yyVAL.boolean = true
 		}
 	case 330:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2069
+//line sql.y:2068
 		{
 			yyVAL.jtOnResponse = yyDollar[1].jtOnResponse
 		}
 	case 331:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2075
+//line sql.y:2074
 		{
 			yyVAL.jtOnResponse = yyDollar[1].jtOnResponse
 		}
 	case 332:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2081
+//line sql.y:2080
 		{
 			yyVAL.jtOnResponse = &JtOnResponse{ResponseType: ErrorJSONType}
 		}
 	case 333:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2085
+//line sql.y:2084
 		{
 			yyVAL.jtOnResponse = &JtOnResponse{ResponseType: NullJSONType}
 		}
 	case 334:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2089
+//line sql.y:2088
 		{
 			yyVAL.jtOnResponse = &JtOnResponse{ResponseType: DefaultJSONType, Expr: yyDollar[2].expr}
 		}
 	case 335:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2095
+//line sql.y:2094
 		{
 			yyVAL.str = string(yyDollar[1].str)
 		}
 	case 336:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2099
+//line sql.y:2098
 		{
 			yyVAL.str = string(yyDollar[1].str)
 		}
 	case 337:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:2104
+//line sql.y:2103
 		{
 			setAllowComments(yylex, true)
 		}
 	case 338:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2108
+//line sql.y:2107
 		{
 			yyVAL.strs = yyDollar[2].strs
 			setAllowComments(yylex, false)
 		}
 	case 339:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:2114
+//line sql.y:2113
 		{
 			yyVAL.strs = nil
 		}
 	case 340:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2118
+//line sql.y:2117
 		{
 			yyVAL.strs = append(yyDollar[1].strs, yyDollar[2].str)
 		}
 	case 341:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2124
+//line sql.y:2123
 		{
 			yyVAL.boolean = true
 		}
 	case 342:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2128
+//line sql.y:2127
 		{
 			yyVAL.boolean = false
 		}
 	case 343:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2132
+//line sql.y:2131
 		{
 			yyVAL.boolean = true
 		}
 	case 344:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:2137
+//line sql.y:2136
 		{
 			yyVAL.boolean = false
 		}
 	case 345:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2141
+//line sql.y:2140
 		{
 			yyVAL.boolean = true
 		}
 	case 346:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2145
+//line sql.y:2144
 		{
 			yyVAL.boolean = true
 		}
 	case 347:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:2150
+//line sql.y:2149
 		{
 			yyVAL.strs = nil
 		}
 	case 348:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2154
+//line sql.y:2153
 		{
 			yyVAL.strs = yyDollar[1].strs
 		}
 	case 349:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2160
+//line sql.y:2159
 		{
 			yyVAL.strs = []string{yyDollar[1].str}
 		}
 	case 350:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2164
+//line sql.y:2163
 		{
 			yyVAL.strs = append(yyDollar[1].strs, yyDollar[2].str)
 		}
 	case 351:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2170
+//line sql.y:2169
 		{
 			yyVAL.str = SQLNoCacheStr
 		}
 	case 352:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2174
+//line sql.y:2173
 		{
 			yyVAL.str = SQLCacheStr
 		}
 	case 353:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2178
+//line sql.y:2177
 		{
 			yyVAL.str = DistinctStr
 		}
 	case 354:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2182
+//line sql.y:2181
 		{
 			yyVAL.str = DistinctStr
 		}
 	case 355:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2186
+//line sql.y:2185
 		{
 			yyVAL.str = HighPriorityStr
 		}
 	case 356:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2190
+//line sql.y:2189
 		{
 			yyVAL.str = StraightJoinHint
 		}
 	case 357:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2194
+//line sql.y:2193
 		{
 			yyVAL.str = SQLBufferResultStr
 		}
 	case 358:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2198
+//line sql.y:2197
 		{
 			yyVAL.str = SQLSmallResultStr
 		}
 	case 359:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2202
+//line sql.y:2201
 		{
 			yyVAL.str = SQLBigResultStr
 		}
 	case 360:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2206
+//line sql.y:2205
 		{
 			yyVAL.str = SQLCalcFoundRowsStr
 		}
 	case 361:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2210
+//line sql.y:2209
 		{
 			yyVAL.str = AllStr // These are not picked up by NewSelect, and so ALL will be dropped. But this is OK, since it's redundant anyway
 		}
 	case 362:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2216
+//line sql.y:2215
 		{
 			yyVAL.selectExprs = &SelectExprs{Exprs: []SelectExpr{yyDollar[1].selectExpr}}
 		}
 	case 363:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2220
+//line sql.y:2219
 		{
 			res := yyDollar[1].selectExprs
 			res.Exprs = append(res.Exprs, yyDollar[3].selectExpr)
@@ -9361,469 +9359,469 @@ yydefault:
 		}
 	case 364:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2228
+//line sql.y:2227
 		{
 			yyVAL.selectExpr = &StarExpr{}
 		}
 	case 365:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2232
+//line sql.y:2231
 		{
 			yyVAL.selectExpr = &AliasedExpr{Expr: yyDollar[1].expr, As: yyDollar[2].identifierCI}
 		}
 	case 366:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2236
+//line sql.y:2235
 		{
 			yyVAL.selectExpr = &StarExpr{TableName: TableName{Name: yyDollar[1].identifierCS}}
 		}
 	case 367:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:2240
+//line sql.y:2239
 		{
 			yyVAL.selectExpr = &StarExpr{TableName: TableName{Qualifier: yyDollar[1].identifierCS, Name: yyDollar[3].identifierCS}}
 		}
 	case 368:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:2245
+//line sql.y:2244
 		{
 			yyVAL.identifierCI = IdentifierCI{}
 		}
 	case 369:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2249
+//line sql.y:2248
 		{
 			yyVAL.identifierCI = yyDollar[1].identifierCI
 		}
 	case 370:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2253
+//line sql.y:2252
 		{
 			yyVAL.identifierCI = yyDollar[2].identifierCI
 		}
 	case 372:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2260
+//line sql.y:2259
 		{
 			yyVAL.identifierCI = NewIdentifierCI(string(yyDollar[1].str))
 		}
 	case 373:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:2265
+//line sql.y:2264
 		{
 			yyVAL.tableExprs = TableExprs{&AliasedTableExpr{Expr: TableName{Name: NewIdentifierCS("dual")}}}
 		}
 	case 374:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2269
+//line sql.y:2268
 		{
 			yyVAL.tableExprs = yyDollar[1].tableExprs
 		}
 	case 375:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2275
+//line sql.y:2274
 		{
 			yyVAL.tableExprs = yyDollar[2].tableExprs
 		}
 	case 376:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2281
+//line sql.y:2280
 		{
 			yyVAL.tableExprs = TableExprs{yyDollar[1].tableExpr}
 		}
 	case 377:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2285
+//line sql.y:2284
 		{
 			yyVAL.tableExprs = append(yyVAL.tableExprs, yyDollar[3].tableExpr)
 		}
 	case 380:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2295
+//line sql.y:2294
 		{
 			yyVAL.tableExpr = yyDollar[1].aliasedTableName
 		}
 	case 381:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:2299
+//line sql.y:2298
 		{
 			yyVAL.tableExpr = &AliasedTableExpr{Expr: yyDollar[1].derivedTable, As: yyDollar[3].identifierCS, Columns: yyDollar[4].columns}
 		}
 	case 382:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2303
+//line sql.y:2302
 		{
 			yyVAL.tableExpr = &ParenTableExpr{Exprs: yyDollar[2].tableExprs}
 		}
 	case 383:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2307
+//line sql.y:2306
 		{
 			yyVAL.tableExpr = yyDollar[1].tableExpr
 		}
 	case 384:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2313
+//line sql.y:2312
 		{
 			yyVAL.derivedTable = &DerivedTable{Lateral: false, Select: yyDollar[1].tableStmt}
 		}
 	case 385:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2317
+//line sql.y:2316
 		{
 			yyVAL.derivedTable = &DerivedTable{Lateral: true, Select: yyDollar[2].tableStmt}
 		}
 	case 386:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2323
+//line sql.y:2322
 		{
 			yyVAL.aliasedTableName = &AliasedTableExpr{Expr: yyDollar[1].tableName, As: yyDollar[2].identifierCS, Hints: yyDollar[3].indexHints}
 		}
 	case 387:
 		yyDollar = yyS[yypt-7 : yypt+1]
-//line sql.y:2327
+//line sql.y:2326
 		{
 			yyVAL.aliasedTableName = &AliasedTableExpr{Expr: yyDollar[1].tableName, Partitions: yyDollar[4].partitions, As: yyDollar[6].identifierCS, Hints: yyDollar[7].indexHints}
 		}
 	case 388:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:2332
+//line sql.y:2331
 		{
 			yyVAL.columns = nil
 		}
 	case 389:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2336
+//line sql.y:2335
 		{
 			yyVAL.columns = yyDollar[2].columns
 		}
 	case 390:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2342
+//line sql.y:2341
 		{
 			yyVAL.columns = Columns{yyDollar[1].identifierCI}
 		}
 	case 391:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2346
+//line sql.y:2345
 		{
 			yyVAL.columns = append(yyVAL.columns, yyDollar[3].identifierCI)
 		}
 	case 392:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2352
+//line sql.y:2351
 		{
 			yyVAL.columns = Columns{yyDollar[1].identifierCI}
 		}
 	case 393:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2356
+//line sql.y:2355
 		{
 			yyVAL.columns = Columns{NewIdentifierCI(string(yyDollar[1].str))}
 		}
 	case 394:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2360
+//line sql.y:2359
 		{
 			yyVAL.columns = append(yyVAL.columns, yyDollar[3].identifierCI)
 		}
 	case 395:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2364
+//line sql.y:2363
 		{
 			yyVAL.columns = append(yyVAL.columns, NewIdentifierCI(string(yyDollar[3].str)))
 		}
 	case 396:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2370
+//line sql.y:2369
 		{
 			yyVAL.partitions = Partitions{yyDollar[1].identifierCI}
 		}
 	case 397:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2374
+//line sql.y:2373
 		{
 			yyVAL.partitions = append(yyVAL.partitions, yyDollar[3].identifierCI)
 		}
 	case 398:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:2387
+//line sql.y:2386
 		{
 			yyVAL.tableExpr = &JoinTableExpr{LeftExpr: yyDollar[1].tableExpr, Join: yyDollar[2].joinType, RightExpr: yyDollar[3].tableExpr, Condition: yyDollar[4].joinCondition, Into: yyDollar[5].str}
 		}
 	case 399:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:2391
+//line sql.y:2390
 		{
 			yyVAL.tableExpr = &JoinTableExpr{LeftExpr: yyDollar[1].tableExpr, Join: yyDollar[2].joinType, RightExpr: yyDollar[3].tableExpr, Condition: yyDollar[4].joinCondition, Into: yyDollar[5].str}
 		}
 	case 400:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:2395
+//line sql.y:2394
 		{
 			yyVAL.tableExpr = &JoinTableExpr{LeftExpr: yyDollar[1].tableExpr, Join: yyDollar[2].joinType, RightExpr: yyDollar[3].tableExpr, Condition: yyDollar[4].joinCondition, Into: yyDollar[5].str}
 		}
 	case 401:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:2399
+//line sql.y:2398
 		{
 			yyVAL.tableExpr = &JoinTableExpr{LeftExpr: yyDollar[1].tableExpr, Join: yyDollar[2].joinType, RightExpr: yyDollar[3].tableExpr, Into: yyDollar[4].str}
 		}
 	case 402:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:2404
+//line sql.y:2403
 		{
 			yyVAL.str = ""
 		}
 	case 403:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2406
+//line sql.y:2405
 		{
 			yyVAL.str = yyDollar[2].identifierCS.String()
 		}
 	case 404:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2410
+//line sql.y:2409
 		{
 			yyVAL.joinCondition = &JoinCondition{On: yyDollar[2].expr}
 		}
 	case 405:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:2412
+//line sql.y:2411
 		{
 			yyVAL.joinCondition = &JoinCondition{Using: yyDollar[3].columns}
 		}
 	case 406:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:2416
+//line sql.y:2415
 		{
 			yyVAL.joinCondition = &JoinCondition{}
 		}
 	case 407:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2418
+//line sql.y:2417
 		{
 			yyVAL.joinCondition = yyDollar[1].joinCondition
 		}
 	case 408:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:2422
+//line sql.y:2421
 		{
 			yyVAL.joinCondition = &JoinCondition{}
 		}
 	case 409:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2424
+//line sql.y:2423
 		{
 			yyVAL.joinCondition = &JoinCondition{On: yyDollar[2].expr}
 		}
 	case 410:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:2427
+//line sql.y:2426
 		{
 			yyVAL.empty = struct{}{}
 		}
 	case 411:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2429
+//line sql.y:2428
 		{
 			yyVAL.empty = struct{}{}
 		}
 	case 412:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:2432
+//line sql.y:2431
 		{
 			yyVAL.identifierCS = NewIdentifierCS("")
 		}
 	case 413:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2436
+//line sql.y:2435
 		{
 			yyVAL.identifierCS = yyDollar[1].identifierCS
 		}
 	case 414:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2440
+//line sql.y:2439
 		{
 			yyVAL.identifierCS = yyDollar[2].identifierCS
 		}
 	case 416:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2447
+//line sql.y:2446
 		{
 			yyVAL.identifierCS = NewIdentifierCS(string(yyDollar[1].str))
 		}
 	case 417:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2453
+//line sql.y:2452
 		{
 			yyVAL.joinType = NormalJoinType
 		}
 	case 418:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2457
+//line sql.y:2456
 		{
 			yyVAL.joinType = ParallelNormalJoinType
 		}
 	case 419:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2461
+//line sql.y:2460
 		{
 			yyVAL.joinType = NormalJoinType
 		}
 	case 420:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2465
+//line sql.y:2464
 		{
 			yyVAL.joinType = HashJoinType
 		}
 	case 421:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2469
+//line sql.y:2468
 		{
 			yyVAL.joinType = ParallelNormalJoinType
 		}
 	case 422:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2473
+//line sql.y:2472
 		{
 			yyVAL.joinType = ParallelHashJoinType
 		}
 	case 423:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2477
+//line sql.y:2476
 		{
 			yyVAL.joinType = NormalJoinType
 		}
 	case 424:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2481
+//line sql.y:2480
 		{
 			yyVAL.joinType = HashJoinType
 		}
 	case 425:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2485
+//line sql.y:2484
 		{
 			yyVAL.joinType = ParallelHashJoinType
 		}
 	case 426:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2492
+//line sql.y:2491
 		{
 			yyVAL.joinType = StraightJoinType
 		}
 	case 427:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2496
+//line sql.y:2495
 		{
 			yyVAL.joinType = ParallelStraightJoinType
 		}
 	case 428:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2502
+//line sql.y:2501
 		{
 			yyVAL.joinType = LeftJoinType
 		}
 	case 429:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2506
+//line sql.y:2505
 		{
 			yyVAL.joinType = ParallelLeftJoinType
 		}
 	case 430:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2510
+//line sql.y:2509
 		{
 			yyVAL.joinType = LeftHashJoinType
 		}
 	case 431:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2514
+//line sql.y:2513
 		{
 			yyVAL.joinType = ParallelLeftHashJoinType
 		}
 	case 432:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2518
+//line sql.y:2517
 		{
 			yyVAL.joinType = LeftJoinType
 		}
 	case 433:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:2522
+//line sql.y:2521
 		{
 			yyVAL.joinType = ParallelLeftJoinType
 		}
 	case 434:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2526
+//line sql.y:2525
 		{
 			yyVAL.joinType = LeftHashJoinType
 		}
 	case 435:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:2530
+//line sql.y:2529
 		{
 			yyVAL.joinType = ParallelLeftHashJoinType
 		}
 	case 436:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2534
+//line sql.y:2533
 		{
 			yyVAL.joinType = RightJoinType
 		}
 	case 437:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2538
+//line sql.y:2537
 		{
 			yyVAL.joinType = ParallelRightJoinType
 		}
 	case 438:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2542
+//line sql.y:2541
 		{
 			yyVAL.joinType = RightHashJoinType
 		}
 	case 439:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2546
+//line sql.y:2545
 		{
 			yyVAL.joinType = ParallelRightHashJoinType
 		}
 	case 440:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2550
+//line sql.y:2549
 		{
 			yyVAL.joinType = RightJoinType
 		}
 	case 441:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:2554
+//line sql.y:2553
 		{
 			yyVAL.joinType = ParallelRightJoinType
 		}
 	case 442:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2558
+//line sql.y:2557
 		{
 			yyVAL.joinType = RightHashJoinType
 		}
 	case 443:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:2562
+//line sql.y:2561
 		{
 			yyVAL.joinType = ParallelRightHashJoinType
 		}
 	case 444:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2568
+//line sql.y:2567
 		{
 			yyVAL.joinType = NaturalJoinType
 		}
 	case 445:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2572
+//line sql.y:2571
 		{
 			if yyDollar[2].joinType == LeftJoinType {
 				yyVAL.joinType = NaturalLeftJoinType
@@ -9833,495 +9831,495 @@ yydefault:
 		}
 	case 446:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2582
+//line sql.y:2581
 		{
 			yyVAL.tableName = TableName{Name: yyDollar[1].identifierCS}
 		}
 	case 447:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2586
+//line sql.y:2585
 		{
 			yyVAL.tableName = TableName{Qualifier: yyDollar[1].identifierCS, Name: yyDollar[3].identifierCS}
 		}
 	case 448:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:2591
+//line sql.y:2590
 		{
 			yyVAL.indexHints = nil
 		}
 	case 449:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2595
+//line sql.y:2594
 		{
 			yyVAL.indexHints = yyDollar[1].indexHints
 		}
 	case 450:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2601
+//line sql.y:2600
 		{
 			yyVAL.indexHints = IndexHints{yyDollar[1].indexHint}
 		}
 	case 451:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2605
+//line sql.y:2604
 		{
 			yyVAL.indexHints = append(yyDollar[1].indexHints, yyDollar[2].indexHint)
 		}
 	case 452:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:2611
+//line sql.y:2610
 		{
 			yyVAL.indexHint = &IndexHint{Type: UseOp, ForType: yyDollar[3].indexHintForType, Indexes: yyDollar[5].columns}
 		}
 	case 453:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:2615
+//line sql.y:2614
 		{
 			yyVAL.indexHint = &IndexHint{Type: UseOp, ForType: yyDollar[3].indexHintForType}
 		}
 	case 454:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:2619
+//line sql.y:2618
 		{
 			yyVAL.indexHint = &IndexHint{Type: IgnoreOp, ForType: yyDollar[3].indexHintForType, Indexes: yyDollar[5].columns}
 		}
 	case 455:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:2623
+//line sql.y:2622
 		{
 			yyVAL.indexHint = &IndexHint{Type: ForceOp, ForType: yyDollar[3].indexHintForType, Indexes: yyDollar[5].columns}
 		}
 	case 456:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:2627
+//line sql.y:2626
 		{
 			yyVAL.indexHint = &IndexHint{Type: UseVindexOp, Indexes: yyDollar[4].columns}
 		}
 	case 457:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:2631
+//line sql.y:2630
 		{
 			yyVAL.indexHint = &IndexHint{Type: IgnoreVindexOp, Indexes: yyDollar[4].columns}
 		}
 	case 458:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:2636
+//line sql.y:2635
 		{
 			yyVAL.indexHintForType = NoForType
 		}
 	case 459:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2640
+//line sql.y:2639
 		{
 			yyVAL.indexHintForType = JoinForType
 		}
 	case 460:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2644
+//line sql.y:2643
 		{
 			yyVAL.indexHintForType = OrderByForType
 		}
 	case 461:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2648
+//line sql.y:2647
 		{
 			yyVAL.indexHintForType = GroupByForType
 		}
 	case 462:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:2653
+//line sql.y:2652
 		{
 			yyVAL.expr = nil
 		}
 	case 463:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2657
+//line sql.y:2656
 		{
 			yyVAL.expr = yyDollar[2].expr
 		}
 	case 464:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2664
+//line sql.y:2663
 		{
 			yyVAL.expr = &OrExpr{Left: yyDollar[1].expr, Right: yyDollar[3].expr}
 		}
 	case 465:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2668
+//line sql.y:2667
 		{
 			yyVAL.expr = &XorExpr{Left: yyDollar[1].expr, Right: yyDollar[3].expr}
 		}
 	case 466:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2672
+//line sql.y:2671
 		{
 			yyVAL.expr = &AndExpr{Left: yyDollar[1].expr, Right: yyDollar[3].expr}
 		}
 	case 467:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2676
+//line sql.y:2675
 		{
 			yyVAL.expr = &NotExpr{Expr: yyDollar[2].expr}
 		}
 	case 468:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2680
+//line sql.y:2679
 		{
 			yyVAL.expr = &IsExpr{Left: yyDollar[1].expr, Right: yyDollar[3].isExprOperator}
 		}
 	case 469:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2684
+//line sql.y:2683
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 470:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2688
+//line sql.y:2687
 		{
 			yyVAL.expr = &AssignmentExpr{Left: yyDollar[1].variable, Right: yyDollar[3].expr}
 		}
 	case 471:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:2692
+//line sql.y:2691
 		{
 			yyVAL.expr = &MemberOfExpr{Value: yyDollar[1].expr, JSONArr: yyDollar[5].expr}
 		}
 	case 472:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2698
+//line sql.y:2697
 		{
 		}
 	case 473:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2701
+//line sql.y:2700
 		{
 		}
 	case 474:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2706
+//line sql.y:2705
 		{
 			yyVAL.expr = &IsExpr{Left: yyDollar[1].expr, Right: IsNullOp}
 		}
 	case 475:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:2710
+//line sql.y:2709
 		{
 			yyVAL.expr = &IsExpr{Left: yyDollar[1].expr, Right: IsNotNullOp}
 		}
 	case 476:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2714
+//line sql.y:2713
 		{
 			yyVAL.expr = &ComparisonExpr{Left: yyDollar[1].expr, Operator: yyDollar[2].comparisonExprOperator, Right: yyDollar[3].expr}
 		}
 	case 477:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:2718
+//line sql.y:2717
 		{
 			yyVAL.expr = &ComparisonExpr{Left: yyDollar[1].expr, Operator: yyDollar[2].comparisonExprOperator, Modifier: Any, Right: yyDollar[4].subquery}
 		}
 	case 478:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:2722
+//line sql.y:2721
 		{
 			yyVAL.expr = &ComparisonExpr{Left: yyDollar[1].expr, Operator: yyDollar[2].comparisonExprOperator, Modifier: Any, Right: yyDollar[4].subquery}
 		}
 	case 479:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:2726
+//line sql.y:2725
 		{
 			yyVAL.expr = &ComparisonExpr{Left: yyDollar[1].expr, Operator: yyDollar[2].comparisonExprOperator, Modifier: All, Right: yyDollar[4].subquery}
 		}
 	case 480:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2730
+//line sql.y:2729
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 481:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2736
+//line sql.y:2735
 		{
 			yyVAL.expr = &ComparisonExpr{Left: yyDollar[1].expr, Operator: InOp, Right: yyDollar[3].colTuple}
 		}
 	case 482:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:2740
+//line sql.y:2739
 		{
 			yyVAL.expr = &ComparisonExpr{Left: yyDollar[1].expr, Operator: NotInOp, Right: yyDollar[4].colTuple}
 		}
 	case 483:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:2744
+//line sql.y:2743
 		{
 			yyVAL.expr = &BetweenExpr{Left: yyDollar[1].expr, IsBetween: true, From: yyDollar[3].expr, To: yyDollar[5].expr}
 		}
 	case 484:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:2748
+//line sql.y:2747
 		{
 			yyVAL.expr = &BetweenExpr{Left: yyDollar[1].expr, IsBetween: false, From: yyDollar[4].expr, To: yyDollar[6].expr}
 		}
 	case 485:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2752
+//line sql.y:2751
 		{
 			yyVAL.expr = &ComparisonExpr{Left: yyDollar[1].expr, Operator: LikeOp, Right: yyDollar[3].expr}
 		}
 	case 486:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:2756
+//line sql.y:2755
 		{
 			yyVAL.expr = &ComparisonExpr{Left: yyDollar[1].expr, Operator: NotLikeOp, Right: yyDollar[4].expr}
 		}
 	case 487:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:2760
+//line sql.y:2759
 		{
 			yyVAL.expr = &ComparisonExpr{Left: yyDollar[1].expr, Operator: LikeOp, Right: yyDollar[3].expr, Escape: yyDollar[5].expr}
 		}
 	case 488:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:2764
+//line sql.y:2763
 		{
 			yyVAL.expr = &ComparisonExpr{Left: yyDollar[1].expr, Operator: NotLikeOp, Right: yyDollar[4].expr, Escape: yyDollar[6].expr}
 		}
 	case 489:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2768
+//line sql.y:2767
 		{
 			yyVAL.expr = &ComparisonExpr{Left: yyDollar[1].expr, Operator: RegexpOp, Right: yyDollar[3].expr}
 		}
 	case 490:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:2772
+//line sql.y:2771
 		{
 			yyVAL.expr = &ComparisonExpr{Left: yyDollar[1].expr, Operator: NotRegexpOp, Right: yyDollar[4].expr}
 		}
 	case 491:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2776
+//line sql.y:2775
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 492:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2782
+//line sql.y:2781
 		{
 		}
 	case 493:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2785
+//line sql.y:2784
 		{
 		}
 	case 494:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2790
+//line sql.y:2789
 		{
 			yyVAL.expr = &BinaryExpr{Left: yyDollar[1].expr, Operator: BitOrOp, Right: yyDollar[3].expr}
 		}
 	case 495:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2794
+//line sql.y:2793
 		{
 			yyVAL.expr = &BinaryExpr{Left: yyDollar[1].expr, Operator: BitAndOp, Right: yyDollar[3].expr}
 		}
 	case 496:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2798
+//line sql.y:2797
 		{
 			yyVAL.expr = &BinaryExpr{Left: yyDollar[1].expr, Operator: ShiftLeftOp, Right: yyDollar[3].expr}
 		}
 	case 497:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2802
+//line sql.y:2801
 		{
 			yyVAL.expr = &BinaryExpr{Left: yyDollar[1].expr, Operator: ShiftRightOp, Right: yyDollar[3].expr}
 		}
 	case 498:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2806
+//line sql.y:2805
 		{
 			yyVAL.expr = &BinaryExpr{Left: yyDollar[1].expr, Operator: PlusOp, Right: yyDollar[3].expr}
 		}
 	case 499:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2810
+//line sql.y:2809
 		{
 			yyVAL.expr = &BinaryExpr{Left: yyDollar[1].expr, Operator: MinusOp, Right: yyDollar[3].expr}
 		}
 	case 500:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:2814
+//line sql.y:2813
 		{
 			yyVAL.expr = &IntervalDateExpr{Syntax: IntervalDateExprBinaryAdd, Date: yyDollar[1].expr, Unit: yyDollar[5].intervalType, Interval: yyDollar[4].expr}
 		}
 	case 501:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:2818
+//line sql.y:2817
 		{
 			yyVAL.expr = &IntervalDateExpr{Syntax: IntervalDateExprBinarySub, Date: yyDollar[1].expr, Unit: yyDollar[5].intervalType, Interval: yyDollar[4].expr}
 		}
 	case 502:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2822
+//line sql.y:2821
 		{
 			yyVAL.expr = &BinaryExpr{Left: yyDollar[1].expr, Operator: MultOp, Right: yyDollar[3].expr}
 		}
 	case 503:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2826
+//line sql.y:2825
 		{
 			yyVAL.expr = &BinaryExpr{Left: yyDollar[1].expr, Operator: DivOp, Right: yyDollar[3].expr}
 		}
 	case 504:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2830
+//line sql.y:2829
 		{
 			yyVAL.expr = &BinaryExpr{Left: yyDollar[1].expr, Operator: ModOp, Right: yyDollar[3].expr}
 		}
 	case 505:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2834
+//line sql.y:2833
 		{
 			yyVAL.expr = &BinaryExpr{Left: yyDollar[1].expr, Operator: IntDivOp, Right: yyDollar[3].expr}
 		}
 	case 506:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2838
+//line sql.y:2837
 		{
 			yyVAL.expr = &BinaryExpr{Left: yyDollar[1].expr, Operator: ModOp, Right: yyDollar[3].expr}
 		}
 	case 507:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2842
+//line sql.y:2841
 		{
 			yyVAL.expr = &BinaryExpr{Left: yyDollar[1].expr, Operator: BitXorOp, Right: yyDollar[3].expr}
 		}
 	case 508:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2846
+//line sql.y:2845
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 509:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2852
+//line sql.y:2851
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 510:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2856
+//line sql.y:2855
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 511:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2860
+//line sql.y:2859
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 512:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2864
+//line sql.y:2863
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 513:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2868
+//line sql.y:2867
 		{
 			yyVAL.expr = &CollateExpr{Expr: yyDollar[1].expr, Collation: yyDollar[3].str}
 		}
 	case 514:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2872
+//line sql.y:2871
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 515:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2876
+//line sql.y:2875
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 516:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2880
+//line sql.y:2879
 		{
 			yyVAL.expr = yyDollar[1].variable
 		}
 	case 517:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2884
+//line sql.y:2883
 		{
 			yyVAL.expr = yyDollar[2].expr // TODO: do we really want to ignore unary '+' before any kind of literals?
 		}
 	case 518:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2888
+//line sql.y:2887
 		{
 			yyVAL.expr = &UnaryExpr{Operator: UMinusOp, Expr: yyDollar[2].expr}
 		}
 	case 519:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2892
+//line sql.y:2891
 		{
 			yyVAL.expr = &UnaryExpr{Operator: TildaOp, Expr: yyDollar[2].expr}
 		}
 	case 520:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2896
+//line sql.y:2895
 		{
 			yyVAL.expr = &UnaryExpr{Operator: BangOp, Expr: yyDollar[2].expr}
 		}
 	case 521:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2900
+//line sql.y:2899
 		{
 			yyVAL.expr = yyDollar[1].subquery
 		}
 	case 522:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2904
+//line sql.y:2903
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 523:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2908
+//line sql.y:2907
 		{
 			yyVAL.expr = &ExistsExpr{Subquery: yyDollar[2].subquery}
 		}
 	case 524:
 		yyDollar = yyS[yypt-7 : yypt+1]
-//line sql.y:2912
+//line sql.y:2911
 		{
 			yyVAL.expr = &MatchExpr{Columns: yyDollar[2].colNames, Expr: yyDollar[5].expr, Option: yyDollar[6].matchExprOption}
 		}
 	case 525:
 		yyDollar = yyS[yypt-7 : yypt+1]
-//line sql.y:2916
+//line sql.y:2915
 		{
 			yyVAL.expr = &CastExpr{Expr: yyDollar[3].expr, Type: yyDollar[5].convertType, Array: yyDollar[6].boolean}
 		}
 	case 526:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:2920
+//line sql.y:2919
 		{
 			yyVAL.expr = &ConvertExpr{Expr: yyDollar[3].expr, Type: yyDollar[5].convertType}
 		}
 	case 527:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:2924
+//line sql.y:2923
 		{
 			yyVAL.expr = &ConvertUsingExpr{Expr: yyDollar[3].expr, Type: yyDollar[5].str}
 		}
 	case 528:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2928
+//line sql.y:2927
 		{
 			// From: https://dev.mysql.com/doc/refman/8.0/en/cast-functions.html#operator_binary
 			// To convert a string expression to a binary string, these constructs are equivalent:
@@ -10331,2261 +10329,2261 @@ yydefault:
 		}
 	case 529:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:2936
+//line sql.y:2935
 		{
 			yyVAL.expr = &Default{ColName: yyDollar[2].str}
 		}
 	case 530:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:2940
+//line sql.y:2939
 		{
 			yyVAL.expr = &IntervalDateExpr{Syntax: IntervalDateExprBinaryAddLeft, Date: yyDollar[5].expr, Unit: yyDollar[3].intervalType, Interval: yyDollar[2].expr}
 		}
 	case 531:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:2944
+//line sql.y:2943
 		{
 			yyVAL.expr = &IntervalFuncExpr{Expr: yyDollar[3].expr, Exprs: yyDollar[5].exprs}
 		}
 	case 532:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2948
+//line sql.y:2947
 		{
 			yyVAL.expr = &JSONExtractExpr{JSONDoc: yyDollar[1].expr, PathList: []Expr{yyDollar[3].expr}}
 		}
 	case 533:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2952
+//line sql.y:2951
 		{
 			yyVAL.expr = &JSONUnquoteExpr{JSONValue: &JSONExtractExpr{JSONDoc: yyDollar[1].expr, PathList: []Expr{yyDollar[3].expr}}}
 		}
 	case 534:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2958
+//line sql.y:2957
 		{
 			yyVAL.colNames = yyDollar[1].colNames
 		}
 	case 535:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2962
+//line sql.y:2961
 		{
 			yyVAL.colNames = yyDollar[2].colNames
 		}
 	case 536:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2968
+//line sql.y:2967
 		{
 			yyVAL.colNames = []*ColName{yyDollar[1].colName}
 		}
 	case 537:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:2972
+//line sql.y:2971
 		{
 			yyVAL.colNames = append(yyDollar[1].colNames, yyDollar[3].colName)
 		}
 	case 538:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2978
+//line sql.y:2977
 		{
 			yyVAL.trimType = BothTrimType
 		}
 	case 539:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2982
+//line sql.y:2981
 		{
 			yyVAL.trimType = LeadingTrimType
 		}
 	case 540:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2986
+//line sql.y:2985
 		{
 			yyVAL.trimType = TrailingTrimType
 		}
 	case 541:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2992
+//line sql.y:2991
 		{
 			yyVAL.frameUnitType = FrameRowsType
 		}
 	case 542:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:2996
+//line sql.y:2995
 		{
 			yyVAL.frameUnitType = FrameRangeType
 		}
 	case 543:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3002
+//line sql.y:3001
 		{
 			yyVAL.argumentLessWindowExprType = CumeDistExprType
 		}
 	case 544:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3006
+//line sql.y:3005
 		{
 			yyVAL.argumentLessWindowExprType = DenseRankExprType
 		}
 	case 545:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3010
+//line sql.y:3009
 		{
 			yyVAL.argumentLessWindowExprType = PercentRankExprType
 		}
 	case 546:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3014
+//line sql.y:3013
 		{
 			yyVAL.argumentLessWindowExprType = RankExprType
 		}
 	case 547:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3018
+//line sql.y:3017
 		{
 			yyVAL.argumentLessWindowExprType = RowNumberExprType
 		}
 	case 548:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3024
+//line sql.y:3023
 		{
 			yyVAL.framePoint = &FramePoint{Type: CurrentRowType}
 		}
 	case 549:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3028
+//line sql.y:3027
 		{
 			yyVAL.framePoint = &FramePoint{Type: UnboundedPrecedingType}
 		}
 	case 550:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3032
+//line sql.y:3031
 		{
 			yyVAL.framePoint = &FramePoint{Type: UnboundedFollowingType}
 		}
 	case 551:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3036
+//line sql.y:3035
 		{
 			yyVAL.framePoint = &FramePoint{Type: ExprPrecedingType, Expr: yyDollar[1].expr}
 		}
 	case 552:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3040
+//line sql.y:3039
 		{
 			yyVAL.framePoint = &FramePoint{Type: ExprPrecedingType, Expr: yyDollar[2].expr, Unit: yyDollar[3].intervalType}
 		}
 	case 553:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3044
+//line sql.y:3043
 		{
 			yyVAL.framePoint = &FramePoint{Type: ExprFollowingType, Expr: yyDollar[1].expr}
 		}
 	case 554:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3048
+//line sql.y:3047
 		{
 			yyVAL.framePoint = &FramePoint{Type: ExprFollowingType, Expr: yyDollar[2].expr, Unit: yyDollar[3].intervalType}
 		}
 	case 555:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:3053
+//line sql.y:3052
 		{
 			yyVAL.frameClause = nil
 		}
 	case 556:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3057
+//line sql.y:3056
 		{
 			yyVAL.frameClause = yyDollar[1].frameClause
 		}
 	case 557:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3063
+//line sql.y:3062
 		{
 			yyVAL.frameClause = &FrameClause{Unit: yyDollar[1].frameUnitType, Start: yyDollar[2].framePoint}
 		}
 	case 558:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:3067
+//line sql.y:3066
 		{
 			yyVAL.frameClause = &FrameClause{Unit: yyDollar[1].frameUnitType, Start: yyDollar[3].framePoint, End: yyDollar[5].framePoint}
 		}
 	case 559:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:3072
+//line sql.y:3071
 		{
 			yyVAL.exprs = nil
 		}
 	case 560:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:3076
+//line sql.y:3075
 		{
 			yyVAL.exprs = yyDollar[3].exprs
 		}
 	case 561:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:3081
+//line sql.y:3080
 		{
 			yyVAL.identifierCI = IdentifierCI{}
 		}
 	case 562:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3085
+//line sql.y:3084
 		{
 			yyVAL.identifierCI = yyDollar[1].identifierCI
 		}
 	case 563:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3091
+//line sql.y:3090
 		{
 			yyVAL.windowSpecification = &WindowSpecification{Name: yyDollar[1].identifierCI, PartitionClause: yyDollar[2].exprs, OrderClause: yyDollar[3].orderBy, FrameClause: yyDollar[4].frameClause}
 		}
 	case 564:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3097
+//line sql.y:3096
 		{
 			yyVAL.overClause = &OverClause{WindowSpec: yyDollar[3].windowSpecification}
 		}
 	case 565:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3101
+//line sql.y:3100
 		{
 			yyVAL.overClause = &OverClause{WindowName: yyDollar[2].identifierCI}
 		}
 	case 566:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3107
+//line sql.y:3106
 		{
 			yyVAL.overClause = yyDollar[1].overClause
 		}
 	case 567:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:3111
+//line sql.y:3110
 		{
 			yyVAL.overClause = nil
 		}
 	case 568:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:3116
+//line sql.y:3115
 		{
 			yyVAL.nullTreatmentClause = nil
 		}
 	case 570:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3123
+//line sql.y:3122
 		{
 			yyVAL.nullTreatmentClause = &NullTreatmentClause{yyDollar[1].nullTreatmentType}
 		}
 	case 571:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3129
+//line sql.y:3128
 		{
 			yyVAL.nullTreatmentType = RespectNullsType
 		}
 	case 572:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3133
+//line sql.y:3132
 		{
 			yyVAL.nullTreatmentType = IgnoreNullsType
 		}
 	case 573:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3139
+//line sql.y:3138
 		{
 			yyVAL.firstOrLastValueExprType = FirstValueExprType
 		}
 	case 574:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3143
+//line sql.y:3142
 		{
 			yyVAL.firstOrLastValueExprType = LastValueExprType
 		}
 	case 575:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3149
+//line sql.y:3148
 		{
 			yyVAL.fromFirstLastType = FromFirstType
 		}
 	case 576:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3153
+//line sql.y:3152
 		{
 			yyVAL.fromFirstLastType = FromLastType
 		}
 	case 577:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:3158
+//line sql.y:3157
 		{
 			yyVAL.fromFirstLastClause = nil
 		}
 	case 579:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3165
+//line sql.y:3164
 		{
 			yyVAL.fromFirstLastClause = &FromFirstLastClause{yyDollar[1].fromFirstLastType}
 		}
 	case 580:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3171
+//line sql.y:3170
 		{
 			yyVAL.lagLeadExprType = LagExprType
 		}
 	case 581:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3175
+//line sql.y:3174
 		{
 			yyVAL.lagLeadExprType = LeadExprType
 		}
 	case 582:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:3181
+//line sql.y:3180
 		{
 			yyVAL.windowDefinition = &WindowDefinition{Name: yyDollar[1].identifierCI, WindowSpec: yyDollar[4].windowSpecification}
 		}
 	case 583:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3187
+//line sql.y:3186
 		{
 			yyVAL.windowDefinitions = WindowDefinitions{yyDollar[1].windowDefinition}
 		}
 	case 584:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:3191
+//line sql.y:3190
 		{
 			yyVAL.windowDefinitions = append(yyDollar[1].windowDefinitions, yyDollar[3].windowDefinition)
 		}
 	case 585:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:3197
+//line sql.y:3196
 		{
 			yyVAL.str = ""
 		}
 	case 586:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:3201
+//line sql.y:3200
 		{
 			yyVAL.str = string(yyDollar[2].identifierCI.String())
 		}
 	case 587:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3207
+//line sql.y:3206
 		{
 			yyVAL.boolVal = BoolVal(true)
 		}
 	case 588:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3211
+//line sql.y:3210
 		{
 			yyVAL.boolVal = BoolVal(false)
 		}
 	case 589:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3217
+//line sql.y:3216
 		{
 			yyVAL.isExprOperator = IsTrueOp
 		}
 	case 590:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3221
+//line sql.y:3220
 		{
 			yyVAL.isExprOperator = IsNotTrueOp
 		}
 	case 591:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3225
+//line sql.y:3224
 		{
 			yyVAL.isExprOperator = IsFalseOp
 		}
 	case 592:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3229
+//line sql.y:3228
 		{
 			yyVAL.isExprOperator = IsNotFalseOp
 		}
 	case 593:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3235
+//line sql.y:3234
 		{
 			yyVAL.comparisonExprOperator = yyDollar[1].comparisonExprOperator
 		}
 	case 594:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3239
+//line sql.y:3238
 		{
 			yyVAL.comparisonExprOperator = NullSafeEqualOp
 		}
 	case 595:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3245
+//line sql.y:3244
 		{
 			yyVAL.comparisonExprOperator = EqualOp
 		}
 	case 596:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3249
+//line sql.y:3248
 		{
 			yyVAL.comparisonExprOperator = LessThanOp
 		}
 	case 597:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3253
+//line sql.y:3252
 		{
 			yyVAL.comparisonExprOperator = GreaterThanOp
 		}
 	case 598:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3257
+//line sql.y:3256
 		{
 			yyVAL.comparisonExprOperator = LessEqualOp
 		}
 	case 599:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3261
+//line sql.y:3260
 		{
 			yyVAL.comparisonExprOperator = GreaterEqualOp
 		}
 	case 600:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3265
+//line sql.y:3264
 		{
 			yyVAL.comparisonExprOperator = NotEqualOp
 		}
 	case 601:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3271
+//line sql.y:3270
 		{
 			yyVAL.colTuple = yyDollar[1].valTuple
 		}
 	case 602:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3275
+//line sql.y:3274
 		{
 			yyVAL.colTuple = yyDollar[1].subquery
 		}
 	case 603:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3279
+//line sql.y:3278
 		{
 			yyVAL.colTuple = ListArg(yyDollar[1].str[2:])
 			markBindVariable(yylex, yyDollar[1].str[2:])
 		}
 	case 604:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3286
+//line sql.y:3285
 		{
 			yyVAL.subquery = &Subquery{yyDollar[1].tableStmt}
 		}
 	case 605:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3292
+//line sql.y:3291
 		{
 			yyVAL.exprs = []Expr{yyDollar[1].expr}
 		}
 	case 606:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:3296
+//line sql.y:3295
 		{
 			yyVAL.exprs = append(yyDollar[1].exprs, yyDollar[3].expr)
 		}
 	case 607:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3306
+//line sql.y:3305
 		{
 			yyVAL.expr = &FuncExpr{Name: yyDollar[1].identifierCI, Exprs: yyDollar[3].exprs}
 		}
 	case 608:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3310
+//line sql.y:3309
 		{
 			yyVAL.expr = &FuncExpr{Qualifier: yyDollar[1].identifierCS, Name: yyDollar[3].identifierCI, Exprs: yyDollar[5].exprs}
 		}
 	case 609:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3320
+//line sql.y:3319
 		{
 			yyVAL.expr = &FuncExpr{Name: NewIdentifierCI("left"), Exprs: yyDollar[3].exprs}
 		}
 	case 610:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3324
+//line sql.y:3323
 		{
 			yyVAL.expr = &FuncExpr{Name: NewIdentifierCI("right"), Exprs: yyDollar[3].exprs}
 		}
 	case 611:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3328
+//line sql.y:3327
 		{
 			yyVAL.expr = &SubstrExpr{Name: yyDollar[3].expr, From: yyDollar[5].expr, To: yyDollar[7].expr}
 		}
 	case 612:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3332
+//line sql.y:3331
 		{
 			yyVAL.expr = &SubstrExpr{Name: yyDollar[3].expr, From: yyDollar[5].expr, To: yyDollar[7].expr}
 		}
 	case 613:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3336
+//line sql.y:3335
 		{
 			yyVAL.expr = &SubstrExpr{Name: yyDollar[3].expr, From: yyDollar[5].expr}
 		}
 	case 614:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3340
+//line sql.y:3339
 		{
 			yyVAL.expr = &SubstrExpr{Name: yyDollar[3].expr, From: yyDollar[5].expr, To: yyDollar[7].expr}
 		}
 	case 615:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3344
+//line sql.y:3343
 		{
 			yyVAL.expr = &SubstrExpr{Name: yyDollar[3].expr, From: yyDollar[5].expr}
 		}
 	case 616:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:3348
+//line sql.y:3347
 		{
 			yyVAL.expr = &CaseExpr{Expr: yyDollar[2].expr, Whens: yyDollar[3].whens, Else: yyDollar[4].expr}
 		}
 	case 617:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3352
+//line sql.y:3351
 		{
 			yyVAL.expr = &ValuesFuncExpr{Name: yyDollar[3].colName}
 		}
 	case 618:
 		yyDollar = yyS[yypt-10 : yypt+1]
-//line sql.y:3356
+//line sql.y:3355
 		{
 			yyVAL.expr = &InsertExpr{Str: yyDollar[3].expr, Pos: yyDollar[5].expr, Len: yyDollar[7].expr, NewStr: yyDollar[9].expr}
 		}
 	case 619:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3360
+//line sql.y:3359
 		{
 			yyVAL.expr = &FuncExpr{Name: NewIdentifierCI(yyDollar[1].str)}
 		}
 	case 620:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3371
+//line sql.y:3370
 		{
 			yyVAL.expr = &FuncExpr{Name: NewIdentifierCI("utc_date")}
 		}
 	case 621:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:3375
+//line sql.y:3374
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 622:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3381
+//line sql.y:3380
 		{
 			yyVAL.expr = &FuncExpr{Name: NewIdentifierCI("current_date")}
 		}
 	case 623:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3385
+//line sql.y:3384
 		{
 			yyVAL.expr = &FuncExpr{Name: NewIdentifierCI("curdate")}
 		}
 	case 624:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3389
+//line sql.y:3388
 		{
 			yyVAL.expr = &CurTimeFuncExpr{Name: NewIdentifierCI("utc_time"), Fsp: yyDollar[2].integer}
 		}
 	case 625:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3394
+//line sql.y:3393
 		{
 			yyVAL.expr = &CurTimeFuncExpr{Name: NewIdentifierCI("curtime"), Fsp: yyDollar[2].integer}
 		}
 	case 626:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:3399
+//line sql.y:3398
 		{
 			yyVAL.expr = &CurTimeFuncExpr{Name: NewIdentifierCI("current_time"), Fsp: yyDollar[2].integer}
 		}
 	case 627:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:3403
+//line sql.y:3402
 		{
 			yyVAL.expr = &CountStar{OverClause: yyDollar[5].overClause}
 		}
 	case 628:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3407
+//line sql.y:3406
 		{
 			yyVAL.expr = &Count{Distinct: yyDollar[3].boolean, Args: yyDollar[4].exprs, OverClause: yyDollar[6].overClause}
 		}
 	case 629:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3411
+//line sql.y:3410
 		{
 			yyVAL.expr = &Max{Distinct: yyDollar[3].boolean, Arg: yyDollar[4].expr, OverClause: yyDollar[6].overClause}
 		}
 	case 630:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3415
+//line sql.y:3414
 		{
 			yyVAL.expr = &Min{Distinct: yyDollar[3].boolean, Arg: yyDollar[4].expr, OverClause: yyDollar[6].overClause}
 		}
 	case 631:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3419
+//line sql.y:3418
 		{
 			yyVAL.expr = &Sum{Distinct: yyDollar[3].boolean, Arg: yyDollar[4].expr, OverClause: yyDollar[6].overClause}
 		}
 	case 632:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3423
+//line sql.y:3422
 		{
 			yyVAL.expr = &Avg{Distinct: yyDollar[3].boolean, Arg: yyDollar[4].expr, OverClause: yyDollar[6].overClause}
 		}
 	case 633:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:3427
+//line sql.y:3426
 		{
 			yyVAL.expr = &BitAnd{Arg: yyDollar[3].expr, OverClause: yyDollar[5].overClause}
 		}
 	case 634:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:3431
+//line sql.y:3430
 		{
 			yyVAL.expr = &BitOr{Arg: yyDollar[3].expr, OverClause: yyDollar[5].overClause}
 		}
 	case 635:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:3435
+//line sql.y:3434
 		{
 			yyVAL.expr = &BitXor{Arg: yyDollar[3].expr, OverClause: yyDollar[5].overClause}
 		}
 	case 636:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:3439
+//line sql.y:3438
 		{
 			yyVAL.expr = &Std{Arg: yyDollar[3].expr, OverClause: yyDollar[5].overClause}
 		}
 	case 637:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:3443
+//line sql.y:3442
 		{
 			yyVAL.expr = &StdDev{Arg: yyDollar[3].expr, OverClause: yyDollar[5].overClause}
 		}
 	case 638:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:3447
+//line sql.y:3446
 		{
 			yyVAL.expr = &StdPop{Arg: yyDollar[3].expr, OverClause: yyDollar[5].overClause}
 		}
 	case 639:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:3451
+//line sql.y:3450
 		{
 			yyVAL.expr = &StdSamp{Arg: yyDollar[3].expr, OverClause: yyDollar[5].overClause}
 		}
 	case 640:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:3455
+//line sql.y:3454
 		{
 			yyVAL.expr = &VarPop{Arg: yyDollar[3].expr, OverClause: yyDollar[5].overClause}
 		}
 	case 641:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:3459
+//line sql.y:3458
 		{
 			yyVAL.expr = &VarSamp{Arg: yyDollar[3].expr, OverClause: yyDollar[5].overClause}
 		}
 	case 642:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:3463
+//line sql.y:3462
 		{
 			yyVAL.expr = &Variance{Arg: yyDollar[3].expr, OverClause: yyDollar[5].overClause}
 		}
 	case 643:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3467
+//line sql.y:3466
 		{
 			yyVAL.expr = &GroupConcatExpr{Distinct: yyDollar[3].boolean, Exprs: yyDollar[4].exprs, OrderBy: yyDollar[5].orderBy, Separator: yyDollar[6].str, Limit: yyDollar[7].limit}
 		}
 	case 644:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3471
+//line sql.y:3470
 		{
 			yyVAL.expr = &AnyValue{Arg: yyDollar[3].expr}
 		}
 	case 645:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3475
+//line sql.y:3474
 		{
 			yyVAL.expr = &IntervalDateExpr{Syntax: IntervalDateExprTimestampadd, Date: yyDollar[7].expr, Interval: yyDollar[5].expr, Unit: yyDollar[3].intervalType}
 		}
 	case 646:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3479
+//line sql.y:3478
 		{
 			yyVAL.expr = &TimestampDiffExpr{Unit: yyDollar[3].intervalType, Expr1: yyDollar[5].expr, Expr2: yyDollar[7].expr}
 		}
 	case 647:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3483
+//line sql.y:3482
 		{
 			yyVAL.expr = &ExtractFuncExpr{IntervalType: yyDollar[3].intervalType, Expr: yyDollar[5].expr}
 		}
 	case 648:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:3487
+//line sql.y:3486
 		{
 			yyVAL.expr = &WeightStringFuncExpr{Expr: yyDollar[3].expr, As: yyDollar[4].convertType}
 		}
 	case 649:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3491
+//line sql.y:3490
 		{
 			yyVAL.expr = &JSONPrettyExpr{JSONVal: yyDollar[3].expr}
 		}
 	case 650:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3495
+//line sql.y:3494
 		{
 			yyVAL.expr = &JSONStorageFreeExpr{JSONVal: yyDollar[3].expr}
 		}
 	case 651:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3499
+//line sql.y:3498
 		{
 			yyVAL.expr = &JSONStorageSizeExpr{JSONVal: yyDollar[3].expr}
 		}
 	case 652:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:3503
+//line sql.y:3502
 		{
 			yyVAL.expr = &JSONArrayAgg{Expr: yyDollar[3].expr, OverClause: yyDollar[5].overClause}
 		}
 	case 653:
 		yyDollar = yyS[yypt-7 : yypt+1]
-//line sql.y:3507
+//line sql.y:3506
 		{
 			yyVAL.expr = &JSONObjectAgg{Key: yyDollar[3].expr, Value: yyDollar[5].expr, OverClause: yyDollar[7].overClause}
 		}
 	case 654:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3511
+//line sql.y:3510
 		{
 			yyVAL.expr = &TrimFuncExpr{TrimFuncType: LTrimType, Type: LeadingTrimType, StringArg: yyDollar[3].expr}
 		}
 	case 655:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3515
+//line sql.y:3514
 		{
 			yyVAL.expr = &TrimFuncExpr{TrimFuncType: RTrimType, Type: TrailingTrimType, StringArg: yyDollar[3].expr}
 		}
 	case 656:
 		yyDollar = yyS[yypt-7 : yypt+1]
-//line sql.y:3519
+//line sql.y:3518
 		{
 			yyVAL.expr = &TrimFuncExpr{Type: yyDollar[3].trimType, TrimArg: yyDollar[4].expr, StringArg: yyDollar[6].expr}
 		}
 	case 657:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3523
+//line sql.y:3522
 		{
 			yyVAL.expr = &TrimFuncExpr{StringArg: yyDollar[3].expr}
 		}
 	case 658:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3527
+//line sql.y:3526
 		{
 			yyVAL.expr = &CharExpr{Exprs: yyDollar[3].exprs}
 		}
 	case 659:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3531
+//line sql.y:3530
 		{
 			yyVAL.expr = &CharExpr{Exprs: yyDollar[3].exprs, Charset: yyDollar[5].str}
 		}
 	case 660:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3535
+//line sql.y:3534
 		{
 			yyVAL.expr = &TrimFuncExpr{TrimArg: yyDollar[3].expr, StringArg: yyDollar[5].expr}
 		}
 	case 661:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3539
+//line sql.y:3538
 		{
 			yyVAL.expr = &LocateExpr{SubStr: yyDollar[3].expr, Str: yyDollar[5].expr}
 		}
 	case 662:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3543
+//line sql.y:3542
 		{
 			yyVAL.expr = &LocateExpr{SubStr: yyDollar[3].expr, Str: yyDollar[5].expr, Pos: yyDollar[7].expr}
 		}
 	case 663:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3547
+//line sql.y:3546
 		{
 			yyVAL.expr = &LocateExpr{SubStr: yyDollar[3].expr, Str: yyDollar[5].expr}
 		}
 	case 664:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3551
+//line sql.y:3550
 		{
 			yyVAL.expr = &LockingFunc{Type: GetLock, Name: yyDollar[3].expr, Timeout: yyDollar[5].expr}
 		}
 	case 665:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3555
+//line sql.y:3554
 		{
 			yyVAL.expr = &LockingFunc{Type: IsFreeLock, Name: yyDollar[3].expr}
 		}
 	case 666:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3559
+//line sql.y:3558
 		{
 			yyVAL.expr = &LockingFunc{Type: IsUsedLock, Name: yyDollar[3].expr}
 		}
 	case 667:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:3563
+//line sql.y:3562
 		{
 			yyVAL.expr = &LockingFunc{Type: ReleaseAllLocks}
 		}
 	case 668:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3567
+//line sql.y:3566
 		{
 			yyVAL.expr = &LockingFunc{Type: ReleaseLock, Name: yyDollar[3].expr}
 		}
 	case 669:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3571
+//line sql.y:3570
 		{
 			yyVAL.expr = &JSONSchemaValidFuncExpr{Schema: yyDollar[3].expr, Document: yyDollar[5].expr}
 		}
 	case 670:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3575
+//line sql.y:3574
 		{
 			yyVAL.expr = &JSONSchemaValidationReportFuncExpr{Schema: yyDollar[3].expr, Document: yyDollar[5].expr}
 		}
 	case 671:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3579
+//line sql.y:3578
 		{
 			yyVAL.expr = &JSONArrayExpr{Params: yyDollar[3].exprs}
 		}
 	case 672:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3583
+//line sql.y:3582
 		{
 			yyVAL.expr = &GeomFormatExpr{FormatType: BinaryFormat, Geom: yyDollar[3].expr}
 		}
 	case 673:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3587
+//line sql.y:3586
 		{
 			yyVAL.expr = &GeomFormatExpr{FormatType: BinaryFormat, Geom: yyDollar[3].expr, AxisOrderOpt: yyDollar[5].expr}
 		}
 	case 674:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3591
+//line sql.y:3590
 		{
 			yyVAL.expr = &GeomFormatExpr{FormatType: TextFormat, Geom: yyDollar[3].expr}
 		}
 	case 675:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3595
+//line sql.y:3594
 		{
 			yyVAL.expr = &GeomFormatExpr{FormatType: TextFormat, Geom: yyDollar[3].expr, AxisOrderOpt: yyDollar[5].expr}
 		}
 	case 676:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3599
+//line sql.y:3598
 		{
 			yyVAL.expr = &GeomPropertyFuncExpr{Property: IsEmpty, Geom: yyDollar[3].expr}
 		}
 	case 677:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3603
+//line sql.y:3602
 		{
 			yyVAL.expr = &GeomPropertyFuncExpr{Property: IsSimple, Geom: yyDollar[3].expr}
 		}
 	case 678:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3607
+//line sql.y:3606
 		{
 			yyVAL.expr = &GeomPropertyFuncExpr{Property: Dimension, Geom: yyDollar[3].expr}
 		}
 	case 679:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3611
+//line sql.y:3610
 		{
 			yyVAL.expr = &GeomPropertyFuncExpr{Property: Envelope, Geom: yyDollar[3].expr}
 		}
 	case 680:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3615
+//line sql.y:3614
 		{
 			yyVAL.expr = &GeomPropertyFuncExpr{Property: GeometryType, Geom: yyDollar[3].expr}
 		}
 	case 681:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3619
+//line sql.y:3618
 		{
 			yyVAL.expr = &PointPropertyFuncExpr{Property: Latitude, Point: yyDollar[3].expr}
 		}
 	case 682:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3623
+//line sql.y:3622
 		{
 			yyVAL.expr = &PointPropertyFuncExpr{Property: Latitude, Point: yyDollar[3].expr, ValueToSet: yyDollar[5].expr}
 		}
 	case 683:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3627
+//line sql.y:3626
 		{
 			yyVAL.expr = &PointPropertyFuncExpr{Property: Longitude, Point: yyDollar[3].expr}
 		}
 	case 684:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3631
+//line sql.y:3630
 		{
 			yyVAL.expr = &PointPropertyFuncExpr{Property: Longitude, Point: yyDollar[3].expr, ValueToSet: yyDollar[5].expr}
 		}
 	case 685:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3635
+//line sql.y:3634
 		{
 			yyVAL.expr = &LinestrPropertyFuncExpr{Property: EndPoint, Linestring: yyDollar[3].expr}
 		}
 	case 686:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3639
+//line sql.y:3638
 		{
 			yyVAL.expr = &LinestrPropertyFuncExpr{Property: IsClosed, Linestring: yyDollar[3].expr}
 		}
 	case 687:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3643
+//line sql.y:3642
 		{
 			yyVAL.expr = &LinestrPropertyFuncExpr{Property: Length, Linestring: yyDollar[3].expr}
 		}
 	case 688:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3647
+//line sql.y:3646
 		{
 			yyVAL.expr = &LinestrPropertyFuncExpr{Property: Length, Linestring: yyDollar[3].expr, PropertyDefArg: yyDollar[5].expr}
 		}
 	case 689:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3651
+//line sql.y:3650
 		{
 			yyVAL.expr = &LinestrPropertyFuncExpr{Property: NumPoints, Linestring: yyDollar[3].expr}
 		}
 	case 690:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3655
+//line sql.y:3654
 		{
 			yyVAL.expr = &LinestrPropertyFuncExpr{Property: PointN, Linestring: yyDollar[3].expr, PropertyDefArg: yyDollar[5].expr}
 		}
 	case 691:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3659
+//line sql.y:3658
 		{
 			yyVAL.expr = &LinestrPropertyFuncExpr{Property: StartPoint, Linestring: yyDollar[3].expr}
 		}
 	case 692:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3663
+//line sql.y:3662
 		{
 			yyVAL.expr = &PointPropertyFuncExpr{Property: XCordinate, Point: yyDollar[3].expr}
 		}
 	case 693:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3667
+//line sql.y:3666
 		{
 			yyVAL.expr = &PointPropertyFuncExpr{Property: XCordinate, Point: yyDollar[3].expr, ValueToSet: yyDollar[5].expr}
 		}
 	case 694:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3671
+//line sql.y:3670
 		{
 			yyVAL.expr = &PointPropertyFuncExpr{Property: YCordinate, Point: yyDollar[3].expr}
 		}
 	case 695:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3675
+//line sql.y:3674
 		{
 			yyVAL.expr = &PointPropertyFuncExpr{Property: YCordinate, Point: yyDollar[3].expr, ValueToSet: yyDollar[5].expr}
 		}
 	case 696:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3679
+//line sql.y:3678
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: GeometryFromText, WktText: yyDollar[3].expr}
 		}
 	case 697:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3683
+//line sql.y:3682
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: GeometryFromText, WktText: yyDollar[3].expr, Srid: yyDollar[5].expr}
 		}
 	case 698:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3687
+//line sql.y:3686
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: GeometryFromText, WktText: yyDollar[3].expr, Srid: yyDollar[5].expr, AxisOrderOpt: yyDollar[7].expr}
 		}
 	case 699:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3691
+//line sql.y:3690
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: GeometryCollectionFromText, WktText: yyDollar[3].expr}
 		}
 	case 700:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3695
+//line sql.y:3694
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: GeometryCollectionFromText, WktText: yyDollar[3].expr, Srid: yyDollar[5].expr}
 		}
 	case 701:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3699
+//line sql.y:3698
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: GeometryCollectionFromText, WktText: yyDollar[3].expr, Srid: yyDollar[5].expr, AxisOrderOpt: yyDollar[7].expr}
 		}
 	case 702:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3703
+//line sql.y:3702
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: LineStringFromText, WktText: yyDollar[3].expr}
 		}
 	case 703:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3707
+//line sql.y:3706
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: LineStringFromText, WktText: yyDollar[3].expr, Srid: yyDollar[5].expr}
 		}
 	case 704:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3711
+//line sql.y:3710
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: LineStringFromText, WktText: yyDollar[3].expr, Srid: yyDollar[5].expr, AxisOrderOpt: yyDollar[7].expr}
 		}
 	case 705:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3715
+//line sql.y:3714
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: MultiLinestringFromText, WktText: yyDollar[3].expr}
 		}
 	case 706:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3719
+//line sql.y:3718
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: MultiLinestringFromText, WktText: yyDollar[3].expr, Srid: yyDollar[5].expr}
 		}
 	case 707:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3723
+//line sql.y:3722
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: MultiLinestringFromText, WktText: yyDollar[3].expr, Srid: yyDollar[5].expr, AxisOrderOpt: yyDollar[7].expr}
 		}
 	case 708:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3727
+//line sql.y:3726
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: MultiPointFromText, WktText: yyDollar[3].expr}
 		}
 	case 709:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3731
+//line sql.y:3730
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: MultiPointFromText, WktText: yyDollar[3].expr, Srid: yyDollar[5].expr}
 		}
 	case 710:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3735
+//line sql.y:3734
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: MultiPointFromText, WktText: yyDollar[3].expr, Srid: yyDollar[5].expr, AxisOrderOpt: yyDollar[7].expr}
 		}
 	case 711:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3739
+//line sql.y:3738
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: MultiPolygonFromText, WktText: yyDollar[3].expr}
 		}
 	case 712:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3743
+//line sql.y:3742
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: MultiPolygonFromText, WktText: yyDollar[3].expr, Srid: yyDollar[5].expr}
 		}
 	case 713:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3747
+//line sql.y:3746
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: MultiPolygonFromText, WktText: yyDollar[3].expr, Srid: yyDollar[5].expr, AxisOrderOpt: yyDollar[7].expr}
 		}
 	case 714:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3751
+//line sql.y:3750
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: PointFromText, WktText: yyDollar[3].expr}
 		}
 	case 715:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3755
+//line sql.y:3754
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: PointFromText, WktText: yyDollar[3].expr, Srid: yyDollar[5].expr}
 		}
 	case 716:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3759
+//line sql.y:3758
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: PointFromText, WktText: yyDollar[3].expr, Srid: yyDollar[5].expr, AxisOrderOpt: yyDollar[7].expr}
 		}
 	case 717:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3763
+//line sql.y:3762
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: PolygonFromText, WktText: yyDollar[3].expr}
 		}
 	case 718:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3767
+//line sql.y:3766
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: PolygonFromText, WktText: yyDollar[3].expr, Srid: yyDollar[5].expr}
 		}
 	case 719:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3771
+//line sql.y:3770
 		{
 			yyVAL.expr = &GeomFromTextExpr{Type: PolygonFromText, WktText: yyDollar[3].expr, Srid: yyDollar[5].expr, AxisOrderOpt: yyDollar[7].expr}
 		}
 	case 720:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3775
+//line sql.y:3774
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: GeometryFromWKB, WkbBlob: yyDollar[3].expr}
 		}
 	case 721:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3779
+//line sql.y:3778
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: GeometryFromWKB, WkbBlob: yyDollar[3].expr, Srid: yyDollar[5].expr}
 		}
 	case 722:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3783
+//line sql.y:3782
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: GeometryFromWKB, WkbBlob: yyDollar[3].expr, Srid: yyDollar[5].expr, AxisOrderOpt: yyDollar[7].expr}
 		}
 	case 723:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3787
+//line sql.y:3786
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: GeometryCollectionFromWKB, WkbBlob: yyDollar[3].expr}
 		}
 	case 724:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3791
+//line sql.y:3790
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: GeometryCollectionFromWKB, WkbBlob: yyDollar[3].expr, Srid: yyDollar[5].expr}
 		}
 	case 725:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3795
+//line sql.y:3794
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: GeometryCollectionFromWKB, WkbBlob: yyDollar[3].expr, Srid: yyDollar[5].expr, AxisOrderOpt: yyDollar[7].expr}
 		}
 	case 726:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3799
+//line sql.y:3798
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: LineStringFromWKB, WkbBlob: yyDollar[3].expr}
 		}
 	case 727:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3803
+//line sql.y:3802
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: LineStringFromWKB, WkbBlob: yyDollar[3].expr, Srid: yyDollar[5].expr}
 		}
 	case 728:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3807
+//line sql.y:3806
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: LineStringFromWKB, WkbBlob: yyDollar[3].expr, Srid: yyDollar[5].expr, AxisOrderOpt: yyDollar[7].expr}
 		}
 	case 729:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3811
+//line sql.y:3810
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: MultiLinestringFromWKB, WkbBlob: yyDollar[3].expr}
 		}
 	case 730:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3815
+//line sql.y:3814
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: MultiLinestringFromWKB, WkbBlob: yyDollar[3].expr, Srid: yyDollar[5].expr}
 		}
 	case 731:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3819
+//line sql.y:3818
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: MultiLinestringFromWKB, WkbBlob: yyDollar[3].expr, Srid: yyDollar[5].expr, AxisOrderOpt: yyDollar[7].expr}
 		}
 	case 732:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3823
+//line sql.y:3822
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: MultiPointFromWKB, WkbBlob: yyDollar[3].expr}
 		}
 	case 733:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3827
+//line sql.y:3826
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: MultiPointFromWKB, WkbBlob: yyDollar[3].expr, Srid: yyDollar[5].expr}
 		}
 	case 734:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3831
+//line sql.y:3830
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: MultiPointFromWKB, WkbBlob: yyDollar[3].expr, Srid: yyDollar[5].expr, AxisOrderOpt: yyDollar[7].expr}
 		}
 	case 735:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3835
+//line sql.y:3834
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: MultiPolygonFromWKB, WkbBlob: yyDollar[3].expr}
 		}
 	case 736:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3839
+//line sql.y:3838
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: MultiPolygonFromWKB, WkbBlob: yyDollar[3].expr, Srid: yyDollar[5].expr}
 		}
 	case 737:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3843
+//line sql.y:3842
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: MultiPolygonFromWKB, WkbBlob: yyDollar[3].expr, Srid: yyDollar[5].expr, AxisOrderOpt: yyDollar[7].expr}
 		}
 	case 738:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3847
+//line sql.y:3846
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: PointFromWKB, WkbBlob: yyDollar[3].expr}
 		}
 	case 739:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3851
+//line sql.y:3850
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: PointFromWKB, WkbBlob: yyDollar[3].expr, Srid: yyDollar[5].expr}
 		}
 	case 740:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3855
+//line sql.y:3854
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: PointFromWKB, WkbBlob: yyDollar[3].expr, Srid: yyDollar[5].expr, AxisOrderOpt: yyDollar[7].expr}
 		}
 	case 741:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3859
+//line sql.y:3858
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: PolygonFromWKB, WkbBlob: yyDollar[3].expr}
 		}
 	case 742:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3863
+//line sql.y:3862
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: PolygonFromWKB, WkbBlob: yyDollar[3].expr, Srid: yyDollar[5].expr}
 		}
 	case 743:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3867
+//line sql.y:3866
 		{
 			yyVAL.expr = &GeomFromWKBExpr{Type: PolygonFromWKB, WkbBlob: yyDollar[3].expr, Srid: yyDollar[5].expr, AxisOrderOpt: yyDollar[7].expr}
 		}
 	case 744:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3871
+//line sql.y:3870
 		{
 			yyVAL.expr = &PolygonPropertyFuncExpr{Property: Area, Polygon: yyDollar[3].expr}
 		}
 	case 745:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3875
+//line sql.y:3874
 		{
 			yyVAL.expr = &PolygonPropertyFuncExpr{Property: Centroid, Polygon: yyDollar[3].expr}
 		}
 	case 746:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3879
+//line sql.y:3878
 		{
 			yyVAL.expr = &PolygonPropertyFuncExpr{Property: ExteriorRing, Polygon: yyDollar[3].expr}
 		}
 	case 747:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3883
+//line sql.y:3882
 		{
 			yyVAL.expr = &PolygonPropertyFuncExpr{Property: InteriorRingN, Polygon: yyDollar[3].expr, PropertyDefArg: yyDollar[5].expr}
 		}
 	case 748:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3887
+//line sql.y:3886
 		{
 			yyVAL.expr = &PolygonPropertyFuncExpr{Property: NumInteriorRings, Polygon: yyDollar[3].expr}
 		}
 	case 749:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3891
+//line sql.y:3890
 		{
 			yyVAL.expr = &GeomCollPropertyFuncExpr{Property: GeometryN, GeomColl: yyDollar[3].expr, PropertyDefArg: yyDollar[5].expr}
 		}
 	case 750:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3895
+//line sql.y:3894
 		{
 			yyVAL.expr = &GeomCollPropertyFuncExpr{Property: NumGeometries, GeomColl: yyDollar[3].expr}
 		}
 	case 751:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3899
+//line sql.y:3898
 		{
 			yyVAL.expr = &GeoHashFromLatLongExpr{Longitude: yyDollar[3].expr, Latitude: yyDollar[5].expr, MaxLength: yyDollar[7].expr}
 		}
 	case 752:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3903
+//line sql.y:3902
 		{
 			yyVAL.expr = &GeoHashFromPointExpr{Point: yyDollar[3].expr, MaxLength: yyDollar[5].expr}
 		}
 	case 753:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3907
+//line sql.y:3906
 		{
 			yyVAL.expr = &GeomFromGeoHashExpr{GeomType: LatitudeFromHash, GeoHash: yyDollar[3].expr}
 		}
 	case 754:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3911
+//line sql.y:3910
 		{
 			yyVAL.expr = &GeomFromGeoHashExpr{GeomType: LongitudeFromHash, GeoHash: yyDollar[3].expr}
 		}
 	case 755:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3915
+//line sql.y:3914
 		{
 			yyVAL.expr = &GeomFromGeoHashExpr{GeomType: PointFromHash, GeoHash: yyDollar[3].expr, SridOpt: yyDollar[5].expr}
 		}
 	case 756:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3919
+//line sql.y:3918
 		{
 			yyVAL.expr = &GeomFromGeoJSONExpr{GeoJSON: yyDollar[3].expr}
 		}
 	case 757:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3923
+//line sql.y:3922
 		{
 			yyVAL.expr = &GeomFromGeoJSONExpr{GeoJSON: yyDollar[3].expr, HigherDimHandlerOpt: yyDollar[5].expr}
 		}
 	case 758:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3927
+//line sql.y:3926
 		{
 			yyVAL.expr = &GeomFromGeoJSONExpr{GeoJSON: yyDollar[3].expr, HigherDimHandlerOpt: yyDollar[5].expr, Srid: yyDollar[7].expr}
 		}
 	case 759:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3931
+//line sql.y:3930
 		{
 			yyVAL.expr = &GeoJSONFromGeomExpr{Geom: yyDollar[3].expr}
 		}
 	case 760:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3935
+//line sql.y:3934
 		{
 			yyVAL.expr = &GeoJSONFromGeomExpr{Geom: yyDollar[3].expr, MaxDecimalDigits: yyDollar[5].expr}
 		}
 	case 761:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3939
+//line sql.y:3938
 		{
 			yyVAL.expr = &GeoJSONFromGeomExpr{Geom: yyDollar[3].expr, MaxDecimalDigits: yyDollar[5].expr, Bitmask: yyDollar[7].expr}
 		}
 	case 762:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3943
+//line sql.y:3942
 		{
 			yyVAL.expr = &JSONObjectExpr{Params: yyDollar[3].jsonObjectParams}
 		}
 	case 763:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3947
+//line sql.y:3946
 		{
 			yyVAL.expr = &JSONQuoteExpr{StringArg: yyDollar[3].expr}
 		}
 	case 764:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3951
+//line sql.y:3950
 		{
 			yyVAL.expr = &JSONContainsExpr{Target: yyDollar[3].expr, Candidate: yyDollar[5].exprs[0], PathList: yyDollar[5].exprs[1:]}
 		}
 	case 765:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3955
+//line sql.y:3954
 		{
 			yyVAL.expr = &JSONContainsPathExpr{JSONDoc: yyDollar[3].expr, OneOrAll: yyDollar[5].expr, PathList: yyDollar[7].exprs}
 		}
 	case 766:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3959
+//line sql.y:3958
 		{
 			yyVAL.expr = &JSONExtractExpr{JSONDoc: yyDollar[3].expr, PathList: yyDollar[5].exprs}
 		}
 	case 767:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3963
+//line sql.y:3962
 		{
 			yyVAL.expr = &JSONKeysExpr{JSONDoc: yyDollar[3].expr}
 		}
 	case 768:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3967
+//line sql.y:3966
 		{
 			yyVAL.expr = &JSONKeysExpr{JSONDoc: yyDollar[3].expr, Path: yyDollar[5].expr}
 		}
 	case 769:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:3971
+//line sql.y:3970
 		{
 			yyVAL.expr = &JSONOverlapsExpr{JSONDoc1: yyDollar[3].expr, JSONDoc2: yyDollar[5].expr}
 		}
 	case 770:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3975
+//line sql.y:3974
 		{
 			yyVAL.expr = &JSONSearchExpr{JSONDoc: yyDollar[3].expr, OneOrAll: yyDollar[5].expr, SearchStr: yyDollar[7].expr}
 		}
 	case 771:
 		yyDollar = yyS[yypt-10 : yypt+1]
-//line sql.y:3979
+//line sql.y:3978
 		{
 			yyVAL.expr = &JSONSearchExpr{JSONDoc: yyDollar[3].expr, OneOrAll: yyDollar[5].expr, SearchStr: yyDollar[7].expr, EscapeChar: yyDollar[9].exprs[0], PathList: yyDollar[9].exprs[1:]}
 		}
 	case 772:
 		yyDollar = yyS[yypt-7 : yypt+1]
-//line sql.y:3983
+//line sql.y:3982
 		{
 			yyVAL.expr = &JSONValueExpr{JSONDoc: yyDollar[3].expr, Path: yyDollar[5].expr, ReturningType: yyDollar[6].convertType}
 		}
 	case 773:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3987
+//line sql.y:3986
 		{
 			yyVAL.expr = &JSONValueExpr{JSONDoc: yyDollar[3].expr, Path: yyDollar[5].expr, ReturningType: yyDollar[6].convertType, EmptyOnResponse: yyDollar[7].jtOnResponse}
 		}
 	case 774:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:3991
+//line sql.y:3990
 		{
 			yyVAL.expr = &JSONValueExpr{JSONDoc: yyDollar[3].expr, Path: yyDollar[5].expr, ReturningType: yyDollar[6].convertType, ErrorOnResponse: yyDollar[7].jtOnResponse}
 		}
 	case 775:
 		yyDollar = yyS[yypt-9 : yypt+1]
-//line sql.y:3995
+//line sql.y:3994
 		{
 			yyVAL.expr = &JSONValueExpr{JSONDoc: yyDollar[3].expr, Path: yyDollar[5].expr, ReturningType: yyDollar[6].convertType, EmptyOnResponse: yyDollar[7].jtOnResponse, ErrorOnResponse: yyDollar[8].jtOnResponse}
 		}
 	case 776:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:3999
+//line sql.y:3998
 		{
 			yyVAL.expr = &JSONAttributesExpr{Type: DepthAttributeType, JSONDoc: yyDollar[3].expr}
 		}
 	case 777:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4003
+//line sql.y:4002
 		{
 			yyVAL.expr = &JSONAttributesExpr{Type: ValidAttributeType, JSONDoc: yyDollar[3].expr}
 		}
 	case 778:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4007
+//line sql.y:4006
 		{
 			yyVAL.expr = &JSONAttributesExpr{Type: TypeAttributeType, JSONDoc: yyDollar[3].expr}
 		}
 	case 779:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4011
+//line sql.y:4010
 		{
 			yyVAL.expr = &JSONAttributesExpr{Type: LengthAttributeType, JSONDoc: yyDollar[3].expr}
 		}
 	case 780:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4015
+//line sql.y:4014
 		{
 			yyVAL.expr = &JSONAttributesExpr{Type: LengthAttributeType, JSONDoc: yyDollar[3].expr, Path: yyDollar[5].expr}
 		}
 	case 781:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4019
+//line sql.y:4018
 		{
 			yyVAL.expr = &JSONValueModifierExpr{Type: JSONArrayAppendType, JSONDoc: yyDollar[3].expr, Params: yyDollar[5].jsonObjectParams}
 		}
 	case 782:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4023
+//line sql.y:4022
 		{
 			yyVAL.expr = &JSONValueModifierExpr{Type: JSONArrayInsertType, JSONDoc: yyDollar[3].expr, Params: yyDollar[5].jsonObjectParams}
 		}
 	case 783:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4027
+//line sql.y:4026
 		{
 			yyVAL.expr = &JSONValueModifierExpr{Type: JSONInsertType, JSONDoc: yyDollar[3].expr, Params: yyDollar[5].jsonObjectParams}
 		}
 	case 784:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4031
+//line sql.y:4030
 		{
 			yyVAL.expr = &JSONValueModifierExpr{Type: JSONReplaceType, JSONDoc: yyDollar[3].expr, Params: yyDollar[5].jsonObjectParams}
 		}
 	case 785:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4035
+//line sql.y:4034
 		{
 			yyVAL.expr = &JSONValueModifierExpr{Type: JSONSetType, JSONDoc: yyDollar[3].expr, Params: yyDollar[5].jsonObjectParams}
 		}
 	case 786:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4039
+//line sql.y:4038
 		{
 			yyVAL.expr = &JSONValueMergeExpr{Type: JSONMergeType, JSONDoc: yyDollar[3].expr, JSONDocList: yyDollar[5].exprs}
 		}
 	case 787:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4043
+//line sql.y:4042
 		{
 			yyVAL.expr = &JSONValueMergeExpr{Type: JSONMergePatchType, JSONDoc: yyDollar[3].expr, JSONDocList: yyDollar[5].exprs}
 		}
 	case 788:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4047
+//line sql.y:4046
 		{
 			yyVAL.expr = &JSONValueMergeExpr{Type: JSONMergePreserveType, JSONDoc: yyDollar[3].expr, JSONDocList: yyDollar[5].exprs}
 		}
 	case 789:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4051
+//line sql.y:4050
 		{
 			yyVAL.expr = &JSONRemoveExpr{JSONDoc: yyDollar[3].expr, PathList: yyDollar[5].exprs}
 		}
 	case 790:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4055
+//line sql.y:4054
 		{
 			yyVAL.expr = &JSONUnquoteExpr{JSONValue: yyDollar[3].expr}
 		}
 	case 791:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4059
+//line sql.y:4058
 		{
 			yyVAL.expr = &MultiPolygonExpr{PolygonParams: yyDollar[3].exprs}
 		}
 	case 792:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4063
+//line sql.y:4062
 		{
 			yyVAL.expr = &MultiPointExpr{PointParams: yyDollar[3].exprs}
 		}
 	case 793:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4067
+//line sql.y:4066
 		{
 			yyVAL.expr = &MultiLinestringExpr{LinestringParams: yyDollar[3].exprs}
 		}
 	case 794:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4071
+//line sql.y:4070
 		{
 			yyVAL.expr = &PolygonExpr{LinestringParams: yyDollar[3].exprs}
 		}
 	case 795:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4075
+//line sql.y:4074
 		{
 			yyVAL.expr = &LineStringExpr{PointParams: yyDollar[3].exprs}
 		}
 	case 796:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4079
+//line sql.y:4078
 		{
 			yyVAL.expr = &PointExpr{XCordinate: yyDollar[3].expr, YCordinate: yyDollar[5].expr}
 		}
 	case 797:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4083
+//line sql.y:4082
 		{
 			yyVAL.expr = &ArgumentLessWindowExpr{Type: yyDollar[1].argumentLessWindowExprType, OverClause: yyDollar[4].overClause}
 		}
 	case 798:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4087
+//line sql.y:4086
 		{
 			yyVAL.expr = &FirstOrLastValueExpr{Type: yyDollar[1].firstOrLastValueExprType, Expr: yyDollar[3].expr, NullTreatmentClause: yyDollar[5].nullTreatmentClause, OverClause: yyDollar[6].overClause}
 		}
 	case 799:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:4091
+//line sql.y:4090
 		{
 			yyVAL.expr = &NtileExpr{N: yyDollar[3].expr, OverClause: yyDollar[5].overClause}
 		}
 	case 800:
 		yyDollar = yyS[yypt-9 : yypt+1]
-//line sql.y:4095
+//line sql.y:4094
 		{
 			yyVAL.expr = &NTHValueExpr{Expr: yyDollar[3].expr, N: yyDollar[5].expr, FromFirstLastClause: yyDollar[7].fromFirstLastClause, NullTreatmentClause: yyDollar[8].nullTreatmentClause, OverClause: yyDollar[9].overClause}
 		}
 	case 801:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4099
+//line sql.y:4098
 		{
 			yyVAL.expr = &LagLeadExpr{Type: yyDollar[1].lagLeadExprType, Expr: yyDollar[3].expr, NullTreatmentClause: yyDollar[5].nullTreatmentClause, OverClause: yyDollar[6].overClause}
 		}
 	case 802:
 		yyDollar = yyS[yypt-9 : yypt+1]
-//line sql.y:4103
+//line sql.y:4102
 		{
 			yyVAL.expr = &LagLeadExpr{Type: yyDollar[1].lagLeadExprType, Expr: yyDollar[3].expr, N: yyDollar[5].expr, Default: yyDollar[6].expr, NullTreatmentClause: yyDollar[8].nullTreatmentClause, OverClause: yyDollar[9].overClause}
 		}
 	case 803:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:4107
+//line sql.y:4106
 		{
 			yyVAL.expr = &IntervalDateExpr{Syntax: IntervalDateExprAdddate, Date: yyDollar[3].expr, Interval: yyDollar[6].expr, Unit: yyDollar[7].intervalType}
 		}
 	case 804:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4111
+//line sql.y:4110
 		{
 			yyVAL.expr = &IntervalDateExpr{Syntax: IntervalDateExprAdddate, Date: yyDollar[3].expr, Interval: yyDollar[5].expr, Unit: IntervalNone}
 		}
 	case 805:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:4115
+//line sql.y:4114
 		{
 			yyVAL.expr = &IntervalDateExpr{Syntax: IntervalDateExprDateAdd, Date: yyDollar[3].expr, Interval: yyDollar[6].expr, Unit: yyDollar[7].intervalType}
 		}
 	case 806:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:4119
+//line sql.y:4118
 		{
 			yyVAL.expr = &IntervalDateExpr{Syntax: IntervalDateExprDateSub, Date: yyDollar[3].expr, Interval: yyDollar[6].expr, Unit: yyDollar[7].intervalType}
 		}
 	case 807:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:4123
+//line sql.y:4122
 		{
 			yyVAL.expr = &IntervalDateExpr{Syntax: IntervalDateExprSubdate, Date: yyDollar[3].expr, Interval: yyDollar[6].expr, Unit: yyDollar[7].intervalType}
 		}
 	case 808:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4127
+//line sql.y:4126
 		{
 			yyVAL.expr = &IntervalDateExpr{Syntax: IntervalDateExprSubdate, Date: yyDollar[3].expr, Interval: yyDollar[5].expr, Unit: IntervalNone}
 		}
 	case 813:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4137
+//line sql.y:4136
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 814:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4141
+//line sql.y:4140
 		{
 			yyVAL.expr = NewIntLiteral(yyDollar[1].str)
 		}
 	case 815:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4145
+//line sql.y:4144
 		{
 			yyVAL.expr = yyDollar[1].variable
 		}
 	case 816:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4149
+//line sql.y:4148
 		{
 			yyVAL.expr = parseBindVariable(yylex, yyDollar[1].str[1:])
 		}
 	case 817:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4154
+//line sql.y:4153
 		{
 			yyVAL.expr = nil
 		}
 	case 818:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4158
+//line sql.y:4157
 		{
 			yyVAL.expr = yyDollar[2].expr
 		}
 	case 819:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4164
+//line sql.y:4163
 		{
 			yyVAL.expr = &RegexpInstrExpr{Expr: yyDollar[3].expr, Pattern: yyDollar[5].expr}
 		}
 	case 820:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:4168
+//line sql.y:4167
 		{
 			yyVAL.expr = &RegexpInstrExpr{Expr: yyDollar[3].expr, Pattern: yyDollar[5].expr, Position: yyDollar[7].expr}
 		}
 	case 821:
 		yyDollar = yyS[yypt-10 : yypt+1]
-//line sql.y:4172
+//line sql.y:4171
 		{
 			yyVAL.expr = &RegexpInstrExpr{Expr: yyDollar[3].expr, Pattern: yyDollar[5].expr, Position: yyDollar[7].expr, Occurrence: yyDollar[9].expr}
 		}
 	case 822:
 		yyDollar = yyS[yypt-12 : yypt+1]
-//line sql.y:4176
+//line sql.y:4175
 		{
 			yyVAL.expr = &RegexpInstrExpr{Expr: yyDollar[3].expr, Pattern: yyDollar[5].expr, Position: yyDollar[7].expr, Occurrence: yyDollar[9].expr, ReturnOption: yyDollar[11].expr}
 		}
 	case 823:
 		yyDollar = yyS[yypt-14 : yypt+1]
-//line sql.y:4180
+//line sql.y:4179
 		{
 			// Match type is kept expression as TRIM( ' m  ') is accepted
 			yyVAL.expr = &RegexpInstrExpr{Expr: yyDollar[3].expr, Pattern: yyDollar[5].expr, Position: yyDollar[7].expr, Occurrence: yyDollar[9].expr, ReturnOption: yyDollar[11].expr, MatchType: yyDollar[13].expr}
 		}
 	case 824:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4185
+//line sql.y:4184
 		{
 			yyVAL.expr = &RegexpLikeExpr{Expr: yyDollar[3].expr, Pattern: yyDollar[5].expr}
 		}
 	case 825:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:4189
+//line sql.y:4188
 		{
 			yyVAL.expr = &RegexpLikeExpr{Expr: yyDollar[3].expr, Pattern: yyDollar[5].expr, MatchType: yyDollar[7].expr}
 		}
 	case 826:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:4193
+//line sql.y:4192
 		{
 			yyVAL.expr = &RegexpReplaceExpr{Expr: yyDollar[3].expr, Pattern: yyDollar[5].expr, Repl: yyDollar[7].expr}
 		}
 	case 827:
 		yyDollar = yyS[yypt-10 : yypt+1]
-//line sql.y:4197
+//line sql.y:4196
 		{
 			yyVAL.expr = &RegexpReplaceExpr{Expr: yyDollar[3].expr, Pattern: yyDollar[5].expr, Repl: yyDollar[7].expr, Position: yyDollar[9].expr}
 		}
 	case 828:
 		yyDollar = yyS[yypt-12 : yypt+1]
-//line sql.y:4201
+//line sql.y:4200
 		{
 			yyVAL.expr = &RegexpReplaceExpr{Expr: yyDollar[3].expr, Pattern: yyDollar[5].expr, Repl: yyDollar[7].expr, Position: yyDollar[9].expr, Occurrence: yyDollar[11].expr}
 		}
 	case 829:
 		yyDollar = yyS[yypt-14 : yypt+1]
-//line sql.y:4205
+//line sql.y:4204
 		{
 			// Match type is kept expression as TRIM( ' m  ') is accepted
 			yyVAL.expr = &RegexpReplaceExpr{Expr: yyDollar[3].expr, Pattern: yyDollar[5].expr, Repl: yyDollar[7].expr, Position: yyDollar[9].expr, Occurrence: yyDollar[11].expr, MatchType: yyDollar[13].expr}
 		}
 	case 830:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4210
+//line sql.y:4209
 		{
 			yyVAL.expr = &RegexpSubstrExpr{Expr: yyDollar[3].expr, Pattern: yyDollar[5].expr}
 		}
 	case 831:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:4214
+//line sql.y:4213
 		{
 			yyVAL.expr = &RegexpSubstrExpr{Expr: yyDollar[3].expr, Pattern: yyDollar[5].expr, Position: yyDollar[7].expr}
 		}
 	case 832:
 		yyDollar = yyS[yypt-10 : yypt+1]
-//line sql.y:4218
+//line sql.y:4217
 		{
 			yyVAL.expr = &RegexpSubstrExpr{Expr: yyDollar[3].expr, Pattern: yyDollar[5].expr, Position: yyDollar[7].expr, Occurrence: yyDollar[9].expr}
 		}
 	case 833:
 		yyDollar = yyS[yypt-12 : yypt+1]
-//line sql.y:4222
+//line sql.y:4221
 		{
 			// Match type is kept expression as TRIM( ' m  ') is accepted
 			yyVAL.expr = &RegexpSubstrExpr{Expr: yyDollar[3].expr, Pattern: yyDollar[5].expr, Position: yyDollar[7].expr, Occurrence: yyDollar[9].expr, MatchType: yyDollar[11].expr}
 		}
 	case 834:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4229
+//line sql.y:4228
 		{
 			yyVAL.expr = &ExtractValueExpr{Fragment: yyDollar[3].expr, XPathExpr: yyDollar[5].expr}
 		}
 	case 835:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:4233
+//line sql.y:4232
 		{
 			yyVAL.expr = &UpdateXMLExpr{Target: yyDollar[3].expr, XPathExpr: yyDollar[5].expr, NewXML: yyDollar[7].expr}
 		}
 	case 836:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4239
+//line sql.y:4238
 		{
 			yyVAL.expr = &PerformanceSchemaFuncExpr{Type: FormatBytesType, Argument: yyDollar[3].expr}
 		}
 	case 837:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4243
+//line sql.y:4242
 		{
 			yyVAL.expr = &PerformanceSchemaFuncExpr{Type: FormatPicoTimeType, Argument: yyDollar[3].expr}
 		}
 	case 838:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:4247
+//line sql.y:4246
 		{
 			yyVAL.expr = &PerformanceSchemaFuncExpr{Type: PsCurrentThreadIDType}
 		}
 	case 839:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4251
+//line sql.y:4250
 		{
 			yyVAL.expr = &PerformanceSchemaFuncExpr{Type: PsThreadIDType, Argument: yyDollar[3].expr}
 		}
 	case 840:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4257
+//line sql.y:4256
 		{
 			yyVAL.expr = &GTIDFuncExpr{Type: GTIDSubsetType, Set1: yyDollar[3].expr, Set2: yyDollar[5].expr}
 		}
 	case 841:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4261
+//line sql.y:4260
 		{
 			yyVAL.expr = &GTIDFuncExpr{Type: GTIDSubtractType, Set1: yyDollar[3].expr, Set2: yyDollar[5].expr}
 		}
 	case 842:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4265
+//line sql.y:4264
 		{
 			yyVAL.expr = &GTIDFuncExpr{Type: WaitForExecutedGTIDSetType, Set1: yyDollar[3].expr}
 		}
 	case 843:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4269
+//line sql.y:4268
 		{
 			yyVAL.expr = &GTIDFuncExpr{Type: WaitForExecutedGTIDSetType, Set1: yyDollar[3].expr, Timeout: yyDollar[5].expr}
 		}
 	case 844:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4273
+//line sql.y:4272
 		{
 			yyVAL.expr = &GTIDFuncExpr{Type: WaitUntilSQLThreadAfterGTIDSType, Set1: yyDollar[3].expr}
 		}
 	case 845:
 		yyDollar = yyS[yypt-6 : yypt+1]
-//line sql.y:4277
+//line sql.y:4276
 		{
 			yyVAL.expr = &GTIDFuncExpr{Type: WaitUntilSQLThreadAfterGTIDSType, Set1: yyDollar[3].expr, Timeout: yyDollar[5].expr}
 		}
 	case 846:
 		yyDollar = yyS[yypt-8 : yypt+1]
-//line sql.y:4281
+//line sql.y:4280
 		{
 			yyVAL.expr = &GTIDFuncExpr{Type: WaitUntilSQLThreadAfterGTIDSType, Set1: yyDollar[3].expr, Timeout: yyDollar[5].expr, Channel: yyDollar[7].expr}
 		}
 	case 847:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4286
+//line sql.y:4285
 		{
 			yyVAL.convertType = nil
 		}
 	case 848:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4290
+//line sql.y:4289
 		{
 			yyVAL.convertType = yyDollar[2].convertType
 		}
 	case 849:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4296
+//line sql.y:4295
 		{
 			yyVAL.intervalType = IntervalDayHour
 		}
 	case 850:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4300
+//line sql.y:4299
 		{
 			yyVAL.intervalType = IntervalDayMicrosecond
 		}
 	case 851:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4304
+//line sql.y:4303
 		{
 			yyVAL.intervalType = IntervalDayMinute
 		}
 	case 852:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4308
+//line sql.y:4307
 		{
 			yyVAL.intervalType = IntervalDaySecond
 		}
 	case 853:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4312
+//line sql.y:4311
 		{
 			yyVAL.intervalType = IntervalHourMicrosecond
 		}
 	case 854:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4316
+//line sql.y:4315
 		{
 			yyVAL.intervalType = IntervalHourMinute
 		}
 	case 855:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4320
+//line sql.y:4319
 		{
 			yyVAL.intervalType = IntervalHourSecond
 		}
 	case 856:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4324
+//line sql.y:4323
 		{
 			yyVAL.intervalType = IntervalMinuteMicrosecond
 		}
 	case 857:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4328
+//line sql.y:4327
 		{
 			yyVAL.intervalType = IntervalMinuteSecond
 		}
 	case 858:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4332
+//line sql.y:4331
 		{
 			yyVAL.intervalType = IntervalSecondMicrosecond
 		}
 	case 859:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4336
+//line sql.y:4335
 		{
 			yyVAL.intervalType = IntervalYearMonth
 		}
 	case 860:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4340
+//line sql.y:4339
 		{
 			yyVAL.intervalType = IntervalDay
 		}
 	case 861:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4344
+//line sql.y:4343
 		{
 			yyVAL.intervalType = IntervalWeek
 		}
 	case 862:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4348
+//line sql.y:4347
 		{
 			yyVAL.intervalType = IntervalHour
 		}
 	case 863:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4352
+//line sql.y:4351
 		{
 			yyVAL.intervalType = IntervalMinute
 		}
 	case 864:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4356
+//line sql.y:4355
 		{
 			yyVAL.intervalType = IntervalMonth
 		}
 	case 865:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4360
+//line sql.y:4359
 		{
 			yyVAL.intervalType = IntervalQuarter
 		}
 	case 866:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4364
+//line sql.y:4363
 		{
 			yyVAL.intervalType = IntervalSecond
 		}
 	case 867:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4368
+//line sql.y:4367
 		{
 			yyVAL.intervalType = IntervalMicrosecond
 		}
 	case 868:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4372
+//line sql.y:4371
 		{
 			yyVAL.intervalType = IntervalYear
 		}
 	case 869:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4378
+//line sql.y:4377
 		{
 			yyVAL.intervalType = IntervalDay
 		}
 	case 870:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4382
+//line sql.y:4381
 		{
 			yyVAL.intervalType = IntervalWeek
 		}
 	case 871:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4386
+//line sql.y:4385
 		{
 			yyVAL.intervalType = IntervalHour
 		}
 	case 872:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4390
+//line sql.y:4389
 		{
 			yyVAL.intervalType = IntervalMinute
 		}
 	case 873:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4394
+//line sql.y:4393
 		{
 			yyVAL.intervalType = IntervalMonth
 		}
 	case 874:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4398
+//line sql.y:4397
 		{
 			yyVAL.intervalType = IntervalQuarter
 		}
 	case 875:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4402
+//line sql.y:4401
 		{
 			yyVAL.intervalType = IntervalSecond
 		}
 	case 876:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4406
+//line sql.y:4405
 		{
 			yyVAL.intervalType = IntervalMicrosecond
 		}
 	case 877:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4410
+//line sql.y:4409
 		{
 			yyVAL.intervalType = IntervalYear
 		}
 	case 878:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4414
+//line sql.y:4413
 		{
 			yyVAL.intervalType = IntervalDay
 		}
 	case 879:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4418
+//line sql.y:4417
 		{
 			yyVAL.intervalType = IntervalWeek
 		}
 	case 880:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4422
+//line sql.y:4421
 		{
 			yyVAL.intervalType = IntervalHour
 		}
 	case 881:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4426
+//line sql.y:4425
 		{
 			yyVAL.intervalType = IntervalMinute
 		}
 	case 882:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4430
+//line sql.y:4429
 		{
 			yyVAL.intervalType = IntervalMonth
 		}
 	case 883:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4434
+//line sql.y:4433
 		{
 			yyVAL.intervalType = IntervalQuarter
 		}
 	case 884:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4438
+//line sql.y:4437
 		{
 			yyVAL.intervalType = IntervalSecond
 		}
 	case 885:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4442
+//line sql.y:4441
 		{
 			yyVAL.intervalType = IntervalMicrosecond
 		}
 	case 886:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4446
+//line sql.y:4445
 		{
 			yyVAL.intervalType = IntervalYear
 		}
 	case 889:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4456
+//line sql.y:4455
 		{
 			yyVAL.integer = 0
 		}
 	case 890:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4460
+//line sql.y:4459
 		{
 			yyVAL.integer = 0
 		}
 	case 891:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:4464
+//line sql.y:4463
 		{
 			yyVAL.integer = convertStringToInt(yyDollar[2].str)
 		}
 	case 892:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4474
+//line sql.y:4473
 		{
 			yyVAL.expr = &FuncExpr{Name: NewIdentifierCI("if"), Exprs: yyDollar[3].exprs}
 		}
 	case 893:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4478
+//line sql.y:4477
 		{
 			yyVAL.expr = &FuncExpr{Name: NewIdentifierCI("database"), Exprs: yyDollar[3].exprs}
 		}
 	case 894:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4482
+//line sql.y:4481
 		{
 			yyVAL.expr = &FuncExpr{Name: NewIdentifierCI("schema"), Exprs: yyDollar[3].exprs}
 		}
 	case 895:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4486
+//line sql.y:4485
 		{
 			yyVAL.expr = &FuncExpr{Name: NewIdentifierCI("mod"), Exprs: yyDollar[3].exprs}
 		}
 	case 896:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4490
+//line sql.y:4489
 		{
 			yyVAL.expr = &FuncExpr{Name: NewIdentifierCI("replace"), Exprs: yyDollar[3].exprs}
 		}
 	case 897:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4496
+//line sql.y:4495
 		{
 			yyVAL.matchExprOption = NoOption
 		}
 	case 898:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:4500
+//line sql.y:4499
 		{
 			yyVAL.matchExprOption = BooleanModeOpt
 		}
 	case 899:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4504
+//line sql.y:4503
 		{
 			yyVAL.matchExprOption = NaturalLanguageModeOpt
 		}
 	case 900:
 		yyDollar = yyS[yypt-7 : yypt+1]
-//line sql.y:4508
+//line sql.y:4507
 		{
 			yyVAL.matchExprOption = NaturalLanguageModeWithQueryExpansionOpt
 		}
 	case 901:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:4512
+//line sql.y:4511
 		{
 			yyVAL.matchExprOption = QueryExpansionOpt
 		}
 	case 902:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4518
+//line sql.y:4517
 		{
 			yyVAL.str = string(yyDollar[1].identifierCI.String())
 		}
 	case 903:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4522
+//line sql.y:4521
 		{
 			yyVAL.str = string(yyDollar[1].str)
 		}
 	case 904:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4526
+//line sql.y:4525
 		{
 			yyVAL.str = string(yyDollar[1].str)
 		}
 	case 905:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4532
+//line sql.y:4531
 		{
 			yyVAL.convertType = nil
 		}
 	case 906:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:4536
+//line sql.y:4535
 		{
-			yyVAL.convertType = &ConvertType{Type: string(yyDollar[2].str), Length: ptr.Of(convertStringToInt(yyDollar[4].str))}
+			yyVAL.convertType = &ConvertType{Type: string(yyDollar[2].str), Length: ptrOf(convertStringToInt(yyDollar[4].str))}
 		}
 	case 907:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:4540
+//line sql.y:4539
 		{
-			yyVAL.convertType = &ConvertType{Type: string(yyDollar[2].str), Length: ptr.Of(convertStringToInt(yyDollar[4].str))}
+			yyVAL.convertType = &ConvertType{Type: string(yyDollar[2].str), Length: ptrOf(convertStringToInt(yyDollar[4].str))}
 		}
 	case 908:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4546
+//line sql.y:4545
 		{
 			yyVAL.convertType = &ConvertType{Type: string(yyDollar[1].str), Length: yyDollar[2].intPtr}
 		}
 	case 909:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:4550
+//line sql.y:4549
 		{
 			yyVAL.convertType = &ConvertType{Type: string(yyDollar[1].str), Length: yyDollar[2].intPtr, Charset: yyDollar[3].columnCharset}
 		}
 	case 910:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4554
+//line sql.y:4553
 		{
 			yyVAL.convertType = &ConvertType{Type: string(yyDollar[1].str)}
 		}
 	case 911:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4558
+//line sql.y:4557
 		{
 			yyVAL.convertType = &ConvertType{Type: string(yyDollar[1].str), Length: yyDollar[2].intPtr}
 		}
 	case 912:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4562
+//line sql.y:4561
 		{
 			yyVAL.convertType = &ConvertType{Type: string(yyDollar[1].str)}
 			yyVAL.convertType.Length = yyDollar[2].LengthScaleOption.Length
@@ -12593,331 +12591,331 @@ yydefault:
 		}
 	case 913:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4568
+//line sql.y:4567
 		{
 			yyVAL.convertType = &ConvertType{Type: string(yyDollar[1].str)}
 		}
 	case 914:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4572
+//line sql.y:4571
 		{
 			yyVAL.convertType = &ConvertType{Type: string(yyDollar[1].str), Length: yyDollar[2].intPtr}
 		}
 	case 915:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4576
+//line sql.y:4575
 		{
 			yyVAL.convertType = &ConvertType{Type: string(yyDollar[1].str)}
 		}
 	case 916:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4580
+//line sql.y:4579
 		{
 			yyVAL.convertType = &ConvertType{Type: string(yyDollar[1].str)}
 		}
 	case 917:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4584
+//line sql.y:4583
 		{
 			yyVAL.convertType = &ConvertType{Type: string(yyDollar[1].str), Length: yyDollar[2].intPtr}
 		}
 	case 918:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4588
+//line sql.y:4587
 		{
 			yyVAL.convertType = &ConvertType{Type: string(yyDollar[1].str)}
 		}
 	case 919:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4592
+//line sql.y:4591
 		{
 			yyVAL.convertType = &ConvertType{Type: string(yyDollar[1].str)}
 		}
 	case 920:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4596
+//line sql.y:4595
 		{
 			yyVAL.convertType = &ConvertType{Type: string(yyDollar[1].str), Length: yyDollar[2].intPtr}
 		}
 	case 921:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4600
+//line sql.y:4599
 		{
 			yyVAL.convertType = &ConvertType{Type: string(yyDollar[1].str)}
 		}
 	case 922:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4604
+//line sql.y:4603
 		{
 			yyVAL.convertType = &ConvertType{Type: string(yyDollar[1].str)}
 		}
 	case 923:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4610
+//line sql.y:4609
 		{
 			yyVAL.boolean = false
 		}
 	case 924:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4614
+//line sql.y:4613
 		{
 			yyVAL.boolean = true
 		}
 	case 925:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4619
+//line sql.y:4618
 		{
 			yyVAL.expr = nil
 		}
 	case 926:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4623
+//line sql.y:4622
 		{
 			yyVAL.expr = yyDollar[1].expr
 		}
 	case 927:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4628
+//line sql.y:4627
 		{
 			yyVAL.str = string("")
 		}
 	case 928:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4632
+//line sql.y:4631
 		{
 			yyVAL.str = encodeSQLString(yyDollar[2].str)
 		}
 	case 929:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4638
+//line sql.y:4637
 		{
 			yyVAL.whens = []*When{yyDollar[1].when}
 		}
 	case 930:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4642
+//line sql.y:4641
 		{
 			yyVAL.whens = append(yyDollar[1].whens, yyDollar[2].when)
 		}
 	case 931:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4648
+//line sql.y:4647
 		{
 			yyVAL.when = &When{Cond: yyDollar[2].expr, Val: yyDollar[4].expr}
 		}
 	case 932:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4653
+//line sql.y:4652
 		{
 			yyVAL.expr = nil
 		}
 	case 933:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4657
+//line sql.y:4656
 		{
 			yyVAL.expr = yyDollar[2].expr
 		}
 	case 934:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4663
+//line sql.y:4662
 		{
 			yyVAL.colName = &ColName{Name: yyDollar[1].identifierCI}
 		}
 	case 935:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4667
+//line sql.y:4666
 		{
 			yyVAL.colName = &ColName{Name: NewIdentifierCI(string(yyDollar[1].str))}
 		}
 	case 936:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:4671
+//line sql.y:4670
 		{
 			yyVAL.colName = &ColName{Qualifier: TableName{Name: yyDollar[1].identifierCS}, Name: yyDollar[3].identifierCI}
 		}
 	case 937:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:4675
+//line sql.y:4674
 		{
 			yyVAL.colName = &ColName{Qualifier: TableName{Qualifier: yyDollar[1].identifierCS, Name: yyDollar[3].identifierCS}, Name: yyDollar[5].identifierCI}
 		}
 	case 938:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4681
+//line sql.y:4680
 		{
 			yyVAL.expr = yyDollar[1].colName
 		}
 	case 939:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4685
+//line sql.y:4684
 		{
 			yyVAL.expr = &Offset{V: convertStringToInt(yyDollar[1].str)}
 		}
 	case 940:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4690
+//line sql.y:4689
 		{
 			yyVAL.groupBy = nil
 		}
 	case 941:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4694
+//line sql.y:4693
 		{
 			yyVAL.groupBy = &GroupBy{Exprs: yyDollar[3].exprs, WithRollup: yyDollar[4].boolean}
 		}
 	case 942:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4699
+//line sql.y:4698
 		{
 			yyVAL.boolean = false
 		}
 	case 943:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4703
+//line sql.y:4702
 		{
 			yyVAL.boolean = true
 		}
 	case 944:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4708
+//line sql.y:4707
 		{
 			yyVAL.expr = nil
 		}
 	case 945:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4712
+//line sql.y:4711
 		{
 			yyVAL.expr = yyDollar[2].expr
 		}
 	case 946:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4718
+//line sql.y:4717
 		{
 			yyVAL.namedWindow = &NamedWindow{yyDollar[2].windowDefinitions}
 		}
 	case 947:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4724
+//line sql.y:4723
 		{
 			yyVAL.namedWindows = NamedWindows{yyDollar[1].namedWindow}
 		}
 	case 948:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:4728
+//line sql.y:4727
 		{
 			yyVAL.namedWindows = append(yyDollar[1].namedWindows, yyDollar[3].namedWindow)
 		}
 	case 949:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4733
+//line sql.y:4732
 		{
 			yyVAL.namedWindows = nil
 		}
 	case 950:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4737
+//line sql.y:4736
 		{
 			yyVAL.namedWindows = yyDollar[1].namedWindows
 		}
 	case 951:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4742
+//line sql.y:4741
 		{
 			yyVAL.orderBy = nil
 		}
 	case 952:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4746
+//line sql.y:4745
 		{
 			yyVAL.orderBy = yyDollar[1].orderBy
 		}
 	case 953:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:4752
+//line sql.y:4751
 		{
 			yyVAL.orderBy = yyDollar[3].orderBy
 		}
 	case 954:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4758
+//line sql.y:4757
 		{
 			yyVAL.orderBy = OrderBy{yyDollar[1].order}
 		}
 	case 955:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:4762
+//line sql.y:4761
 		{
 			yyVAL.orderBy = append(yyDollar[1].orderBy, yyDollar[3].order)
 		}
 	case 956:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4768
+//line sql.y:4767
 		{
 			yyVAL.order = &Order{Expr: yyDollar[1].expr, Direction: yyDollar[2].orderDirection}
 		}
 	case 957:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4773
+//line sql.y:4772
 		{
 			yyVAL.orderDirection = AscOrder
 		}
 	case 958:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4777
+//line sql.y:4776
 		{
 			yyVAL.orderDirection = AscOrder
 		}
 	case 959:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4781
+//line sql.y:4780
 		{
 			yyVAL.orderDirection = DescOrder
 		}
 	case 960:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4786
+//line sql.y:4785
 		{
 			yyVAL.limit = nil
 		}
 	case 961:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4790
+//line sql.y:4789
 		{
 			yyVAL.limit = yyDollar[1].limit
 		}
 	case 962:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4796
+//line sql.y:4795
 		{
 			yyVAL.limit = &Limit{Rowcount: yyDollar[2].expr}
 		}
 	case 963:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4800
+//line sql.y:4799
 		{
 			yyVAL.limit = &Limit{Offset: yyDollar[2].expr, Rowcount: yyDollar[4].expr}
 		}
 	case 964:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4804
+//line sql.y:4803
 		{
 			yyVAL.limit = &Limit{Offset: yyDollar[4].expr, Rowcount: yyDollar[2].expr}
 		}
 	case 965:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4809
+//line sql.y:4808
 		{
 			yyVAL.definer = nil
 		}
 	case 967:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:4816
+//line sql.y:4815
 		{
 			yyVAL.definer = yyDollar[3].definer
 		}
 	case 968:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4822
+//line sql.y:4821
 		{
 			yyVAL.definer = &Definer{
 				Name: string(yyDollar[1].str),
@@ -12925,7 +12923,7 @@ yydefault:
 		}
 	case 969:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:4828
+//line sql.y:4827
 		{
 			yyVAL.definer = &Definer{
 				Name: string(yyDollar[1].str),
@@ -12933,7 +12931,7 @@ yydefault:
 		}
 	case 970:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4834
+//line sql.y:4833
 		{
 			yyVAL.definer = &Definer{
 				Name:    yyDollar[1].str,
@@ -12942,319 +12940,319 @@ yydefault:
 		}
 	case 971:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4843
+//line sql.y:4842
 		{
 			yyVAL.str = encodeSQLString(yyDollar[1].str)
 		}
 	case 972:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4847
+//line sql.y:4846
 		{
 			yyVAL.str = formatIdentifier(yyDollar[1].str)
 		}
 	case 973:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4852
+//line sql.y:4851
 		{
 			yyVAL.str = ""
 		}
 	case 974:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4856
+//line sql.y:4855
 		{
 			yyVAL.str = formatAddress(yyDollar[1].str)
 		}
 	case 975:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4862
+//line sql.y:4861
 		{
 			yyVAL.lock = ForUpdateLock
 		}
 	case 976:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:4866
+//line sql.y:4865
 		{
 			yyVAL.lock = ForUpdateLockNoWait
 		}
 	case 977:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4870
+//line sql.y:4869
 		{
 			yyVAL.lock = ForUpdateLockSkipLocked
 		}
 	case 978:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4874
+//line sql.y:4873
 		{
 			yyVAL.lock = ForShareLock
 		}
 	case 979:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:4878
+//line sql.y:4877
 		{
 			yyVAL.lock = ForShareLockNoWait
 		}
 	case 980:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4882
+//line sql.y:4881
 		{
 			yyVAL.lock = ForShareLockSkipLocked
 		}
 	case 981:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:4886
+//line sql.y:4885
 		{
 			yyVAL.lock = ShareModeLock
 		}
 	case 982:
 		yyDollar = yyS[yypt-9 : yypt+1]
-//line sql.y:4892
+//line sql.y:4891
 		{
 			yyVAL.selectInto = &SelectInto{Type: IntoOutfileS3, FileName: encodeSQLString(yyDollar[4].str), Charset: yyDollar[5].columnCharset, FormatOption: yyDollar[6].str, ExportOption: yyDollar[7].str, Manifest: yyDollar[8].str, Overwrite: yyDollar[9].str}
 		}
 	case 983:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:4896
+//line sql.y:4895
 		{
 			yyVAL.selectInto = &SelectInto{Type: IntoDumpfile, FileName: encodeSQLString(yyDollar[3].str), Charset: ColumnCharset{}, FormatOption: "", ExportOption: "", Manifest: "", Overwrite: ""}
 		}
 	case 984:
 		yyDollar = yyS[yypt-5 : yypt+1]
-//line sql.y:4900
+//line sql.y:4899
 		{
 			yyVAL.selectInto = &SelectInto{Type: IntoOutfile, FileName: encodeSQLString(yyDollar[3].str), Charset: yyDollar[4].columnCharset, FormatOption: "", ExportOption: yyDollar[5].str, Manifest: "", Overwrite: ""}
 		}
 	case 985:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4904
+//line sql.y:4903
 		{
 			yyVAL.selectInto = &SelectInto{Type: IntoVariables, VarList: yyDollar[2].variables}
 		}
 	case 986:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:4910
+//line sql.y:4909
 		{
 			yyVAL.variables = append(yyDollar[1].variables, yyDollar[3].variable)
 		}
 	case 987:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4914
+//line sql.y:4913
 		{
 			yyVAL.variables = []*Variable{yyDollar[1].variable}
 		}
 	case 988:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4920
+//line sql.y:4919
 		{
 			yyVAL.variable = yyDollar[1].variable
 		}
 	case 989:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4924
+//line sql.y:4923
 		{
 			yyVAL.variable = &Variable{Name: createIdentifierCI(yyDollar[1].str), Scope: NoScope}
 		}
 	case 990:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4929
+//line sql.y:4928
 		{
 			yyVAL.str = ""
 		}
 	case 991:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:4933
+//line sql.y:4932
 		{
 			yyVAL.str = " format csv" + yyDollar[3].str
 		}
 	case 992:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:4937
+//line sql.y:4936
 		{
 			yyVAL.str = " format text" + yyDollar[3].str
 		}
 	case 993:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4942
+//line sql.y:4941
 		{
 			yyVAL.str = ""
 		}
 	case 994:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4946
+//line sql.y:4945
 		{
 			yyVAL.str = " header"
 		}
 	case 995:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4951
+//line sql.y:4950
 		{
 			yyVAL.str = ""
 		}
 	case 996:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4955
+//line sql.y:4954
 		{
 			yyVAL.str = " manifest on"
 		}
 	case 997:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4959
+//line sql.y:4958
 		{
 			yyVAL.str = " manifest off"
 		}
 	case 998:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4964
+//line sql.y:4963
 		{
 			yyVAL.str = ""
 		}
 	case 999:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4968
+//line sql.y:4967
 		{
 			yyVAL.str = " overwrite on"
 		}
 	case 1000:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4972
+//line sql.y:4971
 		{
 			yyVAL.str = " overwrite off"
 		}
 	case 1001:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4978
+//line sql.y:4977
 		{
 			yyVAL.str = yyDollar[1].str + yyDollar[2].str
 		}
 	case 1002:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:4983
+//line sql.y:4982
 		{
 			yyVAL.str = ""
 		}
 	case 1003:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4987
+//line sql.y:4986
 		{
 			yyVAL.str = " lines" + yyDollar[2].str
 		}
 	case 1004:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:4993
+//line sql.y:4992
 		{
 			yyVAL.str = yyDollar[1].str
 		}
 	case 1005:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:4997
+//line sql.y:4996
 		{
 			yyVAL.str = yyDollar[1].str + yyDollar[2].str
 		}
 	case 1006:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:5003
+//line sql.y:5002
 		{
 			yyVAL.str = " starting by " + encodeSQLString(yyDollar[3].str)
 		}
 	case 1007:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:5007
+//line sql.y:5006
 		{
 			yyVAL.str = " terminated by " + encodeSQLString(yyDollar[3].str)
 		}
 	case 1008:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:5012
+//line sql.y:5011
 		{
 			yyVAL.str = ""
 		}
 	case 1009:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:5016
+//line sql.y:5015
 		{
 			yyVAL.str = " " + yyDollar[1].str + yyDollar[2].str
 		}
 	case 1010:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:5022
+//line sql.y:5021
 		{
 			yyVAL.str = yyDollar[1].str
 		}
 	case 1011:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:5026
+//line sql.y:5025
 		{
 			yyVAL.str = yyDollar[1].str + yyDollar[2].str
 		}
 	case 1012:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:5032
+//line sql.y:5031
 		{
 			yyVAL.str = " terminated by " + encodeSQLString(yyDollar[3].str)
 		}
 	case 1013:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:5036
+//line sql.y:5035
 		{
 			yyVAL.str = yyDollar[1].str + " enclosed by " + encodeSQLString(yyDollar[4].str)
 		}
 	case 1014:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:5040
+//line sql.y:5039
 		{
 			yyVAL.str = " escaped by " + encodeSQLString(yyDollar[3].str)
 		}
 	case 1015:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:5045
+//line sql.y:5044
 		{
 			yyVAL.str = ""
 		}
 	case 1016:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:5049
+//line sql.y:5048
 		{
 			yyVAL.str = " optionally"
 		}
 	case 1017:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:5055
+//line sql.y:5054
 		{
 			yyVAL.values = Values{yyDollar[1].valTuple}
 		}
 	case 1018:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:5059
+//line sql.y:5058
 		{
 			yyVAL.values = append(yyDollar[1].values, yyDollar[3].valTuple)
 		}
 	case 1019:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:5065
+//line sql.y:5064
 		{
 			yyVAL.valTuple = yyDollar[1].valTuple
 		}
 	case 1020:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:5069
+//line sql.y:5068
 		{
 			yyVAL.valTuple = ValTuple{}
 		}
 	case 1021:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:5075
+//line sql.y:5074
 		{
 			yyVAL.valTuple = ValTuple(yyDollar[2].exprs)
 		}
 	case 1022:
 		yyDollar = yyS[yypt-4 : yypt+1]
-//line sql.y:5081
+//line sql.y:5080
 		{
 			yyVAL.valTuple = ValTuple(yyDollar[3].exprs)
 		}
 	case 1025:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:5091
+//line sql.y:5090
 		{
 			if len(yyDollar[1].valTuple) == 1 {
 				yyVAL.expr = yyDollar[1].valTuple[0]
@@ -13264,96 +13262,96 @@ yydefault:
 		}
 	case 1027:
 		yyDollar = yyS[yypt-2 : yypt+1]
-//line sql.y:5102
+//line sql.y:5101
 		{
 			yyVAL.str = "charset"
 		}
 	case 1030:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:5112
+//line sql.y:5111
 		{
 			yyVAL.expr = NewStrLiteral(yyDollar[1].identifierCI.String())
 		}
 	case 1031:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:5116
+//line sql.y:5115
 		{
 			yyVAL.expr = NewStrLiteral(yyDollar[1].str)
 		}
 	case 1032:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:5120
+//line sql.y:5119
 		{
 			yyVAL.expr = &Default{}
 		}
 	case 1033:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:5125
+//line sql.y:5124
 		{
 			yyVAL.boolean = false
 		}
 	case 1034:
 		yyDollar = yyS[yypt-3 : yypt+1]
-//line sql.y:5127
+//line sql.y:5126
 		{
 			yyVAL.boolean = true
 		}
 	case 1035:
 		yyDollar = yyS[yypt-0 : yypt+1]
-//line sql.y:5130
+//line sql.y:5129
 		{
 			yyVAL.exprs = nil
 		}
 	case 1036:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:5134
+//line sql.y:5133
 		{
 			yyVAL.exprs = yyDollar[1].exprs
 		}
 	case 1037:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:5140
+//line sql.y:5139
 		{
 			yyVAL.identifierCI = yyDollar[1].identifierCI
 		}
 	case 1038:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:5144
+//line sql.y:5143
 		{
 			yyVAL.identifierCI = NewIdentifierCI(string(yyDollar[1].str))
 		}
 	case 1040:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:5151
+//line sql.y:5150
 		{
 			yyVAL.identifierCI = NewIdentifierCI(string(yyDollar[1].str))
 		}
 	case 1041:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:5157
+//line sql.y:5156
 		{
 			yyVAL.identifierCS = NewIdentifierCS(string(yyDollar[1].str))
 		}
 	case 1042:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:5161
+//line sql.y:5160
 		{
 			yyVAL.identifierCS = NewIdentifierCS(string(yyDollar[1].str))
 		}
 	case 1044:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:5168
+//line sql.y:5167
 		{
 			yyVAL.identifierCS = NewIdentifierCS(string(yyDollar[1].str))
 		}
 	case 1714:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:5854
+//line sql.y:5853
 		{
 		}
 	case 1715:
 		yyDollar = yyS[yypt-1 : yypt+1]
-//line sql.y:5859
+//line sql.y:5858
 		{
 		}
 	}

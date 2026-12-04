@@ -266,8 +266,6 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfLocateExpr(in, f)
 	case *LockingFunc:
 		return VisitRefOfLockingFunc(in, f)
-	case MatchAction:
-		return VisitMatchAction(in, f)
 	case *MatchExpr:
 		return VisitRefOfMatchExpr(in, f)
 	case *Max:
@@ -326,8 +324,6 @@ func VisitSQLNode(in SQLNode, f Visit) error {
 		return VisitRefOfPolygonExpr(in, f)
 	case *PolygonPropertyFuncExpr:
 		return VisitRefOfPolygonPropertyFuncExpr(in, f)
-	case ReferenceAction:
-		return VisitReferenceAction(in, f)
 	case *RegexpInstrExpr:
 		return VisitRefOfRegexpInstrExpr(in, f)
 	case *RegexpLikeExpr:
@@ -3518,178 +3514,6 @@ func VisitAggrFunc(in AggrFunc, f Visit) error {
 		return nil
 	}
 }
-func VisitCallable(in Callable, f Visit) error {
-	if in == nil {
-		return nil
-	}
-	switch in := in.(type) {
-	case *AnyValue:
-		return VisitRefOfAnyValue(in, f)
-	case *ArgumentLessWindowExpr:
-		return VisitRefOfArgumentLessWindowExpr(in, f)
-	case *Avg:
-		return VisitRefOfAvg(in, f)
-	case *CharExpr:
-		return VisitRefOfCharExpr(in, f)
-	case *ConvertExpr:
-		return VisitRefOfConvertExpr(in, f)
-	case *ConvertUsingExpr:
-		return VisitRefOfConvertUsingExpr(in, f)
-	case *Count:
-		return VisitRefOfCount(in, f)
-	case *CountStar:
-		return VisitRefOfCountStar(in, f)
-	case *CurTimeFuncExpr:
-		return VisitRefOfCurTimeFuncExpr(in, f)
-	case *ExtractFieldExpr:
-		return VisitRefOfExtractFieldExpr(in, f)
-	case *ExtractFuncExpr:
-		return VisitRefOfExtractFuncExpr(in, f)
-	case *ExtractValueExpr:
-		return VisitRefOfExtractValueExpr(in, f)
-	case *FirstOrLastValueExpr:
-		return VisitRefOfFirstOrLastValueExpr(in, f)
-	case *FuncExpr:
-		return VisitRefOfFuncExpr(in, f)
-	case *GTIDFuncExpr:
-		return VisitRefOfGTIDFuncExpr(in, f)
-	case *GeoHashFromLatLongExpr:
-		return VisitRefOfGeoHashFromLatLongExpr(in, f)
-	case *GeoHashFromPointExpr:
-		return VisitRefOfGeoHashFromPointExpr(in, f)
-	case *GeoJSONFromGeomExpr:
-		return VisitRefOfGeoJSONFromGeomExpr(in, f)
-	case *GeomCollPropertyFuncExpr:
-		return VisitRefOfGeomCollPropertyFuncExpr(in, f)
-	case *GeomFormatExpr:
-		return VisitRefOfGeomFormatExpr(in, f)
-	case *GeomFromGeoHashExpr:
-		return VisitRefOfGeomFromGeoHashExpr(in, f)
-	case *GeomFromGeoJSONExpr:
-		return VisitRefOfGeomFromGeoJSONExpr(in, f)
-	case *GeomFromTextExpr:
-		return VisitRefOfGeomFromTextExpr(in, f)
-	case *GeomFromWKBExpr:
-		return VisitRefOfGeomFromWKBExpr(in, f)
-	case *GeomPropertyFuncExpr:
-		return VisitRefOfGeomPropertyFuncExpr(in, f)
-	case *GroupConcatExpr:
-		return VisitRefOfGroupConcatExpr(in, f)
-	case *InsertExpr:
-		return VisitRefOfInsertExpr(in, f)
-	case *IntervalDateExpr:
-		return VisitRefOfIntervalDateExpr(in, f)
-	case *IntervalFuncExpr:
-		return VisitRefOfIntervalFuncExpr(in, f)
-	case *JSONArrayExpr:
-		return VisitRefOfJSONArrayExpr(in, f)
-	case *JSONAttributesExpr:
-		return VisitRefOfJSONAttributesExpr(in, f)
-	case *JSONContainsExpr:
-		return VisitRefOfJSONContainsExpr(in, f)
-	case *JSONContainsPathExpr:
-		return VisitRefOfJSONContainsPathExpr(in, f)
-	case *JSONExtractExpr:
-		return VisitRefOfJSONExtractExpr(in, f)
-	case *JSONKeysExpr:
-		return VisitRefOfJSONKeysExpr(in, f)
-	case *JSONObjectExpr:
-		return VisitRefOfJSONObjectExpr(in, f)
-	case *JSONOverlapsExpr:
-		return VisitRefOfJSONOverlapsExpr(in, f)
-	case *JSONPrettyExpr:
-		return VisitRefOfJSONPrettyExpr(in, f)
-	case *JSONQuoteExpr:
-		return VisitRefOfJSONQuoteExpr(in, f)
-	case *JSONRemoveExpr:
-		return VisitRefOfJSONRemoveExpr(in, f)
-	case *JSONSchemaValidFuncExpr:
-		return VisitRefOfJSONSchemaValidFuncExpr(in, f)
-	case *JSONSchemaValidationReportFuncExpr:
-		return VisitRefOfJSONSchemaValidationReportFuncExpr(in, f)
-	case *JSONSearchExpr:
-		return VisitRefOfJSONSearchExpr(in, f)
-	case *JSONStorageFreeExpr:
-		return VisitRefOfJSONStorageFreeExpr(in, f)
-	case *JSONStorageSizeExpr:
-		return VisitRefOfJSONStorageSizeExpr(in, f)
-	case *JSONUnquoteExpr:
-		return VisitRefOfJSONUnquoteExpr(in, f)
-	case *JSONValueExpr:
-		return VisitRefOfJSONValueExpr(in, f)
-	case *JSONValueMergeExpr:
-		return VisitRefOfJSONValueMergeExpr(in, f)
-	case *JSONValueModifierExpr:
-		return VisitRefOfJSONValueModifierExpr(in, f)
-	case *LagLeadExpr:
-		return VisitRefOfLagLeadExpr(in, f)
-	case *LineStringExpr:
-		return VisitRefOfLineStringExpr(in, f)
-	case *LinestrPropertyFuncExpr:
-		return VisitRefOfLinestrPropertyFuncExpr(in, f)
-	case *LocateExpr:
-		return VisitRefOfLocateExpr(in, f)
-	case *MatchExpr:
-		return VisitRefOfMatchExpr(in, f)
-	case *Max:
-		return VisitRefOfMax(in, f)
-	case *MemberOfExpr:
-		return VisitRefOfMemberOfExpr(in, f)
-	case *Min:
-		return VisitRefOfMin(in, f)
-	case *MultiLinestringExpr:
-		return VisitRefOfMultiLinestringExpr(in, f)
-	case *MultiPointExpr:
-		return VisitRefOfMultiPointExpr(in, f)
-	case *MultiPolygonExpr:
-		return VisitRefOfMultiPolygonExpr(in, f)
-	case *NTHValueExpr:
-		return VisitRefOfNTHValueExpr(in, f)
-	case *NamedWindow:
-		return VisitRefOfNamedWindow(in, f)
-	case *NtileExpr:
-		return VisitRefOfNtileExpr(in, f)
-	case *PerformanceSchemaFuncExpr:
-		return VisitRefOfPerformanceSchemaFuncExpr(in, f)
-	case *PointExpr:
-		return VisitRefOfPointExpr(in, f)
-	case *PointPropertyFuncExpr:
-		return VisitRefOfPointPropertyFuncExpr(in, f)
-	case *PolygonExpr:
-		return VisitRefOfPolygonExpr(in, f)
-	case *PolygonPropertyFuncExpr:
-		return VisitRefOfPolygonPropertyFuncExpr(in, f)
-	case *RegexpInstrExpr:
-		return VisitRefOfRegexpInstrExpr(in, f)
-	case *RegexpLikeExpr:
-		return VisitRefOfRegexpLikeExpr(in, f)
-	case *RegexpReplaceExpr:
-		return VisitRefOfRegexpReplaceExpr(in, f)
-	case *RegexpSubstrExpr:
-		return VisitRefOfRegexpSubstrExpr(in, f)
-	case *SQLValueFuncExpr:
-		return VisitRefOfSQLValueFuncExpr(in, f)
-	case *SubstrExpr:
-		return VisitRefOfSubstrExpr(in, f)
-	case *Sum:
-		return VisitRefOfSum(in, f)
-	case *TimestampDiffExpr:
-		return VisitRefOfTimestampDiffExpr(in, f)
-	case *TrimFuncExpr:
-		return VisitRefOfTrimFuncExpr(in, f)
-	case *UpdateXMLExpr:
-		return VisitRefOfUpdateXMLExpr(in, f)
-	case *ValuesFuncExpr:
-		return VisitRefOfValuesFuncExpr(in, f)
-	case *WeightStringFuncExpr:
-		return VisitRefOfWeightStringFuncExpr(in, f)
-	case Visitable:
-		return VisitVisitable(in, f)
-	default:
-		// this should never happen
-		return nil
-	}
-}
 func VisitColTuple(in ColTuple, f Visit) error {
 	if in == nil {
 		return nil
@@ -4145,14 +3969,6 @@ func VisitBoolVal(in BoolVal, f Visit) error {
 	return err
 }
 func VisitListArg(in ListArg, f Visit) error {
-	_, err := f(in)
-	return err
-}
-func VisitMatchAction(in MatchAction, f Visit) error {
-	_, err := f(in)
-	return err
-}
-func VisitReferenceAction(in ReferenceAction, f Visit) error {
 	_, err := f(in)
 	return err
 }

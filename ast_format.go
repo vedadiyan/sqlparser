@@ -18,8 +18,6 @@ package sqlparser
 
 import (
 	"strings"
-
-	"github.com/vedadiyan/sqlparser/v2/sqltypes"
 )
 
 // Format formats the node.
@@ -262,7 +260,7 @@ func (node *FuncOption) Format(buf *TrackedBuffer) {
 		if buf.dialect == PostgreSQL {
 			writePostgresString(buf, node.Value)
 		} else {
-			sqltypes.MakeTrusted(sqltypes.VarChar, []byte(node.Value)).EncodeSQL(buf)
+			writeMySQLString(buf, node.Value)
 		}
 	case node.Value != "":
 		buf.astPrintf(node, " %s", node.Value)
@@ -553,34 +551,6 @@ func (ct *ColumnType) Format(buf *TrackedBuffer) {
 }
 
 // Format formats the node.
-func (a ReferenceAction) Format(buf *TrackedBuffer) {
-	switch a {
-	case Restrict:
-		buf.literal("restrict")
-	case Cascade:
-		buf.literal("cascade")
-	case NoAction:
-		buf.literal("no action")
-	case SetNull:
-		buf.literal("set null")
-	case SetDefault:
-		buf.literal("set default")
-	}
-}
-
-// Format formats the node.
-func (a MatchAction) Format(buf *TrackedBuffer) {
-	switch a {
-	case Full:
-		buf.literal("full")
-	case Simple:
-		buf.literal("simple")
-	case Partial:
-		buf.literal("partial")
-	}
-}
-
-// Format formats the node.
 func (node *ParsedComments) Format(buf *TrackedBuffer) {
 	if node == nil {
 		return
@@ -844,7 +814,7 @@ func (node *Literal) Format(buf *TrackedBuffer) {
 			writePostgresString(buf, node.Val)
 			return
 		}
-		sqltypes.MakeTrusted(sqltypes.VarChar, node.Bytes()).EncodeSQL(buf)
+		writeMySQLString(buf, node.Val)
 	case IntVal, FloatVal, DecimalVal, HexNum, BitNum:
 		buf.astPrintf(node, "%#s", node.Val)
 	case HexVal:
@@ -862,84 +832,12 @@ func (node *Literal) Format(buf *TrackedBuffer) {
 
 // Format formats the node.
 func (node *Argument) Format(buf *TrackedBuffer) {
-	// We need to make sure that any value used still returns
-	// the right type when interpolated. For example, if we have a
-	// decimal type with 0 scale, we don't want it to be interpreted
-	// as an integer after interpolation as that would the default
-	// literal interpretation in MySQL.
 	if strings.HasPrefix(node.Name, "$") {
 		// PostgreSQL positional parameter ($1, $2, ...).
 		buf.WriteArg("", node.Name)
 		return
 	}
-	switch {
-	case node.Type == sqltypes.Unknown:
-		// Ensure we handle unknown first as we don't want to treat
-		// the type as a bitmask for the further tests.
-		// do nothing, the default literal will be correct.
-	case sqltypes.IsDecimal(node.Type) && node.Scale == 0:
-		buf.WriteString("CAST(")
-		buf.WriteArg(":", node.Name)
-		buf.astPrintf(node, " AS DECIMAL(%d, %d))", node.Size, node.Scale)
-		return
-	case sqltypes.IsUnsigned(node.Type):
-		buf.WriteString("CAST(")
-		buf.WriteArg(":", node.Name)
-		buf.WriteString(" AS UNSIGNED)")
-		return
-	case node.Type == sqltypes.Float64:
-		buf.WriteString("CAST(")
-		buf.WriteArg(":", node.Name)
-		buf.WriteString(" AS DOUBLE)")
-		return
-	case node.Type == sqltypes.Float32:
-		buf.WriteString("CAST(")
-		buf.WriteArg(":", node.Name)
-		buf.WriteString(" AS FLOAT)")
-		return
-	case node.Type == sqltypes.Timestamp, node.Type == sqltypes.Datetime:
-		buf.WriteString("CAST(")
-		buf.WriteArg(":", node.Name)
-		buf.WriteString(" AS DATETIME")
-		if node.Size == 0 {
-			buf.WriteString(")")
-			return
-		}
-		buf.astPrintf(node, "(%d))", node.Size)
-		return
-	case sqltypes.IsDate(node.Type):
-		buf.WriteString("CAST(")
-		buf.WriteArg(":", node.Name)
-		buf.WriteString(" AS DATE")
-		buf.WriteString(")")
-		return
-	case node.Type == sqltypes.Time:
-		buf.WriteString("CAST(")
-		buf.WriteArg(":", node.Name)
-		buf.WriteString(" AS TIME")
-		if node.Size == 0 {
-			buf.WriteString(")")
-			return
-		}
-		buf.astPrintf(node, "(%d))", node.Size)
-		return
-	}
-	// Nothing special to do, the default literal will be correct.
 	buf.WriteArg(":", node.Name)
-	if node.Type >= 0 {
-		// For bind variables that are statically typed, emit their type as an adjacent comment.
-		// This comment will be ignored by older versions of Vitess (and by MySQL) but will provide
-		// type safety when using the query as a cache key.
-		buf.astPrintf(node, " /* %s", node.Type.String())
-		if node.Size != 0 || node.Scale != 0 {
-			buf.astPrintf(node, "(%d", node.Size)
-			if node.Scale != 0 {
-				buf.astPrintf(node, ",%d", node.Scale)
-			}
-			buf.WriteString(")")
-		}
-		buf.WriteString(" */")
-	}
 }
 
 // Format formats the node.

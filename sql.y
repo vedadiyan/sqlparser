@@ -17,7 +17,6 @@ limitations under the License.
 %{
 package sqlparser
 
-import "github.com/vedadiyan/sqlparser/v2/ptr"
 
 func setParseTrees(yylex yyLexer, stmts []Statement) {
   if len(stmts) > 1 && stmts[len(stmts)-1] == nil {
@@ -1849,7 +1848,7 @@ length_opt:
   }
 | '(' INTEGRAL ')'
   {
-    $$ = ptr.Of(convertStringToInt($2))
+    $$ = ptrOf(convertStringToInt($2))
   }
 
 double_length_opt:
@@ -1859,8 +1858,8 @@ double_length_opt:
 | '(' INTEGRAL ',' INTEGRAL ')'
   {
     $$ = LengthScaleOption{
-        Length: ptr.Of(convertStringToInt($2)),
-        Scale: ptr.Of(convertStringToInt($4)),
+        Length: ptrOf(convertStringToInt($2)),
+        Scale: ptrOf(convertStringToInt($4)),
     }
   }
 
@@ -1872,7 +1871,7 @@ double_length_opt
 | '(' INTEGRAL ')'
   {
     $$ = LengthScaleOption{
-        Length: ptr.Of(convertStringToInt($2)),
+        Length: ptrOf(convertStringToInt($2)),
     }
   }
 
@@ -1883,14 +1882,14 @@ decimal_length_opt:
 | '(' INTEGRAL ')'
   {
     $$ = LengthScaleOption{
-        Length: ptr.Of(convertStringToInt($2)),
+        Length: ptrOf(convertStringToInt($2)),
     }
   }
 | '(' INTEGRAL ',' INTEGRAL ')'
   {
     $$ = LengthScaleOption{
-        Length: ptr.Of(convertStringToInt($2)),
-        Scale: ptr.Of(convertStringToInt($4)),
+        Length: ptrOf(convertStringToInt($2)),
+        Scale: ptrOf(convertStringToInt($4)),
     }
   }
 
@@ -4534,11 +4533,11 @@ convert_type_weight_string:
   }
 | AS BINARY '(' INTEGRAL ')'
   {
-    $$ = &ConvertType{Type: string($2), Length: ptr.Of(convertStringToInt($4))}
+    $$ = &ConvertType{Type: string($2), Length: ptrOf(convertStringToInt($4))}
   }
 | AS CHAR '(' INTEGRAL ')'
   {
-    $$ = &ConvertType{Type: string($2), Length: ptr.Of(convertStringToInt($4))}
+    $$ = &ConvertType{Type: string($2), Length: ptrOf(convertStringToInt($4))}
   }
 
 convert_type:

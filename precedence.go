@@ -40,14 +40,6 @@ const (
 	P16
 )
 
-// precedenceFor returns the precedence of an expression.
-//
-//   - NOTE: If you change anything here, update sql.y to keep them consistent.
-//     Also make sure to add the new constructs to random_expr.go so we have test coverage for the new expressions *
-func precedenceFor(in Expr) Precendence {
-	return precedenceForDialect(MySQL, in)
-}
-
 // precedenceForDialect returns the precedence of an expression in a dialect.
 // PostgreSQL differs from MySQL in a few places: all operators other than
 // the arithmetic and comparison ones (&, |, #, <<, >>, ||, ...) share one

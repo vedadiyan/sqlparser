@@ -267,8 +267,6 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfLocateExpr(in)
 	case *LockingFunc:
 		return CloneRefOfLockingFunc(in)
-	case MatchAction:
-		return in
 	case *MatchExpr:
 		return CloneRefOfMatchExpr(in)
 	case *Max:
@@ -327,8 +325,6 @@ func CloneSQLNode(in SQLNode) SQLNode {
 		return CloneRefOfPolygonExpr(in)
 	case *PolygonPropertyFuncExpr:
 		return CloneRefOfPolygonPropertyFuncExpr(in)
-	case ReferenceAction:
-		return in
 	case *RegexpInstrExpr:
 		return CloneRefOfRegexpInstrExpr(in)
 	case *RegexpLikeExpr:
@@ -2672,178 +2668,6 @@ func CloneAggrFunc(in AggrFunc) AggrFunc {
 		return CloneRefOfVarSamp(in)
 	case *Variance:
 		return CloneRefOfVariance(in)
-	default:
-		// this should never happen
-		return nil
-	}
-}
-
-// CloneCallable creates a deep clone of the input.
-func CloneCallable(in Callable) Callable {
-	if in == nil {
-		return nil
-	}
-	switch in := in.(type) {
-	case *AnyValue:
-		return CloneRefOfAnyValue(in)
-	case *ArgumentLessWindowExpr:
-		return CloneRefOfArgumentLessWindowExpr(in)
-	case *Avg:
-		return CloneRefOfAvg(in)
-	case *CharExpr:
-		return CloneRefOfCharExpr(in)
-	case *ConvertExpr:
-		return CloneRefOfConvertExpr(in)
-	case *ConvertUsingExpr:
-		return CloneRefOfConvertUsingExpr(in)
-	case *Count:
-		return CloneRefOfCount(in)
-	case *CountStar:
-		return CloneRefOfCountStar(in)
-	case *CurTimeFuncExpr:
-		return CloneRefOfCurTimeFuncExpr(in)
-	case *ExtractFieldExpr:
-		return CloneRefOfExtractFieldExpr(in)
-	case *ExtractFuncExpr:
-		return CloneRefOfExtractFuncExpr(in)
-	case *ExtractValueExpr:
-		return CloneRefOfExtractValueExpr(in)
-	case *FirstOrLastValueExpr:
-		return CloneRefOfFirstOrLastValueExpr(in)
-	case *FuncExpr:
-		return CloneRefOfFuncExpr(in)
-	case *GTIDFuncExpr:
-		return CloneRefOfGTIDFuncExpr(in)
-	case *GeoHashFromLatLongExpr:
-		return CloneRefOfGeoHashFromLatLongExpr(in)
-	case *GeoHashFromPointExpr:
-		return CloneRefOfGeoHashFromPointExpr(in)
-	case *GeoJSONFromGeomExpr:
-		return CloneRefOfGeoJSONFromGeomExpr(in)
-	case *GeomCollPropertyFuncExpr:
-		return CloneRefOfGeomCollPropertyFuncExpr(in)
-	case *GeomFormatExpr:
-		return CloneRefOfGeomFormatExpr(in)
-	case *GeomFromGeoHashExpr:
-		return CloneRefOfGeomFromGeoHashExpr(in)
-	case *GeomFromGeoJSONExpr:
-		return CloneRefOfGeomFromGeoJSONExpr(in)
-	case *GeomFromTextExpr:
-		return CloneRefOfGeomFromTextExpr(in)
-	case *GeomFromWKBExpr:
-		return CloneRefOfGeomFromWKBExpr(in)
-	case *GeomPropertyFuncExpr:
-		return CloneRefOfGeomPropertyFuncExpr(in)
-	case *GroupConcatExpr:
-		return CloneRefOfGroupConcatExpr(in)
-	case *InsertExpr:
-		return CloneRefOfInsertExpr(in)
-	case *IntervalDateExpr:
-		return CloneRefOfIntervalDateExpr(in)
-	case *IntervalFuncExpr:
-		return CloneRefOfIntervalFuncExpr(in)
-	case *JSONArrayExpr:
-		return CloneRefOfJSONArrayExpr(in)
-	case *JSONAttributesExpr:
-		return CloneRefOfJSONAttributesExpr(in)
-	case *JSONContainsExpr:
-		return CloneRefOfJSONContainsExpr(in)
-	case *JSONContainsPathExpr:
-		return CloneRefOfJSONContainsPathExpr(in)
-	case *JSONExtractExpr:
-		return CloneRefOfJSONExtractExpr(in)
-	case *JSONKeysExpr:
-		return CloneRefOfJSONKeysExpr(in)
-	case *JSONObjectExpr:
-		return CloneRefOfJSONObjectExpr(in)
-	case *JSONOverlapsExpr:
-		return CloneRefOfJSONOverlapsExpr(in)
-	case *JSONPrettyExpr:
-		return CloneRefOfJSONPrettyExpr(in)
-	case *JSONQuoteExpr:
-		return CloneRefOfJSONQuoteExpr(in)
-	case *JSONRemoveExpr:
-		return CloneRefOfJSONRemoveExpr(in)
-	case *JSONSchemaValidFuncExpr:
-		return CloneRefOfJSONSchemaValidFuncExpr(in)
-	case *JSONSchemaValidationReportFuncExpr:
-		return CloneRefOfJSONSchemaValidationReportFuncExpr(in)
-	case *JSONSearchExpr:
-		return CloneRefOfJSONSearchExpr(in)
-	case *JSONStorageFreeExpr:
-		return CloneRefOfJSONStorageFreeExpr(in)
-	case *JSONStorageSizeExpr:
-		return CloneRefOfJSONStorageSizeExpr(in)
-	case *JSONUnquoteExpr:
-		return CloneRefOfJSONUnquoteExpr(in)
-	case *JSONValueExpr:
-		return CloneRefOfJSONValueExpr(in)
-	case *JSONValueMergeExpr:
-		return CloneRefOfJSONValueMergeExpr(in)
-	case *JSONValueModifierExpr:
-		return CloneRefOfJSONValueModifierExpr(in)
-	case *LagLeadExpr:
-		return CloneRefOfLagLeadExpr(in)
-	case *LineStringExpr:
-		return CloneRefOfLineStringExpr(in)
-	case *LinestrPropertyFuncExpr:
-		return CloneRefOfLinestrPropertyFuncExpr(in)
-	case *LocateExpr:
-		return CloneRefOfLocateExpr(in)
-	case *MatchExpr:
-		return CloneRefOfMatchExpr(in)
-	case *Max:
-		return CloneRefOfMax(in)
-	case *MemberOfExpr:
-		return CloneRefOfMemberOfExpr(in)
-	case *Min:
-		return CloneRefOfMin(in)
-	case *MultiLinestringExpr:
-		return CloneRefOfMultiLinestringExpr(in)
-	case *MultiPointExpr:
-		return CloneRefOfMultiPointExpr(in)
-	case *MultiPolygonExpr:
-		return CloneRefOfMultiPolygonExpr(in)
-	case *NTHValueExpr:
-		return CloneRefOfNTHValueExpr(in)
-	case *NamedWindow:
-		return CloneRefOfNamedWindow(in)
-	case *NtileExpr:
-		return CloneRefOfNtileExpr(in)
-	case *PerformanceSchemaFuncExpr:
-		return CloneRefOfPerformanceSchemaFuncExpr(in)
-	case *PointExpr:
-		return CloneRefOfPointExpr(in)
-	case *PointPropertyFuncExpr:
-		return CloneRefOfPointPropertyFuncExpr(in)
-	case *PolygonExpr:
-		return CloneRefOfPolygonExpr(in)
-	case *PolygonPropertyFuncExpr:
-		return CloneRefOfPolygonPropertyFuncExpr(in)
-	case *RegexpInstrExpr:
-		return CloneRefOfRegexpInstrExpr(in)
-	case *RegexpLikeExpr:
-		return CloneRefOfRegexpLikeExpr(in)
-	case *RegexpReplaceExpr:
-		return CloneRefOfRegexpReplaceExpr(in)
-	case *RegexpSubstrExpr:
-		return CloneRefOfRegexpSubstrExpr(in)
-	case *SQLValueFuncExpr:
-		return CloneRefOfSQLValueFuncExpr(in)
-	case *SubstrExpr:
-		return CloneRefOfSubstrExpr(in)
-	case *Sum:
-		return CloneRefOfSum(in)
-	case *TimestampDiffExpr:
-		return CloneRefOfTimestampDiffExpr(in)
-	case *TrimFuncExpr:
-		return CloneRefOfTrimFuncExpr(in)
-	case *UpdateXMLExpr:
-		return CloneRefOfUpdateXMLExpr(in)
-	case *ValuesFuncExpr:
-		return CloneRefOfValuesFuncExpr(in)
-	case *WeightStringFuncExpr:
-		return CloneRefOfWeightStringFuncExpr(in)
 	default:
 		// this should never happen
 		return nil

@@ -16,11 +16,7 @@ limitations under the License.
 
 package sqlparser
 
-import (
-	"github.com/vedadiyan/sqlparser/v2/vterrors"
-
-	vtrpcpb "github.com/vedadiyan/sqlparser/v2/vtrpc"
-)
+import "errors"
 
 // validateStatement rejects constructs that the grammar only accepts so that
 // they can appear inside a CREATE FUNCTION body: SELECT ... INTO and row
@@ -46,9 +42,9 @@ func validateStatement(stmt Statement) error {
 		}
 		switch {
 		case into != nil:
-			err = vterrors.New(vtrpcpb.Code_INVALID_ARGUMENT, "syntax error: SELECT ... INTO is only supported inside a CREATE FUNCTION body")
+			err = errors.New("syntax error: SELECT ... INTO is only supported inside a CREATE FUNCTION body")
 		case lock != NoLock:
-			err = vterrors.New(vtrpcpb.Code_INVALID_ARGUMENT, "syntax error: locking clauses are only supported inside a CREATE FUNCTION body")
+			err = errors.New("syntax error: locking clauses are only supported inside a CREATE FUNCTION body")
 		}
 		return err == nil, nil
 	}, stmt)

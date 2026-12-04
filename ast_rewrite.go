@@ -267,8 +267,6 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteRefOfLocateExpr(parent, node, replacer)
 	case *LockingFunc:
 		return a.rewriteRefOfLockingFunc(parent, node, replacer)
-	case MatchAction:
-		return a.rewriteMatchAction(parent, node, replacer)
 	case *MatchExpr:
 		return a.rewriteRefOfMatchExpr(parent, node, replacer)
 	case *Max:
@@ -327,8 +325,6 @@ func (a *application) rewriteSQLNode(parent SQLNode, node SQLNode, replacer repl
 		return a.rewriteRefOfPolygonExpr(parent, node, replacer)
 	case *PolygonPropertyFuncExpr:
 		return a.rewriteRefOfPolygonPropertyFuncExpr(parent, node, replacer)
-	case ReferenceAction:
-		return a.rewriteReferenceAction(parent, node, replacer)
 	case *RegexpInstrExpr:
 		return a.rewriteRefOfRegexpInstrExpr(parent, node, replacer)
 	case *RegexpLikeExpr:
@@ -10547,180 +10543,6 @@ func (a *application) rewriteAggrFunc(parent SQLNode, node AggrFunc, replacer re
 }
 
 // Function Generation Source: InterfaceMethod
-func (a *application) rewriteCallable(parent SQLNode, node Callable, replacer replacerFunc) bool {
-	if node == nil {
-		return true
-	}
-	switch node := node.(type) {
-	case *AnyValue:
-		return a.rewriteRefOfAnyValue(parent, node, replacer)
-	case *ArgumentLessWindowExpr:
-		return a.rewriteRefOfArgumentLessWindowExpr(parent, node, replacer)
-	case *Avg:
-		return a.rewriteRefOfAvg(parent, node, replacer)
-	case *CharExpr:
-		return a.rewriteRefOfCharExpr(parent, node, replacer)
-	case *ConvertExpr:
-		return a.rewriteRefOfConvertExpr(parent, node, replacer)
-	case *ConvertUsingExpr:
-		return a.rewriteRefOfConvertUsingExpr(parent, node, replacer)
-	case *Count:
-		return a.rewriteRefOfCount(parent, node, replacer)
-	case *CountStar:
-		return a.rewriteRefOfCountStar(parent, node, replacer)
-	case *CurTimeFuncExpr:
-		return a.rewriteRefOfCurTimeFuncExpr(parent, node, replacer)
-	case *ExtractFieldExpr:
-		return a.rewriteRefOfExtractFieldExpr(parent, node, replacer)
-	case *ExtractFuncExpr:
-		return a.rewriteRefOfExtractFuncExpr(parent, node, replacer)
-	case *ExtractValueExpr:
-		return a.rewriteRefOfExtractValueExpr(parent, node, replacer)
-	case *FirstOrLastValueExpr:
-		return a.rewriteRefOfFirstOrLastValueExpr(parent, node, replacer)
-	case *FuncExpr:
-		return a.rewriteRefOfFuncExpr(parent, node, replacer)
-	case *GTIDFuncExpr:
-		return a.rewriteRefOfGTIDFuncExpr(parent, node, replacer)
-	case *GeoHashFromLatLongExpr:
-		return a.rewriteRefOfGeoHashFromLatLongExpr(parent, node, replacer)
-	case *GeoHashFromPointExpr:
-		return a.rewriteRefOfGeoHashFromPointExpr(parent, node, replacer)
-	case *GeoJSONFromGeomExpr:
-		return a.rewriteRefOfGeoJSONFromGeomExpr(parent, node, replacer)
-	case *GeomCollPropertyFuncExpr:
-		return a.rewriteRefOfGeomCollPropertyFuncExpr(parent, node, replacer)
-	case *GeomFormatExpr:
-		return a.rewriteRefOfGeomFormatExpr(parent, node, replacer)
-	case *GeomFromGeoHashExpr:
-		return a.rewriteRefOfGeomFromGeoHashExpr(parent, node, replacer)
-	case *GeomFromGeoJSONExpr:
-		return a.rewriteRefOfGeomFromGeoJSONExpr(parent, node, replacer)
-	case *GeomFromTextExpr:
-		return a.rewriteRefOfGeomFromTextExpr(parent, node, replacer)
-	case *GeomFromWKBExpr:
-		return a.rewriteRefOfGeomFromWKBExpr(parent, node, replacer)
-	case *GeomPropertyFuncExpr:
-		return a.rewriteRefOfGeomPropertyFuncExpr(parent, node, replacer)
-	case *GroupConcatExpr:
-		return a.rewriteRefOfGroupConcatExpr(parent, node, replacer)
-	case *InsertExpr:
-		return a.rewriteRefOfInsertExpr(parent, node, replacer)
-	case *IntervalDateExpr:
-		return a.rewriteRefOfIntervalDateExpr(parent, node, replacer)
-	case *IntervalFuncExpr:
-		return a.rewriteRefOfIntervalFuncExpr(parent, node, replacer)
-	case *JSONArrayExpr:
-		return a.rewriteRefOfJSONArrayExpr(parent, node, replacer)
-	case *JSONAttributesExpr:
-		return a.rewriteRefOfJSONAttributesExpr(parent, node, replacer)
-	case *JSONContainsExpr:
-		return a.rewriteRefOfJSONContainsExpr(parent, node, replacer)
-	case *JSONContainsPathExpr:
-		return a.rewriteRefOfJSONContainsPathExpr(parent, node, replacer)
-	case *JSONExtractExpr:
-		return a.rewriteRefOfJSONExtractExpr(parent, node, replacer)
-	case *JSONKeysExpr:
-		return a.rewriteRefOfJSONKeysExpr(parent, node, replacer)
-	case *JSONObjectExpr:
-		return a.rewriteRefOfJSONObjectExpr(parent, node, replacer)
-	case *JSONOverlapsExpr:
-		return a.rewriteRefOfJSONOverlapsExpr(parent, node, replacer)
-	case *JSONPrettyExpr:
-		return a.rewriteRefOfJSONPrettyExpr(parent, node, replacer)
-	case *JSONQuoteExpr:
-		return a.rewriteRefOfJSONQuoteExpr(parent, node, replacer)
-	case *JSONRemoveExpr:
-		return a.rewriteRefOfJSONRemoveExpr(parent, node, replacer)
-	case *JSONSchemaValidFuncExpr:
-		return a.rewriteRefOfJSONSchemaValidFuncExpr(parent, node, replacer)
-	case *JSONSchemaValidationReportFuncExpr:
-		return a.rewriteRefOfJSONSchemaValidationReportFuncExpr(parent, node, replacer)
-	case *JSONSearchExpr:
-		return a.rewriteRefOfJSONSearchExpr(parent, node, replacer)
-	case *JSONStorageFreeExpr:
-		return a.rewriteRefOfJSONStorageFreeExpr(parent, node, replacer)
-	case *JSONStorageSizeExpr:
-		return a.rewriteRefOfJSONStorageSizeExpr(parent, node, replacer)
-	case *JSONUnquoteExpr:
-		return a.rewriteRefOfJSONUnquoteExpr(parent, node, replacer)
-	case *JSONValueExpr:
-		return a.rewriteRefOfJSONValueExpr(parent, node, replacer)
-	case *JSONValueMergeExpr:
-		return a.rewriteRefOfJSONValueMergeExpr(parent, node, replacer)
-	case *JSONValueModifierExpr:
-		return a.rewriteRefOfJSONValueModifierExpr(parent, node, replacer)
-	case *LagLeadExpr:
-		return a.rewriteRefOfLagLeadExpr(parent, node, replacer)
-	case *LineStringExpr:
-		return a.rewriteRefOfLineStringExpr(parent, node, replacer)
-	case *LinestrPropertyFuncExpr:
-		return a.rewriteRefOfLinestrPropertyFuncExpr(parent, node, replacer)
-	case *LocateExpr:
-		return a.rewriteRefOfLocateExpr(parent, node, replacer)
-	case *MatchExpr:
-		return a.rewriteRefOfMatchExpr(parent, node, replacer)
-	case *Max:
-		return a.rewriteRefOfMax(parent, node, replacer)
-	case *MemberOfExpr:
-		return a.rewriteRefOfMemberOfExpr(parent, node, replacer)
-	case *Min:
-		return a.rewriteRefOfMin(parent, node, replacer)
-	case *MultiLinestringExpr:
-		return a.rewriteRefOfMultiLinestringExpr(parent, node, replacer)
-	case *MultiPointExpr:
-		return a.rewriteRefOfMultiPointExpr(parent, node, replacer)
-	case *MultiPolygonExpr:
-		return a.rewriteRefOfMultiPolygonExpr(parent, node, replacer)
-	case *NTHValueExpr:
-		return a.rewriteRefOfNTHValueExpr(parent, node, replacer)
-	case *NamedWindow:
-		return a.rewriteRefOfNamedWindow(parent, node, replacer)
-	case *NtileExpr:
-		return a.rewriteRefOfNtileExpr(parent, node, replacer)
-	case *PerformanceSchemaFuncExpr:
-		return a.rewriteRefOfPerformanceSchemaFuncExpr(parent, node, replacer)
-	case *PointExpr:
-		return a.rewriteRefOfPointExpr(parent, node, replacer)
-	case *PointPropertyFuncExpr:
-		return a.rewriteRefOfPointPropertyFuncExpr(parent, node, replacer)
-	case *PolygonExpr:
-		return a.rewriteRefOfPolygonExpr(parent, node, replacer)
-	case *PolygonPropertyFuncExpr:
-		return a.rewriteRefOfPolygonPropertyFuncExpr(parent, node, replacer)
-	case *RegexpInstrExpr:
-		return a.rewriteRefOfRegexpInstrExpr(parent, node, replacer)
-	case *RegexpLikeExpr:
-		return a.rewriteRefOfRegexpLikeExpr(parent, node, replacer)
-	case *RegexpReplaceExpr:
-		return a.rewriteRefOfRegexpReplaceExpr(parent, node, replacer)
-	case *RegexpSubstrExpr:
-		return a.rewriteRefOfRegexpSubstrExpr(parent, node, replacer)
-	case *SQLValueFuncExpr:
-		return a.rewriteRefOfSQLValueFuncExpr(parent, node, replacer)
-	case *SubstrExpr:
-		return a.rewriteRefOfSubstrExpr(parent, node, replacer)
-	case *Sum:
-		return a.rewriteRefOfSum(parent, node, replacer)
-	case *TimestampDiffExpr:
-		return a.rewriteRefOfTimestampDiffExpr(parent, node, replacer)
-	case *TrimFuncExpr:
-		return a.rewriteRefOfTrimFuncExpr(parent, node, replacer)
-	case *UpdateXMLExpr:
-		return a.rewriteRefOfUpdateXMLExpr(parent, node, replacer)
-	case *ValuesFuncExpr:
-		return a.rewriteRefOfValuesFuncExpr(parent, node, replacer)
-	case *WeightStringFuncExpr:
-		return a.rewriteRefOfWeightStringFuncExpr(parent, node, replacer)
-	case Visitable:
-		return a.rewriteVisitable(parent, node, replacer)
-	default:
-		// this should never happen
-		return true
-	}
-}
-
-// Function Generation Source: InterfaceMethod
 func (a *application) rewriteColTuple(parent SQLNode, node ColTuple, replacer replacerFunc) bool {
 	if node == nil {
 		return true
@@ -11220,62 +11042,6 @@ func (a *application) rewriteBoolVal(parent SQLNode, node BoolVal, replacer repl
 
 // Function Generation Source: BasicMethod
 func (a *application) rewriteListArg(parent SQLNode, node ListArg, replacer replacerFunc) bool {
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: BasicMethod
-func (a *application) rewriteMatchAction(parent SQLNode, node MatchAction, replacer replacerFunc) bool {
-	if a.pre != nil {
-		a.cur.replacer = replacer
-		a.cur.parent = parent
-		a.cur.node = node
-		kontinue := !a.pre(&a.cur)
-		if a.cur.revisit {
-			a.cur.revisit = false
-			return a.rewriteSQLNode(parent, a.cur.node, replacer)
-		}
-		if kontinue {
-			return true
-		}
-	}
-	if a.post != nil {
-		if a.pre == nil {
-			a.cur.replacer = replacer
-			a.cur.parent = parent
-			a.cur.node = node
-		}
-		if !a.post(&a.cur) {
-			return false
-		}
-	}
-	return true
-}
-
-// Function Generation Source: BasicMethod
-func (a *application) rewriteReferenceAction(parent SQLNode, node ReferenceAction, replacer replacerFunc) bool {
 	if a.pre != nil {
 		a.cur.replacer = replacer
 		a.cur.parent = parent

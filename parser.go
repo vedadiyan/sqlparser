@@ -23,11 +23,6 @@ import (
 	"strconv"
 	"strings"
 	"sync"
-
-	"github.com/vedadiyan/sqlparser/v2/mysql/config"
-	"github.com/vedadiyan/sqlparser/v2/vterrors"
-
-	vtrpcpb "github.com/vedadiyan/sqlparser/v2/vtrpc"
 )
 
 // parserPool is a pool for parser objects.
@@ -57,18 +52,6 @@ func yyParsePooled(yylex yyLexer) int {
 	return parser.Parse(yylex)
 }
 
-// Instructions for creating new types: If a type
-// needs to satisfy an interface, declare that function
-// along with that interface. This will help users
-// identify the list of types to which they can assert
-// those interfaces.
-// If the member of a type has a string with a predefined
-// list of values, declare those values as const following
-// the type.
-// For interfaces that define dummy functions to consolidate
-// a set of types, define the function as iTypeName.
-// This will help avoid name collisions.
-
 // Parse2 parses the SQL in full and returns a Statement, which
 // is the AST representation of the query, and a set of BindVars, which are all the
 // bind variables that were found in the original SQL query.
@@ -78,7 +61,7 @@ func (p *Parser) Parse2(sql string) (Statement, BindVars, error) {
 	}
 	tokenizer := p.NewStringTokenizer(sql)
 	if yyParsePooled(tokenizer) != 0 || tokenizer.LastError != nil {
-		return nil, nil, vterrors.New(vtrpcpb.Code_INVALID_ARGUMENT, tokenizer.LastError.Error())
+		return nil, nil, tokenizer.LastError
 	}
 	err := checkParseTreesError(tokenizer)
 	if err != nil {
@@ -121,19 +104,6 @@ func (p *Parser) ParseMultipleIgnoreEmpty(sql string) ([]Statement, error) {
 		}
 	}
 	return newStmts, nil
-}
-
-// parse parses the SQL in full and returns a list of Statements, which
-// are the AST representation of the query. This command is meant to parse more than
-// one SQL statement at a time.
-func parse(tokenizer *Tokenizer) ([]Statement, error) {
-	if yyParsePooled(tokenizer) != 0 {
-		return nil, tokenizer.LastError
-	}
-	if err := validateStatements(tokenizer.ParseTrees); err != nil {
-		return nil, err
-	}
-	return tokenizer.ParseTrees, nil
 }
 
 // checkParseTreesError checks for errors that need to be sent based on the parseTrees generated.
@@ -179,7 +149,7 @@ func ConvertMySQLVersionToCommentVersion(version string) (string, error) {
 		idx++
 	}
 	if idx == 0 {
-		return "", vterrors.Errorf(vtrpcpb.Code_INVALID_ARGUMENT, "MySQL version not correctly setup - %s.", version)
+		return "", fmt.Errorf("MySQL version not correctly setup - %s.", version)
 	}
 
 	return fmt.Sprintf("%01d%02d%02d", res[0], res[1], res[2]), nil
@@ -201,11 +171,18 @@ func (p *Parser) Parse(sql string) (Statement, error) {
 	return stmt, err
 }
 
+// DefaultMySQLVersion is the MySQL version used for versioned comments
+// (/*!80000 ... */) when Options.MySQLServerVersion is not set.
+const DefaultMySQLVersion = "8.0.40"
+
+// BindVars is the set of bind variable names found in a statement.
+type BindVars map[string]struct{}
+
 // ErrEmpty is a sentinel error returned when parsing empty statements.
-var ErrEmpty = vterrors.NewErrorf(vtrpcpb.Code_INVALID_ARGUMENT, vterrors.EmptyQuery, "Query was empty")
+var ErrEmpty = errors.New("query was empty")
 
 // ErrMultipleStatements is a sentinel error returned when we parsed multiple statements when we were expecting one.
-var ErrMultipleStatements = vterrors.NewErrorf(vtrpcpb.Code_INVALID_ARGUMENT, vterrors.SyntaxError, "Expected a single statement")
+var ErrMultipleStatements = errors.New("expected a single statement")
 
 // SplitStatement returns the first sql statement up to either a ';' or EOF
 // and the remainder from the given buffer
@@ -353,14 +330,6 @@ func (p *Parser) IsStatementIncomplete(stmt string) bool {
 	return false
 }
 
-func (p *Parser) IsMySQL80AndAbove() bool {
-	return p.version >= "80000"
-}
-
-func (p *Parser) SetTruncateErrLen(l int) {
-	p.truncateErrLen = l
-}
-
 // Options configures a Parser.
 type Options struct {
 	// Dialect is the SQL dialect to parse. The default is MySQL.
@@ -368,52 +337,34 @@ type Options struct {
 	// MySQLServerVersion is the MySQL version used for versioned comments.
 	// It only applies to the MySQL dialect.
 	MySQLServerVersion string
-	TruncateUILen      int
-	TruncateErrLen     int
 }
 
 // Parser parses SQL in one dialect. The zero value parses MySQL.
 type Parser struct {
-	dialect        Dialect
-	version        string
-	truncateUILen  int
-	truncateErrLen int
+	dialect Dialect
+	version string
 }
 
 func New(opts Options) (*Parser, error) {
 	if opts.MySQLServerVersion == "" {
-		opts.MySQLServerVersion = config.DefaultMySQLVersion
+		opts.MySQLServerVersion = DefaultMySQLVersion
 	}
 	convVersion, err := ConvertMySQLVersionToCommentVersion(opts.MySQLServerVersion)
 	if err != nil {
 		return nil, err
 	}
 	if opts.Dialect != MySQL && opts.Dialect != PostgreSQL {
-		return nil, vterrors.Errorf(vtrpcpb.Code_INVALID_ARGUMENT, "unknown SQL dialect %v", opts.Dialect)
+		return nil, fmt.Errorf("unknown SQL dialect %v", opts.Dialect)
 	}
 	return &Parser{
-		dialect:        opts.Dialect,
-		version:        convVersion,
-		truncateUILen:  opts.TruncateUILen,
-		truncateErrLen: opts.TruncateErrLen,
+		dialect: opts.Dialect,
+		version: convVersion,
 	}, nil
 }
 
 // Dialect returns the SQL dialect the parser reads.
 func (p *Parser) Dialect() Dialect {
 	return p.dialect
-}
-
-func NewTestParser() *Parser {
-	convVersion, err := ConvertMySQLVersionToCommentVersion(config.DefaultMySQLVersion)
-	if err != nil {
-		panic(err)
-	}
-	return &Parser{
-		version:        convVersion,
-		truncateUILen:  512,
-		truncateErrLen: 0,
-	}
 }
 
 // Parse parses a single MySQL statement. It is the same as ParseMySQL.

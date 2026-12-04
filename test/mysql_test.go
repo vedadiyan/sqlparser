@@ -125,7 +125,7 @@ func TestMySQLRejectsNonQueries(t *testing.T) {
 }
 
 func TestMySQLSplitCreateFunction(t *testing.T) {
-	parser := sqlparser.NewTestParser()
+	parser := mustParser(t, sqlparser.MySQL)
 	pieces, err := parser.SplitStatementToPieces("select 1; create function f() returns int begin declare x int; return 1; end; select 2")
 	if err != nil {
 		t.Fatal(err)
@@ -133,4 +133,13 @@ func TestMySQLSplitCreateFunction(t *testing.T) {
 	if len(pieces) != 3 || !strings.HasPrefix(strings.TrimSpace(pieces[1]), "create function") || !strings.HasSuffix(pieces[1], "end") {
 		t.Fatalf("unexpected pieces: %q", pieces)
 	}
+}
+
+func mustParser(t *testing.T, d sqlparser.Dialect) *sqlparser.Parser {
+	t.Helper()
+	p, err := sqlparser.New(sqlparser.Options{Dialect: d})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return p
 }

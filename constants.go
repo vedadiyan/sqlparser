@@ -17,8 +17,6 @@ limitations under the License.
 
 package sqlparser
 
-import "github.com/vedadiyan/sqlparser/v2/mysql/datetime"
-
 // String constants to be used in ast.
 const (
 	// Select.Distinct
@@ -46,9 +44,7 @@ const (
 	SQLNoCacheStr = "sql_no_cache "
 
 	// Union.Type
-	UnionStr         = "union"
-	UnionAllStr      = "union all"
-	UnionDistinctStr = "union distinct"
+	UnionStr = "union"
 
 	// Set.Scope or Show.Scope
 	SessionStr        = "session"
@@ -234,10 +230,6 @@ const (
 	Utf8mb4Str  = "_utf8mb4"
 	NStringStr  = "N"
 
-	// DatabaseOption.Type
-	CharacterSetStr = " character set"
-	CollateStr      = " collate"
-
 	// MatchExpr.Option
 	NoOptionStr                              = ""
 	BooleanModeStr                           = " in boolean mode"
@@ -257,10 +249,6 @@ const (
 	// SetExpr.Expr transaction variables
 	TransactionIsolationStr = "transaction_isolation"
 	TransactionReadOnlyStr  = "transaction_read_only"
-
-	// ShowCommand Types
-	CharsetStr   = " charset"
-	CollationStr = " collation"
 
 	// TrimType strings
 	BothTrimStr     = "both"
@@ -852,30 +840,38 @@ const (
 	PointFromHash
 )
 
-// IntervalType constants
+// IntervalType constants.
 const (
-	IntervalNone        = datetime.IntervalNone
-	IntervalMicrosecond = datetime.IntervalMicrosecond
-	IntervalSecond      = datetime.IntervalSecond
-	IntervalMinute      = datetime.IntervalMinute
-	IntervalHour        = datetime.IntervalHour
-	IntervalDay         = datetime.IntervalDay
-	IntervalWeek        = datetime.IntervalWeek
-	IntervalMonth       = datetime.IntervalMonth
-	IntervalQuarter     = datetime.IntervalQuarter
-	IntervalYear        = datetime.IntervalYear
+	// Unary interval types
+	IntervalNone        IntervalType = 0
+	IntervalMicrosecond IntervalType = 1 << 0
+	IntervalSecond      IntervalType = 1 << 1
+	IntervalMinute      IntervalType = 1 << 2
+	IntervalHour        IntervalType = 1 << 3
+	IntervalDay         IntervalType = 1 << 4
+	IntervalMonth       IntervalType = 1 << 5
+	IntervalYear        IntervalType = 1 << 6
+	intervalMulti       IntervalType = 1 << 7
 
-	IntervalSecondMicrosecond = datetime.IntervalSecondMicrosecond
-	IntervalMinuteMicrosecond = datetime.IntervalMinuteMicrosecond
-	IntervalMinuteSecond      = datetime.IntervalMinuteSecond
-	IntervalHourMicrosecond   = datetime.IntervalHourMicrosecond
-	IntervalHourSecond        = datetime.IntervalHourSecond
-	IntervalHourMinute        = datetime.IntervalHourMinute
-	IntervalDayMicrosecond    = datetime.IntervalDayMicrosecond
-	IntervalDaySecond         = datetime.IntervalDaySecond
-	IntervalDayMinute         = datetime.IntervalDayMinute
-	IntervalDayHour           = datetime.IntervalDayHour
-	IntervalYearMonth         = datetime.IntervalYearMonth
+	// IntervalWeek and IntervalQuarter are an exception for unary interval types,
+	// which are not unique temporal elements but instead a modifier on a unary element
+	// - WEEK is just a count of DAYS multiplied by 7
+	// - QUARTER is just a count of MONTHS multiplied by 3
+	IntervalWeek    = IntervalDay | intervalMulti
+	IntervalQuarter = IntervalMonth | intervalMulti
+
+	// Compound interval types
+	IntervalSecondMicrosecond = IntervalSecond | IntervalMicrosecond
+	IntervalMinuteMicrosecond = IntervalMinute | IntervalSecond | IntervalMicrosecond
+	IntervalMinuteSecond      = IntervalMinute | IntervalSecond
+	IntervalHourMicrosecond   = IntervalHour | IntervalMinute | IntervalSecond | IntervalMicrosecond
+	IntervalHourSecond        = IntervalHour | IntervalMinute | IntervalSecond
+	IntervalHourMinute        = IntervalHour | IntervalMinute
+	IntervalDayMicrosecond    = IntervalDay | IntervalHour | IntervalMinute | IntervalSecond | IntervalMicrosecond
+	IntervalDaySecond         = IntervalDay | IntervalHour | IntervalMinute | IntervalSecond
+	IntervalDayMinute         = IntervalDay | IntervalHour | IntervalMinute
+	IntervalDayHour           = IntervalDay | IntervalHour
+	IntervalYearMonth         = IntervalYear | IntervalMonth
 )
 
 type IntervalExprSyntax int8
