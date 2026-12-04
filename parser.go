@@ -308,7 +308,8 @@ loop:
 			}
 			stmtBegin = tokenizer.Pos
 		case 0, eofChar:
-			blobTail := tokenizer.Pos - 1
+			// An unterminated string or comment can leave Pos past the end.
+			blobTail := min(tokenizer.Pos, len(blob)) - 1
 			if stmtBegin < blobTail {
 				stmt = blob[stmtBegin : blobTail+1]
 				if !emptyStatement {
