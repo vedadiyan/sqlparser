@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/vedadiyan/sqlparser/v2"
+	"github.com/vedadiyan/sqlparser/v3"
 )
 
 func TestParse(t *testing.T) {
