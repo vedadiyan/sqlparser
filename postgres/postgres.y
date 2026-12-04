@@ -26,7 +26,7 @@ limitations under the License.
 %{
 package postgres
 
-import . "github.com/vedadiyan/sqlparser/v2/common"
+import . "github.com/vedadiyan/sqlparser/v3/common"
 
 func pgSetParseTrees(yylex yyLexer, stmts []Statement) {
   if len(stmts) > 1 && stmts[len(stmts)-1] == nil {

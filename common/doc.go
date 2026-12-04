@@ -22,7 +22,7 @@ limitations under the License.
 // and ast_format_fast.go by astfmtgen, from the types in ast.go and the
 // Format methods in ast_format.go:
 //
-//	asthelpergen --in ./common --iface github.com/vedadiyan/sqlparser/v2/common.SQLNode \
+//	asthelpergen --in ./common --iface github.com/vedadiyan/sqlparser/v3/common.SQLNode \
 //		--clone_exclude "*ColName" --equals_custom "*ColName"
-//	astfmtgen github.com/vedadiyan/sqlparser/v2/common
+//	astfmtgen github.com/vedadiyan/sqlparser/v3/common
 package common

@@ -22,7 +22,7 @@ package mysql
 import (
 	"strconv"
 
-	. "github.com/vedadiyan/sqlparser/v2/common"
+	. "github.com/vedadiyan/sqlparser/v3/common"
 )
 
 func parseBindVariable(yylex yyLexer, bvar string) *Argument {

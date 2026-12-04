@@ -21,7 +21,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	. "github.com/vedadiyan/sqlparser/v2/common"
+	. "github.com/vedadiyan/sqlparser/v3/common"
 )
 
 // pgTokenizer is the lexer for the PostgreSQL grammar. It follows the

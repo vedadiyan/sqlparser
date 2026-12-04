@@ -7,7 +7,7 @@ import __yyfmt__ "fmt"
 
 //line postgres.y:27
 
-import . "github.com/vedadiyan/sqlparser/v2/common"
+import . "github.com/vedadiyan/sqlparser/v3/common"
 
 func pgSetParseTrees(yylex yyLexer, stmts []Statement) {
 	if len(stmts) > 1 && stmts[len(stmts)-1] == nil {

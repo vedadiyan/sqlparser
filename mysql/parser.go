@@ -24,7 +24,7 @@ import (
 	"strings"
 	"sync"
 
-	. "github.com/vedadiyan/sqlparser/v2/common"
+	. "github.com/vedadiyan/sqlparser/v3/common"
 )
 
 // parserPool is a pool for parser objects.

@@ -19,7 +19,7 @@ package mysql
 import (
 	"errors"
 
-	. "github.com/vedadiyan/sqlparser/v2/common"
+	. "github.com/vedadiyan/sqlparser/v3/common"
 )
 
 // validateStatement rejects constructs that the grammar only accepts so that

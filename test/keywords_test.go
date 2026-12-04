@@ -3,7 +3,7 @@ package test
 import (
 	"testing"
 
-	"github.com/vedadiyan/sqlparser/v2"
+	"github.com/vedadiyan/sqlparser/v3"
 )
 
 // Every word that is a keyword in either grammar must format as an

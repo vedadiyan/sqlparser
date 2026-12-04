@@ -32,9 +32,9 @@ package sqlparser
 import (
 	"fmt"
 
-	"github.com/vedadiyan/sqlparser/v2/common"
-	"github.com/vedadiyan/sqlparser/v2/mysql"
-	"github.com/vedadiyan/sqlparser/v2/postgres"
+	"github.com/vedadiyan/sqlparser/v3/common"
+	"github.com/vedadiyan/sqlparser/v3/mysql"
+	"github.com/vedadiyan/sqlparser/v3/postgres"
 )
 
 //go:generate go run ./internal/genaliases

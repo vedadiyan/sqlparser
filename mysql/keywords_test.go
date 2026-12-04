@@ -3,7 +3,7 @@ package mysql
 import (
 	"testing"
 
-	"github.com/vedadiyan/sqlparser/v2/common"
+	"github.com/vedadiyan/sqlparser/v3/common"
 )
 
 // Every MySQL keyword must format as an identifier that parses back as the

@@ -86,7 +86,7 @@ func main() {
 
 package sqlparser
 
-import "github.com/vedadiyan/sqlparser/v2/common"
+import "github.com/vedadiyan/sqlparser/v3/common"
 
 // The AST, formatter and AST tooling live in package common. These aliases
 // keep them available from package sqlparser.

@@ -20,7 +20,7 @@ import (
 	"errors"
 	"strings"
 
-	. "github.com/vedadiyan/sqlparser/v2/common"
+	. "github.com/vedadiyan/sqlparser/v3/common"
 )
 
 func run(sql string) (*pgTokenizer, error) {

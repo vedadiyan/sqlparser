@@ -21,7 +21,7 @@ import (
 	"strconv"
 	"strings"
 
-	. "github.com/vedadiyan/sqlparser/v2/common"
+	. "github.com/vedadiyan/sqlparser/v3/common"
 )
 
 // This file holds the helpers that the PostgreSQL grammar (postgres.y) uses

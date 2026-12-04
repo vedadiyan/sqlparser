@@ -25,7 +25,7 @@ You can import `mysql`, `postgres` and `common` directly if you only need one di
 ## Installation
 
 ```bash
-go get github.com/vedadiyan/sqlparser/v2
+go get github.com/vedadiyan/sqlparser/v3
 ```
 
 ## Usage
@@ -36,7 +36,7 @@ package main
 import (
     "fmt"
 
-    "github.com/vedadiyan/sqlparser/v2"
+    "github.com/vedadiyan/sqlparser/v3"
 )
 
 func main() {
@@ -127,6 +127,17 @@ Not supported:
 - table inheritance (`ONLY t`, `t*`) and `TABLESAMPLE`
 - `SEARCH` / `CYCLE` in recursive CTEs
 - bit-string (`B'...'`) and `U&'...'` literals
+
+## Upgrading from v2
+
+v3 changes the import path to `github.com/vedadiyan/sqlparser/v3` and is not backwards compatible:
+
+- Only queries and `CREATE FUNCTION` parse. Every other statement is a syntax error, and the AST types for those statements (`Insert`, `Update`, `CreateTable`, `DDLStatement`, ...) are gone. `CREATE PROCEDURE` is replaced by `CREATE FUNCTION`.
+- `SELECT ... INTO` and row locking clauses are only accepted inside a MySQL function body. Vitess's `SELECT NEXT ... VALUES` is gone.
+- The Vitess query-serving helpers are removed: the bind-variable normalizer, `ParsedQuery`, redaction, query truncation, statement-type detection (`Preview`, `IsDML`, ...), `/*vt+ */` comment directives, keyspace rewriting and the select/where builder helpers.
+- `Argument` no longer has `Type`, `Size` and `Scale`. `Options` no longer has `TruncateUILen` and `TruncateErrLen`, and `NewTestParser` is gone.
+- Errors are plain Go errors: syntax errors are `PositionedErr` values, and `ErrEmpty` / `ErrMultipleStatements` are sentinel errors.
+- The module has no dependencies.
 
 ## Generating code
 

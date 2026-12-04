@@ -17,7 +17,7 @@ limitations under the License.
 %{
 package mysql
 
-import . "github.com/vedadiyan/sqlparser/v2/common"
+import . "github.com/vedadiyan/sqlparser/v3/common"
 
 func setParseTrees(yylex yyLexer, stmts []Statement) {
   if len(stmts) > 1 && stmts[len(stmts)-1] == nil {

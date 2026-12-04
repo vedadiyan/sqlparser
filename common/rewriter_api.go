@@ -16,7 +16,7 @@ limitations under the License.
 
 package common
 
-import "github.com/vedadiyan/sqlparser/v2/internal/pathbuilder"
+import "github.com/vedadiyan/sqlparser/v3/internal/pathbuilder"
 
 // Rewrite traverses a syntax tree recursively, starting with root,
 // and calling pre and post for each node as described below.

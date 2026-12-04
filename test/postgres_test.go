@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vedadiyan/sqlparser/v2"
+	"github.com/vedadiyan/sqlparser/v3"
 )
 
 func pgString(node sqlparser.SQLNode) string {

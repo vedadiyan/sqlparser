@@ -20,7 +20,7 @@ import (
 	"strconv"
 	"strings"
 
-	. "github.com/vedadiyan/sqlparser/v2/common"
+	. "github.com/vedadiyan/sqlparser/v3/common"
 )
 
 const (

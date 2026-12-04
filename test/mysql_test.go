@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vedadiyan/sqlparser/v2"
+	"github.com/vedadiyan/sqlparser/v3"
 )
 
 // mustRoundTrip parses sql with parse, checks the formatted output, and

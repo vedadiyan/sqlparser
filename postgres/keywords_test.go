@@ -3,7 +3,7 @@ package postgres
 import (
 	"testing"
 
-	"github.com/vedadiyan/sqlparser/v2/common"
+	"github.com/vedadiyan/sqlparser/v3/common"
 )
 
 // Every PostgreSQL keyword must format as an identifier that parses back as
